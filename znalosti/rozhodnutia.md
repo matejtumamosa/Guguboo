@@ -3,6 +3,25 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-28 – Samo (Master 4.2: 8 dizajnových návrhov podľa odporúčania, `guguboo-master/prototyp-navrhy.html`)
+- **1B Kruh v noci = vlastná nočná paleta** (tokeny `--g2q-<farba>-0…3` a `--g2q-<farba>-ink` v `master.css`, deň aj noc): tmavé
+  tóny ruže, broskyne, modrej, fialovej a mätovej, ikony a stav svetlé `#f5f2fb` (ikona .85), bez filtra jasu. V tme svieti najmenej.
+- **2A Štvorček pod ikonou má farbu oblasti, kam funkcia patrí** (Bábätko modrá, Mama ružová, Rodina zelená – podľa skupín vo Všetko):
+  rovnaká funkcia = rovnaká farba na domove, v záložkách aj vo Všetko (napr. Starostlivosť, Aktivity, Zdravotná knižka modré,
+  Kalendár zelený, Tvoje telo a Pitný režim ružové). Všetko bez opačného vzoru: biela dlaždica, farebný štvorček. Oddych · Telo ·
+  Opora v Čase pre teba ostávajú farebné.
+- **3A Nálada a podpora = bublina so srdcom** (`moodBubble`) všade (Všetko, Mama, Nálada a spánok, Čas pre teba), nie záchranné koleso.
+- **4A Bábätko:** bez tlačidla „+ Nový záznam“; riadok Denné záznamy má okrúhle „+“ 48 px (aria-label Nový záznam) – riadok = Prehľad
+  dňa, „+“ = Čo chceš zaznamenať?
+- **5A Naše momenty:** karta Naša časová os ukáže poslednú spomienku (názov a dátum, s fotkou fotku); bez spomienky pôvodný stav.
+- **6A Koniec úvodu po pôrode:** bábätko v zavinovačke (`GugubooBabyFigure.swaddleSvg`, paleta plodu), vek v pilulke („10 dní“).
+- **7A Prvé razy, časová os a „Stalo sa už?“ = linkové ikony** namiesto emoji (rovnaká vec = rovnaká ikona ako inde: Pohyby bellyKick,
+  Bruško camera, kočík babyHub, mesiac moon, príkrm bowlFood, Prehliadky health, Očkovanie checklist…; nové smile, laugh, roll,
+  sprout = klíček, heartbeat = srdiečko, onesie = prvá vec, sit, crawl, stand). Emoji ostáva len v obrázku albumu na zdieľanie.
+- **8A Jeden nadpis v hlavičke okna, na jednom riadku:** hlavička = názov otvoreného okna alebo časti (Mama → „Nálada a spánok“,
+  Naše momenty → „Prvé razy“); bývalý druhý nadpis v obsahu je Drobné (Nákup → „Spoločný zoznam“, Plán → „Teraz“). Ak sa názov na
+  úzkom telefóne nezmestí, v hlavičke sa skryje lupa (hľadanie ostáva na domove a vo Všetko), „…“ až potom.
+
 ## 2026-11-28 – Samo (bez odborného potvrdzovania)
 - **Odborné potvrdenie (lekár, pôrodná asistentka) nerobíme a nebudeme** – Guguboo nie je lekárska appka. Značky ⚕ „na potvrdenie
   garantom“ už neplatia. Dôsledok: v appke smie byť len ľahký informatívny obsah, ktorý doslovne zodpovedá oficiálnemu zdroju

@@ -57,7 +57,7 @@
       return "<button type='button' class='v2-album-row" + (isLocked ? " is-locked" : "") + "' " + (isLocked ? "disabled" : "data-v5-moments-section='album-" + album.id + "'") + "><span class='v2-album-cover' aria-hidden='true'>" + V5.icon(album.icon) + "</span><span><strong>" + esc(album.title) + "</strong><small>" + esc(sub) + "</small></span><b aria-hidden='true'>" + (isLocked ? V5.icon("lock") : window.GugubooV5.glyph("chevronRight")) + "</b></button>";
     }).join("");
     return [
-      "<header class='v5-flow-head'><span class='v5-eyebrow'>Naše momenty</span><h1>Albumy</h1><p>Skladajú sa samy zo spomienok.</p></header>", // Master 4.0 (Audit T70)
+      "<header class='v5-flow-head' data-g2-name><span class='v5-eyebrow'>Naše momenty</span><h1>Albumy</h1><p>Skladajú sa samy zo spomienok.</p></header>", // Master 4.0 (Audit T70)
       "<div class='v2-album-list'>", rows, "</div>",
       "<button class='v5-check-categories-button' type='button' data-v5-moments-home>" + window.GugubooV5.icon("back") + " Naše momenty</button>" /* Master 4.0.2: jednotný odkaz späť */
     ].join("");
@@ -70,9 +70,9 @@
     const h = hidden(album.id);
     const name = state.profile?.name && !/^(bábätko|pipík)$/i.test(state.profile.name) ? state.profile.name : "";
     return [
-      "<section class='v2-album-head'><span aria-hidden='true'>", V5.icon(album.icon), "</span><h1>", esc(album.title), "</h1><p>", esc(name ? album.subtitle + " · " + name : album.subtitle), "</p></section>",
+      "<section class='v2-album-head' data-g2-name><span aria-hidden='true'>", V5.icon(album.icon), "</span><h1>", esc(album.title), "</h1><p>", esc(name ? album.subtitle + " · " + name : album.subtitle), "</p></section>",
       all.length ? "<ol class='v2-tl v2-album-tl'>" + all.map(item => [
-        "<li class='v2-tl-item", h[item.key] ? " is-hidden" : "", "'><span class='v2-tl-dot' aria-hidden='true'>", item.emoji, "</span><div class='v2-tl-card'>",
+        "<li class='v2-tl-item", h[item.key] ? " is-hidden" : "", "'><span class='v2-tl-dot' aria-hidden='true'>", window.GugubooV5.icon(item.icon || "sparkle") /* Master 4.2 (Samo, návrh 7A) */, "</span><div class='v2-tl-card'>",
         "<label class='v2-album-keep'><input type='checkbox' data-v2-album-keep='", esc(album.id), "' data-key='", esc(item.key), "'", h[item.key] ? "" : " checked", "> V albume</label>",
         "<strong>", esc(item.title), "</strong><small>", esc(dateText(item.date)), "</small>",
         item.text ? "<p>" + esc(item.text) + "</p>" : "",

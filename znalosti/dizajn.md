@@ -50,15 +50,38 @@ aby nové veci vyzerali rovnako.
 | Oblasti | Bábätko `#eaf4fb`/`#2f6a8f`, Mama `#fdecf1`/`#a24766`, Rodina `#e5f3ee`/`#24715f`, Ja `#fff7dc`/`#7d5a10` |
 
 Nočný režim (`body.night`) má vlastné hodnoty tých istých tokenov – nové farby pridávaj ako token aj pre noc.
+Oblasti v noci (tokeny `--g2-baby`, `--g2-mama`, `--g2-rod`, `--g2-me` + `-bg` v `master.css`): Bábätko `#24324a`/`#a9c4f2`,
+Mama `#3a2a3a`/`#f0b0c6`, Rodina `#1f3530`/`#8fd6c2`, Ja `#3a3424`/`#f2d98e`.
+
+**Farba podľa oblasti (Master 4.2):** štvorček pod ikonou funkcie má farbu oblasti, kam funkcia patrí (skupina vo Všetko):
+Bábätko / Mama / Rodina – na domove, v záložkách aj vo Všetko rovnako. Dlaždica je biela (povrch), farebný je len štvorček.
+Výnimka: Oddych · Telo · Opora v Čase pre teba (identita kruhu Pohody).
+
+**Kruh na domove – farby dielov ako tokeny (Master 4.2):** `--g2q-<farba>-0…3` (4 zastávky prechodu) a `--g2q-<farba>-ink` (ikona, stav):
+
+| Farba | Deň (0 → 3, ikona) | Noc (0 → 3, ikona) |
+|---|---|---|
+| pink | `#f9d5df` → `#df91aa`, `#6a2240` | `#6b4560` → `#472e40`, `#f5f2fb` |
+| peach | `#fde0c4` → `#e6955a`, `#5a2f0c` | `#6b543c` → `#493929`, `#f5f2fb` |
+| blue | `#d6e0fa` → `#768fd8`, `#1c2a66` | `#3a4870` → `#2a3454`, `#f5f2fb` |
+| lilac | `#ebe3fc` → `#9f87df`, `#352270` | `#544a7a` → `#383156`, `#f5f2fb` |
+| mint | `#d9f2e8` → `#6dbda1`, `#123f33` | `#3a5f55` → `#274139`, `#f5f2fb` |
+
+V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
 
 ## Tvary
 - Karty zaoblené 22–24 px, jemný tieň, tenký fialový okraj `rgba(117, 96, 181, .14)`.
-- Ikona v štvorčeku: 34–46 px, zaoblenie 12–15 px, pozadie `rgba(123, 97, 200, .12)`, ikona `#6a4fc4`.
+- Ikona v štvorčeku: 34–46 px, zaoblenie 12–15 px; pozadie a farba ikony podľa oblasti (vyššie), mimo oblastí `rgba(123, 97, 200, .12)` / `#6a4fc4`.
+- Hlavička okna (Master 4.2): jeden nadpis = názov otvoreného okna alebo časti, na jednom riadku (na úzkom displeji sa najprv skryje lupa,
+  „…“ až potom); druhý nadpis v obsahu = Drobné. Názov časti sa označí `data-g2-name` (flowHead to robí sám), presun robí `g2SyncHead`.
 - Odznak týždňa (`.v2-week-badge`): číslo + „TÝŽDEŇ“, prechod `#f3eeff` → `#fff1ea`.
 
 ## Ikony
 - Linkové SVG 24×24 z `iconPaths` vo `v5-mobile.js`, volané cez `GugubooV5.icon("meno")`.
 - Rovnaká vec = rovnaká ikona všade (domov, lišta, zásuvka, sprievodca). Nová ikona sa pridá do `iconPaths`.
+- Master 4.2 nové ikony (linkové, ťah 16): `moodBubble` (Nálada a podpora), `sprout` (klíček – začiatok s Guguboo), `heartbeat`
+  (srdiečko), `onesie` (prvá vec pre bábätko), `smile`, `laugh`, `roll` (pretočenie), `sit`, `crawl`, `stand`. Prvé razy a časová os
+  majú ikony v `v2-moments.js` (`FIRST_ICON`, `TL_ICON`), emoji len v obrázku albumu na zdieľanie.
 
 ## Pohyb
 - Jemné animácie; vždy rešpektuj `prefers-reduced-motion` (bez animácie, rovno výsledok).

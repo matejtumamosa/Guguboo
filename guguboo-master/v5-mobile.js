@@ -884,8 +884,51 @@
       view.setAttribute("role", "dialog");
       view.setAttribute("aria-modal", "true");
       view.setAttribute("aria-label", universalWindowTitle(viewId));
+      g2SyncHead(view);
     });
   }
+
+  // ——— Master 4.2 (Samo, návrh 8A): jeden nadpis v hlavičke okna ———
+  // Hlavička = názov toho, čo je otvorené, vždy na jednom riadku. Prvý nadpis obsahu: ak je to názov otvorenej časti
+  // ([data-g2-name], napr. Mama → Nálada a spánok, Naše momenty → Prvé razy), presunie sa do hlavičky a v obsahu sa skryje;
+  // inak (Nákup → „Spoločný zoznam“, Starostlivosť → „S čím ti pomôžem?“) klesne na Drobné. Texty sa nemenia.
+  // Na úzkom displeji: ak sa názov nezmestí, najprv sa skryje lupa v hlavičke (hľadanie ostáva na domove a vo Všetko), až potom „…“.
+  const G2_HEAD_SEL = ".v5-flow-head h1, .v5-flow-head h2, .v2-album-head h1";
+  function g2SyncHead(view) {
+    if (!MASTER || !view || !view.classList.contains("active")) return;
+    const head = view.querySelector(":scope > .v5-universal-window-head");
+    const strong = head?.querySelector("[data-v5-window-title]");
+    if (!strong) return;
+    let title = universalWindowTitle(view.id);
+    const first = [...view.querySelectorAll("h1, h2, h3")].find(h => !head.contains(h) && (h.classList.contains("g2-head-moved") || h.getClientRects().length));
+    view.querySelectorAll(G2_HEAD_SEL).forEach(h => {
+      const isFirst = h === first;
+      const named = h.closest("[data-g2-name]");
+      if (isFirst && named) { title = h.textContent.trim() || title; h.classList.add("g2-head-moved"); h.classList.remove("g2-head-sub"); }
+      else if (isFirst || h.classList.contains("g2-head-sub")) {
+        // Rovnaký text ako hlavička = zdvojenie, skryje sa; inak Drobné.
+        if (h.textContent.trim() === title) { h.classList.add("g2-head-moved"); h.classList.remove("g2-head-sub"); }
+        else { h.classList.add("g2-head-sub"); h.classList.remove("g2-head-moved"); }
+      }
+    });
+    if (strong.textContent !== title) strong.textContent = title;
+    if (view.getAttribute("aria-label") !== title) view.setAttribute("aria-label", title);
+    g2FitHead(head);
+  }
+  function g2FitHead(head) {
+    const strong = head.querySelector("[data-v5-window-title]"), search = head.querySelector(".g2-win-search");
+    head.classList.remove("g2-head-tight");
+    if (!strong.getClientRects().length) return;
+    if (strong.scrollWidth > strong.clientWidth + 1 && search) head.classList.add("g2-head-tight");
+  }
+  let g2HeadQueued = false;
+  const g2HeadObserver = new MutationObserver(records => {
+    if (g2HeadQueued || records.every(r => r.target.closest?.(".v5-universal-window-head"))) return;
+    g2HeadQueued = true;
+    requestAnimationFrame(() => { g2HeadQueued = false; const v = document.querySelector(".view.active"); if (v && !universalWindowExcluded.has(v.id)) g2SyncHead(v); });
+  });
+  document.querySelectorAll(".view").forEach(view => g2HeadObserver.observe(view, { childList: true, subtree: true }));
+  window.addEventListener("resize", () => { const v = document.querySelector(".view.active"); const h = v?.querySelector(":scope > .v5-universal-window-head"); if (h) g2FitHead(h); });
 
   let history = [];
   let observedView = currentView();
@@ -4413,7 +4456,7 @@
         "<label style='grid-template-columns:auto 1fr;align-items:center'><input style='width:24px;min-height:24px' type='checkbox' data-v5-utility-check='" + item[0] + "'" + (state.checks[item[0]] ? " checked" : "") + "><span>" + escapeHtml(item[1]) + "</span></label>"
       ).join("") + "</div><div class='v5-info-box'>Postup a termíny sa líšia podľa krajiny a situácie. Guguboo slúži ako prehľad, nie ako právna rada.</div>";
     }
-    target.innerHTML = flowHead(feature.label, feature.description, section === "administration" ? "Jednoduchý lokálny prehľad po narodení." : "", 0, 1) + content;
+    target.innerHTML = flowHead(feature.label, feature.description, section === "administration" ? "Jednoduchý lokálny prehľad po narodení." : "", 0, 1, false) + content;
   }
 
   function progress(step, steps) {
@@ -4442,10 +4485,14 @@
     return date.getDate() + ". " + (date.getMonth() + 1) + ".";
   }
 
-  function flowHead(eyebrow, title, copy, step, steps) {
+  // Master 4.2 (Samo, návrh 8A): v hlavičke okna jeden nadpis. Ak je title názov otvorenej časti (Mama → Nálada a spánok,
+  // Knižka → Očkovanie…), dostane data-g2-name a g2SyncHead ho presunie do hlavičky; inak (otázka kroku, popis) klesne na Drobné.
+  // name: undefined = podľa pravidla (jednokrokové okno, nie veta s ? . !), false = nikdy názov, true = vždy názov.
+  function flowHead(eyebrow, title, copy, step, steps, name) {
+    const isName = name === undefined ? step === 0 && steps === 1 && title !== eyebrow && !/[?.!]$/.test(String(title).trim()) : Boolean(name);
     return [
       progress(step, steps),
-      "<header class='v5-flow-head'><span class='v5-eyebrow'>", escapeHtml(eyebrow), "</span><h1>", escapeHtml(title),
+      "<header class='v5-flow-head'" + (isName ? " data-g2-name" : "") + "><span class='v5-eyebrow'>", escapeHtml(eyebrow), "</span><h1>", escapeHtml(title),
       "</h1>", copy ? "<p>" + escapeHtml(copy) + "</p>" : "", "</header>"
     ].join("");
   }
@@ -4488,7 +4535,7 @@
             "<div class='v5-o-single-action v5-sleep-running'><span class='v5-icon'>" + icon(state.sleepTimer.type === "night" ? "moon" : "sun") + "</span><h3>Od " + escapeHtml(formatClock(state.sleepTimer.start)) + "</h3><button class='v5-primary' type='button' data-v5-action='stop-sleep-flow'>Zobudilo sa · ukončiť</button></div>" +
             "<div class='v5-choice-grid v5-sleep-tools v5-sleep-tools-one'>" +
             choice("sleep-overview", "Dnešný prehľad", "Uložené spánky.", "growth") + "</div>" + sleepAudioTools()
-          : flowHead("Spánok", "Začať spánok", "", 0, 1) +
+          : flowHead("Spánok", "Začať spánok", "", 0, 1, false) +
             "<div class='v5-sleep-type-grid' role='radiogroup' aria-label='Typ spánku'>" +
             "<label class='v5-sleep-type'><input type='radio' name='v5SleepType' value='day' checked><span class='v5-icon'>" + icon("sun") + "</span><strong>Denný</strong></label>" +
             "<label class='v5-sleep-type'><input type='radio' name='v5SleepType' value='night'><span class='v5-icon'>" + icon("moon") + "</span><strong>Nočný</strong></label></div>" +
@@ -5003,9 +5050,13 @@
       ["tooth", "Prvý zúbok", "tooth"]
     ];
     if (section === "home") {
-      target.innerHTML = flowHead("Naše momenty", "Malé okamihy, jeden príbeh", "", 0, 1) +
+      // Master 4.2 (Samo, návrh 5A): karta Naša časová os ukáže poslednú spomienku (názov, dátum; s fotkou fotku) – len údaj z osi, žiadny nový text.
+      const tl = window.GugubooMoments?.collect?.() || [];
+      const lastMem = tl[tl.length - 1];
+      const lastHtml = lastMem ? "<span class='g2-mem-last'><span class='g2-mem-dot'>" + (lastMem.photo ? "<img " + mediaImgSrc(lastMem.photo) + " alt=''>" : icon(lastMem.icon || "sparkle")) + "</span><span><strong>" + escapeHtml(lastMem.title) + "</strong><small>" + escapeHtml(window.GugubooMoments.dateText ? window.GugubooMoments.dateText(lastMem.date) : "") + "</small></span></span>" : "";
+      target.innerHTML = flowHead("Naše momenty", "Malé okamihy, jeden príbeh", "", 0, 1, false) +
         "<div class='v5-moments-hub'>" +
-        "<button type='button' data-v5-moments-section='timeline'><span class='v5-icon'>" + icon("memory") + "</span><span><strong>Naša časová os</strong><small>" + ((n => n + (n === 1 ? " spomienka" : n > 1 && n < 5 ? " spomienky" : " spomienok"))((window.GugubooMoments?.collect?.() || []).length)) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" +
+        "<button type='button' class='" + (lastMem ? "g2-mem-card" : "") + "' data-v5-moments-section='timeline'><span class='v5-icon'>" + icon("memory") + "</span><span><strong>Naša časová os</strong><small>" + ((n => n + (n === 1 ? " spomienka" : n > 1 && n < 5 ? " spomienky" : " spomienok"))(tl.length)) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b>" + lastHtml + "</button>" +
         "<button type='button' data-v5-moments-section='today'><span class='v5-icon'>" + icon("camera") + "</span><span><strong>Dnešný malý moment</strong><small>Fotka alebo veta</small></span><b>" + glyph("chevronRight") + "</b></button>" +
         "<button type='button' data-v5-moments-section='firsts'><span class='v5-icon'>" + icon("sparkle") + "</span><span><strong>Prvé razy</strong><small>" + (state.v5.firstMoments.length ? "Zachytené: " + state.v5.firstMoments.length : "Úsmev, zúbok, prvé kroky") + "</small></span><b>" + glyph("chevronRight") + "</b></button>" +
         "<button type='button' data-v5-moments-section='albums'><span class='v5-icon'>" + icon("grid") + "</span><span><strong>Albumy</strong><small>Čakanie, 100 dní, prvý rok</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" +

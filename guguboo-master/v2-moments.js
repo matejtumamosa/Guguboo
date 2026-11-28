@@ -22,6 +22,30 @@
   const todayKey = () => { const n = new Date(); return new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
   const time = value => new Date(String(value).length <= 10 ? value + "T12:00:00" : value).getTime();
 
+  // Master 4.2 (Samo, návrh 7A): na časovej osi, v Prvých razoch a v „Stalo sa už?“ linkové ikony z iconPaths namiesto emoji
+  // (emoji ostáva len v obrázku albumu na zdieľanie – rozhodnutie 3.5). Rovnaká vec = rovnaká ikona ako inde v appke:
+  // Pohyby bellyKick, Bruško camera, kočík babyHub, mesiac moon, príkrm bowlFood, Plán pôrodu memory, Prehliadky health,
+  // Očkovanie a Výsledky checklist, 100 dní calendarDots, Prvý rok sun, narodenie swaddle, kartička cards.
+  const TL_ICON = {
+    start: "sprout", "due-100": "hourglass", sono: "checklist", moves: "bellyKick", announced: "cards", sex: "baby", name: "pen",
+    letter: "envelope", birthCard: "cards", voice: "voice", bag: "checklist", plan: "memory", birth: "swaddle", "days-7": "memory",
+    "days-100": "calendarDots", "days-365": "sun", check: "health", vaccine: "checklist", tooth: "tooth", bath: "bath"
+  };
+  const FIRST_ICON = {
+    heartbeat: "heartbeat", bump: "camera", firstmove: "bellyKick", firstbuy: "onesie", partnerkick: "bellyKick", home: "home",
+    grandparents: "family", walk: "babyHub", stroller: "moon", smile: "smile", laugh: "laugh", roll: "roll", solids: "bowlFood",
+    sit: "sit", crawl: "crawl", mama: "chat", wave: "handPalm", stand: "stand", steps: "footprints", word: "chat"
+  };
+  function iconOf(key) {
+    key = String(key || "");
+    if (key.startsWith("first-")) return FIRST_ICON[key.slice(6)] || "sparkle";
+    if (key.startsWith("week-")) return "sparkle";
+    if (key.startsWith("month-")) return "moon";
+    if (key.startsWith("diary-")) return "camera";
+    return TL_ICON[key] || "sparkle";
+  }
+  const iconHtml = name => V5.icon(name);
+
   // Značky pre veci, pri ktorých appka nemá vlastný dátum – uloží sa deň, keď to prvýkrát zbadala.
   function watch() {
     const m = marks();
@@ -99,7 +123,7 @@
 
     // Ak sa ten istý kľúč objaví dvakrát (napr. prvý úsmev aj ručne), nechá sa prvý.
     const seen = new Set();
-    return list.filter(item => !seen.has(item.key) && seen.add(item.key)).sort((a, b) => time(a.date) - time(b.date));
+    return list.filter(item => !seen.has(item.key) && seen.add(item.key)).map(item => Object.assign(item, { icon: iconOf(item.key) })).sort((a, b) => time(a.date) - time(b.date)); // Master 4.2 (Samo, návrh 7A): ikona ku každej spomienke
   }
 
   function dateText(value) {
@@ -114,7 +138,7 @@
       const rows = items.filter(item => item.phase === phase);
       if (!rows.length && !empty) return "";
       return "<section class='v2-tl-group'><h3>" + esc(title) + "</h3>" + (rows.length ? "<ol class='v2-tl'>" + rows.map(item => [
-        "<li class='v2-tl-item'><span class='v2-tl-dot' aria-hidden='true'>", item.emoji, "</span><div class='v2-tl-card'>",
+        "<li class='v2-tl-item'><span class='v2-tl-dot' aria-hidden='true'>", iconHtml(item.icon), "</span><div class='v2-tl-card'>",
         "<strong>", esc(item.title), "</strong><small>", esc(dateText(item.date)), "</small>",
         item.text ? "<p>" + esc(item.text) + "</p>" : "",
         item.photo ? "<img " + (window.G2Media ? G2Media.srcAttr(item.photo) : "src='" + esc(item.photo) + "'") + " alt='' loading='lazy'>" : "",
@@ -123,7 +147,7 @@
     };
     const expecting = state.profile?.status === "expecting";
     return [
-      "<header class='v5-flow-head'><span class='v5-eyebrow'>Naše momenty</span><h1>Naša časová os</h1><p>Zapisujú sa samy.</p></header>",
+      "<header class='v5-flow-head' data-g2-name><span class='v5-eyebrow'>Naše momenty</span><h1>Naša časová os</h1><p>Zapisujú sa samy.</p></header>",
       group("post", "Spolu", expecting ? "" : "Prvé spoločné chvíle sa objavia tu."),
       group("pre", "Čakanie na teba", "Pribudnú napríklad zo sona alebo z prvých pohybov."),
       "<button class='v5-check-categories-button' type='button' data-v5-moments-home>" + window.GugubooV5.icon("back") + " Naše momenty</button>" /* Master 4.0.2: jednotný odkaz späť */
@@ -185,7 +209,7 @@
   function promptCardHtml(item) {
     return [
       "<section class='v2-ask-card' aria-label='Stalo sa už?'>",
-      "<small>Stalo sa už?</small><div class='v2-ask-title'><span aria-hidden='true'>", item.emoji, "</span><strong>", esc(item.label), "</strong></div>",
+      "<small>Stalo sa už?</small><div class='v2-ask-title'><span class='v2-ask-ic' aria-hidden='true'>", iconHtml(FIRST_ICON[item.key] || "sparkle"), "</span><strong>", esc(item.label), "</strong></div>",
       item.note ? "<p>" + esc(item.note) + "</p>" : "<p>" + (item.phase === "pre" ? "" : "Každé bábätko má vlastné tempo. ") + "Odpovedz, len ak chceš.</p>",
       "<div class='v2-ask-actions'><button type='button' class='v5-primary' data-v2-first-yes='", item.key, "'>Áno, dnes</button>",
       "<button type='button' class='v5-secondary' data-v2-first-earlier='", item.key, "'>Už skôr</button>",
@@ -200,11 +224,11 @@
     const expecting = state.profile?.status === "expecting";
     const tile = item => {
       const entry = saved(item.key);
-      return "<button type='button' class='" + (entry ? "is-saved" : "") + "' data-v5-first-moment='" + item.key + "' data-v5-first-label='" + esc(item.label) + "'><span class='v2-first-emoji' aria-hidden='true'>" + item.emoji + "</span><strong>" + esc(item.label) + "</strong><small>" + (entry ? esc(dateText(entry.date)) : "") + "</small></button>";
+      return "<button type='button' class='" + (entry ? "is-saved" : "") + "' data-v5-first-moment='" + item.key + "' data-v5-first-label='" + esc(item.label) + "'><span class='v2-first-emoji v2-first-ic' aria-hidden='true'>" + iconHtml(FIRST_ICON[item.key] || "sparkle") + "</span><strong>" + esc(item.label) + "</strong><small>" + (entry ? esc(dateText(entry.date)) : "") + "</small></button>";
     };
     const block = (phase, title) => "<h3 class='v2-book-group'>" + title + "</h3><div class='v5-first-moments-grid v2-first-grid'>" + CATALOG.filter(item => item.phase === phase).map(tile).join("") + "</div>";
     return [
-      "<header class='v5-flow-head'><span class='v5-eyebrow'>Naše momenty</span><h1>Prvé razy</h1><p>Druhým ťuknutím zrušíš.</p></header>",
+      "<header class='v5-flow-head' data-g2-name><span class='v5-eyebrow'>Naše momenty</span><h1>Prvé razy</h1><p>Druhým ťuknutím zrušíš.</p></header>",
       expecting ? block("pre", "Čakanie na teba") + block("post", "Po narodení") : block("post", "Spolu") + block("pre", "Z čakania"),
       "<details class='v5-book-note'><summary>Prečo sa appka pýta?</summary><p>Kedy sa appka sama opýta „Stalo sa už?“, vychádza z CDC (z času, keď sa to u mnohých detí zvykne objaviť), WHO (lezenie) a NHS (príkrm). Slúži len na načasovanie otázky – nikdy na hodnotenie. Každé dieťa má vlastné tempo.</p></details>",
       // Master 4.0.1 (Kontrola OBSAH N14): bez formulácie „zvládne väčšina detí“ (norma).
@@ -423,6 +447,6 @@
   // Prehliadka: „Pozrieť spomienky“
   document.addEventListener("v2-open-timeline", () => openMoments("timeline"));
 
-  window.GugubooMoments = { collect, timelineHtml, homeCardHtml, firstsHtml, catalog: CATALOG, mark: (key, value) => { const m = marks(); if (!m[key]) { m[key] = value || nowIso(); V5.persist(); } } };
+  window.GugubooMoments = { collect, dateText /* Master 4.2 (návrh 5A) */, timelineHtml, homeCardHtml, firstsHtml, catalog: CATALOG, mark: (key, value) => { const m = marks(); if (!m[key]) { m[key] = value || nowIso(); V5.persist(); } } };
   if (document.getElementById("home")?.classList.contains("active")) V5.renderHome();
 })();

@@ -552,7 +552,10 @@
     if (S.stage === "born") {
       const a = ageParts(S.birth), p = babyPeriod(S.birth), who = baby || "Bábätko";
       big.className = "big breathe";
-      big.innerHTML = "<div class='age'><b>" + a.n + "</b><span>" + (a.n === 0 && a.unit === "dní" ? "prvý deň" : a.unit) + "</span></div>";
+      // Master 4.2 (Samo, návrh 6A): ilustrácia bábätka v zavinovačke (štýl plodu pred pôrodom), vek v pilulke ako „N. týždeň“.
+      big.innerHTML = Fig.swaddleSvg
+        ? "<div class='art'>" + Fig.swaddleSvg() + "</div><span class='wk'>" + (a.n === 0 && a.unit === "dní" ? "prvý deň" : a.n + " " + a.unit) + "</span>"
+        : "<div class='age'><b>" + a.n + "</b><span>" + (a.n === 0 && a.unit === "dní" ? "prvý deň" : a.unit) + "</span></div>";
       title = a.n === 0 && a.unit === "dní" ? who + " je dnes prvý deň na svete." : who + " má dnes " + a.text + ".";
       if (mom) { $("kicker").textContent = "Ahoj, " + mom + "."; $("kicker").hidden = false; }
       fact = p && p.line ? esc(p.line) + (p.source ? "<span class='src'>Zdroj: " + esc(p.source) + "</span>" : "") : "";

@@ -557,3 +557,20 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 /* vybraný deň v kalendári a vybraná voľba: text na fialovej / ružovej ostáva farbou stavu (nie sivou) */
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-cal-grid button.is-selected { color: #fff !important; }
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-ann-chip.is-active { color: var(--t-brand) !important; }
+
+/* ===== Master 4.2 (Samo, návrh 8A): jeden nadpis v hlavičke okna (v5-mobile.js, g2SyncHead) ===== */
+/* Hlavička: názov otvoreného okna na jednom riadku; „…“ až keď nepomôže ani skrytie lupy (g2-head-tight). */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v5-universal-window-head strong {
+  display: block !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; -webkit-line-clamp: unset !important;
+}
+:is(html, #g2t#g2t#g2t) body.v5-active .v5-universal-window-head.g2-head-tight .g2-win-search { display: none !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active.g2-window-with-bar .v5-universal-window-head.g2-head-tight { grid-template-columns: 44px minmax(0, 1fr) 44px !important; }
+/* Názov časti presunutý do hlavičky sa v obsahu nezopakuje; bývalý druhý nadpis = Drobné. */
+:is(html, #g2t#g2t#g2t) body.v5-active .g2-head-moved { display: none !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-head-sub {
+  font: var(--t-small) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-muted) !important; margin: 0 0 4px !important;
+}
+/* Plán: „Teraz“ je skupina ako „Príprava podľa oblastí“ – Drobné, nie druhý nadpis pod „Plán“. */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-plan-list > header h2 {
+  font: var(--t-small) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-muted) !important;
+}

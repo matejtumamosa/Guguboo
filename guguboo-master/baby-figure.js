@@ -99,5 +99,21 @@
   function fruitSvg(comparison, cls) {
     return "<svg class='g2-fruit " + (cls || "") + "' viewBox='0 0 48 48' aria-hidden='true'>" + FRUIT[fruitKey(comparison)] + "</svg>";
   }
-  window.GugubooBabyFigure = { babySvg, fruitSvg, fruitKey, paramsFor };
+  // Master 4.2 (Samo, návrh 6A): bábätko v zavinovačke pre koniec úvodu po pôrode – rovnaká paleta ako plod
+  // (pokožka #fff0e8 → #f3bfb2, linka #dc9d90, oči #9a5f63), mäkké tvary, zatvorené oči (prototyp-navrhy.html).
+  function swaddleSvg() {
+    const id = "gs" + (++uid);
+    return "<svg class='g2-swaddle-fig' viewBox='54 50 92 140' aria-hidden='true' focusable='false'>" +
+      "<defs><radialGradient id='" + id + "k' cx='.38' cy='.32' r='.75'><stop offset='0' stop-color='#fff0e8'/><stop offset='.6' stop-color='#fad3c7'/><stop offset='1' stop-color='#f3bfb2'/></radialGradient>" +
+      "<linearGradient id='" + id + "b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f1ebff'/><stop offset='1' stop-color='#dcd0f6'/></linearGradient></defs>" +
+      "<path d='M64 92C64 50 136 50 136 92V136C136 166 120 182 100 182C80 182 64 166 64 136Z' fill='url(#" + id + "b)' stroke='#b9a6e6' stroke-width='1.6'/>" +
+      "<circle cx='100' cy='94' r='25' fill='url(#" + id + "k)' stroke='#dc9d90' stroke-width='1.5'/>" +
+      "<path d='M72 84C78 62 122 62 128 84' fill='none' stroke='#b9a6e6' stroke-width='1.6' stroke-linecap='round'/>" +
+      "<path d='M88 95q4 3.4 8 0M104 95q4 3.4 8 0' fill='none' stroke='#9a5f63' stroke-width='1.8' stroke-linecap='round'/>" +
+      "<circle cx='86' cy='104' r='4' fill='#f29a9f' opacity='.4'/><circle cx='114' cy='104' r='4' fill='#f29a9f' opacity='.4'/>" +
+      "<path d='M96 108q4 3 8 0' fill='none' stroke='#dc9d90' stroke-width='1.5' stroke-linecap='round'/>" +
+      "<path d='M66 128C90 132 112 146 126 168' fill='none' stroke='#b9a6e6' stroke-width='1.6' stroke-linecap='round'/>" +
+      "<path d='M134 126C120 128 108 134 100 142' fill='none' stroke='#cbbcf0' stroke-width='1.4' stroke-linecap='round'/></svg>";
+  }
+  window.GugubooBabyFigure = { babySvg, fruitSvg, fruitKey, paramsFor, swaddleSvg };
 })();
