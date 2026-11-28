@@ -1365,3 +1365,10 @@ g2-nb { white-space: nowrap; }
 :is(html, #g2n#g2n#g2n) body.v5-active.night .v2-first-grid .v2-first-ic { background: #2e2950 !important; color: #c6bcff !important; }
 /* QA N5: veta „Guguboo informuje, neradí…“ v Mame vľavo ako v Starostlivosti. */
 :is(html, #g2n#g2n) body.v5-active #v5Mama .v5-book-note { text-align: left !important; }
+
+/* ===== Master 4.2.2b ===== */
+/* Test 8A (okno prehliadača): na 320 px sa „Zdravotná knižka“ v hlavičke orezala (151 px miesta, treba 160) –
+   na úzkom telefóne užšie okraje a medzery hlavičky okna, aby sa nadpis zmestil celý na jeden riadok. */
+@media (max-width: 340px) {
+  :is(html, #g2n#g2n#g2n) body.v5-active .view.active > .v5-universal-window-head { padding-right: 6px !important; column-gap: 4px !important; }
+}
