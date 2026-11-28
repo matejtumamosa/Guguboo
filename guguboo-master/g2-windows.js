@@ -248,6 +248,7 @@
     setTimeout(() => box.querySelector("[data-g2-confirm-stay]")?.focus(), 30);
   }
   function closeConfirm(discard) {
+    if (askOpen()) { closeAsk(false); return true; } // Master 4.1: Esc / systémové späť / ťuk vedľa = Zrušiť
     const box = byId("g2Confirm");
     if (!box?.classList.contains("open")) return false;
     box.classList.remove("open");
@@ -258,7 +259,83 @@
     setTimeout(ensureSentinel, 0);
     return true;
   }
-  const confirmOpen = () => Boolean(byId("g2Confirm")?.classList.contains("open"));
+  const confirmOpen = () => Boolean(byId("g2Confirm")?.classList.contains("open")) || askOpen();
+
+  // ——— Master 4.1 (Samo 28. 11.): vlastné potvrdzovacie okno namiesto systémových confirm() / prompt() / alert() ———
+  // G2Confirm.ask({ title, text, ok, cancel, danger, input }) → Promise<boolean>; s input → Promise<string | null> (null = Zrušiť).
+  // G2Confirm.alert({ title, text, ok }) → Promise<void> (len jedno tlačidlo).
+  // Esc, systémové späť, × aj ťuk vedľa okna = Zrušiť. Fokus po otvorení na nadpis (bez rámika), po zatvorení späť na prvok,
+  // ktorý okno otvoril. Pri mazaní (danger) je tlačidlo jemne ružové, nie výstražne červené. Okno je vždy navrchu (nad oknami aj prehliadkou).
+  const askOpen = () => Boolean(byId("g2Ask")?.classList.contains("open"));
+  let askCurrent = null; // { resolve, input, opener, alert }
+  function ask(opts = {}) {
+    if (askCurrent) closeAsk(false); // nové okno nahradí staré (staré = Zrušiť)
+    let box = byId("g2Ask");
+    if (!box) {
+      document.body.insertAdjacentHTML("beforeend", "<div id='g2Ask' class='g2-confirm g2-cf' role='alertdialog' aria-modal='true' aria-labelledby='g2AskTitle' aria-describedby='g2AskText'>" +
+        "<div class='g2-confirm-card g2-cf-card'><button type='button' class='g2-cf-x' data-g2-ask-cancel aria-label='Zavrieť'>" + (V5.glyph ? V5.glyph("close") : V5.icon("close")) + "</button>" +
+        "<h2 id='g2AskTitle' tabindex='-1'></h2><p id='g2AskText'></p><form class='g2-cf-form' novalidate><label class='g2-cf-field' hidden><span class='g2-cf-label'></span><input type='text' id='g2AskInput' autocomplete='off' data-g2-no-guard></label>" +
+        "<div class='g2-confirm-actions'><button type='submit' class='v5-primary' data-g2-ask-ok></button><button type='button' class='v5-secondary' data-g2-ask-cancel></button></div></form></div></div>");
+      box = byId("g2Ask");
+    }
+    const input = opts.input ? (typeof opts.input === "object" ? opts.input : {}) : null;
+    box.querySelector("#g2AskTitle").textContent = opts.title || "";
+    const text = box.querySelector("#g2AskText");
+    text.textContent = opts.text || "";
+    text.hidden = !opts.text;
+    if (opts.text) box.setAttribute("aria-describedby", "g2AskText"); else box.removeAttribute("aria-describedby");
+    const field = box.querySelector(".g2-cf-field");
+    const inputEl = box.querySelector("#g2AskInput");
+    field.hidden = !input;
+    if (input) {
+      box.querySelector(".g2-cf-label").textContent = input.label || opts.title || "";
+      inputEl.value = input.value || "";
+      inputEl.placeholder = input.placeholder || "";
+      inputEl.setAttribute("inputmode", input.inputmode || "text");
+    }
+    const okBtn = box.querySelector("[data-g2-ask-ok]");
+    okBtn.textContent = opts.ok || "OK";
+    okBtn.className = opts.danger ? "g2-cf-danger" : "v5-primary";
+    const cancelBtn = box.querySelector(".g2-confirm-actions [data-g2-ask-cancel]");
+    cancelBtn.textContent = opts.cancel || "Zrušiť";
+    cancelBtn.hidden = Boolean(opts.alert);
+    box.classList.toggle("is-danger", Boolean(opts.danger));
+    const opener = document.activeElement && document.activeElement !== document.body ? document.activeElement : lastActivator;
+    return new Promise(resolve => {
+      askCurrent = { resolve, input: Boolean(input), opener, alert: Boolean(opts.alert) };
+      box.classList.add("open");
+      setTimeout(ensureSentinel, 0);
+      // Fokus na nadpis (bez rámika); pri poli rovno do poľa (klávesnica sa má otvoriť).
+      setTimeout(() => { if (askOpen()) (input ? inputEl : box.querySelector("#g2AskTitle")).focus({ preventScroll: true }); }, 30);
+    });
+  }
+  function closeAsk(ok) {
+    const box = byId("g2Ask");
+    const current = askCurrent;
+    askCurrent = null;
+    box?.classList.remove("open");
+    if (!current) return;
+    const value = current.input ? (ok ? String(byId("g2AskInput")?.value || "").trim() : null) : current.alert ? undefined : Boolean(ok);
+    if (visible(current.opener)) current.opener.focus({ preventScroll: true });
+    else setTimeout(recoverFocus, 80);
+    current.resolve(value);
+  }
+  document.addEventListener("click", event => {
+    if (!askOpen()) return;
+    if (event.target.closest("[data-g2-ask-cancel]") || event.target.id === "g2Ask") { event.preventDefault(); closeAsk(false); }
+  });
+  document.addEventListener("submit", event => {
+    if (!event.target.matches?.(".g2-cf-form")) return;
+    event.preventDefault();
+    closeAsk(true);
+  });
+  window.G2Confirm = {
+    ask,
+    prompt: opts => ask(Object.assign({}, opts, { input: opts?.input || {} })),
+    alert: opts => ask(Object.assign({ ok: "Rozumiem" }, opts, { alert: true })),
+    isOpen: askOpen,
+    cancel: () => closeAsk(false)
+  };
 
   // Rozsah kontroly: v okne → len to okno; odchod z obrazovky (lišta, výber v zásuvke) → obrazovka aj všetky okná.
   function scopeFor(el) {
@@ -336,7 +413,7 @@
     }
   }, true);
   function trapTab(event) {
-    const box = confirmOpen() ? byId("g2Confirm") : (() => { const top = topLayer(); return top && top.kind === "sheet" ? byId(top.id) : null; })();
+    const box = askOpen() ? byId("g2Ask") : confirmOpen() ? byId("g2Confirm") : (() => { const top = topLayer(); return top && top.kind === "sheet" ? byId(top.id) : null; })();
     if (!box) return;
     const items = Array.from(box.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")).filter(visible);
     if (!items.length) return;
@@ -350,7 +427,7 @@
   // ——— Systémové späť (Android, gesto, tlačidlo prehliadača) ———
   // Kým je otvorené okno alebo okno sekcie, v histórii prehliadača je jedna „poistka“. Späť ju spotrebuje
   // a urobí jeden krok späť v appke; ak ešte niečo ostáva otvorené, poistka sa vráti.
-  const somethingOpen = () => stack().length > 0 || !NO_WINDOW_VIEWS.has(V5.currentView());
+  const somethingOpen = () => stack().length > 0 || askOpen() || !NO_WINDOW_VIEWS.has(V5.currentView()); // Master 4.1: aj potvrdzovacie okno
   function ensureSentinel() {
     try {
       if (somethingOpen() && !(window.history.state && window.history.state.g2win)) window.history.pushState({ g2win: 1 }, "");

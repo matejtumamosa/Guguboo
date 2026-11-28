@@ -8746,8 +8746,10 @@ Otázky:
     document.querySelectorAll("[data-quick]").forEach(btn => btn.addEventListener("click", () => {
       const type = btn.dataset.quick;
       if (type === "Teplota") {
-        const value = prompt("Zadaj teplotu, napr. 37.1 °C") || "";
-        if (value) addEvent(type, value);
+        // Master 4.1 (Samo): vlastné okno s poľom namiesto systémového prompt() (starý blok V1, Master tieto tlačidlá nevykresľuje)
+        window.G2Confirm?.ask({ title: "Teplota", text: "Zadaj teplotu, napr. 37.1 °C", ok: "Uložiť", input: { label: "Teplota", inputmode: "decimal" } }).then(value => {
+          if (value) addEvent(type, value);
+        });
       } else {
         addEvent(type);
       }
@@ -10030,7 +10032,7 @@ Otázky:
   <script src="baby-figure.js?v=m4.2"></script>
   <script src="g2-safety.js?v=m4.0.1"></script>
   <script src="v5-mobile.js?v=m4.2"></script>
-  <script src="guguchat.js?v=m4.0.2"></script>
+  <script src="guguchat.js?v=m4.2"></script>
   <script src="v2-birth.js?v=m4.0"></script>
   <script src="v2-tour.js?v=m4.0"></script>
   <script src="v2-announce.js?v=m4.0"></script>
@@ -10039,15 +10041,15 @@ Otázky:
   <script src="v2-voice.js?v=m4.0"></script>
   <script src="v2-birthcard.js?v=m4.0"></script>
   <script src="v2-period.js?v=m4.0.1"></script>
-  <script src="private-space.js?v=m4.0"></script>
+  <script src="private-space.js?v=m4.2"></script>
   <script src="activities-data.js?v=m4.0.1"></script>
   <script src="teeth.js?v=m4.0.1"></script>
   <script src="activities.js?v=m4.0.2"></script>
-  <script src="g2-windows.js?v=m4.0.2"></script>
+  <script src="g2-windows.js?v=m4.2"></script>
   <script src="g2-intro.js?v=m4.2"></script>
   <script src="g2-ring.js?v=m4.2"></script>
   <script src="g2-weather.js?v=m4.0.1"></script>
-  <script src="g2-backup.js?v=m4.0"></script>
+  <script src="g2-backup.js?v=m4.2"></script>
   <script>
     // V2 (Samuel 10. 11. 2026): úvodné kroky sa na telefóne nikdy neposúvajú – keď sa obsah kroku nezmestí,
     // jemne sa zmenší (najviac o 20 %). Posúvať sa dá len v samotnej appke.

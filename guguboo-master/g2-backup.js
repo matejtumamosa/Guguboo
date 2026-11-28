@@ -19,6 +19,8 @@
   const AUTH = PREFIX + "private-space-auth"; // odomknutie denníka sa nezálohuje
   const SCHEMA = 2;
   const M = () => window.G2Media;
+  // Master 4.1 (Samo): potvrdenie cez vlastné okno Guguboo (G2Confirm v g2-windows.js); bez okna sa nič neprepíše ani nevymaže.
+  const askConfirm = opts => (window.G2Confirm ? window.G2Confirm.ask(opts) : Promise.resolve(false));
   let installPrompt = null;
   window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installPrompt = event; });
 
@@ -132,7 +134,9 @@
       let backup;
       try { backup = parseBackup(reader.result); }
       catch (error) { return V5.announce(error?.message === "novsia" ? "Táto záloha je z novšej verzie Guguboo. Najprv si appku aktualizuj." : "Tento súbor nie je záloha Guguboo."); }
-      if (!window.confirm("Obnoviť zálohu z " + new Date(backup.created).toLocaleDateString("sk-SK") + "? Prepíše údaje v tomto telefóne.")) return;
+      // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
+      const ok = await askConfirm({ title: "Obnoviť zálohu z " + new Date(backup.created).toLocaleDateString("sk-SK") + "?", text: "Prepíše údaje v tomto telefóne.", ok: "Obnoviť zálohu" });
+      if (!ok) return;
       try {
         await applyBackup(backup);
         try { sessionStorage.clear(); } catch (_) { /* nič */ }
@@ -144,7 +148,9 @@
     reader.readAsText(file);
   }
   async function wipe() {
-    if (!window.confirm("Vymazať všetky údaje Guguboo z tohto telefónu? Aj fotky a nahrávky. Nedá sa to vrátiť – ak ich chceš mať, najprv si ulož zálohu.")) return;
+    // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
+    const ok = await askConfirm({ title: "Vymazať všetky údaje Guguboo z tohto telefónu?", text: "Aj fotky a nahrávky. Nedá sa to vrátiť – ak ich chceš mať, najprv si ulož zálohu.", ok: "Vymazať všetko", danger: true });
+    if (!ok) return;
     // Najprv databáza fotiek (async), potom kľúče a hneď obnovenie stránky – aby appka medzitým nič neuložila späť.
     try { await M()?.clearAll(); } catch (_) { /* nič */ }
     keys().concat([AUTH]).forEach(key => localStorage.removeItem(key));
@@ -163,7 +169,8 @@
     if (a === "wipe") return wipe();
     if (a === "install" && installPrompt) { installPrompt.prompt(); installPrompt.userChoice.finally(() => { installPrompt = null; render(); }); }
   });
-  document.addEventListener("change", event => { if (event.target.id === "g2bRestore" && event.target.files?.[0]) restore(event.target.files[0]); });
+  // Master 4.1: po „Zrušiť“ sa dá ten istý súbor vybrať znova (pole sa vyprázdni).
+  document.addEventListener("change", event => { if (event.target.id === "g2bRestore" && event.target.files?.[0]) { restore(event.target.files[0]); event.target.value = ""; } });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && byId("g2BackupOverlay")?.classList.contains("open")) close(); });
   window.G2Backup = { open, close, exportPayload, parseBackup, applyBackup, backupBytes, PREFIX, AUTH, SCHEMA };
 })();

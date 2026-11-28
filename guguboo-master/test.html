@@ -2010,6 +2010,131 @@
           } finally { app.remove(); }
         }
       }
+    },
+    {
+      // Master 4.1 (Samo 28. 11.): vlastné potvrdzovacie okno namiesto systémových confirm() / prompt() / alert();
+      // dátum aktuálnosti úradných súm v Úradoch a v GuguChate.
+      name: "Vlastné potvrdzovacie okno a dátum súm (Master 4.1)",
+      tests: {
+        "V kóde Master niet confirm( / prompt( / alert( (bez komentárov; installPrompt.prompt() a G2Confirm.* sú v poriadku)": async () => {
+          const html = await appHtml();
+          const files = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1]).filter(u => !/^https?:/.test(u))
+            .concat(["v2-admin.js", "content/life-admin-sk.js", "content/pregnancy-weeks.js", "content/mama-tehotenstvo.js", "content/mama-po-porode.js", "content/dieta-sk.js", "content/vybava.js", "content/baby-months.js"]);
+          const sources = [["app.html", html]];
+          for (const f of files) sources.push([f.split("?")[0], await (await fetch(f, { cache: "no-store" })).text()]);
+          const strip = code => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'\\])\/\/.*$/gm, "$1").replace(/<!--[\s\S]*?-->/g, "");
+          const RE = /(^|[^\w.$])(?:window\s*\.\s*)?(confirm|prompt|alert)\s*\(/;
+          const found = [];
+          sources.forEach(([name, code]) => strip(code).split("\n").forEach((line, i) => { if (RE.test(line)) found.push(name + ": " + line.trim().slice(0, 90)); }));
+          eq(found, [], "systémové okná v kóde");
+        },
+        "Okno sa otvorí (nadpis, text, fokus na nadpis, × 44 px), Esc = Zrušiť, OK = potvrdiť, ťuk vedľa = Zrušiť, pole vráti text": async () => {
+          const app = await bootApp(seed("po"), { settle: 300 });
+          try {
+            const { doc, win } = app;
+            assert(win.G2Confirm && typeof win.G2Confirm.ask === "function", "G2Confirm.ask chýba");
+            const box = () => doc.getElementById("g2Ask");
+            const esc = () => win.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+            // 1) Esc = Zrušiť → false
+            let p = win.G2Confirm.ask({ title: "Vymazať zápis?", text: "Naozaj chceš tento zápis vymazať?", ok: "Vymazať", danger: true });
+            await sleep(120);
+            assert(box()?.classList.contains("open") && isVisible(box()), "okno sa neotvorilo");
+            eq(doc.getElementById("g2AskTitle").textContent, "Vymazať zápis?", "nadpis");
+            eq(doc.activeElement?.id, "g2AskTitle", "fokus po otvorení");
+            const okBtn = box().querySelector("[data-g2-ask-ok]");
+            eq(okBtn.textContent, "Vymazať", "text tlačidla");
+            assert(okBtn.classList.contains("g2-cf-danger"), "mazanie bez jemného tlačidla");
+            const x = box().querySelector(".g2-cf-x");
+            assert(x.offsetWidth >= 43.5 && x.offsetHeight >= 43.5, "× má len " + x.offsetWidth + " × " + x.offsetHeight + " px");
+            windowTypeCheck(app, "Potvrdzovacie okno", box().querySelector(".g2-cf-card"), doc.getElementById("g2AskTitle"), 4);
+            esc();
+            eq(await p, false, "Esc");
+            assert(!box().classList.contains("open"), "okno ostalo otvorené po Esc");
+            // 2) OK = true
+            p = win.G2Confirm.ask({ title: "Obnoviť zálohu?", ok: "Obnoviť zálohu" });
+            await sleep(80);
+            box().querySelector("[data-g2-ask-ok]").click();
+            eq(await p, true, "OK");
+            // 3) Zrušiť a ťuk vedľa = false
+            p = win.G2Confirm.ask({ title: "Test" }); await sleep(80);
+            box().querySelector(".g2-confirm-actions [data-g2-ask-cancel]").click();
+            eq(await p, false, "Zrušiť");
+            p = win.G2Confirm.ask({ title: "Test" }); await sleep(80);
+            box().click();
+            eq(await p, false, "ťuk vedľa");
+            // 4) pole (namiesto prompt): OK vráti text, Esc vráti null
+            p = win.G2Confirm.ask({ title: "Teplota", ok: "Uložiť", input: { label: "Teplota" } }); await sleep(120);
+            eq(doc.activeElement?.id, "g2AskInput", "fokus do poľa");
+            doc.getElementById("g2AskInput").value = " 37,1 ";
+            box().querySelector("[data-g2-ask-ok]").click();
+            eq(await p, "37,1", "hodnota poľa");
+            p = win.G2Confirm.ask({ title: "Teplota", input: {} }); await sleep(80);
+            esc();
+            eq(await p, null, "Esc pri poli");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "Mazanie udalosti v kalendári: Esc nič nezmaže, „Vymazať“ zmaže; okno nad Zálohou: Esc zavrie len potvrdenie": async () => {
+          const s = seed("po");
+          const st = JSON.parse(s[PREFIX + "state"]);
+          st.reminders = [{ id: "r41", title: "Test udalosť", date: iso(new Date()) + "T10:00", type: "Pripomienka" }];
+          s[PREFIX + "state"] = JSON.stringify(st);
+          const app = await bootApp(s, { settle: 300 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            const esc = () => win.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+            const box = () => doc.getElementById("g2Ask");
+            V5.openFeature("calendar"); await sleep(300);
+            const del = doc.querySelector("[data-v2-cal-delete='r41'], [data-v5-calendar-delete='r41']");
+            if (!del) known("tlačidlo vymazania udalosti sa v kalendári nenašlo (zmenené rozloženie?) – overiť ručne");
+            del.click(); await sleep(150);
+            assert(box()?.classList.contains("open"), "potvrdenie sa neotvorilo");
+            esc(); await sleep(150);
+            eq(app.state().reminders.filter(r => r.id === "r41").length, 1, "Esc udalosť zmazal");
+            assert(V5.currentView() === "calendar" || doc.querySelector(".view.active"), "Esc zavrel aj kalendár");
+            doc.querySelector("[data-v2-cal-delete='r41'], [data-v5-calendar-delete='r41']").click(); await sleep(150);
+            box().querySelector("[data-g2-ask-ok]").click(); await sleep(150);
+            eq(app.state().reminders.filter(r => r.id === "r41").length, 0, "„Vymazať“ udalosť nezmazal");
+            V5.windowCloseAll?.(); V5.openHome(); await sleep(150);
+            win.G2Backup.open(); await sleep(300);
+            doc.querySelector("[data-g2b='wipe']").click(); await sleep(150);
+            assert(box()?.classList.contains("open"), "potvrdenie vymazania údajov sa neotvorilo");
+            esc(); await sleep(150);
+            assert(!box().classList.contains("open"), "potvrdenie ostalo otvorené");
+            assert(doc.getElementById("g2BackupOverlay").classList.contains("open"), "Esc zavrel aj Zálohu (má zavrieť len potvrdenie)");
+            assert(app.storage.getItem(PREFIX + "state"), "údaje sa vymazali");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "Úrady: navrchu dátum overenia súm a rok platnosti; v detaile sumy „overené D. M. RRRR“; GuguChat pri príspevku uvedie dátum": async () => {
+          const app = await bootApp(seed("po"), { settle: 300 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            let tries = 0;
+            while (!win.GugubooAdmin?.amountsNote && tries++ < 50) await sleep(100);
+            const A = win.GugubooAdmin;
+            assert(A?.amountsNote, "GugubooAdmin.amountsNote chýba");
+            const checked = A.module().meta.amounts_checked;
+            const d = new Date(checked + "T12:00:00").toLocaleDateString("sk-SK", { day: "numeric", month: "numeric", year: "numeric" });
+            const note = A.amountsNote();
+            assert(note.includes(d), "poznámka bez dátumu overenia " + d + ": " + note);
+            A.openOverview(); await sleep(300);
+            const head = doc.querySelector("#v2AdminOverlay .v2-admin-amounts-date");
+            assert(head && isVisible(head) && head.textContent.includes(d), "navrchu Úradov chýba dátum súm");
+            const withAmount = A.items().find(item => item.amount && item.amount_checked);
+            A.open(withAmount.id); await sleep(300);
+            const det = doc.querySelector("#v2AdminOverlay .v2-admin-amount-date");
+            assert(det && /overené \d{1,2}\. \d{1,2}\. \d{4}/.test(det.textContent), "v detaile sumy chýba dátum overenia: " + (det?.textContent || "—"));
+            A.close?.(); await sleep(150);
+            win.GugubooChat.open("Aký je rodičovský príspevok?"); await sleep(600);
+            const bot = (app.state().v2.chat || []).filter(m => m.role === "bot").pop()?.text || "";
+            assert(/Rodičovský príspevok/.test(bot), "GuguChat neodpovedal o rodičovskom príspevku: " + bot.slice(0, 80));
+            assert(bot.includes(note), "GuguChat pri príspevku neuvádza dátum súm: " + bot.slice(-160));
+            assert(/Rodičovský príspevok/.test(doc.querySelector(".view.active")?.textContent || ""), "odpoveď GuguChatu nevidno");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        }
+      }
     }
   ];
 

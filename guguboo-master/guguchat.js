@@ -709,11 +709,16 @@
         const matched = best ? pool.filter(item => score(item) === best) : [];
         const list = (matched.length ? matched : adminItems).slice(0, 5);
         const checked = window.GugubooAdmin.latestChecked?.() || window.GugubooAdmin.module()?.meta?.last_checked; // Master 4.0.1 (Kontrola Z38): najnovší dátum
+        // Master 4.1 (Samo): pri príspevkoch so sumou aj to, k akému dátumu sumy platia (ten istý text ako navrchu Úradov);
+        // ak je v ňom ten istý dátum, „(overené …)“ sa pri prvej vete neopakuje.
+        const amountsNote = list.some(item => item.amount) ? window.GugubooAdmin.amountsNote?.() || "" : "";
+        const showChecked = checked && !(amountsNote && amountsNote.includes(formatChecked(checked)));
         return {
           level: "admin",
           text: (matched.length ? "Tu je, čo k tomu viem z oficiálnych zdrojov:" : "Pre tvoju situáciu (" + J.stageLabel(ctx) + ") sa ťa môžu týkať tieto veci:") +
             "\n" + list.map(item => "• " + item.title + (window.GugubooAdmin.isAutomatic(item) ? " – vybaví sa samo" : item.verification_status === "verified" ? "" : " (časť údajov ešte overujeme)")).join("\n") +
-            "\n\nKaždú informáciu mám z oficiálnej stránky úradu" + (checked ? " (overené " + formatChecked(checked) + ")" : "") /* Master 4.0 (Audit T36) */ + ". O nároku vždy rozhoduje úrad.",
+            "\n\nKaždú informáciu mám z oficiálnej stránky úradu" + (showChecked ? " (overené " + formatChecked(checked) + ")" : "") /* Master 4.0 (Audit T36) */ + ". O nároku vždy rozhoduje úrad." +
+            (amountsNote ? "\n\n" + amountsNote : ""),
           actions: list.map(item => ({ label: item.title, kind: "admin", value: item.id }))
         };
       }
@@ -958,9 +963,13 @@
     if (event.target.closest("[data-v2-feedback]")) return openFeedback();
     if (event.target.closest("[data-v2-feedback-close]") || event.target.id === "v2FeedbackOverlay") return closeFeedback();
     if (event.target.closest("[data-v2-reset]")) {
-      if (!window.confirm("Začať odznova? Všetky údaje v tomto telefóne sa vymažú.")) /* Master 4.0.1 (Kontrola N14): Master ukladá natrvalo, nie beta */ return;
-      try { sessionStorage.clear(); } catch (_) { /* nič */ }
-      window.location.reload();
+      // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm(). (V Master sa tlačidlo nezobrazuje – len V2 beta.)
+      window.G2Confirm?.ask({ title: "Začať odznova?", text: "Všetky údaje v tomto telefóne sa vymažú.", ok: "Začať odznova", danger: true }).then(ok => { /* Master 4.0.1 (Kontrola N14): Master ukladá natrvalo, nie beta */
+        if (!ok) return;
+        try { sessionStorage.clear(); } catch (_) { /* nič */ }
+        window.location.reload();
+      });
+      return;
     }
   });
 
