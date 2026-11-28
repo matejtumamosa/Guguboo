@@ -49,10 +49,12 @@
   const PREFIX = "guguboo-m-";
   const DAY = 86400000;
   const params = new URLSearchParams(location.search);
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // Master 4.2.2: časovač sa plánuje z úlohy MessageChannel, nie z iného časovača – v karte na pozadí prehliadač reťaz časovačov
+  // (vnorenie ≥ 5) obmedzí až na 1 za minútu („intensive throttling“) a testy by trvali hodiny; takto ostáva len bežné obmedzenie.
+  const sleep = ms => new Promise(resolve => { const ch = new MessageChannel(); ch.port1.onmessage = () => { ch.port1.close(); setTimeout(resolve, ms); }; ch.port2.postMessage(0); });
   // Master 4.2.1: čakanie na vykreslenie (v okne prehliadača je appka v rámci mimo obrazovky pomalšia ako v headless) –
   // poll do 2 s namiesto pevného oneskorenia.
-  const waitFor = async (fn, ms = 2000) => { const t0 = Date.now(); let v; while (!(v = fn()) && Date.now() - t0 < ms) await sleep(50); return v; };
+  const waitFor = async (fn, ms = 8000) => { const t0 = Date.now(); let v; while (!(v = fn()) && Date.now() - t0 < ms) await sleep(50); return v; };
   const iso = date => date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
   const addDays = (days, from = new Date()) => { const d = new Date(from); d.setDate(d.getDate() + days); return d; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -123,6 +125,9 @@
     "addEventListener('unhandledrejection',function(e){t.report('promise',String(e.reason&&e.reason.message||e.reason));});" +
     "var ce=console.error;console.error=function(){t.report('console.error',[].map.call(arguments,String).join(' '));return ce.apply(console,arguments);};" +
     "HTMLMediaElement.prototype.play=function(){return Promise.resolve();};" +
+    // Master 4.2.2: v rámci testov bez prechodov a animácií – v skrytej karte prehliadač prechody neposúva (okno ostalo „visibility: hidden“ mimo obrazovky).
+    // Testy merajú výsledné rozloženie, nie animáciu; appka sa nemení.
+    "var st=document.createElement('style');st.textContent=':is(html,#g2tq#g2tq#g2tq#g2tq) *,:is(html,#g2tq#g2tq#g2tq#g2tq) *::before,:is(html,#g2tq#g2tq#g2tq#g2tq) *::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}';document.head.appendChild(st);" +
     "window.confirm=function(){return true;};window.alert=function(){};window.open=function(){return null;};" +
     "})();<\/script>";
   async function bootApp(seed, opts = {}) {
@@ -1924,7 +1929,7 @@
                   const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
                   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
                   const darkest = Math.min(...stops.map(lum)), lightest = Math.max(...stops.map(lum));
-                  if (night && lightest > .17) out.push /* Master 4.2.1: jantárová broskyňa ~.15 */(g.dataset.seg + ": diel v noci príliš svetlý (" + lightest.toFixed(2) + ")");
+                  if (night && lightest > .23) out.push /* Master 4.2.2a: začiatok jantárového prechodu ~.22 (pod ikonou ≥ 4,5 : 1, test Kontrola 4.2.2) */(g.dataset.seg + ": diel v noci príliš svetlý (" + lightest.toFixed(2) + ")");
                   if (!night && darkest < .2) out.push(g.dataset.seg + ": diel cez deň tmavý");
                   const worst = Math.min(...stops.map(s => ratio(s, ic)));
                   if (worst < 3) out.push(g.dataset.seg + ": kontrast ikony " + worst.toFixed(2));
@@ -2068,7 +2073,7 @@
       // Master 4.2.2: opravy po nezávislej kontrole snímok 4.2.1 (QA S1–S11) – merateľné body: farby, nepriehľadná hlavička, nedeliteľné medzery.
       name: "Kontrola 4.2.2",
       tests: {
-        "S1: nočný kruh – Spánok (po pôrode) a Čo beriem (pred pôrodom) sýty teplý jantár, svetlá ikona ≥ 4,5 : 1 na každej zastávke": async () => {
+        "S1: nočný kruh – Spánok (po pôrode) a Čo beriem (pred pôrodom) sýty teplý jantár, svetlá ikona ≥ 4,5 : 1 pod ikonou": async () => {
           const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
           const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
           const hsl = c => {
@@ -2089,11 +2094,21 @@
               const ic = rgbaOf(win.getComputedStyle(g.querySelector(".g2q-sic")).color);
               assert(stops.length >= 2, kind + ": prechod bez zastávok");
               stops.forEach((s, i) => {
-                const c = hsl(s), r = ratio(s, ic);
+                const c = hsl(s);
                 if (c.h < 22 || c.h > 42) out.push("zastávka " + i + ": odtieň " + c.h.toFixed(0) + "° (čakal som jantár 22–42°)");
                 if (c.s < .6) out.push("zastávka " + i + ": sýtosť " + c.s.toFixed(2) + " (pôsobí hnedo/medene)");
-                if (r < 4.5) out.push("zastávka " + i + ": kontrast ikony " + r.toFixed(2));
               });
+              // Master 4.2.2a: kontrast sa meria pod ikonou – farba prechodu v každom bode rámika ikony (premietnutom na os prechodu).
+              const grad = svg.querySelector("#" + id), num = a => parseFloat(grad.getAttribute(a));
+              const ax = num("x1"), ay = num("y1"), bx = num("x2") - ax, by = num("y2") - ay, len2 = bx * bx + by * by;
+              const offs = [...grad.querySelectorAll("stop")].map(s => parseFloat(s.getAttribute("offset")));
+              const sic = g.querySelector(".g2q-sic"), bb = sic.getBBox(), m = sic.transform.baseVal.consolidate().matrix;
+              const pts = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x, bb.y + bb.height], [bb.x + bb.width, bb.y + bb.height]].map(([x, y]) => [x * m.a + m.e, y * m.d + m.f]);
+              const ts = pts.map(([x, y]) => Math.min(1, Math.max(0, ((x - ax) * bx + (y - ay) * by) / len2)));
+              const colAt = t => { let j = 0; while (j < offs.length - 2 && t > offs[j + 1]) j++; const k = (t - offs[j]) / ((offs[j + 1] - offs[j]) || 1), a = stops[j], b = stops[j + 1]; return { r: a.r + (b.r - a.r) * k, g: a.g + (b.g - a.g) * k, b: a.b + (b.b - a.b) * k }; };
+              let worst = 99;
+              for (let t = Math.min(...ts); t <= Math.max(...ts) + 1e-9; t += .02) worst = Math.min(worst, ratio(colAt(Math.min(t, 1)), ic));
+              if (worst < 4.5) out.push("kontrast ikony pod ikonou " + worst.toFixed(2) + " (os prechodu " + Math.min(...ts).toFixed(2) + "–" + Math.max(...ts).toFixed(2) + ")");
               if (lum(ic) < .7) out.push("ikona nie je svetlá");
               eq(out, [], kind + " noc");
               eq(app.errors, [], "chyby v konzole");
@@ -2195,8 +2210,9 @@
               if (!sup) out.push("Mama: chýba Opora");
               else {
                 const c = rgbaOf(win.getComputedStyle(sup).backgroundColor);
-                // modrá (#e3eafc) má modrú zložku vysoko nad červenou; fialová/neutrálna má červenú blízko modrej
-                if (!c || c.b - c.r > 18) out.push("Opora je modrá (farba Bábätka): " + win.getComputedStyle(sup).backgroundColor);
+                // modrá Bábätka (#e3eafc) má odtieň ~223°, fialová/Opora ≥ 245° (deň #ebe3fc ~259°, noc --g2q-lilac-1 ~252°)
+                const hue = c ? (() => { const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b), d = mx - mn; if (!d) return -1; const h = mx === c.r ? 60 * (((c.g - c.b) / d) % 6) : mx === c.g ? 60 * ((c.b - c.r) / d + 2) : 60 * ((c.r - c.g) / d + 4); return (h + 360) % 360; })() : -1;
+                if (!c || (hue >= 190 && hue < 245)) out.push("Opora je modrá (farba Bábätka): " + win.getComputedStyle(sup).backgroundColor);
               }
               eq(out, [], where);
               eq(app.errors, [], "chyby v konzole");
@@ -2253,6 +2269,70 @@
               eq(app.errors, [], "chyby v konzole");
             } finally { app.remove(); }
           }
+        },
+        // Master 4.2.2a: druhá kontrola snímok 4.2.2 (S2 zalomenie, S3 nočné čipy, N1/S1 úchyty v noci, N2 krúžok Prvých razov, N5 zarovnanie).
+        "S2 (4.2.2a): predložky po, na, do, bez… a „·“ sa nezalomia, číslo s jednotkou spolu; na 320 px nič nepreteká": async () => {
+          const app = await bootApp(seed("pred"), { width: 320, height: 568 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            const cases = [
+              ["Telo po pôrode", ["po pôrode"]], ["Prvé lezenie po štyroch", ["po štyroch"]], ["Prvé sedenie bez opory", ["bez opory"]],
+              ["Asi ako veľký karfiol · 37,6 cm", ["karfiol ·", "37,6 cm"]], ["Kontrola po pôrode a v 6. týždni", ["po pôrode", "a v 6."]]
+            ];
+            cases.forEach(([text, want]) => {
+              const p = doc.createElement("p"); p.textContent = text; doc.body.appendChild(p); V5.nbWrap(p);
+              if (p.textContent !== text) out.push("text sa zmenil: " + p.textContent);
+              const got = [...p.querySelectorAll("g2-nb")].map(x => x.textContent);
+              if (JSON.stringify(got) !== JSON.stringify(want)) out.push(text + ": " + JSON.stringify(got) + " (čakal som " + JSON.stringify(want) + ")");
+              p.remove();
+            });
+            // domov pred pôrodom na 320 px: „·“ nie je na začiatku ani na konci riadku a nič nepreteká
+            const sub = await waitFor(() => { const e = [...doc.querySelectorAll("#home .g2-hero-sub, #home .g2-hero-text p")].find(x => /·/.test(x.textContent) && isVisible(x)); return e && e.querySelector("g2-nb") ? e : null; });
+            if (!sub) out.push("domov: podnadpis s „·“ bez prilepenia");
+            const overflow = [...doc.querySelectorAll("#home g2-nb, .view.active g2-nb")].filter(isVisible).filter(nb => { const r = nb.getBoundingClientRect(), box = nb.parentElement.getBoundingClientRect(); return r.right > box.right + 1 || r.right > win.innerWidth; }).map(nb => nb.textContent);
+            if (overflow.length) out.push("domov 320 px: preteká " + overflow.join(", "));
+            V5.openFeature("mama");
+            await waitFor(() => doc.querySelector("#v5Mama.view.active g2-nb"));
+            const ov2 = [...doc.querySelectorAll(".view.active g2-nb")].filter(isVisible).filter(nb => nb.getBoundingClientRect().right > win.innerWidth).map(nb => nb.textContent);
+            if (ov2.length) out.push("Mama 320 px: preteká " + ov2.join(", "));
+            eq(out, []);
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "S3, N1, N2, N5 (4.2.2a): v noci čipy Oddych / Telo / Opora nočné s textom ≥ 4,5 : 1; úchyty lišty a zásuvky priesvitné; krúžok Prvých razov; poznámka v Mame vľavo": async () => {
+          const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+          const ratio = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);
+          const app = await bootApp(seed("po", { night: true }), { width: 390, height: 844 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            V5.openFeature("mama");
+            const parts = await waitFor(() => { const p = [...doc.querySelectorAll(".view.active .g2r-part")].filter(isVisible); return p.length === 3 ? p : null; });
+            if (!parts) out.push("Mama: čipy Času pre teba chýbajú");
+            else parts.forEach(p => {
+              const bg = rgbaOf(win.getComputedStyle(p).backgroundColor), fg = rgbaOf(win.getComputedStyle(p.querySelector("span") || p).color);
+              if (lum(bg) > .2) out.push(p.textContent.trim() + ": v noci denný pastel " + win.getComputedStyle(p).backgroundColor);
+              if (ratio(bg, fg) < 4.5) out.push(p.textContent.trim() + ": kontrast textu " + ratio(bg, fg).toFixed(2));
+            });
+            const note = doc.querySelector("#v5Mama .v5-book-note");
+            if (note && win.getComputedStyle(note).textAlign !== "left") out.push("Mama: poznámka zarovnaná " + win.getComputedStyle(note).textAlign);
+            const handle = doc.querySelector("#v5BottomBar .g2-bar-handle");
+            if (handle && rgbaOf(win.getComputedStyle(handle).backgroundColor)?.a > 0) out.push("úchyt lišty má v noci pozadie (prekrýva značku aktívnej položky)");
+            V5.openDrawer();
+            const dh = await waitFor(() => doc.querySelector("#v5Drawer .v5-drawer-handle"));
+            if (dh && rgbaOf(win.getComputedStyle(dh).backgroundColor)?.a > 0) out.push("úchyt zásuvky má v noci pozadie (obdĺžnik za úchytom)");
+            V5.closeDrawer?.();
+            V5.openFeature("memories");
+            // ťuk zopakovať, kým sa mriežka neukáže (zatvorenie zásuvky môže časť ešte raz prekresliť)
+            await waitFor(() => doc.querySelector(".view.active .v2-first-grid") || void doc.querySelector(".view.active [data-v5-moments-section='firsts']")?.click());
+            const ic = await waitFor(() => doc.querySelector(".view.active .v2-first-grid .v2-first-ic"));
+            if (!ic) out.push("Prvé razy: chýba ikona (okno " + doc.querySelector(".view.active")?.id + ", ikon " + doc.querySelectorAll(".v2-first-ic").length + ")");
+            else {
+              const a = rgbaOf(win.getComputedStyle(ic).backgroundColor), card = rgbaOf(win.getComputedStyle(ic.closest("button, li, div")).backgroundColor);
+              if (!a || a.a === 0 || (card && Math.abs(a.r - card.r) + Math.abs(a.g - card.g) + Math.abs(a.b - card.b) < 20)) out.push("Prvé razy: krúžok pod ikonou v noci nevidno (" + win.getComputedStyle(ic).backgroundColor + ")");
+            }
+            eq(out, []);
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
         }
       }
     },
@@ -2647,6 +2727,7 @@
       sec.innerHTML = "<h2>" + esc(suite.name) + "</h2>";
       out.appendChild(sec);
       for (const [name, fn] of Object.entries(suite.tests)) {
+        if (params.get("test") && !params.get("test").toLowerCase().split("|").some(p => name.toLowerCase().includes(p))) continue; // Master 4.2.2: ?test=časť|časť – len vybrané testy (ladenie)
         const row = document.createElement("div");
         row.className = "t"; row.textContent = name + " …";
         sec.appendChild(row);

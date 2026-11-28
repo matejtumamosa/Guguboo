@@ -12,6 +12,10 @@ _Naposledy aktualizované: 28. 11. 2026 (Claude – Master 4.2.2)_
   Drobné, Plán – obdobie ako nadpis, Všetko – Nálada a spánok bez ružového okraja, Mama – ružové „+“ a fialová Opora. Nová sada
   testov „Kontrola 4.2.2“. **Ostáva:** kruh Čas pre teba (SVG, starý kruh Pohody) má Oporu stále modrú – v Master sa na domove
   nezobrazuje, len čipy (tie sú fialové).
+  **4.2.2a** (tá istá verzia, `?v=m4.2.2a`): druhá kontrola snímok – svetlejší začiatok nočného jantáru, prilepené aj dvojpísmenové
+  predložky a „·“, nočné čipy Času pre teba, úchyt zásuvky a lišty v noci bez obdĺžnika, nočný krúžok v Prvých razoch, poznámka v Mame
+  vľavo, „Kontakt si môžeš uložiť…“. Testy odolné voči karte na pozadí a spomalenému CPU (bez prechodov v rámci, `waitFor` 8 s, `sleep`
+  cez MessageChannel, `?test=` na výber testov). Na neskôr (dizajn): farba Prvých razov, rám Plánu, šípka pri Nálade, farba Prípravy na pôrod.
 
 - **Master 4.2.1 – opravy po nezávislej kontrole snímok 4.2** (pozri `rozhodnutia.md`): jeden názov Nálada a spánok po pôrode,
   skupiny Všetko Bežné, Starostlivosť v farbách oblastí s teplomerom, skratky so štvorčekom aj na nízkom telefóne, jantárová broskyňa

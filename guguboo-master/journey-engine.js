@@ -104,7 +104,7 @@
       id: "baby.pediatrician-visit", stage: "postpartum", type: "task", priority: 88,
       window: { anchor: "age", from: 0, to: 10 },
       title: "Ozvi sa pediatrovi po návrate domov",
-      why: "Dohodnete prvú kontrolu. Kontakt si ulož do Guguboo.",
+      why: "Dohodnete prvú kontrolu. Kontakt si môžeš uložiť do Guguboo.", // Master 4.2.2a (QA N7): bez rozkazu
       feature: "contacts"
     },
     {

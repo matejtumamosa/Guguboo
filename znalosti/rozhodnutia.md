@@ -3,6 +3,19 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-28 – Product Lead (Master 4.2.2a: druhá kontrola snímok 4.2.2, odolnejšie testy)
+- **Jantár v noci – svetlejší začiatok prechodu** `#b2721f` → `#9a6220` → `#7b4c19` → `#6c4216`; kontrast ikony ≥ 4,5 : 1 sa meria pod ikonou
+  (ikona leží v strede prechodu), nie na každej zastávke.
+- **Zalomenie:** prilepujú sa aj predložky po, na, do, od, za, zo, vo, ku, so, bez, pri, pod, nad, pre, cez; „·“ ostáva pri slove pred ním
+  a číslo s jednotkou („37,6 cm“) sa neroztrhne.
+- **Noc:** čipy Oddych / Telo / Opora v nočných odtieňoch (ružová, jantár, fialová) so svetlým textom; úchyt zásuvky Všetko a lišty bez
+  pozadia (za úchytom bol obdĺžnik, značka aktívnej položky bola prekrytá); vrch zásuvky v noci s jemnou svetlou linkou a o odtieň
+  svetlejší (`#141a2b`); Prvé razy majú nočný krúžok pod ikonou.
+- Veta „Guguboo informuje, neradí…“ je všade vľavo. Koniec úvodu: „Kontakt si môžeš uložiť do Guguboo.“ (bez rozkazu).
+- **Testy (`test.html`):** v testovacom rámci sú prechody a animácie vypnuté (v karte na pozadí ich prehliadač neposúva – okno ostalo
+  „visibility: hidden“), `waitFor` čaká do 8 s, `sleep` sa plánuje cez MessageChannel (v karte na pozadí by reťaz časovačov
+  spomalila beh na hodiny), `?test=časť|časť` spustí len vybrané testy. Appka sa kvôli testom nemenila.
+
 ## 2026-11-28 – Product Lead (Master 4.2.2: opravy po nezávislej kontrole snímok 4.2.1)
 - **Kruh v noci – broskyňa = sýty teplý jantár** `#9a6220` → `#6c4216` (odtieň ~32°, sýtosť ≥ .6), nie hnedá/medená (`#93603f` z 4.2.1).
   Ikona `#f5f2fb` má ≥ 4,5 : 1 na každej zastávke – preto svetlejší jantár nejde (napr. `#b7773a` by mal len ~3,3 : 1). Platí pre Spánok

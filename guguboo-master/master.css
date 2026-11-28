@@ -30,7 +30,7 @@ body {
 body.night {
   --g2q-pink-0: #6b4560; --g2q-pink-1: #5d3c54; --g2q-pink-2: #523549; --g2q-pink-3: #472e40; --g2q-pink-ink: #f5f2fb;
   /* Master 4.2.1 (kontrola S5) + 4.2.2 (QA S1): broskyňa v noci sýty teplý jantár (nie hnedá/medená); ikona #f5f2fb ≥ 4,5 : 1 na každej zastávke */
-  --g2q-peach-0: #9a6220; --g2q-peach-1: #8b571c; --g2q-peach-2: #7b4c19; --g2q-peach-3: #6c4216; --g2q-peach-ink: #f5f2fb;
+  --g2q-peach-0: #b2721f; /* Master 4.2.2a: svetlejší začiatok prechodu (pod ikonou je .3–.72, tam ≥ 4,5 : 1) */ --g2q-peach-1: #9a6220; --g2q-peach-2: #7b4c19; --g2q-peach-3: #6c4216; --g2q-peach-ink: #f5f2fb;
   --g2q-blue-0: #3a4870; --g2q-blue-1: #34416a; --g2q-blue-2: #2f3a5f; --g2q-blue-3: #2a3454; --g2q-blue-ink: #f5f2fb;
   --g2q-lilac-0: #544a7a; --g2q-lilac-1: #4a416e; --g2q-lilac-2: #413962; --g2q-lilac-3: #383156; --g2q-lilac-ink: #f5f2fb;
   --g2q-mint-0: #3a5f55; --g2q-mint-1: #33554b; --g2q-mint-2: #2d4b42; --g2q-mint-3: #274139; --g2q-mint-ink: #f5f2fb;
@@ -1351,3 +1351,17 @@ g2-nb { white-space: nowrap; }
   box-shadow: 0 6px 16px rgba(162, 71, 102, .10) !important;
 }
 :is(html, #g2n#g2n#g2n) body.v5-active.night .v2-mama-water > [data-v5-water-add] { color: var(--g2-mama) !important; box-shadow: none !important; }
+
+/* ===== Master 4.2.2a: druhá kontrola snímok 4.2.2 ===== */
+/* QA S1 a N1: úchyt zásuvky Všetko a lišty v noci – staré nočné pravidlo farbilo každé tlačidlo na plochu: za úchytom zásuvky
+   bol svetlejší obdĺžnik a úchyt lišty prekrýval vrch značky aktívnej položky (vyzerala tenšia a nalepená na ikonu). */
+:is(html, #g2n#g2n#g2n) body.v5-active.night :is(#v5Drawer .v5-drawer-handle, #v5BottomBar .g2-bar-handle) {
+  background: transparent !important; background-color: transparent !important; box-shadow: none !important; border-color: transparent !important;
+}
+/* QA S1: vrch zásuvky v noci – zaoblený okraj viditeľný (jemná svetlá linka po obvode, o odtieň svetlejšia plocha). */
+:is(html, #g2n#g2n#g2n) body.v5-active.night #v5Drawer.g2-drawer { background: #141a2b !important; box-shadow: inset 0 1px 0 rgba(224, 216, 255, .14), 0 -22px 70px rgba(0, 0, 0, .45) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active.night #v5Drawer.g2-drawer #g2DrawerFixed { background: #141a2b !important; }
+/* QA N2: Prvé razy v noci – krúžok pod ikonou ako cez deň (nočná fialová). */
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v2-first-grid .v2-first-ic { background: #2e2950 !important; color: #c6bcff !important; }
+/* QA N5: veta „Guguboo informuje, neradí…“ v Mame vľavo ako v Starostlivosti. */
+:is(html, #g2n#g2n) body.v5-active #v5Mama .v5-book-note { text-align: left !important; }

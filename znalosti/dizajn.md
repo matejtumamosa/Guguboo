@@ -55,7 +55,7 @@ Mama `#3a2a3a`/`#f0b0c6`, Rodina `#1f3530`/`#8fd6c2`, Ja `#3a3424`/`#f2d98e`.
 
 **Farba podľa oblasti (Master 4.2):** štvorček pod ikonou funkcie má farbu oblasti, kam funkcia patrí (skupina vo Všetko):
 Bábätko / Mama / Rodina – na domove, v záložkách aj vo Všetko rovnako. Dlaždica je biela (povrch), farebný je len štvorček.
-Výnimka: Oddych · Telo · Opora v Čase pre teba (identita kruhu Pohody) – ružová, broskyňová, fialová `#ebe3fc` (4.2.2: Opora už nie modrá Bábätka).
+Výnimka: Oddych · Telo · Opora v Čase pre teba (identita kruhu Pohody) – ružová, broskyňová, fialová `#ebe3fc` (4.2.2: Opora už nie modrá Bábätka); v noci `--g2q-pink-1`, `--g2q-peach-3`, `--g2q-lilac-1` so svetlým textom (4.2.2a).
 Vnútri okna jednou farbou oblasti, kam okno patrí (4.2.2: Starostlivosť celá modrá, aj Kontakty na pomoc); „+“ Pitného režimu v Mame = farba Mamy.
 
 **Kruh na domove – farby dielov ako tokeny (Master 4.2):** `--g2q-<farba>-0…3` (4 zastávky prechodu) a `--g2q-<farba>-ink` (ikona, stav):
@@ -63,7 +63,7 @@ Vnútri okna jednou farbou oblasti, kam okno patrí (4.2.2: Starostlivosť celá
 | Farba | Deň (0 → 3, ikona) | Noc (0 → 3, ikona) |
 |---|---|---|
 | pink | `#f9d5df` → `#df91aa`, `#6a2240` | `#6b4560` → `#472e40`, `#f5f2fb` |
-| peach | `#fde0c4` → `#e6955a`, `#5a2f0c` | **nočná jantárová** `#9a6220` → `#8b571c` → `#7b4c19` → `#6c4216` (sýty teplý jantár, odtieň ~32°, 4.2.2 – predtým `#93603f` pôsobila hnedo), `#f5f2fb` ≥ 4,5 : 1 na každej zastávke |
+| peach | `#fde0c4` → `#e6955a`, `#5a2f0c` | **nočná jantárová** `#b2721f` → `#9a6220` → `#7b4c19` → `#6c4216` (sýty teplý jantár, odtieň ~32°, 4.2.2a – predtým `#93603f` pôsobila hnedo), `#f5f2fb` ≥ 4,5 : 1 pod ikonou |
 | blue | `#d6e0fa` → `#768fd8`, `#1c2a66` | `#3a4870` → `#2a3454`, `#f5f2fb` |
 | lilac | `#ebe3fc` → `#9f87df`, `#352270` | `#544a7a` → `#383156`, `#f5f2fb` |
 | mint | `#d9f2e8` → `#6dbda1`, `#123f33` | `#3a5f55` → `#274139`, `#f5f2fb` |
@@ -77,7 +77,7 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
   „…“ až potom); druhý nadpis v obsahu = Drobné. Názov časti sa označí `data-g2-name` (flowHead to robí sám), presun robí `g2SyncHead`.
 - Hlavička okna má nepriehľadné pozadie `--v5-bg` bez rozmazania (Master 4.2.2) – posúvaný obsah pod ňou nepresvitá, deň aj noc.
 - Krúžok ovocia na karte týždňa v noci: `--g2q-lilac-3` s okrajom `#6b5ca6` (4.2.2, nie olivovo-khaki).
-- Zalomenie (Master 4.2.2): jednopísmenová predložka/spojka (a, i, o, u, v, z, s, k) sa „prilepí“ k ďalšiemu slovu a dátum k slovu pred ním
+- Zalomenie (Master 4.2.2, 4.2.2a): predložka/spojka (a, i, o, u, v, z, s, k, po, na, do, od, za, zo, vo, ku, so, bez, pri, pod, nad, pre, cez) sa „prilepí“ k ďalšiemu slovu, dátum a „·“ k slovu pred nimi, číslo k jednotke
   (`<g2-nb>`, `white-space: nowrap`, systémovo v `v5-mobile.js` – `g2NbWrap`); text sa nemení. Netýka sa polí, hlavičky okna a textu priamo vo flex/grid.
 - Odznak týždňa (`.v2-week-badge`): číslo + „TÝŽDEŇ“, prechod `#f3eeff` → `#fff1ea`.
 

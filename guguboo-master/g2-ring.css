@@ -65,9 +65,9 @@ body.night .g2-ring-toast { background: #f5f2fb; color: #1f1a2e; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) :is(button.g2r-act.big, .g2r-btn:not(.ghost), button.g2r-pill[aria-pressed="true"]):not(.primary) { background: #c6bcff !important; background-color: #c6bcff !important; color: #1f1a2e !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-act.big:not(.primary) small { color: #2f2843 !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-act.big:not(.primary) i { background: rgba(31, 26, 46, .12); color: #1f1a2e; }
-html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p1:not(.primary) { background-color: #fde4ec !important; color: #29243a !important; }
-html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p2:not(.primary) { background-color: #ffe8d4 !important; color: #29243a !important; }
-html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p3:not(.primary) { background-color: #ebe3fc /* Master 4.2.2 (QA S11) */ !important; color: #29243a !important; }
+html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p1:not(.primary) { background-color: var(--g2q-pink-1) /* Master 4.2.2a (QA S3): nočné odtiene, text ≥ 4,5 : 1 */ !important; color: #f5f2fb !important; }
+html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p2:not(.primary) { background-color: var(--g2q-peach-3) /* Master 4.2.2a (QA S3) */ !important; color: #f5f2fb !important; }
+html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p3:not(.primary) { background-color: var(--g2q-lilac-1) /* Master 4.2.2a (QA S3) */ !important; color: #f5f2fb !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2r-check[aria-pressed="true"] .box { background: #c6bcff; box-shadow: none; }
 /* Master 2.4: Počasie a oblečenie (g2-weather.js) */
 .g2w-city label { display: block; margin-bottom: 6px; font-weight: 700; }

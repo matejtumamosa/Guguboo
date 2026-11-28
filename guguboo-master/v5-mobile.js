@@ -7599,8 +7599,13 @@
   // medzera ostáva obyčajná, mení sa len zalomenie. Rovnako dátum aj so slovom pred ním („overené 13. 11. 2026“ – rok nezostane sám).
   // Vynechané: polia, editovateľný text, SVG, hlavička okna (je na jeden riadok), popisky polí (starý kód mení ich prvý textový uzol)
   // a text priamo vo flex/grid kontajneri (rozdelenie by z neho urobilo viac položiek s medzerou).
+  // Master 4.2.2a (QA S2): aj dvoj- a trojpísmenové predložky (po, na, do, od, za, zo, vo, ku, so, bez, pri, pod, nad, pre, cez),
+  // „·“ ostane pri slove pred ním (nie na začiatku ani sama na konci riadku) a číslo s jednotkou („37,6 cm“) sa neroztrhne.
   const G2_NB_DATE = "\\d{1,2}\\.[ \\xa0]\\d{1,2}\\.[ \\xa0]\\d{4}";
-  const G2_NB_RE = new RegExp("(^|[\\s(„\"])((?:[aiouvzskAIOUVZSK][ \\xa0]+)+(?:" + G2_NB_DATE + "|[^\\s]+))|((?:[^\\s]+[ \\xa0])?" + G2_NB_DATE + ")", "g");
+  const G2_NB_NUM = "\\d+(?:[,.]\\d+)?[ \\xa0](?:cm|mm|kg|g|ml|min|h|°C|%|€)(?=$|[\\s,.;:)!?])";
+  const G2_NB_PREP = "(?:[aiouvzsk]|po|na|do|od|za|zo|vo|ku|so|bez|pri|pod|nad|pre|cez)";
+  const G2_NB_RE = new RegExp("(^|[\\s(„\"])((?:" + G2_NB_PREP + "[ \\xa0]+)+(?:" + G2_NB_DATE + "|" + G2_NB_NUM + "|[^\\s]+))" +
+    "|((?:[^\\s]+[ \\xa0])?" + G2_NB_DATE + ")|([^\\s]+[ \\xa0]·)|(" + G2_NB_NUM + ")", "gi");
   const G2_NB_SKIP = "script, style, textarea, input, select, option, svg, pre, code, label, g2-nb, [contenteditable], .v5-universal-window-head, [data-no-nb]";
   function g2NbCandidate(node) {
     const text = node.nodeValue;
@@ -7614,8 +7619,8 @@
     const text = node.nodeValue, frag = document.createDocumentFragment();
     let last = 0;
     G2_NB_RE.lastIndex = 0;
-    text.replace(G2_NB_RE, (match, pre, words, date, offset) => {
-      const start = offset + (pre ? pre.length : 0), glued = words || date;
+    text.replace(G2_NB_RE, (match, pre, words, date, dot, num, offset) => {
+      const start = offset + (pre ? pre.length : 0), glued = words || date || dot || num;
       if (start > last) frag.appendChild(document.createTextNode(text.slice(last, start)));
       const el = document.createElement("g2-nb");
       el.textContent = glued;
