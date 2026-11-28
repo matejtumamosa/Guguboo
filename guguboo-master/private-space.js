@@ -22,6 +22,8 @@
   // Beta V2: rovnako ako hlavný stav len na čas otvorenej karty (sessionStorage).
   // Master 2.6: zašifrovaný denník sa ukladá natrvalo v telefóne ako hlavný stav (odomknutie ostáva len na čas karty).
   const betaStorage = window.localStorage;
+  // Master 4.1 (Samo): potvrdenie cez vlastné okno Guguboo (G2Confirm v g2-windows.js); bez okna sa nič nevymaže.
+  const askConfirm = opts => (window.G2Confirm ? window.G2Confirm.ask(opts) : Promise.resolve(false));
   const privateStore = {
     read() {
       const raw = betaStorage.getItem(STORAGE_KEY);
@@ -541,8 +543,9 @@
     }
     const remove = event.target.closest("[data-private-delete]");
     if (remove && privateData) {
-      const confirmed = window.confirm("Naozaj chceš tento súkromný zápis natrvalo vymazať?");
-      if (!confirmed) return;
+      // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
+      const confirmed = await askConfirm({ title: "Vymazať zápis?", text: "Naozaj chceš tento súkromný zápis natrvalo vymazať?", ok: "Vymazať", danger: true });
+      if (!confirmed || !privateData) return;
       privateData.entries = privateData.entries.filter(item => item.id !== remove.dataset.privateDelete);
       try {
         await persistPrivateData();
@@ -559,7 +562,8 @@
       return;
     }
     if (event.target.closest("[data-private-forgot]")) {
-      const confirmed = window.confirm("Nový PIN natrvalo vymaže zápisy v súkromnom denníku. Ostatné údaje ostanú. Pokračovať?");
+      // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
+      const confirmed = await askConfirm({ title: "Nastaviť nový PIN?", text: "Nový PIN natrvalo vymaže zápisy v súkromnom denníku. Ostatné údaje ostanú.", ok: "Pokračovať", danger: true });
       if (!confirmed) return;
       privateStore.clear();
       clearAuthState();

@@ -28,6 +28,27 @@
   const latestChecked = () => [countryModule()?.meta?.last_checked, ...allItems().flatMap(item => [item.last_checked, item.amount_checked])].filter(Boolean).map(d => String(d).slice(0, 10)).sort().pop() || "";
   const formatDate = iso => iso ? new Date(String(iso).slice(0, 10) + "T12:00:00").toLocaleDateString("sk-SK", { day: "numeric", month: "numeric", year: "numeric" }) : "";
   const trusted = item => ["verified", "partial"].includes(item.verification_status);
+  // Master 4.1 (Samo): „musí byť niekde informácia, k akému dátumu sú aktualizácie“ – dátum overenia súm z dát
+  // (meta.amounts_checked, inak najnovší amount_checked položky), rok platnosti a čo s budúcim rokom. Nič sa nevymýšľa:
+  // po Novom roku (bez novej kontroly) appka nepíše, že sumy platia, ale že sa mohli zmeniť.
+  const amountsChecked = () => String(countryModule()?.meta?.amounts_checked || allItems().map(item => item.amount_checked).filter(Boolean).sort().pop() || "").slice(0, 10);
+  function amountsNote() {
+    const checked = amountsChecked();
+    if (!checked) return "";
+    const year = Number(checked.slice(0, 4));
+    const nowYear = new Date().getFullYear();
+    return nowYear > year
+      ? "Sumy overené " + formatDate(checked) + ". Od 1. 1. " + nowYear + " sa mohli zmeniť – aktuálnu sumu nájdeš na oficiálnej stránke úradu."
+      : "Sumy platné v roku " + year + " · overené " + formatDate(checked) + ". Kde štát už zverejnil sumy na rok " + (year + 1) + ", sú uvedené tiež; ostatné doplníme, keď ich zverejní.";
+  }
+  // Pri sume v detaile: kedy bola overená a odkedy údaj platí (validFrom z dát; null = zdroj dátum neuvádza → neuvádzame).
+  function amountDateNote(item) {
+    const checked = String(item.amount_checked || amountsChecked() || "").slice(0, 10);
+    const parts = ["Orientačná suma"];
+    if (checked) parts.push("overené " + formatDate(checked));
+    if (item.validFrom) parts.push("údaj platí od " + formatDate(item.validFrom));
+    return parts.join(" · ") + ". Presnú výšku určí úrad v rozhodnutí.";
+  }
 
   function stagesFor(item) {
     const stages = new Set();
@@ -123,8 +144,9 @@
       row("Kedy", item.when?.text),
       row("Suma", amountFirst),
       // Master 2.8 (Úrady 2027): pri sume vždy „orientačná“ (informujeme, neradíme); po dátume kontroly upozornenie na možnú neaktuálnosť.
-      amountFirst ? "<p class='v2-birth-note'>Orientačná suma. Presnú výšku určí úrad v rozhodnutí.</p>" : "",
-      item.nextReview && new Date().toISOString().slice(0, 10) > item.nextReview ? "<p class='v2-admin-status'>" + (item.amount_checked ? "Naposledy overené " + esc(item.amount_checked) + ". " : "") + "Údaj môže byť neaktuálny – over si ho na oficiálnej stránke.</p>" : "",
+      // Master 4.1 (Samo): pri sume aj dátum overenia a odkedy údaj platí (dáta: amount_checked, validFrom).
+      amountFirst ? "<p class='v2-birth-note v2-admin-amount-date'>" + esc(amountDateNote(item)) + "</p>" : "",
+      item.nextReview && new Date().toISOString().slice(0, 10) > item.nextReview ? "<p class='v2-admin-status'>" + (item.amount_checked ? "Naposledy overené " + esc(formatDate(item.amount_checked)) + ". " : "") + "Údaj môže byť neaktuálny – over si ho na oficiálnej stránke.</p>" : "", // Master 4.1: dátum v tvare D. M. RRRR
       "</div>",
       // Text 1.5 (Samo 13. 11.): podrobnosti ostávajú celé, len v ďalšej úrovni.
       moreHtml,
@@ -206,7 +228,9 @@
     const automatic = forStage.filter(isAutomatic);
     return [
       "<header class='v2-admin-head'><small>Úrady a doklady · ", esc(module.meta?.country || ""), "</small><h2 id='v2AdminTitle'>Čo sa ťa týka</h2>",
-      "<p>Z oficiálnych stránok úradov · overené ", esc(formatDate(latestChecked())), "</p></header>", // Master 4.0 (Audit T36); 4.0.1 (Kontrola Z38): najnovší dátum
+      // Master 4.0 (Audit T36); 4.0.1 (Kontrola Z38): najnovší dátum. Master 4.1: ten istý dátum sa neopakuje dvakrát pod sebou.
+      "<p>Z oficiálnych stránok úradov", latestChecked() && latestChecked() !== amountsChecked() ? " · overené " + esc(formatDate(latestChecked())) : ".", "</p>",
+      amountsNote() ? "<p class='v2-admin-amounts-date'>" + esc(amountsNote()) + "</p>" : "", "</header>", // Master 4.1 (Samo): k akému dátumu sumy platia
       group("Na vybavenie", toDo, ""),
       group("Toto sa vybaví samo", automatic, ""),
       group("Neskôr", later, ""),
@@ -283,5 +307,5 @@
     if (event.key === "Escape" && byId("v2AdminOverlay")?.classList.contains("open")) close();
   });
 
-  window.GugubooAdmin = { open, openOverview, close, stepBack, relevant, registerJourney, isAutomatic, items: allItems, module: countryModule, latestChecked };
+  window.GugubooAdmin = { open, openOverview, close, stepBack, relevant, registerJourney, isAutomatic, items: allItems, module: countryModule, latestChecked, amountsNote, amountDateNote /* Master 4.1 */ };
 })();

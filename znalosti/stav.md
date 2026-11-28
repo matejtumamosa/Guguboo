@@ -2,9 +2,15 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 28. 11. 2026 (Claude – Master 4.0.3)_
+_Naposledy aktualizované: 28. 11. 2026 (Claude – Master 4.1)_
 
 ## Verzia
+
+- **Master 4.1:** vlastné potvrdzovacie okno `G2Confirm` (g2-windows.js) namiesto všetkých `confirm()` / `prompt()` / `alert()` –
+  mazanie udalosti (Kalendár, 2 miesta), výsledku a zápisu kontroly (Tehotenská knižka), súkromného zápisu a nový PIN (denník),
+  obnova zálohy a vymazanie údajov (Záloha), „Začať odznova“ (len V2) a teplota (starý blok V1 v app.html). Dátum aktuálnosti súm
+  navrchu Úradov, pri každej sume v detaile a v GuguChate; veta na webe. Nová sada testov v `test.html`.
+  **Ostáva:** výbery `<select>` a polia dátumu/času v štýle Guguboo (ďalšia verzia).
 
 - **Master 4.0.3:** bežiaci čas v strede kruhu sa prispôsobí aj po neskoršom načítaní písma a v malom strede (~59 px) – poradie: bez ikony,
   menší čas (slovo „Spí“ ostáva), bez slova, len čas, napokon „1 h 47“ bez sekúnd; × 44 px aj s rámikom (test meria rozloženie, nie

@@ -3,6 +3,19 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-28 – Samo (Master 4.1: vlastné potvrdzovacie okná, dátum súm)
+- **Žiadne systémové okienka** (`confirm()`, `prompt()`, `alert()`) – namiesto nich jedno okno Guguboo `G2Confirm` v `g2-windows.js`
+  (`G2Confirm.ask({ title, text, ok, cancel, danger, input })` → `Promise<boolean>`, s poľom → text alebo `null`). Esc, systémové späť,
+  × (44 px) aj ťuk vedľa = Zrušiť; fokus po otvorení na nadpis (pri poli do poľa), po zatvorení späť na tlačidlo, ktoré ho otvorilo;
+  nadpis Hlavné, text Bežné, tlačidlá Odkaz. Pri mazaní tlačidlo jemne ružové (farba Mamy), nie výstražná červená; bezpečná voľba
+  „Zrušiť“. Texty bez zmeny významu – otázka je nadpis, vysvetlenie text. Výbery `<select>` a polia dátumu/času zatiaľ ostávajú systémové.
+  `test.html` kontroluje, že v kóde Master niet `confirm(` / `prompt(` / `alert(`.
+- **Pri úradných sumách vždy dátum:** navrchu Úradov Drobné „Sumy platné v roku 2026 · overené 16. 11. 2026. Kde štát už zverejnil
+  sumy na rok 2027, sú uvedené tiež; ostatné doplníme, keď ich zverejní.“ (z dát `meta.amounts_checked`). Po Novom roku bez novej
+  kontroly appka nepíše „platné“, ale „Od 1. 1. RRRR sa mohli zmeniť – aktuálnu sumu nájdeš na oficiálnej stránke úradu.“
+  Pri sume v detaile „Orientačná suma · overené D. M. RRRR · údaj platí od … (ak to zdroj uvádza). Presnú výšku určí úrad v rozhodnutí.“
+  Rovnaká veta je v GuguChate pri príspevkoch so sumou; na webe veta „Sumy a úradné údaje pravidelne overujeme…“.
+
 ## 2026-11-28 – Samo (bez odborného potvrdzovania)
 - **Odborné potvrdenie (lekár, pôrodná asistentka) nerobíme a nebudeme** – Guguboo nie je lekárska appka. Značky ⚕ „na potvrdenie
   garantom“ už neplatia. Dôsledok: v appke smie byť len ľahký informatívny obsah, ktorý doslovne zodpovedá oficiálnemu zdroju

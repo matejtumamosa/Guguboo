@@ -557,3 +557,12 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 /* vybraný deň v kalendári a vybraná voľba: text na fialovej / ružovej ostáva farbou stavu (nie sivou) */
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-cal-grid button.is-selected { color: #fff !important; }
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-ann-chip.is-active { color: var(--t-brand) !important; }
+/* Master 4.1 (Samo): potvrdzovacie okná (vlastné G2Confirm aj „Máš rozpísané údaje“) – 3 úrovne: nadpis Hlavné, text Bežné,
+   popisok poľa Drobné, tlačidlá Odkaz; pri mazaní jemná ružová (Mama #a24766), v noci svetlá ružová */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-confirm-card h2 { font: var(--t-main) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-ink) !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-confirm-card p { font: var(--t-text) !important; letter-spacing: 0 !important; color: var(--t-ink) !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-cf-label { font: var(--t-small) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-muted) !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-cf-field input { font: var(--t-input) !important; letter-spacing: 0 !important; color: var(--t-ink) !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-confirm-actions button { font: var(--t-link) !important; letter-spacing: 0 !important; text-transform: none !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-confirm-actions button.g2-cf-danger { color: #a24766 !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2-confirm-actions button.g2-cf-danger { color: #ffc2d0 !important; }

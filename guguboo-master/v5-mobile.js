@@ -270,6 +270,9 @@
   // Master 3.9: ikona v riadku textu namiesto znaku „›“ „‹“ „×“ – veľkosť 1em, farba currentColor (master.css, svg.g2-gl).
   // Tlačidlá majú vlastný aria-label alebo text; ikona je vždy aria-hidden.
   const glyph = name => "<svg class='ph g2-gl g2-gl-" + name + "' viewBox='0 0 256 256' aria-hidden='true' focusable='false'>" + iconBody(name) + "</svg>";
+  // Master 4.1 (Samo): potvrdenie cez vlastné okno Guguboo (G2Confirm v g2-windows.js) namiesto systémového confirm().
+  // Bez okna (nemalo by nastať) sa nič nevymaže – bezpečná voľba je „Zrušiť“.
+  const askConfirm = opts => (window.G2Confirm ? window.G2Confirm.ask(opts) : Promise.resolve(false));
 
   // Master 3.0 (IKONY_NAVRH.md časť 4): témy v Mame (Čo je bežné / Telo po pôrode) – linkové ikony namiesto emoji.
   // Obsah (content/mama-*.js) sa nemení; ikona sa vyberie podľa id témy. Názov témy ostáva vždy (zdravie – nehádať).
@@ -6295,9 +6298,16 @@
           : adaptiveOLocalDate(moved);
         message = days === 1 ? "Presunuté o deň." : "Presunuté o týždeň.";
       } else {
-        if (!window.confirm("Naozaj chceš túto udalosť vymazať?")) return;
-        state.reminders = state.reminders.filter(reminder => String(reminder.id) !== String(id));
-        message = "Udalosť je vymazaná.";
+        // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
+        askConfirm({ title: "Vymazať udalosť?", text: "Naozaj chceš túto udalosť vymazať?", ok: "Vymazať", danger: true }).then(ok => {
+          if (!ok) return;
+          state.reminders = state.reminders.filter(reminder => String(reminder.id) !== String(id));
+          persist();
+          renderHome();
+          renderCalendar();
+          announce("Udalosť je vymazaná.");
+        });
+        return;
       }
       persist();
       renderHome();
@@ -6641,7 +6651,8 @@
     const calendarDone = event.target.closest("[data-v5-calendar-done]");
     if (calendarDone) return updateCalendarEvent(calendarDone.dataset.v5CalendarDone);
     const calendarDelete = event.target.closest("[data-v5-calendar-delete]");
-    if (calendarDelete && window.confirm("Naozaj chceš túto udalosť vymazať?")) return updateCalendarEvent(calendarDelete.dataset.v5CalendarDelete, true);
+    // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
+    if (calendarDelete) return void askConfirm({ title: "Vymazať udalosť?", text: "Naozaj chceš túto udalosť vymazať?", ok: "Vymazať", danger: true }).then(ok => { if (ok) updateCalendarEvent(calendarDelete.dataset.v5CalendarDelete, true); });
     const utilityAdd = event.target.closest("[data-v5-utility-add]");
     if (utilityAdd) {
       const section = utilityAdd.dataset.v5UtilityAdd;
@@ -6928,11 +6939,15 @@
     }
     const resultDelete = event.target.closest("[data-v2-result-delete]");
     if (resultDelete) {
-      if (!window.confirm("Naozaj chceš tento výsledok vymazať?")) return;
-      state.v5.prenatalResults = (state.v5.prenatalResults || []).filter(result => result.id !== resultDelete.dataset.v2ResultDelete);
-      persist();
-      renderPregnancyBook();
-      return announce("Výsledok je vymazaný.");
+      // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
+      askConfirm({ title: "Vymazať výsledok?", text: "Naozaj chceš tento výsledok vymazať?", ok: "Vymazať", danger: true }).then(ok => {
+        if (!ok) return;
+        state.v5.prenatalResults = (state.v5.prenatalResults || []).filter(result => result.id !== resultDelete.dataset.v2ResultDelete);
+        persist();
+        renderPregnancyBook();
+        announce("Výsledok je vymazaný.");
+      });
+      return;
     }
     if (event.target.closest("[data-v2-move-save]")) {
       state.v5.babyMoves ||= [];
@@ -6950,11 +6965,15 @@
     }
     const visitDelete = event.target.closest("[data-v2-visit-delete]");
     if (visitDelete) {
-      if (!window.confirm("Naozaj chceš tento zápis vymazať?")) return;
-      state.v5.prenatalVisits = (state.v5.prenatalVisits || []).filter(visit => visit.id !== visitDelete.dataset.v2VisitDelete);
-      persist();
-      renderPregnancyBook();
-      return announce("Zápis je vymazaný.");
+      // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
+      askConfirm({ title: "Vymazať zápis?", text: "Naozaj chceš tento zápis vymazať?", ok: "Vymazať", danger: true }).then(ok => {
+        if (!ok) return;
+        state.v5.prenatalVisits = (state.v5.prenatalVisits || []).filter(visit => visit.id !== visitDelete.dataset.v2VisitDelete);
+        persist();
+        renderPregnancyBook();
+        announce("Zápis je vymazaný.");
+      });
+      return;
     }
     const travelCategory = event.target.closest("[data-v5-travel-category]");
     if (travelCategory) return renderTravelCategory(Number(travelCategory.dataset.v5TravelCategory));
