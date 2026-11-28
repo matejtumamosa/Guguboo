@@ -62,7 +62,7 @@ Výnimka: Oddych · Telo · Opora v Čase pre teba (identita kruhu Pohody).
 | Farba | Deň (0 → 3, ikona) | Noc (0 → 3, ikona) |
 |---|---|---|
 | pink | `#f9d5df` → `#df91aa`, `#6a2240` | `#6b4560` → `#472e40`, `#f5f2fb` |
-| peach | `#fde0c4` → `#e6955a`, `#5a2f0c` | `#6b543c` → `#493929`, `#f5f2fb` |
+| peach | `#fde0c4` → `#e6955a`, `#5a2f0c` | `#93603f` → `#66402c` (jantárový súmrak, 4.2.1), `#f5f2fb` |
 | blue | `#d6e0fa` → `#768fd8`, `#1c2a66` | `#3a4870` → `#2a3454`, `#f5f2fb` |
 | lilac | `#ebe3fc` → `#9f87df`, `#352270` | `#544a7a` → `#383156`, `#f5f2fb` |
 | mint | `#d9f2e8` → `#6dbda1`, `#123f33` | `#3a5f55` → `#274139`, `#f5f2fb` |

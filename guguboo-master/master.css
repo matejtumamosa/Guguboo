@@ -29,7 +29,8 @@ body {
 }
 body.night {
   --g2q-pink-0: #6b4560; --g2q-pink-1: #5d3c54; --g2q-pink-2: #523549; --g2q-pink-3: #472e40; --g2q-pink-ink: #f5f2fb;
-  --g2q-peach-0: #6b543c; --g2q-peach-1: #5f4a35; --g2q-peach-2: #54412f; --g2q-peach-3: #493929; --g2q-peach-ink: #f5f2fb;
+  /* Master 4.2.1 (kontrola S5): broskyňa v noci teplý jantárový súmrak (nie hnedá/khaki) */
+  --g2q-peach-0: #93603f; --g2q-peach-1: #845538; --g2q-peach-2: #744a32; --g2q-peach-3: #66402c; --g2q-peach-ink: #f5f2fb;
   --g2q-blue-0: #3a4870; --g2q-blue-1: #34416a; --g2q-blue-2: #2f3a5f; --g2q-blue-3: #2a3454; --g2q-blue-ink: #f5f2fb;
   --g2q-lilac-0: #544a7a; --g2q-lilac-1: #4a416e; --g2q-lilac-2: #413962; --g2q-lilac-3: #383156; --g2q-lilac-ink: #f5f2fb;
   --g2q-mint-0: #3a5f55; --g2q-mint-1: #33554b; --g2q-mint-2: #2d4b42; --g2q-mint-3: #274139; --g2q-mint-ink: #f5f2fb;
@@ -834,8 +835,9 @@ body.v5-active.night .g2q-card .v2-o-label .g2q-seg-ic { fill: #29243a; }
 /* Malý telefón (375 × 667): skratky si nechajú ikonu, skryje sa stavový riadok */
 @media (max-height: 719px) {
   body:has(#home.view.active) .g2-short { gap: 2px !important; padding: 6px 4px !important; }
-  body:has(#home.view.active) .g2-short .g2-short-ic { display: grid !important; width: 24px !important; height: 24px !important; background: transparent !important; }
-  body:has(#home.view.active) .g2-short .g2-short-ic svg.ph { width: 20px !important; height: 20px !important; }
+  /* Master 4.2.1 (kontrola S4): aj na nízkom telefóne ikona v štvorčeku farby oblasti (ako na vyššom), len menšom. */
+  body:has(#home.view.active) .g2-short .g2-short-ic { display: grid !important; width: 26px !important; height: 26px !important; }
+  body:has(#home.view.active) .g2-short .g2-short-ic svg.ph { width: 17px !important; height: 17px !important; }
   body:has(#home.view.active) .g2-short small,
   body:has(#home.view.active) .g2-short.is-running small { display: none !important; }
 }
@@ -1312,3 +1314,20 @@ body.night .g2-mem-last { background: rgba(198, 188, 255, .08); }
 .v2-ask-title .v2-ask-ic svg.ph { width: 21px !important; height: 21px !important; }
 body.night :is(.v2-tl-dot, .v2-first-grid .v2-first-ic, .v2-ask-title .v2-ask-ic) { color: #c6bcff; }
 body.night :is(.v2-first-grid .v2-first-ic, .v2-ask-title .v2-ask-ic) { background: rgba(198, 188, 255, .12); }
+
+/* ===== Master 4.2.1: opravy po nezávislej kontrole snímok 4.2 ===== */
+/* S3: Starostlivosť – štvorčeky podľa oblasti aj vo vnútri okna (Bábätko modrá; Kontakty na pomoc patria Rodine). */
+:is(html, #g2n#g2n) body.v5-active #v5CareContent .v5-care-option .v5-icon { background: var(--g2-baby-bg) !important; color: var(--g2-baby) !important; }
+:is(html, #g2n#g2n) body.v5-active #v5CareContent .v5-care-option[data-v5-urgent] .v5-icon { background: var(--g2-rod-bg) !important; color: var(--g2-rod) !important; }
+/* S2: nadpisy skupín vo Všetko nie sú výraznejšie ako nadpis okna – štvorček ako všade (svetlý, farba oblasti), menší. */
+:is(html, #g2n#g2n) body.v5-active .g2-sec .g2-sec-ic { width: 26px; height: 26px; border-radius: 8px; }
+:is(html, #g2n#g2n) body.v5-active .g2-sec-baby .g2-sec-ic { background: var(--g2-baby-bg); color: var(--g2-baby); }
+:is(html, #g2n#g2n) body.v5-active .g2-sec-mama .g2-sec-ic { background: var(--g2-mama-bg); color: var(--g2-mama); }
+:is(html, #g2n#g2n) body.v5-active .g2-sec-rod .g2-sec-ic { background: var(--g2-rod-bg); color: var(--g2-rod); }
+/* N6: Pitný režim bez „pridať pohár“ – názov zvisle na stred riadku. */
+#v5Mama .v2-mama-water > .v2-mama-water-open { align-self: stretch; align-content: center; }
+/* N3: „Naposledy“ nad poslednou spomienkou. */
+.g2-mem-last .g2-mem-kicker { display: block; margin: 0 0 2px; }
+/* N4: Plán – „Vybavené“ a „Pripomeň o týždeň“ vedľa seba, ak sa zmestia (užší odsadenie zľava a tlačidlá). */
+:is(html, #g2n#g2n) body.v5-active .v2-journey-actions { padding-left: 16px; padding-right: 12px; gap: 6px; }
+:is(html, #g2n#g2n) body.v5-active .v2-journey-actions button { padding-left: 12px; padding-right: 12px; }

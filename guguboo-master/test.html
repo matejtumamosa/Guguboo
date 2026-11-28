@@ -50,6 +50,9 @@
   const DAY = 86400000;
   const params = new URLSearchParams(location.search);
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // Master 4.2.1: čakanie na vykreslenie (v okne prehliadača je appka v rámci mimo obrazovky pomalšia ako v headless) –
+  // poll do 2 s namiesto pevného oneskorenia.
+  const waitFor = async (fn, ms = 2000) => { const t0 = Date.now(); let v; while (!(v = fn()) && Date.now() - t0 < ms) await sleep(50); return v; };
   const iso = date => date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
   const addDays = (days, from = new Date()) => { const d = new Date(from); d.setDate(d.getDate() + days); return d; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -660,6 +663,8 @@
           try {
             const M = app.win.G2Media;
             assert(await M.ready, "IndexedDB nie je dostupná");
+            // Master 4.2.1: prevod do IndexedDB beží na pozadí – v pomalšom prehliadači počkať, kým je hotový (poll do 3 s).
+            await waitFor(() => { const s = app.state(); return [s.profile.photo, s.diary[0].photo, s.lullabies[0].src].every(M.isRef); }, 3000);
             const st = app.state();
             const refs = [st.profile.photo, st.diary[0].photo, st.lullabies[0].src, st.v5.prenatalResults[0].photo, st.v2.moments.announcedImg];
             assert(refs.every(M.isRef), "nie všetko je odkaz: " + refs.map(r => String(r).slice(0, 24)).join(", "));
@@ -679,7 +684,12 @@
           const db = newTestDb();
           const first = await bootApp(mediaSeed(), { settle: 300, mediaDb: db });
           let saved;
-          try { await first.win.G2Media.ready; first.win.GugubooV5.persist(); saved = dump(first.storage); } finally { await first.remove(true); }
+          try {
+            await first.win.G2Media.ready;
+            // Master 4.2.1: počkať na dokončený prevod do IndexedDB, až potom uložiť (v pomalšom prehliadači ostal dataURL).
+            await waitFor(() => { const s = first.state(); return [s.profile.photo, s.diary[0].photo, s.lullabies[0].src].every(first.win.G2Media.isRef); }, 3000);
+            first.win.GugubooV5.persist(); saved = dump(first.storage);
+          } finally { await first.remove(true); }
           const app = await bootApp(saved, { settle: 300, mediaDb: db });
           try {
             const M = app.win.G2Media;
@@ -689,6 +699,7 @@
               assert(img, where + ": fotka na domove chýba");
               assert(img.dataset.g2m && img.getAttribute("src").startsWith("blob:"), where + ": src = " + img.getAttribute("src").slice(0, 40));
             };
+            await waitFor(() => (app.doc.querySelector(".v5-photo-avatar img")?.getAttribute("src") || "").startsWith("blob:"), 3000); // Master 4.2.1: poll
             check("po načítaní");
             app.win.GugubooV5.renderHome(); await sleep(50);
             check("po prekreslení");
@@ -738,6 +749,7 @@
           try {
             const M = app.win.G2Media;
             await M.ready;
+            await waitFor(() => M.isRef(app.state().profile.photo), 3000); // Master 4.2.1: prevod na pozadí
             const orphan = await M.put(M.dataUrlToBlob(PNG));
             eq(await M.gc(Date.now()), 0, "čerstvý záznam bez odkazu ostáva (Vrátiť, druhá karta)");
             eq(await M.gc(Date.now() + 2 * 3600e3), 1, "po hodine sa zmaže");
@@ -764,6 +776,8 @@
           try {
             const M = app.win.G2Media, B = app.win.G2Backup;
             await M.ready;
+            // Master 4.2.1: počkať na dokončený prevod fotiek a nahrávky do IndexedDB (v pomalšom prehliadači nebol hotový).
+            await waitFor(() => { const s = app.state(); return [s.profile.photo, s.diary[0].photo, s.lullabies[0].src].every(M.isRef); }, 3000);
             app.win.GugubooV5.persist();
             const before = dump(app.storage);
             const backup = B.parseBackup(await B.exportPayload());
@@ -810,6 +824,7 @@
           try {
             const M = again.win.G2Media;
             await M.ready;
+            await waitFor(() => { const s = again.state(); return M.isRef(s.profile.photo) && M.isRef(s.lullabies[0].src); }, 3000); // Master 4.2.1
             const st = again.state();
             assert(M.isRef(st.profile.photo) && M.isRef(st.lullabies[0].src), "nepresunuté");
             eq(await bytesOf(await M.get(st.profile.photo.slice(6))), bytesOfDataUrl(PNG), "profilová fotka");
@@ -1381,7 +1396,8 @@
       tests: {
         "Domov pred pôrodom: ≤ 4 kombinácie písma, nič pod 13 px, hrúbky len 500/700/800": async () => {
           const app = await bootApp(ringSeed("pred"));
-          try { typeCheck(app, "domov pred pôrodom", 4); } finally { app.remove(); }
+          // Master 4.2.1: v pomalšom prehliadači sa obsah týždňa načíta neskôr – dovtedy je v hero dočasný odznak s číslom (20/800).
+          try { await waitFor(() => app.doc.querySelector("#home .g2-fruit-badge"), 3000); typeCheck(app, "domov pred pôrodom", 4); } finally { app.remove(); }
         },
         "Domov po pôrode (so záznamami v kruhu): ≤ 4 kombinácie písma, nič pod 13 px, hrúbky len 500/700/800": async () => {
           const app = await bootApp(ringSeed("po", { extra: { events: [ev("Kŕmenie", 25, { method: "Dojčenie", side: "Ľavý prsník", value: "Dojčenie · Ľavý prsník · 12 min" }), ev("Spánok", 70, { value: "40 min · denný" }), ev("Plienka", 12, { value: "Cikalo", diaper: { type: "wet" } })] } }));
@@ -1746,7 +1762,7 @@
                   doc.querySelector("#g2QuickOverlay [data-g2q='close']")?.click(); await sleep(200);
                   win.GugubooV5.openMonth?.(); await sleep(400);
                 } else { win.GugubooV5.openFeature("babySize"); await sleep(400); }
-                const sel = doc.querySelector(".v2-week-strip .is-selected");
+                const sel = await waitFor(() => { const s = doc.querySelector(".v2-week-strip .is-selected"); return s && isVisible(s) ? s : null; }); // Master 4.2.1: poll
                 assert(sel && isVisible(sel), kind + ": chýba vybraný týždeň / mesiac");
                 out.push(...contrastIssues(app, sel));
                 eq(out, [], (night ? "noc" : "deň") + " · " + kind);
@@ -1867,7 +1883,8 @@
               const { doc, win } = app, V5 = win.GugubooV5, out = [];
               const shorts = [...doc.querySelectorAll("#home .g2-short")];
               assert(shorts.length === 3, kind + ": čakal som 3 skratky");
-              V5.openDrawer(); await sleep(400);
+              V5.openDrawer();
+              await waitFor(() => [...doc.querySelectorAll(".g2-tile")].filter(isVisible).length > 5); // Master 4.2.1: poll
               const surface = win.getComputedStyle(doc.body).getPropertyValue("--v5-surface").trim();
               shorts.forEach(s => {
                 const area = (s.className.match(/g2-c-(baby|mama|rod)\b/) || [])[1];
@@ -1897,8 +1914,7 @@
               const app = await bootApp(ringSeed(kind, { night }), { width: 390, height: 844 });
               try {
                 const { doc, win } = app, out = [];
-                await sleep(200);
-                const svg = doc.querySelector("#home .g2q-svg");
+                const svg = await waitFor(() => doc.querySelector("#home .g2q-svg .g2q-seg")?.closest("svg")); // Master 4.2.1: poll
                 assert(svg, "kruh chýba");
                 if (night && win.getComputedStyle(svg).filter !== "none") out.push("filter v noci: " + win.getComputedStyle(svg).filter);
                 svg.querySelectorAll(".g2q-seg").forEach(g => {
@@ -1908,7 +1924,7 @@
                   const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
                   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
                   const darkest = Math.min(...stops.map(lum)), lightest = Math.max(...stops.map(lum));
-                  if (night && lightest > .12) out.push(g.dataset.seg + ": diel v noci príliš svetlý (" + lightest.toFixed(2) + ")");
+                  if (night && lightest > .17) out.push /* Master 4.2.1: jantárová broskyňa ~.15 */(g.dataset.seg + ": diel v noci príliš svetlý (" + lightest.toFixed(2) + ")");
                   if (!night && darkest < .2) out.push(g.dataset.seg + ": diel cez deň tmavý");
                   const worst = Math.min(...stops.map(s => ratio(s, ic)));
                   if (worst < 3) out.push(g.dataset.seg + ": kontrast ikony " + worst.toFixed(2));
@@ -1928,15 +1944,17 @@
               const screens = [
                 ["Nákup", "Nákup", () => V5.openFeature("shopping")],
                 ["Naše momenty", "Naše momenty", () => V5.openFeature("memories")],
-                ["Prvé razy", "Prvé razy", async () => { V5.openFeature("memories"); await sleep(300); doc.querySelector(".view.active [data-v5-moments-section='firsts']").click(); }],
-                ["Časová os", "Naša časová os", async () => { V5.openFeature("memories"); await sleep(300); doc.querySelector(".view.active [data-v5-moments-section='timeline']").click(); }],
-                ["Mama → Nálada a spánok", "Nálada a spánok", async () => { V5.openFeature("mama"); await sleep(300); doc.querySelector(".view.active [data-v2-mama-section='mood']").click(); }],
+                ["Prvé razy", "Prvé razy", async () => { V5.openFeature("memories"); await sleep(300); (await waitFor(() => doc.querySelector(".view.active [data-v5-moments-section='firsts']"))).click(); }],
+                ["Časová os", "Naša časová os", async () => { V5.openFeature("memories"); await sleep(300); (await waitFor(() => doc.querySelector(".view.active [data-v5-moments-section='timeline']"))).click(); }],
+                ["Mama → Nálada a spánok", "Nálada a spánok", async () => { V5.openFeature("mama"); await sleep(300); (await waitFor(() => doc.querySelector(".view.active [data-v2-mama-section='mood']"))).click(); }],
                 ["Starostlivosť", "Starostlivosť", () => V5.openFeature("care")],
                 ["Zdravotná knižka", "Zdravotná knižka", () => V5.openFeature("childBook")]
               ];
               for (const [name, want, open] of screens) {
                 try { V5.windowCloseAll?.(); V5.openHome(); } catch (_) { /* nič */ }
-                await sleep(200); await open(); await sleep(500);
+                await sleep(200); await open();
+                // Master 4.2.1: poll do 2 s, kým je hlavička zladená (v okne prehliadača je rámec pomalší); výsledok sa potom kontroluje celý.
+                await waitFor(() => { const s = doc.querySelector(".view.active > .v5-universal-window-head [data-v5-window-title]"); return s && s.textContent.trim() === want && !doc.querySelector(".view.active .v5-flow-head h1:not(.g2-head-moved):not(.g2-head-sub)"); });
                 const view = doc.querySelector(".view.active"), strong = view.querySelector(":scope > .v5-universal-window-head [data-v5-window-title]");
                 assert(strong, name + ": chýba hlavička");
                 if (strong.textContent.trim() !== want) out.push(name + ": hlavička „" + strong.textContent.trim() + "“, čakal som „" + want + "“");
@@ -1961,7 +1979,8 @@
             const EMOJI = /\p{Extended_Pictographic}/u;
             for (const section of ["firsts", "timeline"]) {
               V5.openFeature("memories"); await sleep(300);
-              doc.querySelector(".view.active [data-v5-moments-section='" + section + "']").click(); await sleep(400);
+              (await waitFor(() => doc.querySelector(".view.active [data-v5-moments-section='" + section + "']"))).click();
+              await waitFor(() => doc.querySelector(".view.active :is(.v2-first-ic, .v2-tl-dot) svg.ph")); // Master 4.2.1: poll
               const root = doc.querySelector(".view.active"), tw = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT), hits = [];
               while (tw.nextNode()) { const n = tw.currentNode; if (EMOJI.test(n.nodeValue) && n.parentElement && isVisible(n.parentElement)) hits.push(n.nodeValue.trim().slice(0, 40)); }
               if (hits.length) out.push(section + ": " + hits.slice(0, 5).join(" | "));
@@ -1974,8 +1993,8 @@
             ["moodBubble", "smile", "laugh", "roll", "sprout", "heartbeat", "onesie", "sit", "crawl", "stand"].forEach(n => { if (!names.includes(n)) out.push("chýba ikona " + n); });
             const cat = win.GugubooMoments.catalog;
             if (!cat.length) out.push("katalóg Prvých razov je prázdny");
-            V5.openFeature("mama"); await sleep(400);
-            const mood = doc.querySelector(".view.active [data-v2-mama-section='mood'] svg");
+            V5.openFeature("mama"); await sleep(300);
+            const mood = await waitFor(() => doc.querySelector(".view.active [data-v2-mama-section='mood'] svg")); // Master 4.2.1: poll
             const ref = doc.createElement("div"); ref.innerHTML = V5.icon("moodBubble");
             if (!mood || mood.innerHTML !== ref.firstChild.innerHTML) out.push("Nálada a spánok nemá ikonu moodBubble");
             eq(out, []);
@@ -1986,7 +2005,7 @@
           const app = await bootApp(seed("po"), { width: 390, height: 844 });
           try {
             const { doc, win } = app, V5 = win.GugubooV5, out = [];
-            V5.openFeature("babyHub"); await sleep(400);
+            V5.openFeature("babyHub"); await waitFor(() => doc.querySelector(".view.active .g2-rec-row")); // Master 4.2.1: poll
             const view = doc.querySelector(".view.active");
             if (view.querySelector(".v2-hub-record")) out.push("tlačidlo Nový záznam ostalo");
             const plus = view.querySelector(".g2-rec-row .g2-rec-plus[data-v5-open-record]");
@@ -2000,11 +2019,45 @@
               V5.closeQuickRecord();
             }
             if (!view.querySelector(".g2-rec-row [data-g2-day-open]")) out.push("riadok neotvára Prehľad dňa");
-            V5.openFeature("memories"); await sleep(400);
-            const last = doc.querySelector(".view.active .g2-mem-card .g2-mem-last strong");
+            V5.openFeature("memories"); await sleep(300);
+            const last = await waitFor(() => doc.querySelector(".view.active .g2-mem-card .g2-mem-last strong")); // Master 4.2.1: poll
             const all = win.GugubooMoments.collect();
             if (!last) out.push("karta časovej osi bez poslednej spomienky");
             else if (last.textContent !== all[all.length - 1].title) out.push("posledná spomienka nesedí: " + last.textContent);
+            eq(out, []);
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        // Master 4.2.1: opravy po nezávislej kontrole snímok 4.2 (S1, S2, S3, S6, N6).
+        "Kontrola 4.2.1: jeden názov Nálada a spánok, skupiny Všetko nie sú Hlavné, Starostlivosť v modrej bez iskry, Prvé razy 500": async () => {
+          const app = await bootApp(seed("po"), { width: 390, height: 844 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            V5.openDrawer();
+            const help = await waitFor(() => doc.querySelector(".g2-help"));
+            if (!help || !/Nálada a spánok/.test(help.textContent)) out.push("Všetko: po pôrode nie je „Nálada a spánok“");
+            const sec = doc.querySelector(".g2-sec h3"), title = doc.querySelector("#v5DrawerTitle, .v5-drawer-head h2");
+            if (sec && title && parseFloat(win.getComputedStyle(sec).fontSize) >= parseFloat(win.getComputedStyle(title).fontSize)) out.push("skupina vo Všetko nie je menšia ako nadpis okna");
+            V5.closeDrawer?.(); await sleep(200);
+            V5.openFeature("care"); await sleep(300);
+            const rows = await waitFor(() => { const r = [...doc.querySelectorAll("#v5CareContent .v5-care-option")]; return r.length ? r : null; });
+            const sparkle = doc.createElement("div"); sparkle.innerHTML = V5.icon("sparkle");
+            const babyBg = win.getComputedStyle(doc.body).getPropertyValue("--g2-baby-bg").trim();
+            (rows || []).forEach(r => {
+              if (r.querySelector(".v5-icon svg")?.innerHTML === sparkle.firstChild.innerHTML) out.push("Starostlivosť: iskra pri „" + r.textContent.trim().slice(0, 20) + "“");
+              if (!r.hasAttribute("data-v5-urgent")) {
+                const bg = win.getComputedStyle(r.querySelector(".v5-icon")).backgroundColor, probe = doc.createElement("i");
+                probe.style.color = babyBg; doc.body.appendChild(probe); const want = win.getComputedStyle(probe).color; probe.remove();
+                if (bg !== want) out.push("Starostlivosť: štvorček nie je modrý (" + bg + ")");
+              }
+            });
+            V5.openFeature("memories"); await sleep(300); await waitFor(() => doc.querySelector(".view.active [data-v5-moments-section='firsts']"));
+            doc.querySelector(".view.active [data-v5-moments-section='firsts']").click();
+            const tile = await waitFor(() => doc.querySelector(".view.active .v2-first-grid strong"));
+            if (!tile || win.getComputedStyle(tile).fontWeight !== "500") out.push("Prvé razy: názov dlaždice nie je 500");
+            V5.openFeature("mama"); await sleep(300);
+            const water = await waitFor(() => doc.querySelector(".view.active .v2-mama-water"));
+            if (water && /pridať pohár/.test(water.textContent)) out.push("Mama: ostal odkaz „pridať pohár“");
             eq(out, []);
             eq(app.errors, [], "chyby v konzole");
           } finally { app.remove(); }

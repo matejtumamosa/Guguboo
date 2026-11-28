@@ -201,7 +201,9 @@
     const line = pick(p, MONTH_LINE[p.id]);
     const src = line ? (BM.meta?.sources || []).find(s => s.id === line.source) : null;
     const short = src ? (String(src.name).startsWith("CDC") ? "CDC" : "Pregnancy, Birth and Baby") : "";
-    return { title: p.title, line: line?.sk || "", source: short };
+    // Master 4.2.1 (kontrola N5): pri zdroji aj dátum overenia (jednotná podoba „Zdroj: … · overené D. M. RRRR“).
+    const read = src?.read ? new Date(src.read + "T12:00:00").toLocaleDateString("sk-SK", { day: "numeric", month: "numeric", year: "numeric" }) : "";
+    return { title: p.title, line: line?.sk || "", source: short + (short && read ? " · overené " + read : "") };
   }
 
   // ——— „Dnes pre teba“: prvý krok z Journey Engine (to isté, čo uvidí na domove) ———
@@ -554,7 +556,7 @@
       big.className = "big breathe";
       // Master 4.2 (Samo, návrh 6A): ilustrácia bábätka v zavinovačke (štýl plodu pred pôrodom), vek v pilulke ako „N. týždeň“.
       big.innerHTML = Fig.swaddleSvg
-        ? "<div class='art'>" + Fig.swaddleSvg() + "</div><span class='wk'>" + (a.n === 0 && a.unit === "dní" ? "prvý deň" : a.n + " " + a.unit) + "</span>"
+        ? "<div class='art'>" + Fig.swaddleSvg() + "</div>" // Master 4.2.1 (kontrola N5): vek len raz – vo vete pod kruhom, bez pilulky
         : "<div class='age'><b>" + a.n + "</b><span>" + (a.n === 0 && a.unit === "dní" ? "prvý deň" : a.unit) + "</span></div>";
       title = a.n === 0 && a.unit === "dní" ? who + " je dnes prvý deň na svete." : who + " má dnes " + a.text + ".";
       if (mom) { $("kicker").textContent = "Ahoj, " + mom + "."; $("kicker").hidden = false; }

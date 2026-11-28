@@ -172,12 +172,13 @@
     // Master 4.2 (Samo, návrh 7A): Prvé razy a časová os – linkové ikony namiesto emoji (z prototyp-navrhy.html + doplnené, ťah 16).
     smile: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='128' cy='128' r='96'/><path d='M92,156Q128,188 164,156'/></g><circle cx='96' cy='108' r='12'/><circle cx='160' cy='108' r='12'/>",
     laugh: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='128' cy='128' r='96'/><path d='M84,146H172A44,44,0,0,1,84,146Z'/><path d='M84,108Q96,94 108,108M148,108Q160,94 172,108'/></g>",
-    roll: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M212,128A84,84,0,1,1,187,68'/><path d='M192,32V72H152'/></g><circle cx='128' cy='128' r='22'/>",
+    // Master 4.2.1 (kontrola): pretočenie, sedenie, lezenie zreteľnejšie – hrubšia postava (telo 36–40, končatiny 20), bez čiary podlahy.
+    roll: "<circle cx='70' cy='170' r='30' fill='none' stroke='currentColor' stroke-width='20'/><path d='M126,170H204' fill='none' stroke='currentColor' stroke-width='40' stroke-linecap='round'/><g fill='none' stroke='currentColor' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'><path d='M52,104C84,48 172,40 208,92'/><path d='M214,54L208,94L168,90'/></g>",
     sprout: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,224V132'/><path d='M128,140C128,100 100,80 56,82C56,122 84,140 128,140Z'/><path d='M128,124C128,84 156,64 204,66C204,106 172,124 128,124Z'/></g>",
     heartbeat: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,216C128,216 28,160 28,96A52,52,0,0,1,128,76A52,52,0,0,1,228,96C228,160 128,216 128,216Z'/><path d='M64,128H100L114,104L136,152L150,128H192'/></g>",
     onesie: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M100,36Q128,64 156,36L216,68L196,112L176,102V184Q176,212 150,214L128,190L106,214Q80,212 80,184V102L60,112L40,68Z'/></g>",
-    sit: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='116' cy='60' r='30'/><path d='M116,100C100,128 96,160 110,186H200'/><path d='M112,124L162,154'/><path d='M56,220H216'/></g>",
-    crawl: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='196' cy='84' r='24'/><path d='M168,112C140,96 104,98 76,118'/><path d='M160,118L168,184'/><path d='M84,124L96,184H56'/><path d='M28,212H228'/></g>",
+    sit: "<g fill='none' stroke='currentColor' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'><circle cx='112' cy='54' r='34'/><path d='M112,100C92,130 88,170 108,196H212'/><path d='M108,132L170,162'/></g>",
+    crawl: "<circle cx='200' cy='92' r='30' fill='none' stroke='currentColor' stroke-width='20'/><path d='M82,124C110,108 140,108 162,118' fill='none' stroke='currentColor' stroke-width='38' stroke-linecap='round'/><g fill='none' stroke='currentColor' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'><path d='M160,128L168,200'/><path d='M84,134L100,198L48,198'/></g>",
     stand: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='104' cy='48' r='24'/><path d='M104,86V156'/><path d='M104,104L168,132'/><path d='M104,156L84,220M104,156L124,220'/><path d='M168,132H224M200,132V220'/></g>"
   };
   const iconDuo = {
@@ -924,11 +925,12 @@
     if (!strong.getClientRects().length) return;
     if (strong.scrollWidth > strong.clientWidth + 1 && search) head.classList.add("g2-head-tight");
   }
-  let g2HeadQueued = false;
+  // Master 4.2.1: bez requestAnimationFrame – v skrytej karte alebo v rámci mimo obrazovky prehliadač snímky brzdí a nadpis
+  // sa zladil neskoro (v teste ostal „Malé okamihy…“ ako druhý Hlavný). Pozorovateľ mutácií už zmeny združuje sám.
   const g2HeadObserver = new MutationObserver(records => {
-    if (g2HeadQueued || records.every(r => r.target.closest?.(".v5-universal-window-head"))) return;
-    g2HeadQueued = true;
-    requestAnimationFrame(() => { g2HeadQueued = false; const v = document.querySelector(".view.active"); if (v && !universalWindowExcluded.has(v.id)) g2SyncHead(v); });
+    if (records.every(r => r.target.closest?.(".v5-universal-window-head"))) return;
+    const v = document.querySelector(".view.active");
+    if (v && !universalWindowExcluded.has(v.id)) g2SyncHead(v);
   });
   document.querySelectorAll(".view").forEach(view => g2HeadObserver.observe(view, { childList: true, subtree: true }));
   window.addEventListener("resize", () => { const v = document.querySelector(".view.active"); const h = v?.querySelector(":scope > .v5-universal-window-head"); if (h) g2FitHead(h); });
@@ -2835,7 +2837,9 @@
       g2Feature("activities", "Bábätko", "hra hry hrat aktivity rozvoj zabava cvicenie co robit"),
       g2Item("weather", "Počasie a oblečenie", "Čo obliecť von", "weather", "Bábätko", "data-v5-quick-feature='weather'", "pocasie oblecenie obliect von prechadzka zima teplo")
     ];
-    const help = g2Item("help", "Nálada a podpora", "Pocity, únava, opora", "moodBubble" /* Master 4.2 (Samo, návrh 3A) */, "Mama",
+    // Master 4.2.1 (kontrola S1): po pôrode jeden názov s Mamou – „Nálada a spánok“ (tá istá časť: pocity, únava, opora).
+    // Pred pôrodom ide o otázku do GuguChatu (pomoc a podpora, bez spánku) – ostáva „Nálada a podpora“.
+    const help = g2Item("help", expecting ? "Nálada a podpora" : "Nálada a spánok", "Pocity, únava, opora", "moodBubble" /* Master 4.2 (Samo, návrh 3A) */, "Mama",
       expecting ? "data-g2-chat='Potrebujem pomoc a podporu'" : "data-v2-mama-section='mood'",
       "tazko smutna smutny placem plac bojim strach uzkost nezvladam vycerpana unava unavena nalada depresia popôrodna popôrodna depresia baby blues pomoc samota sama nespim nemozem spat");
     const mama = [
@@ -4127,7 +4131,7 @@
       "<header class='v5-flow-head'><span class='v5-eyebrow'>Starostlivosť</span><h1>S čím ti pomôžem?</h1></header>",
       "<div class='v5-care-grid'>",
       "<button class='v5-action v5-care-option v5-doctor-visit-entry' type='button' data-v5-doctor-visit><span class='v5-icon'>" + icon("stethoscope") + "</span><span><strong>Návšteva lekára</strong></span><span class='v5-row-arrow' aria-hidden='true'>" + glyph("chevronRight") + "</span></button>",
-      "<button class='v5-action v5-care-option' type='button' data-v5-care-question><span class='v5-icon'>" + icon("sparkle") + "</span><span><strong>Plač, teplota a iné</strong><small>Zápis a otázky pre pediatra</small></span><span class='v5-row-arrow' aria-hidden='true'>" + glyph("chevronRight") + "</span></button>",
+      "<button class='v5-action v5-care-option' type='button' data-v5-care-question><span class='v5-icon'>" + icon("temperature") /* Master 4.2.1 (kontrola S3): nie iskra (Prvé razy) */ + "</span><span><strong>Plač, teplota a iné</strong><small>Zápis a otázky pre pediatra</small></span><span class='v5-row-arrow' aria-hidden='true'>" + glyph("chevronRight") + "</span></button>",
       "<button class='v5-action v5-care-option' type='button' data-v5-feature='childBook'><span class='v5-icon'>" + icon("book") + "</span><span><strong>Zdravotná knižka</strong><small>Prehliadky, rast, očkovanie</small></span><span class='v5-row-arrow' aria-hidden='true'>" + glyph("chevronRight") + "</span></button>",
       // Master 3.5.3 (Samo): Šum a uspávanky sú v okne Spánok (kruh), nie v Starostlivosti
       "<button class='v5-action v5-care-option' type='button' data-v5-urgent><span class='v5-icon'>" + icon("contacts") + "</span><span><strong>Kontakty na pomoc</strong><small>Pediater, pohotovosť a záchranka</small></span><span class='v5-row-arrow' aria-hidden='true'>" + glyph("chevronRight") + "</span></button>",
@@ -4425,7 +4429,7 @@
       content = (rows.length ? "<div class='v5-list'>" + rows.map(row =>
         "<div class='v5-row-card'><span class='v5-icon'>" + icon("shopping") + "</span><div><strong>" + escapeHtml(row.item.item || "Položka") + "</strong><span>" + escapeHtml([row.item.category, row.item.note].filter(Boolean).join(" · ") || "Spoločný nákup") + "</span></div>" + utilityRemoveButton(section, row.index, "Kúpené") + "</div>"
       ).join("") + "</div>" : "<div class='v5-empty'>Pridaj prvú vec.</div>") +
-        "<div class='v5-form-card'><label>Čo treba kúpiť<input id='v5UtilityItem' maxlength='80' placeholder='napr. plienky'></label><label>Poznámka – nepovinné<input id='v5UtilityNote' maxlength='100' placeholder='značka, veľkosť alebo množstvo'></label></div>" +
+        "<div class='v5-form-card'><label>Čo treba kúpiť<input id='v5UtilityItem' maxlength='80' placeholder='napr. plienky'></label><label>Poznámka – nepovinné<input id='v5UtilityNote' maxlength='100' placeholder='napr. veľkosť 3'></label></div>" + // Master 4.2.1 (kontrola N1): kratší príklad, na 320 px sa neoreže
         "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-utility-add='shopping'>Pridať do nákupu</button><button class='v5-secondary' type='button' data-v2-utility-sub='products'>Výbava a produkty</button></div>";
     } else if (section === "contacts") {
       const rows = (state.contacts || []).map((item, index) => ({ item, index })).reverse();
@@ -5056,7 +5060,7 @@
       // Master 4.2 (Samo, návrh 5A): karta Naša časová os ukáže poslednú spomienku (názov, dátum; s fotkou fotku) – len údaj z osi, žiadny nový text.
       const tl = window.GugubooMoments?.collect?.() || [];
       const lastMem = tl[tl.length - 1];
-      const lastHtml = lastMem ? "<span class='g2-mem-last'><span class='g2-mem-dot'>" + (lastMem.photo ? "<img " + mediaImgSrc(lastMem.photo) + " alt=''>" : icon(lastMem.icon || "sparkle")) + "</span><span><strong>" + escapeHtml(lastMem.title) + "</strong><small>" + escapeHtml(window.GugubooMoments.dateText ? window.GugubooMoments.dateText(lastMem.date) : "") + "</small></span></span>" : "";
+      const lastHtml = lastMem ? "<span class='g2-mem-last'><span class='g2-mem-dot'>" + (lastMem.photo ? "<img " + mediaImgSrc(lastMem.photo) + " alt=''>" : icon(lastMem.icon || "sparkle")) + "</span><span><small class='g2-mem-kicker'>Naposledy</small><strong>" /* Master 4.2.1 (kontrola N3) */ + escapeHtml(lastMem.title) + "</strong><small>" + escapeHtml(window.GugubooMoments.dateText ? window.GugubooMoments.dateText(lastMem.date) : "") + "</small></span></span>" : "";
       target.innerHTML = flowHead("Naše momenty", "Malé okamihy, jeden príbeh", "", 0, 1, false) +
         "<div class='v5-moments-hub'>" +
         "<button type='button' class='" + (lastMem ? "g2-mem-card" : "") + "' data-v5-moments-section='timeline'><span class='v5-icon'>" + icon("memory") + "</span><span><strong>Naša časová os</strong><small>" + ((n => n + (n === 1 ? " spomienka" : n > 1 && n < 5 ? " spomienky" : " spomienok"))(tl.length)) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b>" + lastHtml + "</button>" +
@@ -5614,7 +5618,7 @@
         : "<section class='v2-book-hero v2-mama-hero'><h1>" + escapeHtml(parentDisplayName() || "Mama") + "</h1><p>" + (expecting ? (currentWeek ? currentWeek + ". týždeň tehotenstva" : "Tehotenstvo") : escapeHtml(afterBirth)) + "</p></section>",
       // Master 2.1 (Samo 15. 11.): Čas pre teba sa presunul z domova sem – navrchu Mamy, tri časti na jedno ťuknutie.
       MASTER ? "<section class='g2q-me' aria-label='Čas pre teba'><button type='button' class='g2q-me-head' data-v5-o-section='care'><span><strong>Čas pre teba</strong><small>Malá chvíľa</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button><div class='g2q-me-parts'><button type='button' class='g2r-part g2r-p1' data-g2-ring-part='rest'>" + icon("feather") + "<span>Oddych</span></button><button type='button' class='g2r-part g2r-p2' data-g2-ring-part='body'>" + icon("personTaiChi") + "<span>Telo</span></button><button type='button' class='g2r-part g2r-p3' data-g2-ring-part='sup'>" + icon("handshake") + "<span>Opora</span></button></div></section>" : "",
-      "<div class='v2-mama-water'><span class='v5-icon'>", icon("glassWater"), "</span><button type='button' class='v2-mama-water-open' data-v2-mama-section='water'><strong>Pitný režim</strong><small>", escapeHtml(waterProgressText()) /* Master 3.9 (QA N4): bez „· nastaviť“ – zvyšok po zrušenom cieli (3.8); ťuk otvorí Pitný režim */, "</small>",
+      "<div class='v2-mama-water'><span class='v5-icon'>", icon("glassWater"), "</span><button type='button' class='v2-mama-water-open' data-v2-mama-section='water'><strong>Pitný režim</strong>", water.count ? "<small>" + escapeHtml(waterProgressText()) + "</small>" : "" /* Master 3.9 (QA N4): bez „· nastaviť“; Master 4.2.1 (kontrola N6): bez „pridať pohár“ – stačí „+“ */,
       "</button>",
       "<button type='button' data-v5-water-add aria-label='Pridať pohár'>" + glyph("plus") + "</button></div>",
       "<div class='v2-book-tools'>",

@@ -156,9 +156,9 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(.v5-flow-head h1, .v5-flow-head h2, .v2-book-hero h1, .v2-admin-head h2, .v2-journey header h2, .v2-size-hero h2, .v2-size-dev h3, .v5-compact-head h3, .v2-cal-group h3, .private-heading h1, .private-heading h2) {
   font: var(--t-head) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-ink) !important;
 }
-/* sekcie vo Všetko – Nadpis vo farbe oblasti */
+/* sekcie vo Všetko – Master 4.2.1 (kontrola S2): Bežné vo farbe oblasti (nie Hlavné – nesmie byť výraznejšie ako nadpis okna „Všetko“) */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-sec h3 {
-  font: var(--t-head) !important; letter-spacing: 0 !important; text-transform: none !important;
+  font: var(--t-text) !important; letter-spacing: 0 !important; text-transform: none !important;
 }
 /* 4 Telo – odseky, texty v boxoch, správy GuguChatu */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(.v2-calm-box p, .v2-calm-box li, .v2-mama-card p, .v2-mama-card li, .v2-mama-list li, .v2-size-dev p, .v2-msg p) {
@@ -583,3 +583,9 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-confirm-actions button { font: var(--t-link) !important; letter-spacing: 0 !important; text-transform: none !important; }
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-confirm-actions button.g2-cf-danger { color: #a24766 !important; }
 :is(html, #g2t#g2t#g2t) body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2-confirm-actions button.g2-cf-danger { color: #ffc2d0 !important; }
+
+/* ===== Master 4.2.1: opravy po kontrole snímok ===== */
+/* S6: Prvé razy – názvy dlaždíc Bežné 500 (nie 700); dátum pod nimi Drobné. */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-first-grid strong { font: var(--t-text) !important; letter-spacing: 0 !important; color: var(--t-ink) !important; }
+/* N3: „Naposledy“ nad poslednou spomienkou = Drobné. */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-mem-last .g2-mem-kicker { font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; text-transform: none !important; }

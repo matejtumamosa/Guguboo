@@ -2,9 +2,15 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 28. 11. 2026 (Claude – Master 4.2, zlúčené s 4.1)_
+_Naposledy aktualizované: 28. 11. 2026 (Claude – Master 4.2.1)_
 
 ## Verzia
+
+- **Master 4.2.1 – opravy po nezávislej kontrole snímok 4.2** (pozri `rozhodnutia.md`): jeden názov Nálada a spánok po pôrode,
+  skupiny Všetko Bežné, Starostlivosť v farbách oblastí s teplomerom, skratky so štvorčekom aj na nízkom telefóne, jantárová broskyňa
+  v nočnom kruhu, Prvé razy 500 a zreteľnejšie ikony, drobné texty (Nákup, Naposledy, Pitný režim, Plán, koniec úvodu). Testy čakajú
+  na vykreslenie (`waitFor`). **Ostáva:** na šírke ≤ 380 px majú skratky na domove text Drobné 14 px (rozhodnutie 4.0.1 – Bežné 15 px
+  sa do karty nezmestí), cez deň aj v noci, pred aj po pôrode rovnako.
 
 - **Master 4.2 – 8 dizajnových návrhov schválených Samom** (`prototyp-navrhy.html`, všetko podľa odporúčania): kruh v noci
   s vlastnou nočnou paletou (tokeny `--g2q-*`), štvorčeky ikon vo farbe oblasti (domov = záložky = Všetko, Všetko s bielymi

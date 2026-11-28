@@ -3,6 +3,24 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-28 – Product Lead (Master 4.2.1: opravy po nezávislej kontrole snímok 4.2)
+- **Jeden názov „Nálada a spánok“** po pôrode aj vo Všetko (tá istá časť ako v Mame). Pred pôrodom ostáva „Nálada a podpora“ – je to
+  otázka do GuguChatu o pomoci a podpore (bez spánku); rovnako „Nálada a podpora“ v Čase pre teba (linka a kontakty).
+- **Nadpisy skupín vo Všetko = Bežné vo farbe oblasti** (nie Hlavné), štvorček svetlý ako všade – nadpis okna „Všetko“ je najvýraznejší.
+- **Farba oblasti aj vo vnútri okien:** Starostlivosť – štvorčeky modré (Bábätko), Kontakty na pomoc zelené (Rodina);
+  „Plač, teplota a iné“ má ikonu teplomera (iskra patrí Prvým razom).
+- **Skratky na domove aj na nízkom telefóne** (výška < 720 px) majú ikonu v štvorčeku farby oblasti (menšom, 26 px).
+- **Kruh v noci – broskyňa = teplý jantárový súmrak** (`#93603f` → `#66402c`), nie hnedá/khaki; ikona ≥ 3 : 1.
+- **Prvé razy:** názvy dlaždíc Bežné 500; podnadpis „Ťukni a zapíše sa. Druhým ťuknutím zrušíš.“; pretočenie, sedenie a lezenie
+  ako hrubšie postavy (telo 36–40, končatiny 20), lezenie bez „schodov“.
+- **Drobné texty:** Nákup – „napr. veľkosť 3“; Naše momenty – nad poslednou spomienkou „Naposledy“; Mama – Pitný režim bez
+  „pridať pohár“ (stačí „+“); Plán – „Vybavené“ a „Pripomeň o týždeň“ vedľa seba.
+- **Koniec úvodu po pôrode:** vek len raz (vo vete, bez pilulky); veta o hlase informatívne podľa zdroja („Bábätko rado počúva tvoj
+  hlas – keď sa s ním rozprávaš, čítaš mu alebo spievaš.“, PBB: „They enjoy hearing your voice.“ – rovnako v Tvojom mesiaci);
+  pri zdroji dátum overenia.
+- **Testy čakajú na vykreslenie** (`waitFor`, poll do 2 s) namiesto pevných oneskorení; nadpis okna sa zladí hneď pri zmene obsahu
+  (nie cez `requestAnimationFrame`, ktorý prehliadač v skrytom rámci brzdí).
+
 ## 2026-11-28 – Samo (Master 4.2: 8 dizajnových návrhov podľa odporúčania, `guguboo-master/prototyp-navrhy.html`)
 - **1B Kruh v noci = vlastná nočná paleta** (tokeny `--g2q-<farba>-0…3` a `--g2q-<farba>-ink` v `master.css`, deň aj noc): tmavé
   tóny ruže, broskyne, modrej, fialovej a mätovej, ikony a stav svetlé `#f5f2fb` (ikona .85), bez filtra jasu. V tme svieti najmenej.

@@ -228,7 +228,7 @@
     };
     const block = (phase, title) => "<h3 class='v2-book-group'>" + title + "</h3><div class='v5-first-moments-grid v2-first-grid'>" + CATALOG.filter(item => item.phase === phase).map(tile).join("") + "</div>";
     return [
-      "<header class='v5-flow-head' data-g2-name><span class='v5-eyebrow'>Naše momenty</span><h1>Prvé razy</h1><p>Druhým ťuknutím zrušíš.</p></header>",
+      "<header class='v5-flow-head' data-g2-name><span class='v5-eyebrow'>Naše momenty</span><h1>Prvé razy</h1><p>Ťukni a zapíše sa. Druhým ťuknutím zrušíš.</p></header>", // Master 4.2.1 (kontrola N7)
       expecting ? block("pre", "Čakanie na teba") + block("post", "Po narodení") : block("post", "Spolu") + block("pre", "Z čakania"),
       "<details class='v5-book-note'><summary>Prečo sa appka pýta?</summary><p>Kedy sa appka sama opýta „Stalo sa už?“, vychádza z CDC (z času, keď sa to u mnohých detí zvykne objaviť), WHO (lezenie) a NHS (príkrm). Slúži len na načasovanie otázky – nikdy na hodnotenie. Každé dieťa má vlastné tempo.</p></details>",
       // Master 4.0.1 (Kontrola OBSAH N14): bez formulácie „zvládne väčšina detí“ (norma).
