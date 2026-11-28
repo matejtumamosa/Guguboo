@@ -589,3 +589,13 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-first-grid strong { font: var(--t-text) !important; letter-spacing: 0 !important; color: var(--t-ink) !important; }
 /* N3: „Naposledy“ nad poslednou spomienkou = Drobné. */
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-mem-last .g2-mem-kicker { font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* ===== Master 4.2.2: opravy po nezávislej kontrole snímok 4.2.1 ===== */
+/* QA S9: Plán – obdobie („Prvý rok s bábätkom“) je nadpis obdobia = Bežné tmavé; „Teraz“ ostáva skupina Drobné s väčšou medzerou nad ňou. */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-plan-list > header > small {
+  display: block !important; margin: 6px 0 0 !important; font: var(--t-text) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-ink) !important;
+}
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-plan-list > header h2 { margin: 14px 0 0 !important; }
+/* QA S8: koniec úvodu – veta = Bežné tmavé, zdroj pod ňou = Drobné sivé (predtým rovnaké ako veta). */
+:is(html, #g2t#g2t#g2t) #g2Intro .fact { font: var(--t-text) !important; letter-spacing: 0 !important; color: var(--ink) !important; }
+:is(html, #g2t#g2t#g2t) #g2Intro .fact .src { font: var(--t-small) !important; letter-spacing: 0 !important; color: var(--muted) !important; margin-top: 4px !important; }

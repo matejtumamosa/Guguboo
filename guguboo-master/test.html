@@ -2065,6 +2065,198 @@
       }
     },
     {
+      // Master 4.2.2: opravy po nezávislej kontrole snímok 4.2.1 (QA S1–S11) – merateľné body: farby, nepriehľadná hlavička, nedeliteľné medzery.
+      name: "Kontrola 4.2.2",
+      tests: {
+        "S1: nočný kruh – Spánok (po pôrode) a Čo beriem (pred pôrodom) sýty teplý jantár, svetlá ikona ≥ 4,5 : 1 na každej zastávke": async () => {
+          const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+          const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+          const hsl = c => {
+            const r = c.r / 255, g = c.g / 255, b = c.b / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+            const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+            let h = 0;
+            if (d) h = mx === r ? 60 * (((g - b) / d) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+            return { h: (h + 360) % 360, s, l };
+          };
+          for (const [kind, seg] of [["po", "sleep"], ["pred", "vit"]]) {
+            const app = await bootApp(ringSeed(kind, { night: true }), { width: 390, height: 844 });
+            try {
+              const { doc, win } = app, out = [];
+              const g = await waitFor(() => doc.querySelector("#home .g2q-svg .g2q-seg[data-seg='" + seg + "']"));
+              assert(g, kind + ": diel " + seg + " chýba");
+              const svg = g.closest("svg"), id = (g.querySelector(".g2q-fill").getAttribute("fill").match(/#([^)]+)/) || [])[1];
+              const stops = [...svg.querySelectorAll("#" + id + " stop")].map(s => rgbaOf(win.getComputedStyle(s).stopColor));
+              const ic = rgbaOf(win.getComputedStyle(g.querySelector(".g2q-sic")).color);
+              assert(stops.length >= 2, kind + ": prechod bez zastávok");
+              stops.forEach((s, i) => {
+                const c = hsl(s), r = ratio(s, ic);
+                if (c.h < 22 || c.h > 42) out.push("zastávka " + i + ": odtieň " + c.h.toFixed(0) + "° (čakal som jantár 22–42°)");
+                if (c.s < .6) out.push("zastávka " + i + ": sýtosť " + c.s.toFixed(2) + " (pôsobí hnedo/medene)");
+                if (r < 4.5) out.push("zastávka " + i + ": kontrast ikony " + r.toFixed(2));
+              });
+              if (lum(ic) < .7) out.push("ikona nie je svetlá");
+              eq(out, [], kind + " noc");
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "S2 a S3: v noci krúžok ovocia z nočnej palety (nie khaki); skratky na domove majú štvorček farby oblasti pred aj po pôrode, deň aj noc": async () => {
+          for (const kind of ["pred", "po"]) {
+            for (const night of [false, true]) {
+              const app = await bootApp(seed(kind, { night }), { width: 390, height: 844 });
+              try {
+                const { doc, win } = app, out = [], where = kind + (night ? " noc" : " deň");
+                const shorts = await waitFor(() => { const s = [...doc.querySelectorAll("#home .g2-short")].filter(isVisible); return s.length ? s : null; });
+                assert(shorts, where + ": skratky chýbajú");
+                const token = name => { const p = doc.createElement("i"); p.style.color = win.getComputedStyle(doc.body).getPropertyValue(name).trim(); doc.body.appendChild(p); const c = win.getComputedStyle(p).color; p.remove(); return c; };
+                shorts.forEach(s => {
+                  const area = (s.className.match(/g2-c-(baby|mama|rod)\b/) || [])[1];
+                  if (!area) { out.push(s.textContent.trim() + ": bez oblasti (" + s.className + ")"); return; }
+                  const cs = win.getComputedStyle(s.querySelector(".g2-short-ic"));
+                  if (cs.backgroundColor !== token("--g2-" + area + "-bg")) out.push(s.textContent.trim() + ": štvorček " + cs.backgroundColor + " ≠ oblasť " + area);
+                  if (cs.color !== token("--g2-" + area)) out.push(s.textContent.trim() + ": ikona " + cs.color + " ≠ oblasť " + area);
+                });
+                if (night) {
+                  // Modrá Bábätka v noci musí byť zreteľne iná ako plocha karty (predtým #24324a splývala s kartou).
+                  const bg = rgbaOf(token("--g2-baby-bg")), surf = rgbaOf(win.getComputedStyle(shorts[0]).backgroundColor);
+                  if (bg && surf && Math.abs(bg.r - surf.r) + Math.abs(bg.g - surf.g) + Math.abs(bg.b - surf.b) < 60) out.push("modrá Bábätka v noci splýva s kartou: " + token("--g2-baby-bg") + " / " + win.getComputedStyle(shorts[0]).backgroundColor);
+                }
+                if (kind === "pred" && night) {
+                  const badge = doc.querySelector("#home .g2-fruit-badge");
+                  assert(badge, "chýba krúžok ovocia");
+                  const ring = rgbaOf(win.getComputedStyle(badge).boxShadow), fill = rgbaOf(win.getComputedStyle(badge).backgroundColor);
+                  // khaki/oliva má červenú a zelenú nad modrou; nočná fialová má modrú najvyššiu
+                  [["okraj", ring], ["pozadie", fill]].forEach(([n, x]) => { if (!x || !(x.b > x.g && x.b >= x.r)) out.push("krúžok ovocia – " + n + " nie je z nočnej fialovej: " + JSON.stringify(x)); });
+                }
+                eq(out, [], where);
+                eq(app.errors, [], "chyby v konzole");
+              } finally { app.remove(); }
+            }
+          }
+        },
+        "S4: hlavička okna je nepriehľadná a bez rozmazania (deň aj noc) – Prvé razy, Starostlivosť, Mama, Nákup": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("po", { night }), { width: 390, height: 844 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, out = [];
+              const screens = [
+                ["Prvé razy", async () => { V5.openFeature("memories"); (await waitFor(() => doc.querySelector(".view.active [data-v5-moments-section='firsts']"))).click(); }],
+                ["Starostlivosť", () => V5.openFeature("care")],
+                ["Mama", () => V5.openFeature("mama")],
+                ["Nákup", () => V5.openFeature("shopping")]
+              ];
+              for (const [name, open] of screens) {
+                try { V5.windowCloseAll?.(); V5.openHome(); } catch (_) { /* nič */ }
+                await sleep(100);
+                await open();
+                const head = await waitFor(() => { const h = doc.querySelector(".view.active > .v5-universal-window-head"); return h && isVisible(h) ? h : null; });
+                if (!head) { out.push(name + ": hlavička chýba"); continue; }
+                const cs = win.getComputedStyle(head), bg = rgbaOf(cs.backgroundColor);
+                if (!bg || bg.a < 1) out.push(name + ": pozadie hlavičky priesvitné (" + cs.backgroundColor + ")");
+                if (cs.backdropFilter && cs.backdropFilter !== "none") out.push(name + ": hlavička s rozmazaním (" + cs.backdropFilter + ")");
+              }
+              eq(out, [], night ? "noc" : "deň");
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "S6, S10, S11: Starostlivosť celá modrá (aj Kontakty na pomoc), Nálada a spánok vo Všetko bez ružového okraja, Mama – „+“ ružové s kontrastom, Opora nie modrá": async () => {
+          const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("po", { night }), { width: 390, height: 844 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, out = [], where = night ? "noc" : "deň";
+              const token = name => { const p = doc.createElement("i"); p.style.color = win.getComputedStyle(doc.body).getPropertyValue(name).trim(); doc.body.appendChild(p); const c = win.getComputedStyle(p).color; p.remove(); return c; };
+              V5.openFeature("care");
+              const urgent = await waitFor(() => doc.querySelector("#v5CareContent .v5-care-option[data-v5-urgent] .v5-icon"));
+              if (!urgent) out.push("Starostlivosť: chýba Kontakty na pomoc");
+              else {
+                const cs = win.getComputedStyle(urgent);
+                if (cs.backgroundColor !== token("--g2-baby-bg")) out.push("Kontakty na pomoc: štvorček " + cs.backgroundColor + " nie je modrý");
+                if (cs.color !== token("--g2-baby")) out.push("Kontakty na pomoc: ikona " + cs.color + " nie je modrá");
+              }
+              try { V5.windowCloseAll?.(); V5.openHome(); } catch (_) { /* nič */ }
+              V5.openDrawer();
+              const help = await waitFor(() => doc.querySelector(".g2-hit.g2-help"));
+              const tile = doc.querySelector(".g2-tile.g2-mama");
+              if (!help || !tile) out.push("Všetko: chýba Nálada a spánok alebo dlaždica Mamy");
+              else if (win.getComputedStyle(help).boxShadow !== win.getComputedStyle(tile).boxShadow) out.push("Nálada a spánok: okraj " + win.getComputedStyle(help).boxShadow + " ≠ dlaždica " + win.getComputedStyle(tile).boxShadow);
+              V5.closeDrawer?.();
+              V5.openFeature("mama");
+              const plus = await waitFor(() => doc.querySelector(".view.active .v2-mama-water > [data-v5-water-add]"));
+              if (!plus) out.push("Mama: chýba „+“ Pitného režimu");
+              else {
+                const cs = win.getComputedStyle(plus), a = rgbaOf(cs.color), b = rgbaOf(cs.backgroundColor);
+                if (cs.color !== token("--g2-mama")) out.push("„+“: farba " + cs.color + " nie je Mama " + token("--g2-mama"));
+                if (!b || b.a < 1) out.push("„+“: pozadie nie je plné (" + cs.backgroundColor + ")");
+                else { const r = (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05); if (r < 4.5) out.push("„+“: kontrast " + r.toFixed(2)); }
+              }
+              const sup = doc.querySelector(".view.active .g2r-part.g2r-p3");
+              if (!sup) out.push("Mama: chýba Opora");
+              else {
+                const c = rgbaOf(win.getComputedStyle(sup).backgroundColor);
+                // modrá (#e3eafc) má modrú zložku vysoko nad červenou; fialová/neutrálna má červenú blízko modrej
+                if (!c || c.b - c.r > 18) out.push("Opora je modrá (farba Bábätka): " + win.getComputedStyle(sup).backgroundColor);
+              }
+              eq(out, [], where);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "S7: jednopísmenové predložky a spojky sa nezalomia na konci riadku (Všetko, Starostlivosť, Mama, Prvé razy); text ostáva nezmenený": async () => {
+          for (const [w, h] of [[390, 844], [320, 568]]) {
+            const app = await bootApp(seed("po"), { width: w, height: h });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, out = [];
+              // pomocná funkcia: textContent sa nemení, predložka + slovo a dátum so slovom pred ním sú spolu
+              const probe = doc.createElement("p");
+              probe.textContent = "Spánok a zvuky, overené 13. 11. 2026 (s tebou)";
+              doc.body.appendChild(probe);
+              V5.nbWrap(probe);
+              eq(probe.textContent, "Spánok a zvuky, overené 13. 11. 2026 (s tebou)", "text sa zmenil");
+              eq([...probe.querySelectorAll("g2-nb")].map(x => x.textContent), ["a zvuky,", "overené 13. 11. 2026", "s tebou)"], "prilepené slová");
+              probe.remove();
+              const check = (name, root) => {
+                if (!root) { out.push(name + ": chýba"); return; }
+                [...root.querySelectorAll("g2-nb")].filter(isVisible).forEach(nb => {
+                  if (win.getComputedStyle(nb).whiteSpace !== "nowrap") out.push(name + ": „" + nb.textContent + "“ sa môže zalomiť");
+                  if (nb.getClientRects().length > 1) out.push(name + ": „" + nb.textContent + "“ na dvoch riadkoch");
+                });
+                // žiadny viditeľný textový uzol (mimo flex/grid) nemá neprilepenú jednopísmenovú predložku
+                const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+                while (walker.nextNode()) {
+                  const n = walker.currentNode, p = n.parentElement;
+                  if (!p || p.closest("g2-nb, svg, input, textarea, label, .v5-universal-window-head") || !isVisible(p) || /flex|grid/.test(win.getComputedStyle(p).display)) continue;
+                  if (/(^|\s)[aiouvzskAIOUVZSK] +\S/.test(n.nodeValue)) out.push(name + ": neprilepené „" + n.nodeValue.trim().slice(0, 40) + "“");
+                }
+              };
+              const glued = (root, t) => [...root.querySelectorAll("g2-nb")].some(nb => nb.textContent === t);
+              V5.openDrawer();
+              await waitFor(() => doc.querySelector("#v5DrawerOverlay g2-nb"));
+              const drawer = doc.getElementById("v5DrawerOverlay");
+              check("Všetko", drawer);
+              ["a zvuky", "a oblečenie"].forEach(t => { if (!glued(drawer, t)) out.push("Všetko: „" + t + "“ nie je prilepené"); });
+              V5.closeDrawer?.();
+              V5.openFeature("care");
+              await waitFor(() => doc.querySelector("#v5CareContent g2-nb"));
+              check("Starostlivosť", doc.querySelector(".view.active"));
+              if (!glued(doc.querySelector(".view.active"), "a záchranka")) out.push("Starostlivosť: „a záchranka“ nie je prilepené");
+              V5.openFeature("mama");
+              await waitFor(() => doc.querySelector("#v5Mama.view.active g2-nb"));
+              check("Mama", doc.querySelector(".view.active"));
+              if (!glued(doc.querySelector(".view.active"), "o zdraví")) out.push("Mama: „o zdraví“ nie je prilepené");
+              V5.openFeature("memories");
+              (await waitFor(() => doc.querySelector(".view.active [data-v5-moments-section='firsts']"))).click();
+              await waitFor(() => doc.querySelector(".view.active .v2-first-grid g2-nb"));
+              check("Prvé razy", doc.querySelector(".view.active"));
+              eq(out, [], w + " × " + h);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        }
+      }
+    },
+    {
       // Master 4.1 (Samo 28. 11.): vlastné potvrdzovacie okno namiesto systémových confirm() / prompt() / alert();
       // dátum aktuálnosti úradných súm v Úradoch a v GuguChate.
       name: "Vlastné potvrdzovacie okno a dátum súm (Master 4.1)",

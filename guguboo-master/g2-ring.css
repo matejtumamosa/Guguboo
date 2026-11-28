@@ -21,7 +21,7 @@
 .g2r-act.big i { background: rgba(255, 255, 255, .2); color: #fff; }
 .g2r-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
 .g2r-part { min-height: 64px; border: 0; border-radius: 18px; color: #29243a; font: 700 16px/1.2 Montserrat, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
-.g2r-p1 { background: #fde4ec; } .g2r-p2 { background: #ffe8d4; } .g2r-p3 { background: #e3eafc; }
+.g2r-p1 { background: #fde4ec; } .g2r-p2 { background: #ffe8d4; } .g2r-p3 { background: #ebe3fc; } /* Master 4.2.2 (QA S11): Opora fialová (neutrálna), nie modrá Bábätka */
 .g2r-link { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 10px 4px; border: 0; background: transparent; color: var(--v5-brand-dark); font: 700 15px/1 Montserrat, "Segoe UI", system-ui, sans-serif; text-align: left; cursor: pointer; }
 .g2r-lead { margin: 0 0 12px; color: var(--v5-muted); }
 .g2r-small { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--v5-muted); }
@@ -67,7 +67,7 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-act.big
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-act.big:not(.primary) i { background: rgba(31, 26, 46, .12); color: #1f1a2e; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p1:not(.primary) { background-color: #fde4ec !important; color: #29243a !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p2:not(.primary) { background-color: #ffe8d4 !important; color: #29243a !important; }
-html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p3:not(.primary) { background-color: #e3eafc !important; color: #29243a !important; }
+html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p3:not(.primary) { background-color: #ebe3fc /* Master 4.2.2 (QA S11) */ !important; color: #29243a !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2r-check[aria-pressed="true"] .box { background: #c6bcff; box-shadow: none; }
 /* Master 2.4: Počasie a oblečenie (g2-weather.js) */
 .g2w-city label { display: block; margin-bottom: 6px; font-weight: 700; }

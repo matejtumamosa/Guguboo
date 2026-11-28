@@ -2,9 +2,16 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 28. 11. 2026 (Claude – Master 4.2.1)_
+_Naposledy aktualizované: 28. 11. 2026 (Claude – Master 4.2.2)_
 
 ## Verzia
+
+- **Master 4.2.2 – opravy po nezávislej kontrole snímok 4.2.1** (pozri `rozhodnutia.md`): nočný kruh – sýta jantárová broskyňa (Spánok,
+  Čo beriem), krúžok ovocia v noci fialový, zreteľnejšia nočná modrá Bábätka (skratky), nepriehľadná hlavička okien, nová ikona
+  pretočenia, Starostlivosť celá modrá, systémovo prilepené jednopísmenové predložky a dátumy (`g2NbWrap`), zdroj na konci úvodu
+  Drobné, Plán – obdobie ako nadpis, Všetko – Nálada a spánok bez ružového okraja, Mama – ružové „+“ a fialová Opora. Nová sada
+  testov „Kontrola 4.2.2“. **Ostáva:** kruh Čas pre teba (SVG, starý kruh Pohody) má Oporu stále modrú – v Master sa na domove
+  nezobrazuje, len čipy (tie sú fialové).
 
 - **Master 4.2.1 – opravy po nezávislej kontrole snímok 4.2** (pozri `rozhodnutia.md`): jeden názov Nálada a spánok po pôrode,
   skupiny Všetko Bežné, Starostlivosť v farbách oblastí s teplomerom, skratky so štvorčekom aj na nízkom telefóne, jantárová broskyňa

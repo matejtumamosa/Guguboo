@@ -3,6 +3,24 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-28 – Product Lead (Master 4.2.2: opravy po nezávislej kontrole snímok 4.2.1)
+- **Kruh v noci – broskyňa = sýty teplý jantár** `#9a6220` → `#6c4216` (odtieň ~32°, sýtosť ≥ .6), nie hnedá/medená (`#93603f` z 4.2.1).
+  Ikona `#f5f2fb` má ≥ 4,5 : 1 na každej zastávke – preto svetlejší jantár nejde (napr. `#b7773a` by mal len ~3,3 : 1). Platí pre Spánok
+  po pôrode aj Čo beriem pred pôrodom.
+- **Krúžok ovocia na karte týždňa v noci** z nočnej palety (fialová `--g2q-lilac-3`, okraj `#6b5ca6`), nie olivovo-khaki.
+- **Modrá Bábätka v noci** `#2b4166` (predtým `#24324a` splývala s kartou a pôsobila ako neutrálny tmavomodrý krúžok). Skratky po pôrode
+  (Starostlivosť, Aktivity, Zdravotná knižka) sú všetky funkcie Bábätka, preto majú všetky modrú – rovnaké pravidlo ako pred pôrodom (2A).
+- **Celé okno jednou farbou oblasti:** Starostlivosť je celá modrá (Bábätko) – aj Kontakty na pomoc (nahrádza „Kontakty na pomoc zelené“ z 4.2.1).
+- **Hlavička okna nepriehľadná** (deň aj noc, všetky okná s jednotnou hlavičkou) – posúvaný obsah pod ňou nepresvitá.
+- **Pretočenie (Prvé razy)** = bábätko na chrbte (hlava, telo, nôžky a ručička hore) + oblúková šípka.
+- **Jednopísmenové predložky a spojky** (a, i, o, u, v, z, s, k) nezostávajú na konci riadku a rok v dátume nie je sám na riadku –
+  systémovo pri vykreslení (`g2NbWrap` vo `v5-mobile.js`, prvok `<g2-nb>` s `white-space: nowrap`); text sa nemení (aj hľadanie a testy
+  vidia obyčajnú medzeru). Vynechané polia, editovateľný text, hlavička okna, popisky polí a text priamo vo flex/grid kontajneri.
+- **Koniec úvodu:** veta = Bežné (tmavá), zdroj pod ňou = Drobné 14 px sivý; „overené 13. 11. 2026“ sa nezalomí.
+- **Plán:** „Prvý rok s bábätkom“ (obdobie) = Bežné tmavé ako nadpis obdobia, „Teraz“ ostáva skupina Drobné s väčšou medzerou nad ňou.
+- **Všetko:** „Nálada a spánok“ bez ružového okraja – rovnaký okraj ako ostatné karty (nevyzerá ako vybraný stav).
+- **Mama:** „+“ Pitného režimu vo farbe Mamy (ružová, ≥ 4,5 : 1); Opora v Čase pre teba fialová `#ebe3fc`, nie modrá Bábätka.
+
 ## 2026-11-28 – Product Lead (Master 4.2.1: opravy po nezávislej kontrole snímok 4.2)
 - **Jeden názov „Nálada a spánok“** po pôrode aj vo Všetko (tá istá časť ako v Mame). Pred pôrodom ostáva „Nálada a podpora“ – je to
   otázka do GuguChatu o pomoci a podpore (bez spánku); rovnako „Nálada a podpora“ v Čase pre teba (linka a kontakty).

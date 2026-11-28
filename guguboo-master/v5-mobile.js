@@ -173,7 +173,8 @@
     smile: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='128' cy='128' r='96'/><path d='M92,156Q128,188 164,156'/></g><circle cx='96' cy='108' r='12'/><circle cx='160' cy='108' r='12'/>",
     laugh: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='128' cy='128' r='96'/><path d='M84,146H172A44,44,0,0,1,84,146Z'/><path d='M84,108Q96,94 108,108M148,108Q160,94 172,108'/></g>",
     // Master 4.2.1 (kontrola): pretočenie, sedenie, lezenie zreteľnejšie – hrubšia postava (telo 36–40, končatiny 20), bez čiary podlahy.
-    roll: "<circle cx='70' cy='170' r='30' fill='none' stroke='currentColor' stroke-width='20'/><path d='M126,170H204' fill='none' stroke='currentColor' stroke-width='40' stroke-linecap='round'/><g fill='none' stroke='currentColor' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'><path d='M52,104C84,48 172,40 208,92'/><path d='M214,54L208,94L168,90'/></g>",
+    // Master 4.2.2 (QA S5): pretočenie = bábätko na chrbte (hlava, telo, nôžky a ručička hore) + oblúková šípka – v 22 px čitateľné ako postava, nie krúžok so šípkami.
+    roll: "<circle cx='54' cy='176' r='32' fill='none' stroke='currentColor' stroke-width='20'/><path d='M110,184H172' fill='none' stroke='currentColor' stroke-width='40' stroke-linecap='round'/><g fill='none' stroke='currentColor' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'><path d='M176,178L214,136'/><path d='M182,192L228,186'/><path d='M128,164L136,128'/><path d='M52,104C82,62 150,50 190,78'/><path d='M198,42L190,80L152,74'/></g>",
     sprout: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,224V132'/><path d='M128,140C128,100 100,80 56,82C56,122 84,140 128,140Z'/><path d='M128,124C128,84 156,64 204,66C204,106 172,124 128,124Z'/></g>",
     heartbeat: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,216C128,216 28,160 28,96A52,52,0,0,1,128,76A52,52,0,0,1,228,96C228,160 128,216 128,216Z'/><path d='M64,128H100L114,104L136,152L150,128H192'/></g>",
     onesie: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M100,36Q128,64 156,36L216,68L196,112L176,102V184Q176,212 150,214L128,190L106,214Q80,212 80,184V102L60,112L40,68Z'/></g>",
@@ -7590,10 +7591,64 @@
       openFeature("beforeBirth");
       if (prep === "hospital") { state.v5.prenatalSection = "hospital"; persist(); renderPrenatal(); }
     },
-    MASTER
+    MASTER,
+    nbWrap: root => g2NbWrap(root) /* Master 4.2.2 (QA S7): test.html */
   };
+  // ——— Master 4.2.2 (QA S7): jednopísmenové predložky a spojky (a, i, o, u, v, z, s, k) nezostanú na konci riadku ———
+  // Systémovo pri každom vykreslení: slovo za nimi sa „prilepí“ do <g2-nb> (white-space: nowrap). Text (textContent) sa nemení –
+  // medzera ostáva obyčajná, mení sa len zalomenie. Rovnako dátum aj so slovom pred ním („overené 13. 11. 2026“ – rok nezostane sám).
+  // Vynechané: polia, editovateľný text, SVG, hlavička okna (je na jeden riadok), popisky polí (starý kód mení ich prvý textový uzol)
+  // a text priamo vo flex/grid kontajneri (rozdelenie by z neho urobilo viac položiek s medzerou).
+  const G2_NB_DATE = "\\d{1,2}\\.[ \\xa0]\\d{1,2}\\.[ \\xa0]\\d{4}";
+  const G2_NB_RE = new RegExp("(^|[\\s(„\"])((?:[aiouvzskAIOUVZSK][ \\xa0]+)+(?:" + G2_NB_DATE + "|[^\\s]+))|((?:[^\\s]+[ \\xa0])?" + G2_NB_DATE + ")", "g");
+  const G2_NB_SKIP = "script, style, textarea, input, select, option, svg, pre, code, label, g2-nb, [contenteditable], .v5-universal-window-head, [data-no-nb]";
+  function g2NbCandidate(node) {
+    const text = node.nodeValue;
+    if (!text || text.length < 3 || !/[ \xa0]/.test(text)) return false;
+    G2_NB_RE.lastIndex = 0;
+    if (!G2_NB_RE.test(text)) return false;
+    const parent = node.parentElement;
+    return Boolean(parent && !parent.closest(G2_NB_SKIP));
+  }
+  function g2NbSplit(node) {
+    const text = node.nodeValue, frag = document.createDocumentFragment();
+    let last = 0;
+    G2_NB_RE.lastIndex = 0;
+    text.replace(G2_NB_RE, (match, pre, words, date, offset) => {
+      const start = offset + (pre ? pre.length : 0), glued = words || date;
+      if (start > last) frag.appendChild(document.createTextNode(text.slice(last, start)));
+      const el = document.createElement("g2-nb");
+      el.textContent = glued;
+      frag.appendChild(el);
+      last = start + glued.length;
+      return match;
+    });
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function g2NbWrap(root) {
+    if (!root || !root.isConnected) return;
+    let nodes = [];
+    if (root.nodeType === 3) nodes = [root];
+    else if (root.nodeType === 1) {
+      if (root.closest(G2_NB_SKIP)) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+    }
+    nodes = nodes.filter(g2NbCandidate);
+    if (!nodes.length) return;
+    // Najprv všetky čítania štýlu, potom zmeny (bez opakovaného prepočtu rozloženia).
+    nodes = nodes.filter(n => !/flex|grid/.test(getComputedStyle(n.parentElement).display));
+    nodes.forEach(g2NbSplit);
+  }
+  if (MASTER) {
+    new MutationObserver(records => {
+      records.forEach(r => r.addedNodes.forEach(n => { if (n.nodeName !== "G2-NB") g2NbWrap(n); }));
+    }).observe(document.body, { childList: true, subtree: true });
+  }
   renderDrawer();
   renderAll();
+  if (MASTER) g2NbWrap(document.body);
   syncViewAccessibility();
   updateHeader();
 })();

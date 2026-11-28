@@ -11,7 +11,7 @@ body.v5-active {
   --g2-hero: linear-gradient(135deg, #f4f0ff 0%, #fff4f0 100%);
 }
 body.v5-active.night {
-  --g2-baby-bg: #24324a; --g2-baby: #a9c4f2;
+  --g2-baby-bg: #2b4166; --g2-baby: #a9c4f2; /* Master 4.2.2 (QA S3): v noci zreteľná modrá Bábätka (predtým #24324a – splývala s kartou) */
   --g2-mama-bg: #3a2a3a; --g2-mama: #f0b0c6;
   --g2-rod-bg: #1f3530; --g2-rod: #8fd6c2;
   --g2-me-bg: #3a3424; --g2-me: #f2d98e;
@@ -29,8 +29,8 @@ body {
 }
 body.night {
   --g2q-pink-0: #6b4560; --g2q-pink-1: #5d3c54; --g2q-pink-2: #523549; --g2q-pink-3: #472e40; --g2q-pink-ink: #f5f2fb;
-  /* Master 4.2.1 (kontrola S5): broskyňa v noci teplý jantárový súmrak (nie hnedá/khaki) */
-  --g2q-peach-0: #93603f; --g2q-peach-1: #845538; --g2q-peach-2: #744a32; --g2q-peach-3: #66402c; --g2q-peach-ink: #f5f2fb;
+  /* Master 4.2.1 (kontrola S5) + 4.2.2 (QA S1): broskyňa v noci sýty teplý jantár (nie hnedá/medená); ikona #f5f2fb ≥ 4,5 : 1 na každej zastávke */
+  --g2q-peach-0: #9a6220; --g2q-peach-1: #8b571c; --g2q-peach-2: #7b4c19; --g2q-peach-3: #6c4216; --g2q-peach-ink: #f5f2fb;
   --g2q-blue-0: #3a4870; --g2q-blue-1: #34416a; --g2q-blue-2: #2f3a5f; --g2q-blue-3: #2a3454; --g2q-blue-ink: #f5f2fb;
   --g2q-lilac-0: #544a7a; --g2q-lilac-1: #4a416e; --g2q-lilac-2: #413962; --g2q-lilac-3: #383156; --g2q-lilac-ink: #f5f2fb;
   --g2q-mint-0: #3a5f55; --g2q-mint-1: #33554b; --g2q-mint-2: #2d4b42; --g2q-mint-3: #274139; --g2q-mint-ink: #f5f2fb;
@@ -1331,3 +1331,23 @@ body.night :is(.v2-first-grid .v2-first-ic, .v2-ask-title .v2-ask-ic) { backgrou
 /* N4: Plán – „Vybavené“ a „Pripomeň o týždeň“ vedľa seba, ak sa zmestia (užší odsadenie zľava a tlačidlá). */
 :is(html, #g2n#g2n) body.v5-active .v2-journey-actions { padding-left: 16px; padding-right: 12px; gap: 6px; }
 :is(html, #g2n#g2n) body.v5-active .v2-journey-actions button { padding-left: 12px; padding-right: 12px; }
+
+/* ===== Master 4.2.2: opravy po nezávislej kontrole snímok 4.2.1 ===== */
+/* QA S7: jednopísmenová predložka/spojka a dátum sa nezalomia (v5-mobile.js, g2NbWrap). */
+g2-nb { white-space: nowrap; }
+/* QA S2: karta týždňa v noci – krúžok okolo ovocia z nočnej palety (fialová), nie olivovo-khaki. */
+:is(html, #g2n#g2n) body.night .g2-fruit-badge { background: var(--g2q-lilac-3) !important; box-shadow: inset 0 0 0 2px #6b5ca6 !important; }
+/* QA S4: hlavička okna nepriehľadná (deň aj noc) – posúvaný obsah pod ňou nepresvitá. */
+:is(html, #g2n#g2n#g2n) body.v5-active .v5-universal-window-head {
+  background: var(--v5-bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+/* QA S6 (Product Lead): Starostlivosť celá jednou farbou oblasti Bábätko – aj Kontakty na pomoc (predtým zelené). */
+:is(html, #g2n#g2n#g2n) body.v5-active #v5CareContent .v5-care-option[data-v5-urgent] .v5-icon { background: var(--g2-baby-bg) !important; color: var(--g2-baby) !important; }
+/* QA S10: Všetko – „Nálada a spánok“ bez ružového okraja (vyzeral ako vybraný stav); okraj ako ostatné karty. */
+:is(html, #g2n#g2n) body.v5-active .g2-hit.g2-help { box-shadow: inset 0 0 0 1px var(--v5-line) !important; }
+/* QA S11: Mama – „+“ pri Pitnom režime vo farbe oblasti Mama (ružová, kontrast ≥ 4,5 : 1), nie fialový. */
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-mama-water > [data-v5-water-add] {
+  background: var(--g2-mama-bg) !important; color: var(--g2-mama) !important; border: 1px solid color-mix(in srgb, var(--g2-mama) 28%, transparent) !important;
+  box-shadow: 0 6px 16px rgba(162, 71, 102, .10) !important;
+}
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v2-mama-water > [data-v5-water-add] { color: var(--g2-mama) !important; box-shadow: none !important; }
