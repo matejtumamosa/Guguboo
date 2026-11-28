@@ -18,6 +18,22 @@ body.v5-active.night {
   --g2-ok: #76bda8; --g2-ok-bg: #22352f;
   --g2-hero: linear-gradient(135deg, #252a3d 0%, #2c2534 100%);
 }
+/* Master 4.2 (Samo, návrh 1B): farby dielov kruhu na domove ako tokeny – cez deň pastely (4 zastávky prechodu + farba ikony),
+   v noci vlastná tmavá paleta tých istých odtieňov (ruža, broskyňa, modrá, fialová, mätová) so svetlými ikonami a stavom. */
+body {
+  --g2q-pink-0: #f9d5df; --g2q-pink-1: #f3bdcd; --g2q-pink-2: #eca5ba; --g2q-pink-3: #df91aa; --g2q-pink-ink: #6a2240;
+  --g2q-peach-0: #fde0c4; --g2q-peach-1: #f8c79b; --g2q-peach-2: #f1ac74; --g2q-peach-3: #e6955a; --g2q-peach-ink: #5a2f0c;
+  --g2q-blue-0: #d6e0fa; --g2q-blue-1: #b5c5f2; --g2q-blue-2: #93a8e6; --g2q-blue-3: #768fd8; --g2q-blue-ink: #1c2a66;
+  --g2q-lilac-0: #ebe3fc; --g2q-lilac-1: #d5c8f6; --g2q-lilac-2: #bba8ee; --g2q-lilac-3: #9f87df; --g2q-lilac-ink: #352270;
+  --g2q-mint-0: #d9f2e8; --g2q-mint-1: #b7e3d2; --g2q-mint-2: #94d2bb; --g2q-mint-3: #6dbda1; --g2q-mint-ink: #123f33;
+}
+body.night {
+  --g2q-pink-0: #6b4560; --g2q-pink-1: #5d3c54; --g2q-pink-2: #523549; --g2q-pink-3: #472e40; --g2q-pink-ink: #f5f2fb;
+  --g2q-peach-0: #6b543c; --g2q-peach-1: #5f4a35; --g2q-peach-2: #54412f; --g2q-peach-3: #493929; --g2q-peach-ink: #f5f2fb;
+  --g2q-blue-0: #3a4870; --g2q-blue-1: #34416a; --g2q-blue-2: #2f3a5f; --g2q-blue-3: #2a3454; --g2q-blue-ink: #f5f2fb;
+  --g2q-lilac-0: #544a7a; --g2q-lilac-1: #4a416e; --g2q-lilac-2: #413962; --g2q-lilac-3: #383156; --g2q-lilac-ink: #f5f2fb;
+  --g2q-mint-0: #3a5f55; --g2q-mint-1: #33554b; --g2q-mint-2: #2d4b42; --g2q-mint-3: #274139; --g2q-mint-ink: #f5f2fb;
+}
 
 .g2-ask svg, .g2-short-ic svg, .g2-bar-grip svg, .g2-search svg, .g2-ask-orb svg {
   stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
@@ -95,6 +111,7 @@ body.v5-active.night {
 .g2-c-baby .g2-short-ic { background: var(--g2-baby-bg); color: var(--g2-baby); }
 .g2-c-mama .g2-short-ic { background: var(--g2-mama-bg); color: var(--g2-mama); }
 .g2-c-me .g2-short-ic { background: var(--g2-me-bg); color: var(--g2-me); }
+.g2-c-rod .g2-short-ic { background: var(--g2-rod-bg); color: var(--g2-rod); } /* Master 4.2 (Samo, návrh 2A): Rodina (Kalendár) */
 
 /* Dnes stačí jedno */
 .g2-today { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 22px; background: var(--v5-surface); box-shadow: inset 0 0 0 1px var(--v5-line), 0 6px 18px rgba(58, 44, 83, .06); }
@@ -307,14 +324,17 @@ body.v5-active.night .g2-ring-center small { opacity: 1 !important; color: #3d36
 .g2-tile > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .g2-tile-ic { flex: 0 0 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--v5-surface); }
 .g2-tile-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.g2-tile.g2-baby, .g2-hit.g2-baby { background: var(--g2-baby-bg); } .g2-baby .g2-tile-ic { color: var(--g2-baby); }
-.g2-tile.g2-mama, .g2-hit.g2-mama { background: var(--g2-mama-bg); } .g2-mama .g2-tile-ic { color: var(--g2-mama); }
-.g2-tile.g2-rod, .g2-hit.g2-rod { background: var(--g2-rod-bg); } .g2-rod .g2-tile-ic { color: var(--g2-rod); }
+/* Master 4.2 (Samo, návrh 2A): Všetko bez opačného vzoru – dlaždica biela (povrch), štvorček ikony vo farbe oblasti
+   (rovnako ako skratky na domove a riadky v Bábätku / Mame / Rodine). */
+.g2-tile:is(.g2-baby, .g2-mama, .g2-rod), .g2-hit:is(.g2-baby, .g2-mama, .g2-rod) { background: var(--v5-surface); box-shadow: inset 0 0 0 1px var(--v5-line); }
+.g2-baby .g2-tile-ic { background: var(--g2-baby-bg); color: var(--g2-baby); }
+.g2-mama .g2-tile-ic { background: var(--g2-mama-bg); color: var(--g2-mama); }
+.g2-rod .g2-tile-ic { background: var(--g2-rod-bg); color: var(--g2-rod); }
 .g2-hit { align-items: center; gap: 12px; }
 .g2-hit .g2-hit-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; flex: 1 1 auto; text-align: left; }
 .g2-hit .g2-hit-text small { flex-basis: auto; }
 .g2-hit > b { color: var(--v5-muted); }
-.g2-help { margin-bottom: 8px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--g2-mama) 35%, transparent); }
+.g2-help, .g2-hit.g2-help { margin-bottom: 8px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--g2-mama) 35%, transparent); }
 .g2-hits-head { margin: 6px 2px 8px; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--v5-muted); }
 .g2-drawer-foot { display: flex; gap: 8px; margin-top: 4px; }
 .g2-drawer-foot button { flex: 1 1 0; min-height: 46px; border: 0; border-radius: 14px; background: transparent; color: var(--v5-brand-dark); font: 700 13px/1.2 Montserrat, "Segoe UI", system-ui, sans-serif; box-shadow: inset 0 0 0 1px var(--v5-line); cursor: pointer; }
@@ -595,7 +615,7 @@ body.v5-active .g2-today-main strong { white-space: normal !important; display: 
 /* S10, S11: huby – riadok pod hlavičkou namiesto druhého nadpisu, ikony vo farbe oblasti */
 .g2-hub-sub { margin: 4px 4px 8px; font: 600 15px/22px var(--g2-font); color: var(--g2-muted, #5d5768); }
 .g2-hub-row.g2-baby .v5-icon { background: var(--g2-baby-bg) !important; color: var(--g2-baby) !important; }
-.g2-hub-row.g2-mama .v5-icon, #v5Mama .v2-book-tools .v5-icon { background: var(--g2-mama-bg) !important; color: var(--g2-mama) !important; }
+.g2-hub-row.g2-mama .v5-icon, #v5Mama .v2-book-tools .v5-icon, #v5Mama .v2-mama-water > .v5-icon /* Master 4.2 (Samo, návrh 2A): aj Pitný režim = Mama */ { background: var(--g2-mama-bg) !important; color: var(--g2-mama) !important; }
 .g2-hub-row.g2-rod .v5-icon, .v5-moments-hub .v5-icon { background: var(--g2-rod-bg) !important; color: var(--g2-rod) !important; }
 .v2-mama-hero p { color: var(--g2-muted) !important; }
 /* S12: Tvoj týždeň – jednotné písmo a bodky v kartách */
@@ -833,8 +853,10 @@ body:has(#home.view.active) .g2q-card .v5-o-layout { container-type: size; }
 .g2q-fill { stroke-width: 1.2; }
 .g2q-sic { pointer-events: none; opacity: .58; }
 .g2q-sub { pointer-events: none; opacity: .62; font-family: Montserrat, "Segoe UI", system-ui, sans-serif; font-weight: 600; }
-body.night .g2q-svg { filter: brightness(.9) saturate(.92); }
-body.night .g2q-sic { opacity: .7; }
+/* Master 4.2 (Samo, návrh 1B): v noci bez filtra – vlastná tmavá paleta (tokeny --g2q-* hore), ikony a stav svetlé. */
+body.night .g2q-svg { filter: none; }
+body.night .g2q-sic { opacity: .85; }
+body.night .g2q-sub { opacity: .92; }
 /* Stred: nič nebeží = jemná ikona hodín a „Dnes“ (Samo 24. 11.); beží = ikona dielu, čas a tlačidlo ukončenia */
 .g2q-core { position: absolute; left: 50%; top: 50%; width: var(--g2q-core, 34%); aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; padding: 6px; display: grid; place-content: center; justify-items: center; gap: 2px; background: #fff; color: #29243a; box-shadow: 0 2px 10px rgba(95, 79, 177, .08); cursor: pointer; font-family: Montserrat, "Segoe UI", system-ui, sans-serif; transition: transform .15s; }
 .g2q-core:active { transform: translate(-50%, -50%) scale(.95); }

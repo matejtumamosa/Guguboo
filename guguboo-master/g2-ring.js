@@ -173,9 +173,9 @@
     const night = isNight(), born = phase() === "born";
     if (night) return push("Nočná chvíľka", () => act("nap", "sound", "Šum na zaspávanie", "", true) + act("breath", "wind", "Dýchaj so mnou", "1 minúta") +
       (born ? act("ask-night", "paperPlane", "Vymeníme sa pri ďalšom zobudení?", "prosba blízkemu") : act("sleep", "bed", "Uložiť sa na spánok", "pohodlne na boku, potom šum")) + // Master 2.7 (audit #30): bez „Kŕč v nohe“
-      act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + act("hard", "alert", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
+      act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + act("hard", "moodBubble", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
     const big = born ? ["nap", "bed", "Zdriemni si, kým spí", ""] : ["breath", "wind", "Dýchaj so mnou", "1 minúta"];
-    push("Teraz pre teba", () => act(big[0], big[1], big[2], big[3], true) + act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + act("hard", "alert", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
+    push("Teraz pre teba", () => act(big[0], big[1], big[2], big[3], true) + act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + act("hard", "moodBubble", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
   }
   // Vstup z Mamy a zo zásuvky: okamžitá pomoc + tri časti kruhu
   function overview() {
@@ -190,7 +190,7 @@
     if (k === "rest") return push("Oddych", () => act("breath", "wind", "Dýchaj so mnou", "1 minúta") +
       (night || born ? act("nap", born && !night ? "bed" : "sound", born && !night ? "Zdriemni si, kým spí" : "Šum na zaspávanie", "") : "") +
       (night ? "" : act("quiet", "hourglass", "Chvíľa ticha", "5–15 minút")), { noContent: true });
-    if (k === "sup") return push("Opora", () => act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + (night ? "" : act("friend", "envelope", "Napísať blízkemu", "krátka správa")) + act("hard", "alert", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
+    if (k === "sup") return push("Opora", () => act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + (night ? "" : act("friend", "envelope", "Napísať blízkemu", "krátka správa")) + act("hard", "moodBubble", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
     const mamaLink = "<button class='g2r-link' type='button' data-g2r='mama'>Viac o tele v Mame " + window.GugubooV5.glyph("chevronRight") + "</button>";
     // Master 2.7 (audit #30, PL): „Kŕč v nohe“ odstránený – postup pri príznaku; téma Kŕče ostáva v Mame (čo je bežné + otázka).
     if (!born) return push("Telo", () => (night ? "" : act("legs", "couch", "Nohy hore", "10 alebo 20 minút")) + act("sleep", "bed", "Uložiť sa na spánok", "pohodlne na boku" + (night ? ", potom šum" : "")) + mamaLink, { noContent: true });

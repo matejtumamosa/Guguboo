@@ -166,7 +166,19 @@
     // Master 3.9: šípky a zatvorenie namiesto znakov písma „›“ „‹“ „×“ – linkové, ťah 16, zaoblené konce (ako sada kruhu 3.4)
     chevronRight: "<path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' d='M96,48L176,128L96,208'/>",
     chevronLeft: "<path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' d='M160,48L80,128L160,208'/>",
-    close: "<path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' d='M60,60L196,196M196,60L60,196'/>"
+    close: "<path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' d='M60,60L196,196M196,60L60,196'/>",
+    // Master 4.2 (Samo, návrh 3A): Nálada a podpora – bublina so srdcom („povedz, ako sa máš“), nie záchranné koleso (núdza).
+    moodBubble: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M60,44H196A28,28,0,0,1,224,72V156A28,28,0,0,1,196,184H120L72,220V184H60A28,28,0,0,1,32,156V72A28,28,0,0,1,60,44Z'/><path d='M128,150C102,134 90,122 92,106C94,92 112,86 128,102C144,86 162,92 164,106C166,122 154,134 128,150Z'/></g>",
+    // Master 4.2 (Samo, návrh 7A): Prvé razy a časová os – linkové ikony namiesto emoji (z prototyp-navrhy.html + doplnené, ťah 16).
+    smile: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='128' cy='128' r='96'/><path d='M92,156Q128,188 164,156'/></g><circle cx='96' cy='108' r='12'/><circle cx='160' cy='108' r='12'/>",
+    laugh: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='128' cy='128' r='96'/><path d='M84,146H172A44,44,0,0,1,84,146Z'/><path d='M84,108Q96,94 108,108M148,108Q160,94 172,108'/></g>",
+    roll: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M212,128A84,84,0,1,1,187,68'/><path d='M192,32V72H152'/></g><circle cx='128' cy='128' r='22'/>",
+    sprout: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,224V132'/><path d='M128,140C128,100 100,80 56,82C56,122 84,140 128,140Z'/><path d='M128,124C128,84 156,64 204,66C204,106 172,124 128,124Z'/></g>",
+    heartbeat: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,216C128,216 28,160 28,96A52,52,0,0,1,128,76A52,52,0,0,1,228,96C228,160 128,216 128,216Z'/><path d='M64,128H100L114,104L136,152L150,128H192'/></g>",
+    onesie: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M100,36Q128,64 156,36L216,68L196,112L176,102V184Q176,212 150,214L128,190L106,214Q80,212 80,184V102L60,112L40,68Z'/></g>",
+    sit: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='116' cy='60' r='30'/><path d='M116,100C100,128 96,160 110,186H200'/><path d='M112,124L162,154'/><path d='M56,220H216'/></g>",
+    crawl: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='196' cy='84' r='24'/><path d='M168,112C140,96 104,98 76,118'/><path d='M160,118L168,184'/><path d='M84,124L96,184H56'/><path d='M28,212H228'/></g>",
+    stand: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='104' cy='48' r='24'/><path d='M104,86V156'/><path d='M104,104L168,132'/><path d='M104,156L84,220M104,156L124,220'/><path d='M168,132H224M200,132V220'/></g>"
   };
   const iconDuo = {
     home: "<path d='M216,120v96H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z' opacity='.2'/>",
@@ -1432,6 +1444,8 @@
   // Optické vyrovnanie veľkosti: široké/plné kresby o kúsok menšie, úzke o kúsok väčšie.
   const G2Q_OPT = { diaperFront: .88, doctorQ: .92, bellyWave: .94, sleepZ: .96, tummyTime: .94, glassWater: .98, capsule: 1.02, bellyKick: 1.02, breastfeed: 1.08, breastPump: 1.06 };
   // Farby dielov (4 zastávky pôvodných prechodov v5OPink / v5OLilac / v5OPurple; lilac a mint v tom istom rytme).
+  // Master 4.2 (Samo, návrh 1B): farby sa kreslia cez tokeny --g2q-<farba>-0…3 a --g2q-<farba>-ink (master.css) – v noci
+  // vlastná tmavá paleta so svetlými ikonami; hodnoty tu sú len záloha, keby token chýbal.
   const G2Q_COL = {
     pink: { g: ["#f9d5df", "#f3bdcd", "#eca5ba", "#df91aa"], ink: "#6a2240", tb: "#fde6ee", ti: "#a8486a" },
     peach: { g: ["#fde0c4", "#f8c79b", "#f1ac74", "#e6955a"], ink: "#5a2f0c", tb: "#fff0e1", ti: "#9a5a22" },
@@ -1506,7 +1520,8 @@
       const c = G2Q_COL[g2qColors[seg.key]], st = start + i * sp, a0 = g2qP(st, G2Q_G.R), a1 = g2qP(st + sp, G2Q_G.R);
       const gAng = st + d0 + sp / 2, cen = g2qP(gAng, rm), id = "g2qg" + i;
       defs += "<linearGradient id='" + id + "' gradientUnits='userSpaceOnUse' x1='" + g2qF(a0[0]) + "' y1='" + g2qF(a0[1]) + "' x2='" + g2qF(a1[0]) + "' y2='" + g2qF(a1[1]) + "'>" +
-        c.g.map((col, j) => "<stop offset='" + [0, .3, .72, 1][j] + "' stop-color='" + col + "'/>").join("") + "</linearGradient>";
+        c.g.map((col, j) => "<stop offset='" + [0, .3, .72, 1][j] + "' stop-color='" + col + "' style='stop-color:var(--g2q-" + g2qColors[seg.key] + "-" + j + ", " + col + ")'/>").join("") + "</linearGradient>";
+      const ink = "var(--g2q-" + g2qColors[seg.key] + "-ink, " + c.ink + ")"; // Master 4.2 (Samo, návrh 1B): token, v noci svetlá
       const on = run && run.key === seg.key;
       const tx = on || o.sub === false || (o.drop && o.drop.has(seg.key)) ? "" : seg.sub, lS = fS * 1.15;
       const name = G2Q_SEG_ICON[seg.key], b = g2qIconBox(name), sc = IS * .86 * (G2Q_OPT[name] || 1) / Math.max(b.w, b.h), iw = b.w * sc, ih = b.h * sc;
@@ -1514,8 +1529,8 @@
       const itx = cen[0] - (b.x + b.w / 2) * sc, ity = top - b.y * sc;
       body += "<g class='g2q-seg" + (on ? " is-on" : "") + "' data-g2q='seg' data-seg='" + seg.key + "' role='button' tabindex='0' aria-label='" + escapeHtml(seg.aria + (seg.sub ? ", " + seg.sub : "")) + "'>" +
         "<path class='g2q-fill' d='" + g2qSegPath(st, sp) + "' fill='url(#" + id + ")' stroke='url(#" + id + ")'/>" +
-        "<g class='g2q-sic' fill='currentColor' style='color:" + c.ink + "' transform='translate(" + g2qF(itx) + " " + g2qF(ity) + ") scale(" + sc.toFixed(4) + ")'>" + iconBody(name) + "</g>" +
-        (tx ? "<text class='g2q-sub' x='" + g2qF(cen[0]) + "' y='" + g2qF(yS) + "' dy='.35em' text-anchor='middle' font-size='" + g2qF(fS) + "' fill='" + c.ink + "'>" + escapeHtml(tx).replace("×", "<tspan class='g2q-x'>×</tspan>") + "</text>" : "") + "</g>";
+        "<g class='g2q-sic' fill='currentColor' style='color:" + ink + "' transform='translate(" + g2qF(itx) + " " + g2qF(ity) + ") scale(" + sc.toFixed(4) + ")'>" + iconBody(name) + "</g>" +
+        (tx ? "<text class='g2q-sub' x='" + g2qF(cen[0]) + "' y='" + g2qF(yS) + "' dy='.35em' text-anchor='middle' font-size='" + g2qF(fS) + "' fill='" + c.ink + "' style='fill:" + ink + "'>" + escapeHtml(tx).replace("×", "<tspan class='g2q-x'>×</tspan>") + "</text>" : "") + "</g>";
       // Master 3.9 (QA D6): „×“ v stave („3×“) je v písme tenký a pôsobil svetlejšie ako číslica – rovnaká farba, hrubší ťah (master.css .g2q-x).
       void iw;
     });
@@ -2615,27 +2630,29 @@
       // Domov bez posúvania (Samo 13. 11.; UX Architekt + UI Designer): 3 skratky podľa obdobia, Pitie nie je na domove (je v Mame).
       const timerStatus = state.sleepTimer?.active ? "spí od " + formatClock(state.sleepTimer.start) : state.v5.feedingTimer.active ? "kŕmenie prebieha" : "";
       // Master 2.1: Pohyby, Kontrola a Otázky sú v kruhu → skratky ukazujú iné časti (bez opakovania).
+      // Master 4.2 (Samo, návrh 2A): farba štvorčeka = oblasť, kam funkcia patrí (ako skupiny vo Všetko, g2Catalog) –
+      // Bábätko modrá, Mama ružová, Rodina zelená; rovnaká funkcia má všade rovnakú farbu.
       const shorts = expecting
         ? (pregnancyWeek && pregnancyWeek < 20
           ? [
               short("leaf", "g2-c-mama", "Čo je bežné", "Telo, spánok, trávenie", "data-v2-mama-section='troubles'"),
-              short("mama", "g2-c-baby", "Tvoje telo", "", "data-v2-mama-section='body'"),
-              short("calendar", "g2-c-brand", "Kalendár", "", "data-v5-feature='calendar'")
+              short("mama", "g2-c-mama", "Tvoje telo", "", "data-v2-mama-section='body'"),
+              short("calendar", "g2-c-rod", "Kalendár", "", "data-v5-feature='calendar'")
             ]
           : [
               pregnancyWeek >= 36
-                ? short("doctorQ", "g2-c-mama", "Otázky pre lekára", doctorQuestions("me").filter(item => !item.done).length ? doctorQuestions("me").filter(item => !item.done).length + " pripravené" : "zapísať otázku", "data-v5-book-section='questions'")
+                ? short("doctorQ", "g2-c-baby", "Otázky pre lekára", doctorQuestions("me").filter(item => !item.done).length ? doctorQuestions("me").filter(item => !item.done).length + " pripravené" : "zapísať otázku", "data-v5-book-section='questions'")
                 : short("leaf", "g2-c-mama", "Čo je bežné", "Telo, spánok, trávenie", "data-v2-mama-section='troubles'"),
-              short("calendar", "g2-c-brand", "Kalendár", "", "data-v5-feature='calendar'"),
+              short("calendar", "g2-c-rod", "Kalendár", "", "data-v5-feature='calendar'"),
               short("checklist", "g2-c-baby", features.beforeBirth.label, "taška, pôrodnica", "data-v5-feature='beforeBirth'")
             ])
         : (() => {
             const days = age?.days ?? 0;
             const sRec = short("clock", "g2-c-baby", "Denné záznamy", "prehľad dňa", "data-g2-day-open");
-            const sCare = short("swaddle", "g2-c-mama", features.care.label, "plač, teplota, lekár" /* Master 4.0.1 (Kontrola N15) */, "data-v5-feature='care'");
-            const sBook = short("book", "g2-c-brand", "Zdravotná knižka", "prehliadky, očkovanie", "data-v5-feature='childBook'");
-            const sAct = short("blocks", "g2-c-mama", "Aktivity", "nápad na dnes", "data-v5-feature='activities'");
-            const sCal = short("calendar", "g2-c-brand", "Kalendár", "", "data-v5-feature='calendar'");
+            const sCare = short("swaddle", "g2-c-baby", features.care.label, "plač, teplota, lekár" /* Master 4.0.1 (Kontrola N15) */, "data-v5-feature='care'");
+            const sBook = short("book", "g2-c-baby", "Zdravotná knižka", "prehliadky, očkovanie", "data-v5-feature='childBook'");
+            const sAct = short("blocks", "g2-c-baby", "Aktivity", "nápad na dnes", "data-v5-feature='activities'");
+            const sCal = short("calendar", "g2-c-rod", "Kalendár", "", "data-v5-feature='calendar'");
             // Samo 13. 11.: „Starostlivosť o bábätko“ (pôvodne „Keď sa bábätko trápi“, premenované 15. 11. – pokojný tón) ostáva na domove celý 1. rok (vtedy je najviac neistoty); Zdravotná knižka je v Bábätku a vo Všetko.
             // Master 2.1: od 1 roka je Aktivita v kruhu → na jej mieste Denné záznamy.
             // Master 2.2.2 (Samo 15. 11.): Denné záznamy nie sú skratkou – zapisuje sa v kruhu, celý prehľad je v strede kruhu (Náš deň) a vo Všetko.
@@ -2772,7 +2789,7 @@
       g2Feature("activities", "Bábätko", "hra hry hrat aktivity rozvoj zabava cvicenie co robit"),
       g2Item("weather", "Počasie a oblečenie", "Čo obliecť von", "weather", "Bábätko", "data-v5-quick-feature='weather'", "pocasie oblecenie obliect von prechadzka zima teplo")
     ];
-    const help = g2Item("help", "Nálada a podpora", "Pocity, únava, opora", "alert", "Mama",
+    const help = g2Item("help", "Nálada a podpora", "Pocity, únava, opora", "moodBubble" /* Master 4.2 (Samo, návrh 3A) */, "Mama",
       expecting ? "data-g2-chat='Potrebujem pomoc a podporu'" : "data-v2-mama-section='mood'",
       "tazko smutna smutny placem plac bojim strach uzkost nezvladam vycerpana unava unavena nalada depresia popôrodna popôrodna depresia baby blues pomoc samota sama nespim nemozem spat");
     const mama = [
@@ -2956,9 +2973,13 @@
       const g = G2_GROUP[area];
       target.innerHTML = [
         subtitle ? "<p class='g2-hub-sub'>" + escapeHtml(subtitle) + "</p>" : "",
-        baby && !expecting ? "<button class='v5-primary v2-hub-record' type='button' data-v5-open-record>" + glyph("plus") + " Nový záznam</button>" : "",
+        // Master 4.2 (Samo, návrh 4A): bez samostatného tlačidla „+ Nový záznam“ – riadok Denné záznamy má okrúhle „+“
+        // (vzor Pitného režimu v Mame): ťuk na riadok = Prehľad dňa, „+“ = Čo chceš zaznamenať? (rýchly záznam).
         "<div class='v2-book-tools g2-hub-list'>",
-        items.map(item => "<button type='button' class='g2-hub-row g2-" + g + "' " + item.attrs + "><span class='v5-icon'>" + icon(item.ic) + "</span><span><strong>" + escapeHtml(item.label) + "</strong><small>" + escapeHtml(item.sub) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>").join(""),
+        items.map(item => item.id === "records"
+          ? "<div class='g2-rec-row'><button type='button' class='g2-hub-row g2-" + g + "' " + item.attrs + "><span class='v5-icon'>" + icon(item.ic) + "</span><span><strong>" + escapeHtml(item.label) + "</strong><small>" + escapeHtml(item.sub) + "</small></span></button>" +
+            "<button type='button' class='g2-rec-plus' data-v5-open-record aria-label='Nový záznam'>" + icon("plus") + "</button></div>"
+          : "<button type='button' class='g2-hub-row g2-" + g + "' " + item.attrs + "><span class='v5-icon'>" + icon(item.ic) + "</span><span><strong>" + escapeHtml(item.label) + "</strong><small>" + escapeHtml(item.sub) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>").join(""),
         "</div>"
       ].join("");
       return;
@@ -5544,14 +5565,14 @@
       "<button type='button' data-v5-water-add aria-label='Pridať pohár'>" + glyph("plus") + "</button></div>",
       "<div class='v2-book-tools'>",
       // Master 1.7 (S10): rovnaké položky ako zásuvka Všetko – aj „Nálada a podpora“ (Master 3.0, predtým „Keď je mi ťažko“) v tehotenstve (po pôrode je to Nálada a spánok).
-      MASTER && expecting ? "<button type='button' data-g2-chat='Potrebujem pomoc a podporu'><span class='v5-icon'>" + icon("alert") + "</span><span><strong>Nálada a podpora</strong><small>Pocity, únava, opora</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" : "",
+      MASTER && expecting ? "<button type='button' data-g2-chat='Potrebujem pomoc a podporu'><span class='v5-icon'>" + icon("moodBubble") + "</span><span><strong>Nálada a podpora</strong><small>Pocity, únava, opora</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" : "",
       expecting && size?.you ? row("body", "mama", "Tvoje telo" /* Master 4.0 (Audit T66) */, Math.max(4, currentWeek) + ". týždeň") : "",
       expecting && content ? row("troubles", "leaf", "Čo je bežné", "Telo, spánok, trávenie") : "",
       expecting && content ? row("food", "meal", "Jedlo a pohyb", "Čo uvádza NHS") : "",
       !expecting && content ? row("troubles", "leaf", "Telo po pôrode", "Hojenie, prsia, panvové dno") : "",
       !expecting && content ? row("check", "calendar", "Kontrola po pôrode", "6 týždňov po pôrode") : "",
       !expecting && content ? periodRow() : "",
-      !expecting && content ? row("mood", "alert", "Nálada a spánok", "Pocity, únava, opora") : "",
+      !expecting && content ? row("mood", "moodBubble" /* Master 4.2 (Samo, návrh 3A) */, "Nálada a spánok", "Pocity, únava, opora") : "",
       "<button type='button' data-v5-feature='privateSpace'><span class='v5-icon'>", icon("lock"), "</span><span><strong>Môj súkromný denník</strong><small>",
       state.v5.diaryLastEntry === todayKey() ? "Dnes zapísané" : "Len pre teba, s PIN-om", "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>",
       "</div>",
