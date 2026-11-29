@@ -174,7 +174,7 @@
     return [
       "<article class='v2-journey-card v2-journey-", item.type, "'>",
       "<button class='v2-journey-main' type='button' data-v2-journey-open='", esc(item.id), "'>",
-      "<span class='v5-icon'>", icon(typeIcon[item.type] || "sparkle"), "</span>",
+      "<span class='v5-icon'>", icon(item.icon || typeIcon[item.type] || "sparkle") /* Master 4.2.6: vlastná ikona položky (Taška) */, "</span>",
       "<span class='v2-journey-text'><strong>", esc(item.title), "</strong><small>", esc(item.note || item.why || ""), "</small></span>",
       "<span class='v5-row-arrow' aria-hidden='true'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>",
       item.type === "task" ? [
@@ -475,16 +475,16 @@
       actions: [askAction("me", item.askPrompt || item.title), { label: section === "post" ? "Telo po pôrode" : "Čo je bežné", kind: "go", value: "mama|[data-v2-mama-section='troubles']" }, ...sourceAction(item.source)]
     };
   }
-  // „Pripravená postieľka“ (audit časť 3, #45) – kontrolný zoznam zo zdroja v Domove pre bábätko.
+  // „Pripravená postieľka“ (audit časť 3, #45) – kontrolný zoznam zo zdroja v zozname Doma (Master 4.2.6, predtým Domov pre bábätko).
   // Master 4.0 (Audit Z41, Z8): GugubooV5.cribList() neexistovala – odpoveď sa nikdy nezobrazila. Teraz bez postupu:
-  // odkaz na stránku NHS o bezpečnom spánku (g2-safety.js, zdroj a dátum), zoznam vecí v Domove pre bábätko a otázka.
+  // odkaz na stránku NHS o bezpečnom spánku (g2-safety.js, zdroj a dátum), zoznam vecí v zozname Doma a otázka.
   function cribAnswer() {
     const sleep = SAFE().safeSleep;
     if (!sleep) return null;
     return {
       level: "content",
-      text: "Bezpečný spánok\n\n" + (sleep.text || "") + " Viac uvádza stránka NHS (odkaz nižšie). Zoznam vecí na spánok nájdeš v Domove pre bábätko (Spánok).\n\n" + SAFE().line.ped + "\n\n(Zdroj: NHS · overené " + sleep.checked + ".)",
-      actions: [{ label: "Domov pre bábätko", kind: "checklist", value: "home" }, askAction("baby", "Mám otázku k bezpečnému spánku."), ...sourceAction(sleep.url)]
+      text: "Bezpečný spánok\n\n" + (sleep.text || "") + " Viac uvádza stránka NHS (odkaz nižšie). Zoznam vecí na spánok nájdeš v zozname Doma (Spánok).\n\n" + SAFE().line.ped + "\n\n(Zdroj: NHS · overené " + sleep.checked + ".)",
+      actions: [{ label: "Doma" /* Master 4.2.6: jeden názov oblasti */, kind: "checklist", value: "home" }, askAction("baby", "Mám otázku k bezpečnému spánku."), ...sourceAction(sleep.url)]
     };
   }
   function contentAnswer(t, ctx, pregnant, withBaby) {
@@ -500,14 +500,14 @@
         return {
           level: "content",
           text: topic.title + "\n\nČo stačí:\n" + topic.items.map(x => "• " + x).join("\n") + "\n\nKedy: " + topic.when + "\n\n" + vyb.general + "\n\n(Zdroj: NHS · overené " + vyb.checked + ")",
-          actions: [{ label: "Pridať do Nákupu", kind: "shop", value: topic.id }, { label: "Domov pre bábätko", kind: "checklist", value: topic.checklist }, ...sourceAction(vyb.buySource)]
+          actions: [{ label: "Pridať do Nákupu", kind: "shop", value: topic.id }, { label: "Doma" /* Master 4.2.6: jeden názov oblasti */, kind: "checklist", value: topic.checklist }, ...sourceAction(vyb.buySource)]
         };
       }
       if (has(t, ["vybava", "vybavu", "vybavy", "vybavick", "co kupit", "co mam kupit", "co treba kupit", "co potrebujem pre babatko", "co vsetko kupit", "nakupit pre babatko", "kedy kupit", "kedy mam kupit", "kedy nakupit"])) {
         return {
           level: "content",
           text: "Výbava pre bábätko\n\n" + vyb.general + "\n\n" + vyb.bagWhen + "\n\nZáklad podľa NHS: spánok, prebaľovanie, oblečenie, autosedačka a kočík, kŕmenie. Na čo sa chceš pozrieť?\n\n(Zdroj: NHS · overené " + vyb.checked + ")",
-          actions: [...vyb.topics.slice(0, 5).map(item => ({ label: item.title, kind: "ask", value: item.title })), { label: "Domov pre bábätko", kind: "checklist", value: "home" }]
+          actions: [...vyb.topics.slice(0, 5).map(item => ({ label: item.title, kind: "ask", value: item.title })), { label: "Doma" /* Master 4.2.6: jeden názov oblasti */, kind: "checklist", value: "home" }]
         };
       }
     }

@@ -121,6 +121,8 @@
     stethoscope: "<path d='M220,160a12,12,0,1,1-12-12A12,12,0,0,1,220,160Zm-4.55,39.29A48.08,48.08,0,0,1,168,240H144a48.05,48.05,0,0,1-48-48V151.49A64,64,0,0,1,40,88V40a8,8,0,0,1,8-8H72a8,8,0,0,1,0,16H56V88a48,48,0,0,0,48.64,48c26.11-.34,47.36-22.25,47.36-48.83V48H136a8,8,0,0,1,0-16h24a8,8,0,0,1,8,8V87.17c0,32.84-24.53,60.29-56,64.31V192a32,32,0,0,0,32,32h24a32.06,32.06,0,0,0,31.22-25,40,40,0,1,1,16.23.27ZM232,160a24,24,0,1,0-24,24A24,24,0,0,0,232,160Z'/>",
     // Master 4.2.5 (QA N4): Pôrodnica = budova s krížikom (Phosphor Hospital, linková ako ostatné) – v Pláne, Príprave na pôrod aj Praktických zoznamoch.
     hospital: "<path d='M248,208h-8V128a16,16,0,0,0-16-16H168V48a16,16,0,0,0-16-16H56A16,16,0,0,0,40,48V208H32a8,8,0,0,0,0,16H248a8,8,0,0,0,0-16Zm-24-80v80H168V128ZM56,48h96V208H136V160a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48H56Zm64,160H88V168h32ZM72,96a8,8,0,0,1,8-8H96V72a8,8,0,0,1,16,0V88h16a8,8,0,0,1,0,16H112v16a8,8,0,0,1-16,0V104H80A8,8,0,0,1,72,96Z'/>",
+    // Master 4.2.6 (Samo 29. 11.): Taška do pôrodnice = taška so širokým uchom a srdcom (linková, ťah 16) – iná ako Cestovanie (kufor), Nákup (vozík) a zámok (úzky vysoký oblúk).
+    bag: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M56,96H200L222,200A18,18,0,0,1,204,222H52A18,18,0,0,1,34,200Z'/><path d='M80,96V84a48,48,0,0,1,96,0V96'/></g><path d='M128,190c-5,0-36-19-36-40a18,18,0,0,1,36-7a18,18,0,0,1,36,7c0,21-31,40-36,40Z'/>",
     handPalm: "<path d='M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z'/>",
     ear: "<path d='M216,104a8,8,0,0,1-16,0,72,72,0,0,0-144,0c0,26.7,8.53,34.92,17.57,43.64C82.21,156,92,165.41,92,188a36,36,0,0,0,36,36c10.24,0,18.45-4.16,25.83-13.09a8,8,0,1,1,12.34,10.18C155.81,233.64,143,240,128,240a52.06,52.06,0,0,1-52-52c0-15.79-5.68-21.27-13.54-28.84C52.46,149.5,40,137.5,40,104a88,88,0,0,1,176,0Zm-38.13,57.08A8,8,0,0,0,166.93,164,8,8,0,0,1,152,160c0-9.33,4.82-15.76,10.4-23.2,6.37-8.5,13.6-18.13,13.6-32.8a48,48,0,0,0-96,0,8,8,0,0,0,16,0,32,32,0,0,1,64,0c0,9.33-4.82,15.76-10.4,23.2-6.37,8.5-13.6,18.13-13.6,32.8a24,24,0,0,0,44.78,12A8,8,0,0,0,177.87,161.08Z'/>",
     check: "<path d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/>",
@@ -510,7 +512,8 @@
       ["v5-bag-hygiene", "Hygiena a praktické potreby", "bath", "Drogéria a drobnosti, ktoré sa v pôrodnici zídu.", { feature: "beforeBirth", label: "Zoznam do tašky" }],
       ["v5-bag-home", "Oblečenie na odchod domov", "home", "Oblečenie pre teba aj bábätko na cestu domov.", { feature: "beforeBirth", label: "Zoznam do tašky" }]
     ] },
-    { id: "admin", label: "Vybaviť", shortLabel: "Vybaviť", description: "Kontakty a doklady po ruke.", icon: "book", start: 150, tasks: [
+    // Master 4.2.6 (Samo 29. 11.): jeden názov oblasti „Doklady“ (predtým „Vybaviť“ / „Doklady a vybavovanie“) – tie isté úlohy ako zoznam Doklady.
+    { id: "admin", label: "Doklady", shortLabel: "Doklady", description: "Kontakty a doklady po ruke.", icon: "book", start: 150, tasks: [
       ["v5-health-pediatrician", "Vybrať pediatra", "health", "", null, ["sk.process.vyber_pediatra"]],
       ["v5-doc-id", "Skontrolovať doklady rodiča", "book", "Platné doklady do pôrodnice a na úrady."],
       ["v5-prenatal-insurance", "Overiť zdravotnú poisťovňu", "contacts", "", null, ["sk.process.zdravotne_poistenie_novorodenca"]],
@@ -2682,7 +2685,7 @@
     const homeTail = [
       // Oznámenie tehotenstva je úloha v kruhu Príprava → Vybaviť (bez ďalšej karty na domove).
       // Kalendár (dnes/zajtra) a súhrn dňa sú v dynamickom okne „Pre teba dnes“ pod hlavičkou (v2-moments.js).
-      journeyHtml || "<button class='v5-today-card' type='button' data-v5-today-action='" + recommendationAction + "' aria-label='" + escapeHtml(recommendation + " " + recommendationLabel) + "'><span class='v5-icon'>" + icon(expecting ? "checklist" : state.sleepTimer?.active ? "moon" : "memory") + "</span><div><small>Dnes</small><strong>" + escapeHtml(recommendation) + "</strong><span class='v5-today-hint'>" + escapeHtml(recommendationLabel) + "</span></div><span class='v5-row-arrow' aria-hidden='true'>" + glyph("chevronRight") + "</span></button>",
+      journeyHtml || "<button class='v5-today-card' type='button' data-v5-today-action='" + recommendationAction + "' aria-label='" + escapeHtml(recommendation + " " + recommendationLabel) + "'><span class='v5-icon'>" + icon(expecting ? "bag" /* Master 4.2.6: Taška do pôrodnice */ : state.sleepTimer?.active ? "moon" : "memory") + "</span><div><small>Dnes</small><strong>" + escapeHtml(recommendation) + "</strong><span class='v5-today-hint'>" + escapeHtml(recommendationLabel) + "</span></div><span class='v5-row-arrow' aria-hidden='true'>" + glyph("chevronRight") + "</span></button>",
       // daySummaryCard() – presunuté do okna „Pre teba dnes“
       window.GugubooV2?.betaFooterHtml?.() || ""
     ].join("");
@@ -2877,7 +2880,7 @@
         expecting ? "tazkosti nevolnost nevolno vracanie zgaga palenie zahy krce opuchy opuch chrbat bolest zapcha unava" : "telo po porode krvacanie ocistky stehy cisarsky rez prsia bradavky zapal panvove dno inkontinencia"),
       expecting ? g2Item("food", "Jedlo a pohyb", "Jedlo, vitamíny, pohyb", "meal", "Mama", "data-v2-mama-section='food'", "jedlo strava jest vitaminy kyselina listova jod pohyb cvicenie sport kava alkohol syr") : null,
       // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod v skupine Mama (predtým Bábätko) – ružová ako na domove.
-      expecting ? g2Feature("beforeBirth", "Mama", "priprava porod porodnica taska taska do porodnice balit doklady prve dni domov vybava porodny plan kontrakcie") : null,
+      expecting ? g2Feature("beforeBirth", "Mama", "priprava porod porodnica taska taska do porodnice balit doklady prve dni domov vybava porodny plan kontrakcie doma domov pre babatko vybavit vybavovanie" /* Master 4.2.6: staré názvy oblastí ostávajú ako synonymá */) : null,
       expecting ? null : g2Item("check", "Kontrola po pôrode", "6 týždňov po pôrode", "stethoscope" /* Master 4.2.4 (QA N3): ako návšteva lekára, nie Kalendár */, "Mama", "data-v2-mama-section='check'", "kontrola po porode sestonedelie gynekolog 6 tyzdnov"),
       g2Item("water", "Pitný režim", "Pohár po pohári", "glassWater", "Mama", "data-v2-mama-section='water'", "pitie pit voda pitny rezim smad"),
       expecting ? null : g2Feature("period", "Mama", "menstruacia mesiacky menzes cyklus perioda dostala som"),
@@ -2898,6 +2901,8 @@
     ].filter(Boolean);
     // Len pre hľadanie (nie sú samostatné dlaždice): pomoc, profil, kartičky.
     const extra = [
+      // Master 4.2.6 (Samo 29. 11.): Taška do pôrodnice v hľadaní s vlastnou ikonou tašky (otvorí zoznam v Príprave na pôrod).
+      expecting ? g2Item("bag", "Taška do pôrodnice", "V Príprave na pôrod", "bag", "Mama", "data-v5-today-action='hospital'", "taska taska do porodnice zbalit balit co zbalit veci do porodnice") : null,
       g2Item("urgent", "Kontakty na pomoc", expecting ? "Pôrodnica, záchranka a blízki" : "Pediater, pohotovosť a blízki" /* Master 4.0 (Audit F13) */, "contacts", "Rodina", "data-v5-urgent", "pomoc pohotovost zachranka krvacanie bolest boli lekarska sluzba 155 112 linka"),
       g2Item("mamaHub", "Mama", "Tvoje telo, pitie a nálada", "mama", "Mama", "data-v5-feature='mama'", "mama ja moje telo pitie nalada"),
       g2Item("profile", "Nastavenia a profil", "Údaje o tebe a bábätku", "profile", "Rodina", "data-v5-feature='profiles'", "nastavenia profil udaje meno termin datum porodu narodenie zmenit nocny rezim"),
@@ -5248,7 +5253,7 @@
       ["bag-partner-meds", "Lieky, ktoré užíva"],
       ["bag-partner-coins", "Drobné na parkovanie a automat"]
     ], [["NHS – Pack your bag for labour", "https://www.nhs.uk/pregnancy/labour-and-birth/preparing-for-the-birth/pack-your-bag-for-labour/"], ["slovensko.sk – doklady k dohode o mene", "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_narodenie-sprievodca/"]]],
-    ["home", "Domov pre bábätko", "Netreba všetko nové – nový má byť matrac a autosedačka.", [
+    ["home", "Doma" /* Master 4.2.6 (Samo 29. 11.): jeden názov oblasti (predtým „Domov pre bábätko“) – ako v Pláne a Príprave */, "Netreba všetko nové – nový má byť matrac a autosedačka.", [
       ["#v5-home-sleep", "Spánok"],
       ["home-crib", "Postieľka, prenosná postieľka alebo košík"],
       ["home-mattress", "Pevný rovný matrac, ktorý presne sedí – bez medzier (nový)"],
@@ -5309,7 +5314,7 @@
 
   const checklistVisuals = {
     documents: ["book", "Doklady"],
-    hospital: ["checklist", "Pôrodnica"],
+    hospital: ["bag", "Taška"], // Master 4.2.6 (Samo 29. 11.): Taška do pôrodnice má vlastnú ikonu tašky
     home: ["home", "Domov"],
     health: ["health", "Zdravie"],
     doctor: ["contacts", "Lekár"],
@@ -5374,7 +5379,7 @@
         if (item[0].startsWith("#")) {
           const group = checklistGroupItems(rows, item[0]);
           const groupDone = group.filter(entry => state.checks[entry[0]]).length;
-          return "<h3 class='v2-check-group'>" + escapeHtml(item[1]) + "<small>" + groupDone + "/" + group.length + "</small></h3>";
+          return "<h3 class='v2-check-group'>" + escapeHtml(item[1]) + "<small>" + groupDone + " z " + group.length + "</small></h3>"; // Master 4.2.6 (QA): „0 z 13“ ako hlavička zoznamu (nie „0/13“)
         }
         const checked = Boolean(state.checks[item[0]]);
         return "<label class='v5-check-item-card" + (checked ? " is-done" : "") + "'><input type='checkbox' data-v5-check-item='" + item[0] + "'" + (checked ? " checked" : "") + "><span class='v5-check-toggle' aria-hidden='true'>" + (checked ? icon("check") : "") + "</span><strong>" + escapeHtml(item[1]) + "</strong></label>";
@@ -5396,9 +5401,9 @@
     if (section === "home") {
       content = "<div class='v5-choice-grid'>" +
         choice("prenatal-hospital", "Pôrodnica", "Kontakt a vlastné pokyny.", "hospital" /* Master 4.2.5 (QA N4): jedna ikona pre Pôrodnicu */) +
-        choice("prenatal-bag", "Taška", "Mama · bábätko · odchod.", "checklist") +
+        choice("prenatal-bag", "Taška", "Mama · bábätko · odchod.", "bag" /* Master 4.2.6 (Samo 29. 11.) */) +
         choice("prenatal-home", "Doma" /* Master 4.2.4 (QA N7) */, "Spánok · prebaľovanie · cesta.", "home") +
-        choice("prenatal-documents", "Doklady a vybavovanie" /* Master 4.0 (Audit T94) */, "Pediater · poisťovňa · pomoc.", "book") +
+        choice("prenatal-documents", "Doklady" /* Master 4.2.6 (Samo 29. 11.): jeden názov oblasti (predtým „Doklady a vybavovanie“) */, "Pediater · poisťovňa · pomoc.", "book") +
         choice("prenatal-mother", "Podpora pre mamu", "Pomoc po návrate domov.", "family") +
         "</div>";
     } else if (section === "hospital") {
@@ -7639,14 +7644,17 @@
   const G2_NB_PREP = "(?:[aiouvzsk]|po|na|do|od|za|zo|vo|ku|so|bez|pri|pod|nad|pre|cez)";
   const G2_NB_RE = new RegExp("(^|[\\s(„\"])((?:" + G2_NB_PREP + "[ \\xa0]+)+(?:" + G2_NB_DATE + "|" + G2_NB_NUM + "|[^\\s]+))" +
     "|((?:[^\\s]+[ \\xa0])?" + G2_NB_DATE + ")|([^\\s]+[ \\xa0]·)|(" + G2_NB_NUM + ")", "gi");
-  const G2_NB_SKIP = "script, style, textarea, input, select, option, svg, pre, code, label, g2-nb, [contenteditable], .v5-universal-window-head, [data-no-nb]";
+  // Master 4.2.6 (QA): popisky (<label>) už nie sú vynechané celé – vynechá sa len text PRIAMO v <label> (popisok poľa, ktorý starý
+  // kód mení cez prvý textový uzol). Text vo vnorenom prvku (položka zoznamu: <label><input><span/><strong>text</strong></label>)
+  // sa prilepí ako inde; klik na <g2-nb> je klik do popisku (prepne políčko), textContent sa nemení.
+  const G2_NB_SKIP = "script, style, textarea, input, select, option, svg, pre, code, g2-nb, [contenteditable], .v5-universal-window-head, [data-no-nb]";
   function g2NbCandidate(node) {
     const text = node.nodeValue;
     if (!text || text.length < 3 || !/[ \xa0]/.test(text)) return false;
     G2_NB_RE.lastIndex = 0;
     if (!G2_NB_RE.test(text)) return false;
     const parent = node.parentElement;
-    return Boolean(parent && !parent.closest(G2_NB_SKIP));
+    return Boolean(parent && parent.tagName !== "LABEL" && !parent.closest(G2_NB_SKIP));
   }
   function g2NbSplit(node) {
     const text = node.nodeValue, frag = document.createDocumentFragment();

@@ -39,7 +39,7 @@
       id: "preg.hospital", stage: "pregnancy", type: "task", priority: 80,
       window: { anchor: "week", from: 20, to: 36 }, soonLeadDays: 21,
       title: "Vyber si pôrodnicu",
-      why: "Aby si presne vedela, kam ísť a čo čakať.",
+      why: "Aby bolo jasné, kam ísť a čo čakať.", // Master 4.2.6: bez rodu
       feature: "beforeBirth", prep: "hospital", checkAny: ["prep-hospital-admission"], done: s => !!s.prenatal?.hospital
     },
     {
@@ -68,6 +68,7 @@
       window: { anchor: "week", from: 34, to: 42 }, soonLeadDays: 14,
       title: "Zbaľ tašku do pôrodnice",
       why: "Zbalená vopred = pokoj v deň, keď to príde.",
+      icon: "bag", // Master 4.2.6 (Samo 29. 11.): ikona tašky
       feature: "beforeBirth", prep: "bag", checkAny: ["prep-bag-leave-seat"], checkAll: ["v5-bag-mother", "v5-bag-baby", "v5-bag-hygiene", "v5-bag-home"]
     },
     {

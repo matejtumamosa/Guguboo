@@ -12,7 +12,7 @@ body.v5-active {
 }
 body.v5-active.night {
   --g2-baby-bg: #2b4166; --g2-baby: #a9c4f2; /* Master 4.2.2 (QA S3): v noci zreteľná modrá Bábätka (predtým #24324a – splývala s kartou) */
-  --g2-mama-bg: #3a2a3a; --g2-mama: #f0b0c6;
+  --g2-mama-bg: #3a2a3a; --g2-mama: #ffc4d6; /* Master 4.2.6 (QA 3): svetlejšia ružová – ikona na vínovej dlaždici 9 : 1 (predtým #f0b0c6) */
   --g2-rod-bg: #1f3530; --g2-rod: #8fd6c2;
   --g2-me-bg: #3a3424; --g2-me: #f2d98e;
   --g2-ok: #76bda8; --g2-ok-bg: #22352f;
@@ -1466,4 +1466,29 @@ g2-nb { white-space: nowrap; }
 body.v5-active:has(.g2-window.open) .main::before {
   position: fixed; z-index: 160; inset: 0; content: "";
   background: rgba(40, 33, 51, .32); -webkit-backdrop-filter: blur(11px); backdrop-filter: blur(11px);
+}
+/* ===== Master 4.2.6: Praktické zoznamy / Taška, Plán v Rodine, Tvoj mesiac ===== */
+/* QA 5: medzera medzi políčkom a textom položky = 12 px (stĺpec mal 38 px, políčko 26 px → vizuálne 24 px). */
+:is(html, #g2n#g2n#g2n) body.v5-active .v5-check-item-card { grid-template-columns: 26px minmax(0, 1fr) !important; column-gap: 12px !important; }
+/* QA 2: pruh postupu v noci – prázdny pôsobil plný (svetlosivá dráha #7a7398). Tmavá dráha s jemným obrysom, výplň vo farbe oblasti
+   (pred pôrodom Mama – Príprava na pôrod, po pôrode Rodina – Praktické zoznamy). Počet „0 z 37“ je vždy aj textom. Cez deň bez zmeny. */
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v5-check-progress {
+  background: #262d3f !important; box-shadow: inset 0 0 0 1px rgba(198, 188, 255, .3) !important;
+}
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v5-check-progress i { background: var(--g2-rod) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active.night.expecting-mode .v5-check-progress i { background: var(--g2-mama) !important; }
+/* QA 3: ikona v štvorčeku Taška / Praktické zoznamy – väčšia (20 → 26 px v 54 px štvorčeku hlavičky), nočná ružová svetlejšia (token). */
+:is(html, #g2n#g2n#g2n) body.v5-active .v5-checklist-detail-head .v5-icon svg { width: 26px !important; height: 26px !important; }
+/* QA 7: Plán – úvodná veta „Keď príde čas, ozvem sa.“ s bežným odsadením pod hlavičkou (bolo 6 px). */
+:is(html, #g2n#g2n) body.v5-active #g2PlanBody > .g2-lead:first-child { margin-top: 12px !important; }
+/* Samo 29. 11. (bod 11): Plán patrí Rodine – štvorčeky ikon zelené (deň aj noc cez tokeny --g2-rod*): úlohy, oblasti prípravy
+   a okno oblasti otvorené z Plánu (Doma, Pôrodnica, Doklady). Tlačidlá ostávajú vo farbe značky. */
+:is(html, #g2n#g2n#g2n) body.v5-active #g2PlanOverlay .v5-icon,
+:is(html, #g2n#g2n#g2n) body.v5-active #v5OMenuBody :is(.v5-org-next-card, .v2-org-row) .v5-icon {
+  background: var(--g2-rod-bg) !important; background-image: none !important; color: var(--g2-rod) !important; box-shadow: none !important;
+}
+/* QA 8: Tvoj mesiac – poznámky a zdroj vľavo ako zvyšok okna; zdroj je odkaz = farba značky, bez bodkovaného podčiarknutia. */
+:is(html, #g2n#g2n) body.v5-active #g2MonthOverlay .g2-note { text-align: left !important; }
+:is(html, #g2t#g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #g2MonthOverlay a.v2-source {
+  color: var(--t-brand) !important; text-decoration: none !important; border-bottom: 0 !important;
 }

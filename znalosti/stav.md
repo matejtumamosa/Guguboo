@@ -2,9 +2,19 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.5)_
+_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.6)_
 
 ## Verzia
+
+- **Master 4.2.6 – Praktické zoznamy, Taška, Plán v Rodine** (pozri `rozhodnutia.md`, Samo 29. 11.): jeden názov oblasti „Doma“ a „Doklady“
+  (Plán, Príprava na pôrod, Praktické zoznamy, GuguChat; staré názvy ako synonymá v hľadaní), Taška s vlastnou ikonou `bag` (Príprava,
+  zoznamy, Plán, hľadanie, Naše momenty), Plán so zelenými ikonami (Rodina, aj okno oblasti). Opravy: predložky v položkách zoznamov
+  sa nezalomia (`g2NbWrap` vynecháva len text priamo v `<label>`), nočný pruh postupu tmavý s výplňou vo farbe oblasti, svetlejšia nočná
+  ružová Mamy `#ffc4d6`, „0 z 13“, políčko 12 px od textu, Plán bez rodu („Aby bolo jasné…“) a s odsadením pod hlavičkou, Tvoj mesiac –
+  zdroj vľavo, odkaz vo farbe značky. Sada testov „Kontrola 4.2.6“. CACHE ostáva `guguboo-m-app-4.2`.
+  **Ostáva:** skratka Príprava na pôrod (domov, Všetko) má ešte ikonu `checklist`; Praktické zoznamy po pôrode majú štvorčeky ikon fialové
+  (výplň pruhu v noci je už zelená Rodiny); zdroj ako odkaz vo farbe značky je zatiaľ len v Tvojom mesiaci (inde sivý bodkovaný – Audit V21);
+  pri otvorenom Pláne svieti na lište Domov, nie Rodina.
 
 - **Master 4.2.5 – drobné nálezy** (pozri `rozhodnutia.md`): karta týždňa bez „·“ na začiatku zalomeného riadku, skloňovanie
   „1–2 mesiace“ / „4–6 mesiacov“ a „2 dni“ / „5 dní“ (aj GuguChat, Naše momenty, starší kód), „Každé bábätko je iné…“ ako poznámka pod

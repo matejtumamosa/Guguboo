@@ -28,7 +28,7 @@
   // Očkovanie a Výsledky checklist, 100 dní calendarDots, Prvý rok sun, narodenie swaddle, kartička cards.
   const TL_ICON = {
     start: "sprout", "due-100": "hourglass", sono: "checklist", moves: "bellyKick", announced: "cards", sex: "baby", name: "pen",
-    letter: "envelope", birthCard: "cards", voice: "voice", bag: "checklist", plan: "memory", birth: "swaddle", "days-7": "memory",
+    letter: "envelope", birthCard: "cards", voice: "voice", bag: "bag" /* Master 4.2.6 */, plan: "memory", birth: "swaddle", "days-7": "memory",
     "days-100": "calendarDots", "days-365": "sun", check: "health", vaccine: "checklist", tooth: "tooth", bath: "bath"
   };
   const FIRST_ICON = {

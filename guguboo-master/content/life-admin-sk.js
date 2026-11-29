@@ -1364,7 +1364,7 @@ window.GugubooContent.lifeAdmin.SK = {
       "life_stage": ["postpartum"],
       "automatic": false,
       "what": "Nemocenská dávka pri osobnom a celodennom ošetrovaní chorého člena rodiny alebo pri starostlivosti o dieťa do 11 rokov (s dlhodobo nepriaznivým zdravotným stavom do 18 rokov), napr. keď je jeho škola či škôlka uzavretá.",
-      "why": "Aby si vedela, na čo máš nárok, keď dieťa ochorie.",
+      "why": "Aby bolo jasné, na čo máš nárok, keď dieťa ochorie.",
       "who": "Vypláca Sociálna poisťovňa",
       "authority": "Sociálna poisťovňa",
       "eligibility": "Nemocensky poistený zamestnanec, SZČO alebo dobrovoľne poistená osoba (aj v ochrannej lehote) s najmenej 270 dňami nemocenského poistenia v posledných dvoch rokoch.",

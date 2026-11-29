@@ -3,6 +3,26 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-29 – Samo (Master 4.2.6)
+- **Jeden názov pre jednu oblasť:** „Doma“ (nie „Domov pre bábätko“) a „Doklady“ (nie „Doklady a vybavovanie“ ani „Vybaviť“) – v Pláne,
+  Príprave na pôrod, Praktických zoznamoch aj v odpovediach GuguChatu. Overené, že ide o tú istú oblasť: úlohy Plánu „Doma“ sa odfajknú
+  zo skupín zoznamu Doma, oblasť Plánu „Doklady“ má tie isté úlohy ako zoznam Doklady (+ oznámenie tehotenstva). Staré názvy ostávajú
+  v hľadaní ako synonymá. Lišta „Domov“ (domovská obrazovka) je iná vec a ostáva.
+- **Taška do pôrodnice má vlastnú ikonu `bag`** (taška so širokým uchom a malým srdcom, linková 24 × 24, ťah 16 – nová, žiadna existujúca
+  nesedela: `travel` = kufor Cestovania, `shopping` = vozík Nákupu, `lock` má podobný oblúk). Všade, kde je Taška: Príprava na pôrod,
+  Praktické zoznamy (riadok aj hlavička), Plán (úloha „Zbaľ tašku do pôrodnice“), hľadanie (nová položka „Taška do pôrodnice“ – GuguChat ju ponúkne ako miesto v appke a otvorí zoznam; jeho tlačidlá sú bez ikon),
+  Naše momenty („Taška do pôrodnice je zbalená“). Oblasť Plánu „Pôrodnica“ ostáva s ikonou `hospital` (4.2.5).
+- **Plán patrí Rodine:** štvorčeky ikon v Pláne zelené (`--g2-rod` / `--g2-rod-bg`, deň aj noc) – úlohy, oblasti prípravy aj okno oblasti
+  otvorené z Plánu. Tlačidlá ostávajú vo farbe značky. Tvoj mesiac patrí Bábätku (skupina Bábätko vo Všetko) a nemá štvorčeky ikon – nemenené.
+  Pôrodnica: v Pláne zelená, v Príprave na pôrod ružová – farba = oblasť okna.
+- **Opravy (Product Lead):** predložky a spojky v položkách zoznamov sa nezalomia na konci riadku (`g2NbWrap` vynecháva už len text priamo
+  v `<label>`, nie celý popisok); pruh postupu v noci s tmavou dráhou a výplňou vo farbe oblasti (pred pôrodom Mama, po pôrode Rodina) –
+  nahrádza svetlú dráhu `#7a7398` z 4.0.3, počet je vždy aj textom; nočná ružová Mamy svetlejšia `#ffc4d6` (predtým `#f0b0c6`) a ikona
+  v hlavičke zoznamu 26 px; počty jednotne „0 z 13“; políčko 12 px od textu; Plán „Aby bolo jasné, kam ísť a čo čakať.“ (bez rodu, aj
+  Ošetrovné v Úradoch); úvodná veta Plánu 18 px pod hlavičkou; Tvoj mesiac – poznámky a zdroj vľavo, odkaz na zdroj vo farbe značky bez
+  podčiarknutia (v ostatných oknách ostáva zdroj sivý s bodkovaným podčiarknutím podľa Audit V21 – na rozhodnutie, či zjednotiť).
+- Testy: sada „Kontrola 4.2.6“ v `test.html`.
+
 ## 2026-11-29 – Product Lead (Master 4.2.5: drobné nálezy)
 - **Karta týždňa:** keď sa „· 37,6 cm“ zalomí (320 px), druhý riadok začína „37,6 cm“ – bodka sa na zalomení skryje (ostáva pre čítačku);
   v jednom riadku ostáva „karfiol · 37,6 cm“. Zalomenie meria JS (`g2HeroDot`), text v DOM sa nemení.

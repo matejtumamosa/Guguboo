@@ -51,7 +51,7 @@ aby nové veci vyzerali rovnako.
 
 Nočný režim (`body.night`) má vlastné hodnoty tých istých tokenov – nové farby pridávaj ako token aj pre noc.
 Oblasti v noci (tokeny `--g2-baby`, `--g2-mama`, `--g2-rod`, `--g2-me` + `-bg` v `master.css`): Bábätko `#2b4166`/`#a9c4f2` (4.2.2, predtým `#24324a` splývala s kartou),
-Mama `#3a2a3a`/`#f0b0c6`, Rodina `#1f3530`/`#8fd6c2`, Ja `#3a3424`/`#f2d98e`.
+Mama `#3a2a3a`/`#ffc4d6` (4.2.6, predtým `#f0b0c6` – ikona na vínovej dlaždici slabo čitateľná), Rodina `#1f3530`/`#8fd6c2`, Ja `#3a3424`/`#f2d98e`.
 
 **Farba podľa oblasti (Master 4.2):** štvorček pod ikonou funkcie má farbu oblasti, kam funkcia patrí (skupina vo Všetko):
 Bábätko / Mama / Rodina – na domove, v záložkách aj vo Všetko rovnako. Dlaždica je biela (povrch), farebný je len štvorček.
@@ -59,6 +59,8 @@ Výnimka: Oddych · Telo · Opora v Čase pre teba (identita kruhu Pohody) – r
 Vnútri okna jednou farbou oblasti, kam okno patrí (4.2.2: Starostlivosť celá modrá, aj Kontakty na pomoc); „+“ Pitného režimu v Mame = farba Mamy.
 Master 4.2.3: Naše momenty celé zelené (Rodina) – Prvé razy, časová os, Albumy, Naposledy, Stalo sa už?; Príprava na pôrod = Mama (ružová)
 všade, aj vo Všetko a na lište. Vo Všetko sú všetky položky dlaždice (aj Nálada – na celú šírku, bez šípky).
+Master 4.2.6: Plán patrí Rodine – štvorčeky ikon zelené (aj okno oblasti z Plánu); Pôrodnica je v Pláne zelená, v Príprave ružová (farba = oblasť
+okna). Pruh postupu zoznamov v noci: tmavá dráha `#262d3f` s jemným obrysom, výplň vo farbe oblasti.
 
 **Kruh na domove – farby dielov ako tokeny (Master 4.2):** `--g2q-<farba>-0…3` (4 zastávky prechodu) a `--g2q-<farba>-ink` (ikona, stav):
 
@@ -90,6 +92,7 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
 - Master 4.2 nové ikony (linkové, ťah 16): `moodBubble` (Nálada a podpora), `sprout` (klíček – začiatok s Guguboo), `heartbeat`
   (srdiečko), `onesie` (prvá vec pre bábätko), `smile`, `laugh`, `roll` (pretočenie), `sit`, `crawl`, `stand`. Prvé razy a časová os
   majú ikony v `v2-moments.js` (`FIRST_ICON`, `TL_ICON`), emoji len v obrázku albumu na zdieľanie.
+- Master 4.2.6: `bag` = Taška do pôrodnice (taška so širokým uchom a srdcom; nie `travel` kufor, `shopping` vozík ani `lock`), `hospital` = Pôrodnica (4.2.5).
 
 ## Pohyb
 - Jemné animácie; vždy rešpektuj `prefers-reduced-motion` (bez animácie, rovno výsledok).
