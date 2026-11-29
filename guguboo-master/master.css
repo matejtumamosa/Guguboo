@@ -1413,3 +1413,29 @@ g2-nb { white-space: nowrap; }
 
 /* 4: Príprava na pôrod patrí Mame – aj vo vnútri okna štvorčeky ružové (ako Starostlivosť celá modrá). */
 :is(html, #g2n#g2n#g2n) body.v5-active #v5Prenatal .v5-choice .v5-icon { background: var(--g2-mama-bg) !important; color: var(--g2-mama) !important; }
+
+/* ===== Master 4.2.4: opravy po nezávislej kontrole snímok 4.2.3 ===== */
+/* QA S1 + N1: Plán – „Vybavené“ a „Pripomeň o týždeň“ sú aj v noci tlačidlá (nočná fialová pilulka, text ≥ 4,5 : 1); text = Odkaz 700 15. */
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-journey-actions button { font: var(--t-link) !important; letter-spacing: 0 !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v2-journey-actions button {
+  background: var(--v5-brand-soft, #302d4b) !important; background-image: none !important; color: #c6bcff !important;
+  border: 1px solid rgba(198, 188, 255, .22) !important; border-radius: 999px !important; box-shadow: none !important;
+}
+/* QA S3: Tvoj mesiac – vybraný čip bez fialovej žiary, číslo a „mes.“ bližšie k sebe. */
+:is(html, #g2n#g2n#g2n) body.v5-active #g2MonthOverlay .v2-week-strip button { box-shadow: none !important; row-gap: 0 !important; align-content: center !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active #g2MonthOverlay .v2-week-strip button > b { line-height: 18px !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active #g2MonthOverlay .v2-week-strip button > small { line-height: 16px !important; }
+/* QA N6: štítky sekcií zarovnané vľavo s podnadpisom a „Teraz“ (Prvé razy, Tehotenská knižka, časová os, Plán). */
+:is(html, #g2n#g2n#g2n) body.v5-active :is(.v2-book-group, .g2-plan-areas-head, .v2-tl-group h3) { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; }
+/* QA N5: Mama – veta „Guguboo informuje, neradí…“ zarovnaná s kartami a s medzerou nad ňou. */
+:is(html, #g2n#g2n#g2n) body.v5-active #v5Mama .v5-book-note { padding: 0 !important; margin: 14px 0 0 !important; }
+/* QA N4: „· 37,6 cm“ na karte týždňa sa zalomí spolu (v5-mobile.js, g2-hero-size). */
+.g2-hero-size { white-space: nowrap; }
+/* QA N8: domov – tieň kariet sa neorezáva rovnými hranami (posúvateľný #home orezával tieň po bokoch a dole);
+   #home siaha cez okraj main a 22 px pod poslednú kartu, obsah ostáva na mieste. */
+@media (min-height: 540px) {
+  body.v5-active:has(#home.view.active) #home.view.active {
+    margin-left: -16px !important; margin-right: -16px !important; padding-left: 16px !important; padding-right: 16px !important;
+  padding-bottom: 22px !important; margin-bottom: -22px !important; height: calc(var(--g2-home-h, 0px) + 22px);
+  }
+}

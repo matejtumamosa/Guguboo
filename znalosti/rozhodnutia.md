@@ -3,6 +3,21 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-29 – Product Lead (Master 4.2.4: opravy po nezávislej kontrole snímok 4.2.3)
+- **Plán:** „Vybavené“ a „Pripomeň o týždeň“ sú aj v noci tlačidlá – nočná fialová pilulka `--v5-brand-soft` s textom `#c6bcff`
+  (≥ 4,5 : 1), text = Odkaz 700 15 (deň aj noc). Štítok „Príprava podľa oblastí“ zarovnaný s „Teraz“.
+- **Oblasť „Doma“** pred aj po pôrode (predtým pred pôrodom „Domov“ – ten istý názov ako Domov na lište); aj v okne Príprava na pôrod.
+  Zoznam „Domov pre bábätko“ v Praktických zoznamoch je iná vec a ostáva.
+- **Tvoj mesiac:** vybraný čip bez fialovej žiary, číslo a „mes.“ / „teraz“ bližšie k sebe. Nadpisy kariet sú Hlavné 700 18 = rovnako ako
+  nadpis okna (nič väčšie ani hrubšie – overuje test aj pre Plán a Prvé razy).
+- **Jedna vec = jedna ikona:** Telo po pôrode = lotos (ako Tvoje telo; lístok ostáva Čo je bežné), Kontrola po pôrode = stetoskop (ako
+  návšteva lekára; kalendár ostáva Kalendáru).
+- **Karta týždňa:** „· 37,6 cm“ sa zalomí spolu – bodka ide na nový riadok s údajom (prvok `.g2-hero-size`), text sa nemení.
+- **Mama:** veta „Guguboo informuje, neradí…“ zarovnaná s kartami a 14 px pod nimi. Štítky sekcií (Spolu, Čakanie na teba, Tehotenská
+  knižka) bez odsadenia – zarovnané s podnadpisom.
+- **Domov:** tieň kariet sa už neoreže rovnými hranami – posúvateľný domov siaha cez okraje stránky a 22 px pod poslednú kartu
+  (obsah ostáva na mieste, domov sa neposúva). Platí od výšky 540 px (nižšie sa domov posúva celý).
+
 ## 2026-11-29 – Samo (Master 4.2.3)
 - **Naše momenty celé vo farbe oblasti Rodina** (zelená `--g2-rod` / `--g2-rod-bg`, v noci nočné tokeny): Prvé razy (dlaždice zelené,
   ikona v bielom krúžku zelená, v noci krúžok `#2c4a42`; zapísaný prvý raz = zelený rámik 2 px), časová os (bodky a čiara), Albumy

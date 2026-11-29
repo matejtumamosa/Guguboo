@@ -493,7 +493,7 @@
   // Akcia: { feature, label, done } – done = úloha sa po vykonaní odfajkne sama (pripomienka #19).
   // Pri úlohách s overenou položkou sa „prečo“ berie z nej (zdroj úradu), nič sa nevymýšľa (#16).
   const prenatalOrganizationSections = [
-    { id: "home", label: "Domov", shortLabel: "Domov", description: "Len to podstatné.", icon: "home", start: -90, tasks: [
+    { id: "home", label: "Doma", shortLabel: "Doma" /* Master 4.2.4 (QA N7): jeden názov oblasti pred aj po pôrode (a nie ako Domov na lište) */, description: "Len to podstatné.", icon: "home", start: -90, tasks: [
       ["v5-home-sleep", "Bezpečné miesto na spánok", "baby", "Jedno pripravené miesto, kde bude bábätko spávať prvé týždne."],
       ["v5-home-changing", "Miesto na prebaľovanie", "diaper", "Plienky, obrúsky a čisté oblečenie na jednom mieste po ruke."],
       ["v5-home-clothes", "Základné oblečenie", "products", "Pár kúskov na prvé dni."],
@@ -2725,10 +2725,14 @@
       const heroSub = heroSize
         ? (heroSize.comparison ? "Asi ako " + heroSize.comparison.replace(/ alebo .*$/, "") : "") + (heroSize.length ? (heroSize.comparison ? " · " : "") + heroSize.length.replace(/^(priemerne )?približne /, "").replace(/ (mm|cm|kg|g)\b/g, " $1").replace(/ až /g, " až ") : "")
         : "";
+      // Master 4.2.4 (QA N4): „· 37,6 cm“ sa zalomí spolu (bodka ide na nový riadok s údajom, nie na koniec riadku) – text sa nemení.
+      const heroSubHtml = heroSub && heroSub.includes(" · ")
+        ? escapeHtml(heroSub.slice(0, heroSub.indexOf(" · "))) + " <span class='g2-hero-size' data-no-nb>· " + escapeHtml(heroSub.slice(heroSub.indexOf(" · ") + 3)) + "</span>"
+        : escapeHtml(heroSub);
       const heroHtml = [
         "<section class='g2-hero'><div class='g2-hero-top'>", expecting ? fruitBadge : babyAvatar,
         "<button class='g2-hero-text' type='button' ", expecting ? "data-v5-feature='babySize'" : "data-g2-month-open", "><h1>", escapeHtml(expecting ? (pregnancyWeek ? pregnancyWeek + ". týždeň" : "Tvoje bábätko") : (state.profile.name || "Bábätko")), "</h1>",
-        "<span class='g2-hero-sub'>", escapeHtml(expecting ? (heroSub || "Termín " + dueDateLabel) : (age?.label && !age.invalid ? age.label : "")), "</span>",
+        "<span class='g2-hero-sub'>", expecting && heroSub ? heroSubHtml : escapeHtml(expecting ? "Termín " + dueDateLabel : (age?.label && !age.invalid ? age.label : "")), "</span>",
         expecting && hw?.line ? "<p>" + escapeHtml(hw.line) + "</p>" : "",
         "<span class='g2-hero-more' aria-hidden='true'>" + glyph("chevronRight") + "</span></button></div></section>"
       ].join("");
@@ -2850,12 +2854,12 @@
       help,
       MASTER ? g2Item("me", "Čas pre teba", "Oddych, telo, opora", "coffee", "Mama", "data-v5-o-section='care'", "cas pre seba oddych relax pohoda kruh ja") : null,
       expecting ? g2Item("body", "Tvoje telo", "Tento týždeň", "mama", "Mama", "data-v2-mama-section='body'", "telo brucho zmeny pribrat vaha") : null,
-      g2Item("troubles", expecting ? "Čo je bežné" : "Telo po pôrode", expecting ? "Telo, spánok, trávenie" : "Hojenie, prsia, panvové dno", "leaf", "Mama", "data-v2-mama-section='troubles'",
+      g2Item("troubles", expecting ? "Čo je bežné" : "Telo po pôrode", expecting ? "Telo, spánok, trávenie" : "Hojenie, prsia, panvové dno", expecting ? "leaf" : "mama" /* Master 4.2.4 (QA N2) */, "Mama", "data-v2-mama-section='troubles'",
         expecting ? "tazkosti nevolnost nevolno vracanie zgaga palenie zahy krce opuchy opuch chrbat bolest zapcha unava" : "telo po porode krvacanie ocistky stehy cisarsky rez prsia bradavky zapal panvove dno inkontinencia"),
       expecting ? g2Item("food", "Jedlo a pohyb", "Jedlo, vitamíny, pohyb", "meal", "Mama", "data-v2-mama-section='food'", "jedlo strava jest vitaminy kyselina listova jod pohyb cvicenie sport kava alkohol syr") : null,
       // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod v skupine Mama (predtým Bábätko) – ružová ako na domove.
       expecting ? g2Feature("beforeBirth", "Mama", "priprava porod porodnica taska taska do porodnice balit doklady prve dni domov vybava porodny plan kontrakcie") : null,
-      expecting ? null : g2Item("check", "Kontrola po pôrode", "6 týždňov po pôrode", "calendar", "Mama", "data-v2-mama-section='check'", "kontrola po porode sestonedelie gynekolog 6 tyzdnov"),
+      expecting ? null : g2Item("check", "Kontrola po pôrode", "6 týždňov po pôrode", "stethoscope" /* Master 4.2.4 (QA N3): ako návšteva lekára, nie Kalendár */, "Mama", "data-v2-mama-section='check'", "kontrola po porode sestonedelie gynekolog 6 tyzdnov"),
       g2Item("water", "Pitný režim", "Pohár po pohári", "glassWater", "Mama", "data-v2-mama-section='water'", "pitie pit voda pitny rezim smad"),
       expecting ? null : g2Feature("period", "Mama", "menstruacia mesiacky menzes cyklus perioda dostala som"),
       g2Feature("privateSpace", "Mama", "dennik denik zapisky sukromne pin myslienky")
@@ -5371,7 +5375,7 @@
       content = "<div class='v5-choice-grid'>" +
         choice("prenatal-hospital", "Pôrodnica", "Kontakt a vlastné pokyny.", "pin") +
         choice("prenatal-bag", "Taška", "Mama · bábätko · odchod.", "checklist") +
-        choice("prenatal-home", "Domov", "Spánok · prebaľovanie · cesta.", "home") +
+        choice("prenatal-home", "Doma" /* Master 4.2.4 (QA N7) */, "Spánok · prebaľovanie · cesta.", "home") +
         choice("prenatal-documents", "Doklady a vybavovanie" /* Master 4.0 (Audit T94) */, "Pediater · poisťovňa · pomoc.", "book") +
         choice("prenatal-mother", "Podpora pre mamu", "Pomoc po návrate domov.", "family") +
         "</div>";
@@ -5635,8 +5639,8 @@
       expecting && content ? row("food", "meal", "Jedlo a pohyb", "Čo uvádza NHS") : "",
       // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame – rovnaké položky ako skupina Mama vo Všetko (predtým v Bábätku).
       MASTER && expecting ? "<button type='button' data-v5-feature='beforeBirth'><span class='v5-icon'>" + icon(features.beforeBirth.icon) + "</span><span><strong>" + escapeHtml(features.beforeBirth.label) + "</strong><small>" + escapeHtml(features.beforeBirth.description) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" : "",
-      !expecting && content ? row("troubles", "leaf", "Telo po pôrode", "Hojenie, prsia, panvové dno") : "",
-      !expecting && content ? row("check", "calendar", "Kontrola po pôrode", "6 týždňov po pôrode") : "",
+      !expecting && content ? row("troubles", "mama" /* Master 4.2.4 (QA N2): lotos ako Tvoje telo, nie lístok Čo je bežné */, "Telo po pôrode", "Hojenie, prsia, panvové dno") : "",
+      !expecting && content ? row("check", "stethoscope" /* Master 4.2.4 (QA N3) */, "Kontrola po pôrode", "6 týždňov po pôrode") : "",
       !expecting && content ? periodRow() : "",
       !expecting && content ? row("mood", "moodBubble" /* Master 4.2 (Samo, návrh 3A) */, "Nálada a spánok", "Pocity, únava, opora") : "",
       "<button type='button' data-v5-feature='privateSpace'><span class='v5-icon'>", icon("lock"), "</span><span><strong>Môj súkromný denník</strong><small>",

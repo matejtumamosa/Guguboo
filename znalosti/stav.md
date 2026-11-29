@@ -2,9 +2,14 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.3)_
+_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.4)_
 
 ## Verzia
+
+- **Master 4.2.4 – opravy po kontrole snímok 4.2.3** (pozri `rozhodnutia.md`): Plán v noci s tlačidlami (pilulky), oblasť „Doma“,
+  Tvoj mesiac bez žiary čipu, ikony Telo po pôrode (lotos) a Kontrola po pôrode (stetoskop), „· 37,6 cm“ spolu, poznámka v Mame
+  zarovnaná, štítky sekcií vľavo, tieň kariet na domove bez rovných hrán. Sada testov „Kontrola 4.2.4“. CACHE ostáva `guguboo-m-app-4.2`.
+  Samo potvrdil presun Prípravy na pôrod do Mamy (4.2.3).
 
 - **Master 4.2.3 – rozhodnutia Sama z 29. 11.** (pozri `rozhodnutia.md`): Naše momenty celé zelené (Rodina) – Prvé razy, časová os,
   Albumy, Naposledy, Stalo sa už?; Plán (aj Tvoj mesiac) v ráme a s hlavičkou ako ostatné okná; Všetko – Nálada ako dlaždica bez šípky;

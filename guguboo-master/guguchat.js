@@ -245,7 +245,7 @@
       soon.length ? "<div class='v2-journey-soon'><h3>Čoskoro</h3>" + soon.map(item => "<button type='button' data-v2-journey-open='" + esc(item.id) + "'><span>" + esc(item.title) + "</span><em>" + (item.startsInDays <= 7 ? "budúci týždeň" : "o pár týždňov") + "</em></button>").join("") + "</div>" : "",
       plan.transition ? "<button class='v2-journey-transition' type='button' data-v2-birth-open><span aria-hidden='true'>♡</span><span><strong>Bábätko je na svete?</strong><small>Prepnúť na prvé dni</small></span><span class='v5-row-arrow' aria-hidden='true'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>" : "",
       "</section>",
-      "<button class='v5-row-card g2-plan-areas' type='button' data-g2-org><span class='v5-icon'>", icon("checklist"), "</span><div><strong>Príprava podľa oblastí</strong><span>Domov, taška, doklady</span></div><span class='v5-row-arrow'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>"
+      "<button class='v5-row-card g2-plan-areas' type='button' data-g2-org><span class='v5-icon'>", icon("checklist"), "</span><div><strong>Príprava podľa oblastí</strong><span>Doma, taška, doklady</span></div><span class='v5-row-arrow'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>"
     ].join("");
   }
   // Pre hero domova: prvá veta o bábätku z overeného obsahu týždňa (NHS).
