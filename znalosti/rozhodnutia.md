@@ -33,7 +33,10 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   - **N3:** Plán v noci – obrys tlačidiel „Vybavené“ / „Pripomeň o týždeň“ je vnútorný tieň namiesto rámika, na 375 px ostanú vedľa seba.
   - **N4:** okno oblasti Plánu (a ostatné okná `#v5OMenu`) – hlavička ostáva hore pri posúvaní a je nepriehľadná (ako okná kruhu). Stlmený pás
     lišty pod oknom ostáva – rovnako ako pod ostatnými krátkymi oknami.
-  - Nemenené (čaká na Sama): skratka „Otázky“ od 36. týždňa (duplicita s dielom kruhu), názvy tlačidiel v Pôrodnici.
+  - **Po nezávislej kontrole 4.2.8:** odrážky v odpovediach GuguChatu = Bežné 400 (ostali 500); nočný text položiek zoznamov (`label`, `summary`)
+    = token `--t-ink` (predtým studená `#f4f6fa` zo starého pravidla v `app.html`).
+  - Nemenené (čaká na Sama): skratka „Otázky“ od 36. týždňa (duplicita s dielom kruhu), názvy tlačidiel v Pôrodnici. Ikona cumlíka pre Prípravu na pôrod čaká na potvrdenie Sama
+    (kontrola: pri 17–20 px pôsobí abstraktne a významom sedí slabo – „bábätko“, nie „príprava“).
 - Testy: sada „Kontrola 4.2.8“ v `test.html` (P1–P5: tokeny D deň aj noc aj v úvode, rozsah písma 400–800 a 400 užšie ako 500, na viditeľnom texte
   len 400 / 600 / 800 na domove, v Pláne, Mame, Všetko a v okne kruhu, nočná karta Ďalšia úloha, kontrast domova; V1, V2, S1, S2, S3, N3, N4 –
   opravy po kontrole 4.2.7; N1 v teste C2 sady 4.2.7). Kontroly hrúbok v sade Typografia a v sadách 4.2.x prepnuté na 400 / 600 / 800.

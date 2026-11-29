@@ -480,7 +480,7 @@ body.night .g2-fruit-badge { background: #3a3424 !important; box-shadow: inset 0
 .g2-size-chip { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 999px; background: #fdecf1; color: #8f3c5a; font: 700 15px/20px Montserrat, "Segoe UI", system-ui, sans-serif; }
 body.night .g2-size-chip { background: #3a2a3a; color: #f0b0c6; }
 .g2-dots { list-style: none; margin: 0; padding: 0; }
-.g2-dots li { position: relative; padding-left: 22px; margin: 8px 0; font: 500 16px/24px Montserrat, "Segoe UI", system-ui, sans-serif; }
+.g2-dots li { position: relative; padding-left: 22px; margin: 8px 0; font: 400 16px/24px Montserrat, "Segoe UI", system-ui, sans-serif; font-weight: var(--t-w-text, 400); } /* Master 4.2.8 (QA 4.2.8 S1): odrážky GuguChatu = Bežné 400 */
 .g2-dots li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: #c7bdf0; }
 .g2-size-note { margin: 12px 2px 4px !important; font: 500 14px/20px Montserrat, "Segoe UI", system-ui, sans-serif !important; color: var(--v5-muted); }
 .g2-size-note .g2-hide-art { display: inline; padding: 0; min-height: 0; margin-left: 4px; }
