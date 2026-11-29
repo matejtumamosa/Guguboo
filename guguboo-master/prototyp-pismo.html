@@ -83,16 +83,16 @@
 
   // ——— Varianty (len hrúbka a farba; veľkosti 18/15/14/15 a 3 úrovne + Odkaz ostávajú) ———
   const VARIANTS = [
-    { id: "A", name: "Dnes", line: "Súčasný stav na porovnanie – nadpisy a odkazy 700, text 500, takmer čierna.",
+    { id: "A", name: "Dnes", line: "Súčasný stav na porovnanie.",
       w: { main: 700, text: 500, small: 500, link: 700 }, day: { ink: "#29243a", muted: "#5d5768" }, night: { ink: "#f5f2fb", muted: "#c9c3d8" }, control: true },
-    { id: "B", name: "Mäkšie", line: "Nadpisy a odkazy o stupeň tenšie (600), text ostáva 500, tmavá farba mäkšia slivkovo-sivá.",
+    { id: "B", name: "Mäkšie", line: "Nadpisy a odkazy o stupeň tenšie, mäkšia tmavá.",
       w: { main: 600, text: 500, small: 500, link: 600 }, day: { ink: "#3a3350", muted: "#5d5768" }, night: { ink: "#ebe6f5", muted: "#c9c3d8" } },
-    { id: "C", name: "Najpokojnejšie", line: "Nadpisy a odkazy 600, všetok ostatný text 400 a celé písmo o odtieň svetlejšie.",
+    { id: "C", name: "Najpokojnejšie", line: "Tenší text aj nadpisy, celé písmo svetlejšie.",
       w: { main: 600, text: 400, small: 400, link: 600 }, day: { ink: "#453d5c", muted: "#625b70" }, night: { ink: "#e4def0", muted: "#bdb6cc" } },
     // D = výber dizajnu po porovnaní s pokojnými appkami (Flo, BabyCenter, What to Expect, Huckleberry, Headspace…, iOS HIG):
     // text 400 a nadpisy 600 ako všade inde; mäkkosť nesie tenší ťah, nie svetlejšia farba – tmavá ostáva takmer čierna (B),
     // sivá cez deň bez zmeny (pri tenšom ťahu nie menej kontrastu); v noci jemnejšia biela a sivá o odtieň nižšie, aby ostal rozdiel úrovní.
-    { id: "D", name: "Odporúčané", line: "Ako pokojné appky: nadpisy a odkazy 600, text 400; tmavá ostáva takmer čierna, len mäkšia, sivá cez deň bez zmeny.", pick: true,
+    { id: "D", name: "Odporúčané", line: "Tenší text aj nadpisy ako v pokojných appkách, tmavá len mäkšia.", pick: true,
       w: { main: 600, text: 400, small: 400, link: 600 }, day: { ink: "#3a3350", muted: "#5d5768" }, night: { ink: "#ebe6f5", muted: "#bfb9cf" } }
   ];
   const BRAND = { day: "#5f4fb1", night: "#c6bcff" };
@@ -334,6 +334,9 @@
     "</div><div class='seg' role='group' aria-label='Veľkosť' id='ppFit'><button type='button' data-fit='1'>Prispôsobiť</button><button type='button' data-fit='0'>100 %</button></div>" +
     "<span class='status' id='ppStatus' role='status'></span></div>" +
     "<div class='grid' id='ppGrid'></div>" +
+    "<p class='foot'><b>Prečo D:</b> pokojné appky pre rodičov a pohodu (Flo, BabyCenter, What to Expect, Huckleberry, Kinedu, Headspace, Calm) aj odporúčania Apple majú text 400 a nadpisy 600–700; " +
+    "hlavný text nie je stredne sivý, ale takmer čierny s jemným odtieňom, v noci nie čisto biely. Mäkkosť teda nesie tenší ťah, nie svetlejšia farba – tenký a zároveň svetlý text (C) sa na telefóne číta horšie. " +
+    "D preto berie hrúbky z C a farby z B: nadpisy a odkazy 600, text 400, tmavá mäkšia slivková, sivá cez deň bez zmeny; v noci jemnejšia biela a sivá o odtieň nižšie, aby ostal rozdiel medzi textom a sivou ako dnes.</p>" +
     "<p class='foot'>Kontrast: pomer jasu textu a plochy, WCAG AA žiada pre bežný text aspoň 4,5 : 1. Tabuľka ráta s najhoršou plochou appky (cez deň najtmavšia, v noci najsvetlejšia – aj farebné plochy Bábätko, Mama, Rodina, Ja). " +
     "Rozdiel Bežné : Drobné ukazuje, či je sivá stále zreteľne svetlejšia ako text. Pod telefónom je meranie priamo v appke: čo naozaj vykreslila a najnižší kontrast textu na obrazovke. " +
     "„Nepočúva tokeny“ = text s hrúbkou alebo farbou zadanou natvrdo – pri zavedení ho treba dorovnať.</p>" +
