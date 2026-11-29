@@ -549,8 +549,9 @@
   // Zúbky, Teplota a záznamy sú v Zdravotnej knižke, Výbava v Nákupe, Profily v Rodine – v zásuvke už nie sú zvlášť.
   // Rovnaké 3 oblasti ako spodná lišta (Bábätko · Mama · Rodina) – pred aj po pôrode, mení sa len obsah.
   const prenatalDrawerGroups = [
-    ["Bábätko", ["pregnancy", "babySize", "beforeBirth", "voice"]],
-    ["Mama", ["mama", "privateSpace"]],
+    // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame (ružová všade – domov, Všetko, Mama, lišta), nie Bábätku.
+    ["Bábätko", ["pregnancy", "babySize", "voice"]],
+    ["Mama", ["mama", "beforeBirth", "privateSpace"]],
     ["Rodina", ["memories", "calendar", "shopping", "administration", "contacts", "family", "travel"]]
   ];
   const postpartumDrawerGroups = [
@@ -1126,11 +1127,12 @@
     if (view === "home") return "home";
     if (view === "guguChat") return "chat";
     const key = activeFeatureId();
-    if (["v5Mama", "v5Period", "privateSpace"].includes(view) || ["mama", "period", "privateSpace"].includes(key)) return "mama";
+    // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod (aj Taška do pôrodnice pred pôrodom) patrí Mame.
+    if (["v5Mama", "v5Period", "privateSpace", "v5Prenatal"].includes(view) || ["mama", "period", "privateSpace", "beforeBirth"].includes(key)) return "mama";
     if (view === "v5FamilyHub") return "family";
     if (view === "v5BabyHub" || view === "v5Flow") return "baby";
-    // Master 4.0.1 (Kontrola V26): Taška do pôrodnice / Príprava na pôrod (pred pôrodom) patrí do Bábätka, Praktické zoznamy do Rodiny.
-    if (view === "v5Checklists") return state.profile.status === "expecting" ? "baby" : "family";
+    // Master 4.0.1 (Kontrola V26): Praktické zoznamy patria Rodine; pred pôrodom je to Taška / Príprava na pôrod – od 4.2.3 Mama (predtým Bábätko).
+    if (view === "v5Checklists") return state.profile.status === "expecting" ? "mama" : "family";
     const all = [...prenatalDrawerGroups, ...postpartumDrawerGroups];
     if (all.some(([title, keys]) => title === "Rodina" && keys.includes(key)) || ["v5First100", "v5Utility", "v5Profiles"].includes(view)) return "family";
     if (all.some(([title, keys]) => title === "Bábätko" && keys.includes(key)) || ["teeth", "v5Care"].includes(view)) return "baby";
@@ -2675,7 +2677,9 @@
       const nextVisit = expecting ? calendarItems().filter(item => item.source === "prenatal-visit" && !item.completedAt && calendarDayKey(item.date) >= today).sort((a, b) => new Date(a.date) - new Date(b.date))[0] : null;
       const water = waterToday();
       const glasses = n => n + (n === 1 ? " pohár" : n > 1 && n < 5 ? " poháre" : " pohárov");
-      const short = (iconName, cls, label, status, attrs, running) => "<button class='g2-short " + cls + (running ? " is-running" : "") + "' type='button' " + attrs + "><span class='g2-short-ic'>" + icon(iconName, "duo") + "</span><strong>" + escapeHtml(label) + "</strong>" + (status ? "<small>" + escapeHtml(status) + "</small>" : "") + "</button>"; // Master 3.3: prázdny podnadpis sa nekreslí
+      // Master 4.2.3 (Samo 29. 11., kontrola snímok): názov v <span> – <strong> je flex a g2NbWrap text priamo vo flexe vynecháva;
+      // v span-e predložku prilepí („Príprava / na pôrod“, nie „Príprava na / pôrod“). Text ostáva rovnaký.
+      const short = (iconName, cls, label, status, attrs, running) => "<button class='g2-short " + cls + (running ? " is-running" : "") + "' type='button' " + attrs + "><span class='g2-short-ic'>" + icon(iconName, "duo") + "</span><strong><span class='g2-short-name'>" + escapeHtml(label) + "</span></strong>" + (status ? "<small>" + escapeHtml(status) + "</small>" : "") + "</button>"; // Master 3.3: prázdny podnadpis sa nekreslí
       // Domov bez posúvania (Samo 13. 11.; UX Architekt + UI Designer): 3 skratky podľa obdobia, Pitie nie je na domove (je v Mame).
       const timerStatus = state.sleepTimer?.active ? "spí od " + formatClock(state.sleepTimer.start) : state.v5.feedingTimer.active ? "kŕmenie prebieha" : "";
       // Master 2.1: Pohyby, Kontrola a Otázky sú v kruhu → skratky ukazujú iné časti (bez opakovania).
@@ -2693,7 +2697,7 @@
                 ? short("doctorQ", "g2-c-baby", "Otázky pre lekára", doctorQuestions("me").filter(item => !item.done).length ? doctorQuestions("me").filter(item => !item.done).length + " pripravené" : "zapísať otázku", "data-v5-book-section='questions'")
                 : short("leaf", "g2-c-mama", "Čo je bežné", "Telo, spánok, trávenie", "data-v2-mama-section='troubles'"),
               short("calendar", "g2-c-rod", "Kalendár", "", "data-v5-feature='calendar'"),
-              short("checklist", "g2-c-baby", features.beforeBirth.label, "taška, pôrodnica", "data-v5-feature='beforeBirth'")
+              short("checklist", "g2-c-mama" /* Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame (ružová) */, features.beforeBirth.label, "taška, pôrodnica", "data-v5-feature='beforeBirth'")
             ])
         : (() => {
             const days = age?.days ?? 0;
@@ -2824,7 +2828,6 @@
       g2Feature("babySize", "Bábätko", "tyzden tyzdne velkost velky velke vyvoj ovocie ako velke rastie"),
       g2Item("moves", "Pohyby bábätka", "Moje zápisy", "bellyKick" /* Master 4.0 (Audit F16, V9): ikona ako v kruhu */, "Bábätko", "data-v5-book-section='moves'", "pohyby pohyb hybe kope kopanie kopance necitim nehybe"),
       g2Item("questions", "Otázky pre lekára", "Na najbližšiu kontrolu", "doctorQ", "Bábätko", "data-v5-book-section='questions'", "otazky otazka lekar gynekolog opytat zabudnem"),
-      g2Feature("beforeBirth", "Bábätko", "priprava porod porodnica taska taska do porodnice balit doklady prve dni domov vybava porodny plan kontrakcie"),
       g2Feature("voice", "Bábätko", "hlas uspavanka nahravka nahrat spievat pesnicka"),
       // Master 4.0 (Audit F23): prechod na „po pôrode“ je od 37. týždňa aj vo Všetko (nielen v strede Plánu a v profile).
       g2qWeek() >= 37 ? g2Item("birth", "Bábätko je na svete", "Prepnúť na prvé dni", "baby", "Bábätko", "data-v2-birth-open", "narodilo narodil porodila porod je na svete bábätko je tu") : null
@@ -2850,6 +2853,8 @@
       g2Item("troubles", expecting ? "Čo je bežné" : "Telo po pôrode", expecting ? "Telo, spánok, trávenie" : "Hojenie, prsia, panvové dno", "leaf", "Mama", "data-v2-mama-section='troubles'",
         expecting ? "tazkosti nevolnost nevolno vracanie zgaga palenie zahy krce opuchy opuch chrbat bolest zapcha unava" : "telo po porode krvacanie ocistky stehy cisarsky rez prsia bradavky zapal panvove dno inkontinencia"),
       expecting ? g2Item("food", "Jedlo a pohyb", "Jedlo, vitamíny, pohyb", "meal", "Mama", "data-v2-mama-section='food'", "jedlo strava jest vitaminy kyselina listova jod pohyb cvicenie sport kava alkohol syr") : null,
+      // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod v skupine Mama (predtým Bábätko) – ružová ako na domove.
+      expecting ? g2Feature("beforeBirth", "Mama", "priprava porod porodnica taska taska do porodnice balit doklady prve dni domov vybava porodny plan kontrakcie") : null,
       expecting ? null : g2Item("check", "Kontrola po pôrode", "6 týždňov po pôrode", "calendar", "Mama", "data-v2-mama-section='check'", "kontrola po porode sestonedelie gynekolog 6 tyzdnov"),
       g2Item("water", "Pitný režim", "Pohár po pohári", "glassWater", "Mama", "data-v2-mama-section='water'", "pitie pit voda pitny rezim smad"),
       expecting ? null : g2Feature("period", "Mama", "menstruacia mesiacky menzes cyklus perioda dostala som"),
@@ -2918,8 +2923,8 @@
     const q = normalized(query).trim();
     if (!q) {
       return cat.groups.map(([group, items]) => "<section class='g2-sec g2-sec-" + G2_GROUP[group] + "' aria-label='" + group + "'><h3><span class='g2-sec-ic' aria-hidden='true'>" + icon(group === "Bábätko" ? "baby" : group === "Mama" ? "mama" : "family") + "</span>" + group + "</h3>" +
-        (group === "Mama" ? g2Btn(items[0], "g2-hit g2-help") : "") +
-        "<div class='g2-tiles'>" + items.filter(item => item.id !== "help").map(item => g2Btn(item, "g2-tile")).join("") + "</div></section>").join("") +
+        // Master 4.2.3 (Samo 29. 11.): Nálada a spánok / podpora = dlaždica ako ostatné (bez šípky a podnadpisu), na celú šírku navrchu Mamy.
+        "<div class='g2-tiles'>" + (group === "Mama" ? g2Btn(items[0], "g2-tile g2-help") : "") + items.filter(item => item.id !== "help").map(item => g2Btn(item, "g2-tile")).join("") + "</div></section>").join("") +
         "<div class='g2-drawer-foot'><button type='button' data-g2-go data-v5-urgent>Kontakty na pomoc</button><button type='button' data-g2-go data-v5-feature='profiles'>Nastavenia a profil</button></div>" + (window.GugubooV2?.betaFooterHtml?.() || ""); // beta poznámka a spätná väzba (presunuté z domova)
     }
     const { hits, crisis } = g2Hits(query);
@@ -5628,6 +5633,8 @@
       expecting && size?.you ? row("body", "mama", "Tvoje telo" /* Master 4.0 (Audit T66) */, Math.max(4, currentWeek) + ". týždeň") : "",
       expecting && content ? row("troubles", "leaf", "Čo je bežné", "Telo, spánok, trávenie") : "",
       expecting && content ? row("food", "meal", "Jedlo a pohyb", "Čo uvádza NHS") : "",
+      // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame – rovnaké položky ako skupina Mama vo Všetko (predtým v Bábätku).
+      MASTER && expecting ? "<button type='button' data-v5-feature='beforeBirth'><span class='v5-icon'>" + icon(features.beforeBirth.icon) + "</span><span><strong>" + escapeHtml(features.beforeBirth.label) + "</strong><small>" + escapeHtml(features.beforeBirth.description) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" : "",
       !expecting && content ? row("troubles", "leaf", "Telo po pôrode", "Hojenie, prsia, panvové dno") : "",
       !expecting && content ? row("check", "calendar", "Kontrola po pôrode", "6 týždňov po pôrode") : "",
       !expecting && content ? periodRow() : "",

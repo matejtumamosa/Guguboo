@@ -3,6 +3,25 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-29 – Samo (Master 4.2.3)
+- **Naše momenty celé vo farbe oblasti Rodina** (zelená `--g2-rod` / `--g2-rod-bg`, v noci nočné tokeny): Prvé razy (dlaždice zelené,
+  ikona v bielom krúžku zelená, v noci krúžok `#2c4a42`; zapísaný prvý raz = zelený rámik 2 px), časová os (bodky a čiara), Albumy
+  (štvorčeky), „Naposledy“ a karta „Stalo sa už?“. Prečo: Prvé razy boli fialové, kým rozcestník Naše momenty už mal zelené ikony –
+  rozhodnuté zjednotiť celú časť, nie len Prvé razy. Tlačidlá (Uložiť moment, Áno, dnes) ostávajú vo farbe značky.
+- **Plán má rovnaký rám ako ostatné okná:** zaoblená karta s okrajom a tieňom nad lištou (šírka min(100vw − 20 px, 460 px), zhora 6 px,
+  zdola nad lištou), hlavička ako jednotná hlavička okna (výška 68 px, nepriehľadná, rovnaká poloha tlačidiel). Platí aj pre Tvoj mesiac –
+  je to to isté okno (`.g2-window`).
+- **Všetko – „Nálada a spánok“ / „Nálada a podpora“ = dlaždica ako ostatné** (ikona + názov, bez šípky „›“ a podnadpisu), na celú šírku
+  navrchu skupiny Mama.
+- **Príprava na pôrod patrí Mame (ružová) všade:** skratka na domove, Všetko (presunutá zo skupiny Bábätko do Mama), záložka Mama
+  (nový riadok pod Jedlo a pohyb), vnútro okna (štvorčeky ružové) a lišta (pri otvorenej Príprave a Taške pred pôrodom svieti Mama).
+  V záložke Bábätko pred pôrodom už nie je – pravidlo 2A „farba = skupina vo Všetko“ by inak neplatilo. Po pôrode bez zmeny.
+- **Skratka na domove sa zalomí „Príprava / na pôrod“:** názov skratky je v `<span class='g2-short-name'>` (bol priamo vo flexe a
+  `g2NbWrap` ho vynechával), predložka sa prilepí systémovo; text sa nemení.
+- **Mama v noci – čip Telo tlmený** `#5c4633` (predtým sýty jantár `--g2q-peach-3`): rovnako tmavý a nie sýtejší ako Oddych a Opora,
+  text ≥ 4,5 : 1. Kruh na domove má jantár ďalej.
+- Testy: sada „Kontrola 4.2.3“ v `test.html`.
+
 ## 2026-11-28 – Product Lead (Master 4.2.2a: druhá kontrola snímok 4.2.2, odolnejšie testy)
 - **Jantár v noci – svetlejší začiatok prechodu** `#b2721f` → `#9a6220` → `#7b4c19` → `#6c4216`; kontrast ikony ≥ 4,5 : 1 sa meria pod ikonou
   (ikona leží v strede prechodu), nie na každej zastávke.

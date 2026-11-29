@@ -1372,3 +1372,44 @@ g2-nb { white-space: nowrap; }
 @media (max-width: 340px) {
   :is(html, #g2n#g2n#g2n) body.v5-active .view.active > .v5-universal-window-head { padding-right: 6px !important; column-gap: 4px !important; }
 }
+
+/* ===== Master 4.2.3 (Samo 29. 11. 2026): farby oblastí, rám Plánu, Všetko ===== */
+/* 1: Naše momenty = celé vo farbe oblasti Rodina (zelená, deň aj noc z tokenov --g2-rod*) – Prvé razy, časová os, Albumy,
+   „Naposledy“ a „Stalo sa už?“. Predtým fialové (farba značky), hoci časť patrí Rodine. Tlačidlá (Uložiť, Áno, dnes) ostávajú vo farbe značky. */
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-first-grid button {
+  background: var(--g2-rod-bg) !important; background-image: none !important; border-color: transparent !important; box-shadow: none !important;
+}
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-first-grid button.is-saved { box-shadow: inset 0 0 0 2px var(--g2-rod) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-first-grid button.is-saved small { color: var(--g2-rod) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active :is(.v2-first-grid .v2-first-ic, .v2-ask-title .v2-ask-ic) { background: var(--v5-surface, #fff) !important; color: var(--g2-rod) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active.night :is(.v2-first-grid .v2-first-ic, .v2-ask-title .v2-ask-ic) { background: #2c4a42 !important; color: var(--g2-rod) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-tl-dot { color: var(--g2-rod) !important; border-color: color-mix(in srgb, var(--g2-rod) 22%, transparent) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-tl::before { background: linear-gradient(#cfe9df, #e5f3ee) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v2-tl::before { background: linear-gradient(#2c4a42, #1f3530) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-album-cover { background: var(--g2-rod-bg) !important; background-image: none !important; color: var(--g2-rod) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active .g2-mem-last { background: var(--g2-rod-bg) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-ask-card { background: var(--g2-rod-bg) !important; background-image: none !important; border-color: color-mix(in srgb, var(--g2-rod) 22%, transparent) !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active .v2-ask-card > small { color: var(--g2-rod) !important; }
+
+/* 2: Plán (a Tvoj mesiac – to isté okno .g2-window) má rám ako ostatné okná: zaoblená karta s okrajom a tieňom nad lištou,
+   hlavička ako jednotná hlavička okna (nepriehľadná, rovnaké odsadenie). Predtým celá obrazovka bez rámu. */
+:is(html, #g2n#g2n) body.v5-active .g2-window {
+  top: max(6px, env(safe-area-inset-top)); bottom: calc(86px + env(safe-area-inset-bottom)); left: 0; right: 0; margin-inline: auto;
+  width: min(calc(100vw - 20px), 460px); max-width: 460px; overflow: hidden;
+  background: radial-gradient(circle at 8% 0%, rgba(229, 218, 255, .38), transparent 31%), radial-gradient(circle at 98% 2%, rgba(255, 220, 222, .34), transparent 28%), var(--v5-bg);
+  border: 1px solid rgba(104, 82, 139, .13); border-radius: 30px;
+  box-shadow: 0 28px 90px rgba(38, 29, 49, .28), 0 0 0 100vmax rgba(40, 33, 51, .32);
+}
+:is(html, #g2n#g2n) body.v5-active .g2-window:not(.open) { box-shadow: none; }
+:is(html, #g2n#g2n) body.v5-active.night .g2-window { background: var(--v5-bg); }
+@media (max-width: 520px) {
+  :is(html, #g2n#g2n) body.v5-active .g2-window { border-radius: 25px; } /* šírka ako okná aplikácií (v2.css: min(100vw − 20 px, 460 px)) */
+}
+:is(html, #g2n#g2n) body.v5-active .g2-window-head { flex: 0 0 auto; min-height: 68px; box-sizing: border-box; padding: 12px 14px 8px; background: var(--v5-bg); }
+:is(html, #g2n#g2n) body.v5-active .g2-window-body { padding: 6px 11px calc(42px + env(safe-area-inset-bottom)) !important; }
+
+/* 3: Všetko – Nálada a spánok / podpora je dlaždica ako ostatné (bez šípky a podnadpisu), na celú šírku navrchu Mamy. */
+:is(html, #g2n#g2n) body.v5-active .g2-tiles > .g2-tile.g2-help { grid-column: 1 / -1; margin: 0; }
+
+/* 4: Príprava na pôrod patrí Mame – aj vo vnútri okna štvorčeky ružové (ako Starostlivosť celá modrá). */
+:is(html, #g2n#g2n#g2n) body.v5-active #v5Prenatal .v5-choice .v5-icon { background: var(--g2-mama-bg) !important; color: var(--g2-mama) !important; }

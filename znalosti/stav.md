@@ -2,9 +2,16 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 28. 11. 2026 (Claude – Master 4.2.2)_
+_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.3)_
 
 ## Verzia
+
+- **Master 4.2.3 – rozhodnutia Sama z 29. 11.** (pozri `rozhodnutia.md`): Naše momenty celé zelené (Rodina) – Prvé razy, časová os,
+  Albumy, Naposledy, Stalo sa už?; Plán (aj Tvoj mesiac) v ráme a s hlavičkou ako ostatné okná; Všetko – Nálada ako dlaždica bez šípky;
+  Príprava na pôrod patrí Mame (ružová na domove, vo Všetko, v Mame, v okne aj na lište; z Bábätka pred pôrodom vypadla); skratka sa
+  zalomí „Príprava / na pôrod“; nočný čip Telo tlmený. Sada testov „Kontrola 4.2.3“. `sw.js` CACHE ostáva `guguboo-m-app-4.2`.
+  **Ostáva:** Taška a ďalšie podstránky Prípravy (`v5Checklists`) majú ikony ešte fialové; Plán sa otvára cez tmavý závoj bez rozmazania
+  (ostatné okná majú rozmazanie pozadia).
 
 - **Master 4.2.2 – opravy po nezávislej kontrole snímok 4.2.1** (pozri `rozhodnutia.md`): nočný kruh – sýta jantárová broskyňa (Spánok,
   Čo beriem), krúžok ovocia v noci fialový, zreteľnejšia nočná modrá Bábätka (skratky), nepriehľadná hlavička okien, nová ikona

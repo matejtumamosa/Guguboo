@@ -55,8 +55,10 @@ Mama `#3a2a3a`/`#f0b0c6`, Rodina `#1f3530`/`#8fd6c2`, Ja `#3a3424`/`#f2d98e`.
 
 **Farba podľa oblasti (Master 4.2):** štvorček pod ikonou funkcie má farbu oblasti, kam funkcia patrí (skupina vo Všetko):
 Bábätko / Mama / Rodina – na domove, v záložkách aj vo Všetko rovnako. Dlaždica je biela (povrch), farebný je len štvorček.
-Výnimka: Oddych · Telo · Opora v Čase pre teba (identita kruhu Pohody) – ružová, broskyňová, fialová `#ebe3fc` (4.2.2: Opora už nie modrá Bábätka); v noci `--g2q-pink-1`, `--g2q-peach-3`, `--g2q-lilac-1` so svetlým textom (4.2.2a).
+Výnimka: Oddych · Telo · Opora v Čase pre teba (identita kruhu Pohody) – ružová, broskyňová, fialová `#ebe3fc` (4.2.2: Opora už nie modrá Bábätka); v noci `--g2q-pink-1`, tlmený jantár `#5c4633` (4.2.3 – nie svetlejší ani sýtejší ako ostatné), `--g2q-lilac-1` so svetlým textom (4.2.2a).
 Vnútri okna jednou farbou oblasti, kam okno patrí (4.2.2: Starostlivosť celá modrá, aj Kontakty na pomoc); „+“ Pitného režimu v Mame = farba Mamy.
+Master 4.2.3: Naše momenty celé zelené (Rodina) – Prvé razy, časová os, Albumy, Naposledy, Stalo sa už?; Príprava na pôrod = Mama (ružová)
+všade, aj vo Všetko a na lište. Vo Všetko sú všetky položky dlaždice (aj Nálada – na celú šírku, bez šípky).
 
 **Kruh na domove – farby dielov ako tokeny (Master 4.2):** `--g2q-<farba>-0…3` (4 zastávky prechodu) a `--g2q-<farba>-ink` (ikona, stav):
 
@@ -72,6 +74,7 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
 
 ## Tvary
 - Karty zaoblené 22–24 px, jemný tieň, tenký fialový okraj `rgba(117, 96, 181, .14)`.
+- Okno = zaoblená karta nad lištou (25 px, na širšom displeji 30 px; okraj `rgba(104, 82, 139, .13)`), hlavička 68 px nepriehľadná – aj Plán a Tvoj mesiac (4.2.3).
 - Ikona v štvorčeku: 34–46 px, zaoblenie 12–15 px; pozadie a farba ikony podľa oblasti (vyššie), mimo oblastí `rgba(123, 97, 200, .12)` / `#6a4fc4`.
 - Hlavička okna (Master 4.2): jeden nadpis = názov otvoreného okna alebo časti, na jednom riadku (na úzkom displeji sa najprv skryje lupa,
   „…“ až potom); druhý nadpis v obsahu = Drobné. Názov časti sa označí `data-g2-name` (flowHead to robí sám), presun robí `g2SyncHead`.
