@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pokojnejšie písmo – prototyp</title>
+  <!--
+    PROTOTYP (nie zmena appky): porovnanie hrúbky a farby písma v skutočnej appke Master.
+    - Každý telefón je app.html v rámci (iframe) s vlastným úložiskom v pamäti (ako test.html) – skutočné údaje guguboo-m-*
+      sa nečítajú ani neprepisujú; fotky by išli do testovacej databázy guguboo-m-media-test-pismo (test.html ju upratuje).
+    - Variant mení len tokeny písma z g2-text.css (--t-main, --t-text, --t-small, --t-link, --t-label, --t-input, --t-ink,
+      --t-muted) cez <style> vložený do rámca pred spustením appky. Veľkosti, rozloženie, ikony a farby plôch ostávajú.
+    - Hrúbka 400: súbory fonts/montserrat-*.woff2 majú os 100–900, fonts/montserrat.css ju však zapína len 500–800
+      (400 by sa zobrazila ako 500). Variant s hrúbkou pod 500 preto v rámci pridá @font-face s rozsahom 400–800 (ten istý súbor).
+    - ?obrazovka=pred | po | plan | mama · ?velkost=100
+  -->
+  <link rel="stylesheet" href="fonts/montserrat.css">
+  <style>
+    :root { --ink: #29243a; --muted: #5d5768; --brand: #5f4fb1; --line: rgba(117, 96, 181, .14); --s: .8; --n: 3; --colw: 300px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 16px 48px; background: #fbf8f7; color: var(--ink); font: 500 15px/22px Montserrat, "Segoe UI", system-ui, sans-serif; }
+    h1 { margin: 0 0 4px; font: 700 20px/26px Montserrat, "Segoe UI", system-ui, sans-serif; }
+    .lead { margin: 0 0 6px; max-width: 820px; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 14px 0 18px; }
+    .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .seg button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 19px; background: transparent; color: var(--muted); font: 500 14px/1.2 Montserrat, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: #eee9ff; color: var(--brand); }
+    .seg button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .status { color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(var(--n), var(--colw)); gap: 14px 18px; align-items: start; justify-content: start; }
+    .vhead { height: 100%; padding: 12px 14px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .vhead h2 { margin: 0; font: 700 16px/22px Montserrat, "Segoe UI", system-ui, sans-serif; }
+    .vhead h2 span { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 8px; background: #eee9ff; color: var(--brand); font-size: 14px; }
+    .vhead p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+    .vhead .tok { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .sw { display: inline-block; width: 11px; height: 11px; margin: 0 3px 0 0; border-radius: 3px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
+    .cell-label { margin: 0 0 6px 2px; color: var(--muted); font-size: 13px; line-height: 18px; }
+    .phone { position: relative; width: calc(375px * var(--s)); height: calc(667px * var(--s)); overflow: hidden; border-radius: calc(26px * var(--s));
+      background: #fff; box-shadow: 0 0 0 1px rgba(104, 82, 139, .18), 0 14px 34px rgba(58, 44, 83, .14); }
+    .phone.night { background: #101421; }
+    .phone iframe { display: block; width: 375px; height: 667px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; }
+    .phone .loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; color: var(--muted); font-size: 14px; text-align: center; }
+    .phone.night .loading { color: #c9c3d8; }
+    .check { margin: 6px 2px 0; color: var(--muted); font-size: 12.5px; line-height: 17px; }
+    .check b { color: var(--ink); font-weight: 600; }
+    .check .bad { color: #a24766; }
+    .check details { margin-top: 3px; }
+    .check summary { cursor: pointer; color: var(--brand); }
+    .check ul { margin: 4px 0 0; padding-left: 16px; }
+    .check li { margin: 1px 0; word-break: break-word; }
+    .card { padding: 12px 14px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .card h3 { margin: 0 0 6px; font: 600 14px/20px Montserrat, "Segoe UI", system-ui, sans-serif; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 3px 4px; text-align: left; border-top: 1px solid #f1eef8; }
+    th { color: var(--muted); font-weight: 500; }
+    td.n { text-align: right; white-space: nowrap; }
+    td.n.bad { color: #a24766; font-weight: 600; }
+    .card details { margin-top: 8px; }
+    .card summary { cursor: pointer; color: var(--brand); font-size: 13px; }
+    .note { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 17px; }
+    .foot { margin: 22px 0 0; max-width: 820px; color: var(--muted); font-size: 13px; line-height: 19px; }
+  </style>
+</head>
+<body>
+<script>
+(function prototypPismo() {
+  "use strict";
+  // Prázdny rámec, do ktorého sa zapíše appka (tu nesmie nič bežať).
+  if (/[?&]ramec=1/.test(location.search)) return;
+
+  const PREFIX = "guguboo-m-";
+  const MEDIA_DB = PREFIX + "media-test-pismo"; // predpona testov – skutočná guguboo-m-media sa nedotkne
+  const params = new URLSearchParams(location.search);
+  const sleep = ms => new Promise(resolve => { const ch = new MessageChannel(); ch.port1.onmessage = () => { ch.port1.close(); setTimeout(resolve, ms); }; ch.port2.postMessage(0); });
+  const waitFor = async (fn, ms = 8000) => { const t0 = Date.now(); let v; while (!(v = fn()) && Date.now() - t0 < ms) await sleep(50); return v; };
+  const iso = date => date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  const addDays = (days, from = new Date()) => { const d = new Date(from); d.setDate(d.getDate() + days); return d; };
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const num = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace(".", ",");
+
+  // ——— Varianty (len hrúbka a farba; veľkosti 18/15/14/15 a 3 úrovne + Odkaz ostávajú) ———
+  const VARIANTS = [
+    { id: "A", name: "Dnes", line: "Súčasný stav na porovnanie – nadpisy a odkazy 700, text 500, takmer čierna.",
+      w: { main: 700, text: 500, small: 500, link: 700 }, day: { ink: "#29243a", muted: "#5d5768" }, night: { ink: "#f5f2fb", muted: "#c9c3d8" }, control: true },
+    { id: "B", name: "Mäkšie", line: "Nadpisy a odkazy o stupeň tenšie (600), text ostáva 500, tmavá farba mäkšia slivkovo-sivá.",
+      w: { main: 600, text: 500, small: 500, link: 600 }, day: { ink: "#3a3350", muted: "#5d5768" }, night: { ink: "#ebe6f5", muted: "#c9c3d8" } },
+    { id: "C", name: "Najpokojnejšie", line: "Nadpisy a odkazy 600, všetok ostatný text 400 a celé písmo o odtieň svetlejšie.",
+      w: { main: 600, text: 400, small: 400, link: 600 }, day: { ink: "#453d5c", muted: "#625b70" }, night: { ink: "#e4def0", muted: "#bdb6cc" } }
+  ];
+  const BRAND = { day: "#5f4fb1", night: "#c6bcff" };
+  const CONTROL = VARIANTS[0];
+
+  // Plochy, na ktorých v appke leží text (v5-mobile.css, master.css): cez deň najtmavšie rozhodujú, v noci najsvetlejšie.
+  const mixHex = (top, a, bot) => { const t = hexRgb(top), b = hexRgb(bot); return "#" + t.map((v, i) => Math.round(v * a + b[i] * (1 - a)).toString(16).padStart(2, "0")).join(""); };
+  function hexRgb(h) { h = h.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+  const BG = {
+    day: [
+      ["Karta (biela)", "#ffffff"], ["Pozadie stránky", "#fbf8f7"],
+      ["Pozadie, fialový nádych hore", mixHex("#e0d6ff", .58, "#fbf8f7")], ["Pozadie, ružový nádych hore", mixHex("#ffdcdc", .52, "#fbf8f7")],
+      ["Jemná plocha", "#f6f2ff"], ["Prechod karty – fialová", "#f6f0ff"], ["Prechod karty – broskyňa", "#fff1ec"],
+      ["Karta týždňa – začiatok", "#f4f0ff"], ["Karta týždňa – koniec", "#fff4f0"], ["Fialová pilulka", "#eee9ff"],
+      ["Bábätko", "#eaf4fb"], ["Mama", "#fdecf1"], ["Rodina", "#e5f3ee"], ["Ja", "#fff7dc"]
+    ],
+    night: [
+      ["Pozadie", "#101421"], ["Karta", "#1b2130"], ["Jemná plocha, karta týždňa", "#252a3d"], ["Karta týždňa – koniec", "#2c2534"],
+      ["Fialová pilulka", "#302d4b"], ["Potvrdzovacie okno", "#2a2438"], ["Stred kruhu", "#332b4c"],
+      ["Bábätko", "#2b4166"], ["Mama", "#3a2a3a"], ["Rodina", "#1f3530"], ["Ja", "#3a3424"]
+    ]
+  };
+  const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+  const lumHex = h => { const [r, g, b] = hexRgb(h); return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b); };
+  const ratio = (a, b) => { const x = lumHex(a), y = lumHex(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+
+  // ——— Úložisko v pamäti (ako test.html) ———
+  function MemStorage(seed) { Object.entries(seed || {}).forEach(([k, v]) => { this[k] = String(v); }); }
+  MemStorage.prototype = Object.create(Object.prototype, {
+    getItem: { value(k) { return Object.prototype.hasOwnProperty.call(this, String(k)) ? this[String(k)] : null; } },
+    setItem: { value(k, v) { this[String(k)] = String(v); } },
+    removeItem: { value(k) { delete this[String(k)]; } },
+    clear: { value() { Object.keys(this).forEach(k => delete this[k]); } },
+    key: { value(i) { return Object.keys(this)[i] ?? null; } },
+    length: { get() { return Object.keys(this).length; } }
+  });
+
+  // ——— Údaje (vymyslené): pred pôrodom 25. týždeň, po pôrode 2 mesiace ———
+  const ev = (type, minAgo, extra = {}) => {
+    const t = new Date(Date.now() - minAgo * 60000).toISOString();
+    const span = type === "Spánok";
+    return Object.assign({ id: "e" + Math.random().toString(36).slice(2, 8), type, value: "", note: "", author: "rodina", created: t,
+      start: span ? new Date(Date.now() - (minAgo + 70) * 60000).toISOString() : undefined, end: span ? t : undefined }, extra);
+  };
+  function seed(kind, night) {
+    const born = kind === "po";
+    const s = {
+      onboarded: true,
+      // týždeň = ceil((280 − dni do termínu) / 7) → termín o 108 dní = 25. týždeň
+      profile: { country: "SK", status: born ? "born" : "expecting", name: born ? "Ema" : "Bábätko", due: born ? iso(addDays(-56)) : iso(addDays(108)), birth: born ? iso(addDays(-61)) : "" },
+      user: { name: "Kristína" },
+      v5: { tourDone: true, night: !!night }
+    };
+    if (born) s.events = [
+      ev("Kŕmenie", 40, { method: "Dojčenie", side: "Ľavý prsník", value: "Dojčenie · Ľavý prsník · 12 min" }),
+      ev("Plienka", 95, { value: "Cikalo", diaper: { type: "wet", reason: "Cikalo" } }),
+      ev("Spánok", 150)
+    ];
+    else s.v5.babyMoves = [{ id: "m1", time: new Date(Date.now() - 50 * 60000).toISOString() }];
+    return { [PREFIX + "state"]: JSON.stringify(s) };
+  }
+
+  const SCENES = {
+    pred: { label: "Domov pred pôrodom", kind: "pred" },
+    po: { label: "Domov po pôrode", kind: "po" },
+    plan: { label: "Okno Plán", kind: "pred", open: V5 => V5.openPlan(), root: doc => doc.querySelector("#g2PlanOverlay.open") },
+    mama: { label: "Záložka Mama", kind: "po", open: V5 => V5.openFeature("mama") }
+  };
+
+  // ——— CSS variantu (vkladá sa do rámca pred spustením appky, takže aj merania šírky textu v appke už vidia nové písmo) ———
+  const RANGE_EXT = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF";
+  const RANGE_LAT = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD";
+  const FACE_400 = [["montserrat-latin-ext.woff2", RANGE_EXT], ["montserrat-latin.woff2", RANGE_LAT]].map(([file, range]) =>
+    "@font-face{font-family:\"Montserrat\";font-style:normal;font-weight:400 800;font-display:block;src:url(\"fonts/" + file + "\") format(\"woff2\");unicode-range:" + range + ";}").join("");
+  function variantCss(v) {
+    if (v.control) return "";
+    const P = ":is(html, #ppv#ppv#ppv#ppv) body.v5-active:not(.welcome-mode):not(.intro-only)";
+    const F = " var(--t-font) !important;";
+    return (Math.min(v.w.text, v.w.small) < 500 ? FACE_400 : "") +
+      P + "{--t-ink:" + v.day.ink + " !important;--t-muted:" + v.day.muted + " !important;" +
+      "--t-main:" + v.w.main + " 18px/24px" + F + "--t-text:" + v.w.text + " 15px/22px" + F +
+      "--t-small:" + v.w.small + " 14px/20px" + F + "--t-link:" + v.w.link + " 15px/20px" + F +
+      "--t-label:" + v.w.small + " 14px/16px" + F + "--t-input:" + v.w.text + " 16px/24px" + F + "}" +
+      P.replace("body.v5-active", "body.v5-active.night") + "{--t-ink:" + v.night.ink + " !important;--t-muted:" + v.night.muted + " !important;}";
+  }
+
+  // ——— Spustenie appky v izolovanom rámci (podľa test.html) ———
+  let appHtmlCache = null;
+  async function appHtml() {
+    if (appHtmlCache) return appHtmlCache;
+    const res = await fetch("app.html?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("app.html sa nenačítal (" + res.status + ")");
+    return (appHtmlCache = await res.text());
+  }
+  function guard(css) {
+    return "<script>(function(){var t=window.__pp;" +
+      // Ak náhrada úložiska nie je na mieste, appka sa nespustí (nedotkne sa skutočných údajov).
+      "if(!t||window.localStorage!==t.storage||window.sessionStorage!==t.session){document.write('<plaintext>');return;}" +
+      "addEventListener('error',function(e){t.report((e.message||'')+' @ '+String(e.filename||'').split('/').pop()+':'+e.lineno);});" +
+      "addEventListener('unhandledrejection',function(e){t.report('promise: '+String(e.reason&&e.reason.message||e.reason));});" +
+      "var ce=console.error;console.error=function(){t.report([].map.call(arguments,String).join(' '));return ce.apply(console,arguments);};" +
+      "HTMLMediaElement.prototype.play=function(){return Promise.resolve();};" +
+      // fokus v rámci neposúva stránku prototypu
+      "var fo=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(o){return fo.call(this,Object.assign({},o||{},{preventScroll:true}));};" +
+      "window.confirm=function(){return false;};window.alert=function(){};window.prompt=function(){return null;};window.open=function(){return null;};" +
+      "})();<\/script>" +
+      // bez prechodov a animácií (v rámci mimo obrazovky ich prehliadač nemusí posúvať) – meria sa výsledok
+      "<style>:is(html,#ppq#ppq#ppq#ppq) *,:is(html,#ppq#ppq#ppq#ppq) *::before,:is(html,#ppq#ppq#ppq#ppq) *::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}<\/style>" +
+      (css ? "<style id='pp-variant'>" + css + "<\/style>" : "");
+  }
+  async function bootApp(host, data, variant) {
+    const html = await appHtml();
+    const frame = document.createElement("iframe");
+    frame.title = "Guguboo – variant " + variant.id;
+    frame.src = "prototyp-pismo.html?ramec=1";
+    host.appendChild(frame);
+    await new Promise(resolve => { frame.onload = resolve; });
+    frame.onload = null;
+    const win = frame.contentWindow, doc = frame.contentDocument;
+    const storage = new MemStorage(data), session = new MemStorage(), errors = [];
+    doc.open();
+    try {
+      Object.defineProperty(win, "localStorage", { value: storage, configurable: true });
+      Object.defineProperty(win, "sessionStorage", { value: session, configurable: true });
+    } catch (_) { /* overí sa nižšie */ }
+    if (win.localStorage !== storage || win.sessionStorage !== session) {
+      doc.close(); frame.remove();
+      throw new Error("Izolované úložisko sa nepodarilo nastaviť – appka sa nespustila (skutočné údaje sú v bezpečí).");
+    }
+    win.__pp = { storage, session, report: msg => errors.push(msg) };
+    win.__g2t = { mediaDb: MEDIA_DB };
+    doc.write(html.replace(/<head[^>]*>/i, m => m + guard(variantCss(variant))));
+    doc.close();
+    const ok = await waitFor(() => doc.readyState !== "loading" && win.GugubooV5, 30000);
+    if (!ok) throw new Error("Appka sa do 30 s nenačítala. " + errors.join(" | "));
+    try { await doc.fonts.ready; } catch (_) { /* nič */ }
+    await sleep(400);
+    return { frame, win, doc, errors };
+  }
+
+  // ——— Meranie v rámci ———
+  function isVisible(el) {
+    const win = el.ownerDocument.defaultView;
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      if (e.hidden) return false;
+      const cs = win.getComputedStyle(e);
+      if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return false;
+    }
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  const inView = (win, el) => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < win.innerHeight && r.right > 0 && r.left < win.innerWidth; };
+  const rgbaOf = c => { const m = String(c).match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const lumOf = c => .2126 * lin(c.r) + .7152 * lin(c.g) + .0722 * lin(c.b);
+  const over = (top, bot) => ({ r: top.r * top.a + bot.r * (1 - top.a), g: top.g * top.a + bot.g * (1 - top.a), b: top.b * top.a + bot.b * (1 - top.a), a: 1 });
+  const toHex = c => { const o = rgbaOf(c); return o ? "#" + [o.r, o.g, o.b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("") : String(c); };
+  // Pozadie = vrstvy predkov (farba aj zastávky prechodu) – rovnaký výpočet ako test.html (sada Kontrast).
+  function backgroundsOf(win, el) {
+    const layers = [];
+    for (let e = el; e; e = e.parentElement) {
+      const cs = win.getComputedStyle(e), grads = (cs.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(rgbaOf).filter(Boolean), col = rgbaOf(cs.backgroundColor);
+      if (grads.length && grads.some(g => g.a > .5)) { layers.push({ grads, col }); if (grads.every(g => g.a >= .99)) break; }
+      else if (col && col.a > 0) { layers.push({ col }); if (col.a >= .99) break; }
+    }
+    let bases = [win.document.body.classList.contains("night") ? { r: 16, g: 20, b: 33, a: 1 } : { r: 251, g: 248, b: 247, a: 1 }];
+    for (let i = layers.length - 1; i >= 0; i--) {
+      const L = layers[i], next = [];
+      bases.forEach(b => { const bb = L.col && L.col.a > 0 && L.grads ? over(L.col, b) : b; if (L.grads) L.grads.forEach(g => next.push(over(g, bb))); else next.push(over(L.col, b)); });
+      bases = next;
+    }
+    return bases;
+  }
+  function describe(el) {
+    const cls = e => (e.getAttribute("class") || "").trim().split(/\s+/).filter(Boolean);
+    let s = el.tagName.toLowerCase() + (el.id ? "#" + el.id : cls(el).slice(0, 2).map(c => "." + c).join(""));
+    const p = el.parentElement;
+    if (p && !el.id) s = (p.id ? "#" + p.id : cls(p)[0] ? "." + cls(p)[0] : p.tagName.toLowerCase()) + " > " + s;
+    return s;
+  }
+  const PROBES = {
+    "Hlavné": ["#v5HeaderTitle", "#g2PlanTitle", ".g2-window.open .g2-window-head h2", ".v5-universal-window-head strong"],
+    "Bežné": [".g2-ask span", ".v2-journey-soon button > span", ".g2-hub-row strong", ".g2q-me-head strong", ".g2q-core .g2q-day"],
+    "Drobné": [".g2-hero-sub", ".g2-today-main small", ".g2-plan-list > header h2", ".g2-hub-row small", "#v5HeaderSubtitle"],
+    "Odkaz": [".g2-today-later", ".g2-window.open .g2-btn", ".g2-window.open .g2-link", ".g2-link", ".v5-text-action", ".g2r-link"]
+  };
+  function probe(app, root) {
+    const { win, doc } = app, out = {};
+    for (const [level, sels] of Object.entries(PROBES)) {
+      for (const sel of sels) {
+        const el = [...doc.querySelectorAll(sel)].find(e => (!root || root.contains(e) || root === doc.body) && isVisible(e) && inView(win, e) && e.textContent.trim());
+        if (el) { const cs = win.getComputedStyle(el); out[level] = { w: cs.fontWeight, c: toHex(cs.color), t: el.textContent.trim().slice(0, 22) }; break; }
+      }
+    }
+    return out;
+  }
+  function scan(app, v, mode, root) {
+    const { win, doc } = app;
+    const allowed = new Set([v.w.main, v.w.text, v.w.small, v.w.link, 800].map(String));
+    const oldInk = CONTROL[mode].ink, oldMuted = CONTROL[mode].muted;
+    const fixed = new Map(), low = [];
+    let min = Infinity, minText = "", count = 0;
+    const walker = doc.createTreeWalker(root || doc.body, NodeFilter.SHOW_TEXT);
+    const seen = new Set();
+    while (walker.nextNode()) {
+      const el = walker.currentNode.parentElement, text = walker.currentNode.nodeValue.trim();
+      if (!text || !el || seen.has(el) || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|OPTION)$/.test(el.tagName) || !/[\p{L}\p{N}]/u.test(text)) continue;
+      seen.add(el);
+      if (!isVisible(el) || !inView(win, el) || el.closest(".v5-sr-only, .sr-only")) continue;
+      const cs = win.getComputedStyle(el), svg = el instanceof win.SVGElement, t = "„" + text.slice(0, 26) + "“";
+      const timer = el.closest(".g2q-time, .g2r-timer, .v5-timer-pill");
+      count++;
+      if (!timer && !allowed.has(cs.fontWeight)) { const k = describe(el) + " · hrúbka " + cs.fontWeight; if (!fixed.has(k)) fixed.set(k, t); }
+      if (svg) continue;
+      const hex = toHex(cs.color);
+      if (!v.control && v[mode].ink !== oldInk && hex === oldInk) { const k = describe(el) + " · pevná farba " + hex; if (!fixed.has(k)) fixed.set(k, t); }
+      if (!v.control && v[mode].muted !== oldMuted && hex === oldMuted) { const k = describe(el) + " · pevná sivá " + hex; if (!fixed.has(k)) fixed.set(k, t); }
+      if (el.closest("[disabled], [aria-disabled='true']")) continue;
+      const fg0 = rgbaOf(cs.color); if (!fg0) continue;
+      let alpha = fg0.a; for (let e = el; e; e = e.parentElement) alpha *= +win.getComputedStyle(e).opacity;
+      const fg = { ...fg0, a: alpha };
+      const r = Math.min(...backgroundsOf(win, el).map(b => { const x = lumOf(over(fg, b)), y = lumOf(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }));
+      const size = parseFloat(cs.fontSize), large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
+      if (r < min) { min = r; minText = t; }
+      if (r < (large ? 3 : 4.5)) low.push(num(r) + " " + t + " (" + describe(el) + ")");
+    }
+    return { fixed: [...fixed].map(([k, t]) => k + " " + t), low, min, minText, count };
+  }
+
+  // ——— Stránka ———
+  let scene = SCENES[params.get("obrazovka")] ? params.get("obrazovka") : "pred";
+  let fit = params.get("velkost") !== "100";
+  let runId = 0;
+  document.body.innerHTML =
+    "<h1>Pokojnejšie písmo</h1>" +
+    "<p class='lead'>Skutočná appka Master s vymyslenými údajmi – každý telefón má vlastnú pamäť, tvoje údaje sa nečítajú ani nemenia. " +
+    "Mení sa len hrúbka a farba písma; veľkosti, rozloženie, ikony a farby plôch ostávajú. Stále len tri úrovne textu (Hlavné, Bežné, Drobné) a Odkaz.</p>" +
+    "<p class='lead'>Písmo Montserrat má v appke vlastné súbory s plynulou hrúbkou. Appka dnes zapína len hrúbky 500–800: 600 funguje hneď, 400 by sa zobrazila ako 500 – v C ju prototyp zapne z toho istého súboru.</p>" +
+    "<div class='bar'><div class='seg' role='group' aria-label='Obrazovka' id='ppScene'>" +
+    Object.entries(SCENES).map(([k, s]) => "<button type='button' data-scene='" + k + "'>" + esc(s.label) + "</button>").join("") +
+    "</div><div class='seg' role='group' aria-label='Veľkosť' id='ppFit'><button type='button' data-fit='1'>Prispôsobiť</button><button type='button' data-fit='0'>100 %</button></div>" +
+    "<span class='status' id='ppStatus' role='status'></span></div>" +
+    "<div class='grid' id='ppGrid'></div>" +
+    "<p class='foot'>Kontrast: pomer jasu textu a plochy, WCAG AA žiada pre bežný text aspoň 4,5 : 1. Tabuľka ráta s najhoršou plochou appky (cez deň najtmavšia, v noci najsvetlejšia – aj farebné plochy Bábätko, Mama, Rodina, Ja). " +
+    "Rozdiel Bežné : Drobné ukazuje, či je sivá stále zreteľne svetlejšia ako text. Pod telefónom je meranie priamo v appke: čo naozaj vykreslila a najnižší kontrast textu na obrazovke. " +
+    "„Nepočúva tokeny“ = text s hrúbkou alebo farbou zadanou natvrdo – pri zavedení ho treba dorovnať.</p>";
+  const grid = document.getElementById("ppGrid");
+  const status = document.getElementById("ppStatus");
+
+  function setScale() {
+    const n = VARIANTS.length, gap = 18, avail = document.documentElement.clientWidth - 32;
+    const s = fit ? Math.max(.5, Math.min(1, (avail - (n - 1) * gap) / (n * 375))) : 1;
+    const root = document.documentElement.style;
+    root.setProperty("--s", String(Math.floor(s * 1000) / 1000));
+    root.setProperty("--n", String(n));
+    root.setProperty("--colw", Math.max(375 * s, 260) + "px");
+    document.querySelectorAll("#ppFit button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.fit === "1") === fit)));
+  }
+  addEventListener("resize", setScale);
+
+  const sw = c => "<i class='sw' style='background:" + c + "'></i>";
+  function tokLine(v, mode) {
+    const c = v[mode];
+    return (mode === "day" ? "Deň: " : "Noc: ") + sw(c.ink) + c.ink + " text · " + sw(c.muted) + c.muted + " sivá";
+  }
+  function contrastCard(v) {
+    const rows = [["Bežné (text)", "ink"], ["Drobné (sivá)", "muted"], ["Odkaz", "brand"]];
+    const col = (mode, key) => key === "brand" ? BRAND[mode] : v[mode][key];
+    const minOf = (mode, key) => Math.min(...BG[mode].map(([, b]) => ratio(col(mode, key), b)));
+    const cellN = r => "<td class='n" + (r < 4.5 ? " bad" : "") + "'>" + num(r) + "</td>";
+    let h = "<div class='card'><h3>Kontrast " + esc(v.id) + " na najhoršej ploche</h3><table><tr><th></th><th>Deň</th><th>Noc</th></tr>";
+    rows.forEach(([label, key]) => { h += "<tr><td>" + label + "</td>" + cellN(minOf("day", key)) + cellN(minOf("night", key)) + "</tr>"; });
+    h += "<tr><td>Na bielej / tmavej karte</td><td class='n'>" + num(ratio(v.day.ink, "#ffffff"), 1) + " / " + num(ratio(v.day.muted, "#ffffff"), 1) + "</td><td class='n'>" +
+      num(ratio(v.night.ink, "#1b2130"), 1) + " / " + num(ratio(v.night.muted, "#1b2130"), 1) + "</td></tr>";
+    h += "<tr><td>Rozdiel Bežné : Drobné</td><td class='n'>" + num(ratio(v.day.ink, v.day.muted)) + "</td><td class='n'>" + num(ratio(v.night.ink, v.night.muted)) + "</td></tr></table>";
+    h += "<details><summary>Všetky plochy</summary>";
+    for (const mode of ["day", "night"]) {
+      h += "<table><tr><th>" + (mode === "day" ? "Deň" : "Noc") + "</th><th>Text</th><th>Sivá</th><th>Odkaz</th></tr>";
+      BG[mode].forEach(([name, b]) => { h += "<tr><td>" + sw(b) + esc(name) + "</td>" + cellN(ratio(v[mode].ink, b)) + cellN(ratio(v[mode].muted, b)) + cellN(ratio(BRAND[mode], b)) + "</tr>"; });
+      h += "</table>";
+    }
+    h += "</details></div>";
+    return h;
+  }
+
+  async function render() {
+    const my = ++runId;
+    setScale();
+    document.querySelectorAll("#ppScene button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scene === scene)));
+    const sc = SCENES[scene];
+    let h = "";
+    VARIANTS.forEach(v => {
+      h += "<div class='vhead'><h2><span>" + esc(v.id) + "</span>„" + esc(v.name) + "“</h2><p>" + esc(v.line) + "</p>" +
+        "<div class='tok'>Hlavné " + v.w.main + " · Bežné " + v.w.text + " · Drobné " + v.w.small + " · Odkaz " + v.w.link + "<br>" + tokLine(v, "day") + "<br>" + tokLine(v, "night") + "</div></div>";
+    });
+    for (const mode of ["day", "night"]) VARIANTS.forEach(v => {
+      h += "<div><p class='cell-label'>" + esc(v.id) + " · " + (mode === "day" ? "deň" : "noc") + " · " + esc(sc.label.toLowerCase()) + "</p>" +
+        "<div class='phone " + mode + "' id='pp-" + v.id + "-" + mode + "'><div class='loading'>Načítavam…</div></div><div class='check' id='ppc-" + v.id + "-" + mode + "'></div></div>";
+    });
+    VARIANTS.forEach(v => { h += contrastCard(v); });
+    grid.innerHTML = h;
+    window.__ppApps = {};
+    let done = 0, total = VARIANTS.length * 2;
+    status.textContent = "Načítavam telefóny 0 z " + total + "…";
+    for (const mode of ["day", "night"]) for (const v of VARIANTS) {
+      if (my !== runId) return;
+      const host = document.getElementById("pp-" + v.id + "-" + mode), info = document.getElementById("ppc-" + v.id + "-" + mode);
+      try {
+        const app = await bootApp(host, seed(sc.kind, mode === "night"), v);
+        if (my !== runId) { app.frame.remove(); return; }
+        host.querySelector(".loading")?.remove();
+        if (sc.open) { sc.open(app.win.GugubooV5); await sleep(700); }
+        const root = sc.root ? sc.root(app.doc) : app.doc.body;
+        const p = probe(app, root), s = scan(app, v, mode, root);
+        window.__ppApps[v.id + "-" + mode] = { app, probe: p, scan: s };
+        const exp = { "Hlavné": [v.w.main, v[mode].ink], "Bežné": [v.w.text, v[mode].ink], "Drobné": [v.w.small, v[mode].muted], "Odkaz": [v.w.link, BRAND[mode]] };
+        let ih = Object.entries(p).map(([lvl, o]) => {
+          const okW = +o.w === exp[lvl][0], okC = o.c === exp[lvl][1];
+          return "<span" + (okW && okC ? "" : " class='bad'") + " title='" + esc(o.t) + "'>" + lvl + " <b>" + o.w + "</b> " + o.c + "</span>";
+        }).join(" · ");
+        ih += "<br>Najnižší kontrast textu na obrazovke: <b>" + (isFinite(s.min) ? num(s.min) : "–") + "</b>" + (s.low.length ? " · <span class='bad'>pod limitom " + s.low.length + "</span>" : " · všetko ≥ 4,5") +
+          " · chyby v konzole: " + (app.errors.length ? "<span class='bad'>" + app.errors.length + "</span>" : "0");
+        if (s.low.length) ih += "<details><summary>Text pod limitom (" + s.low.length + ")</summary><ul>" + s.low.slice(0, 20).map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></details>";
+        if (s.fixed.length) ih += "<details><summary>Nepočúva tokeny (" + s.fixed.length + ")</summary><ul>" + s.fixed.slice(0, 30).map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></details>";
+        if (app.errors.length) ih += "<details><summary>Chyby</summary><ul>" + app.errors.slice(0, 10).map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></details>";
+        info.innerHTML = ih;
+      } catch (e) {
+        host.innerHTML = "<div class='loading'>" + esc(e.message) + "</div>";
+      }
+      done++;
+      status.textContent = done < total ? "Načítavam telefóny " + done + " z " + total + "…" : "";
+    }
+    if (my === runId) { document.body.dataset.hotovo = "1"; window.scrollTo(0, 0); }
+  }
+
+  document.getElementById("ppScene").addEventListener("click", e => {
+    const b = e.target.closest("[data-scene]"); if (!b || b.dataset.scene === scene) return;
+    scene = b.dataset.scene; document.body.dataset.hotovo = "0"; render();
+  });
+  document.getElementById("ppFit").addEventListener("click", e => {
+    const b = e.target.closest("[data-fit]"); if (!b) return;
+    fit = b.dataset.fit === "1"; setScale();
+  });
+  render().catch(e => { status.textContent = e.message; });
+})();
+</script>
+</body>
+</html>
