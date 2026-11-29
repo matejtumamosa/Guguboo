@@ -111,7 +111,7 @@
     border-radius: 12px;
   }
   #g2Intro .link.muted { color: var(--muted); font-weight: 600; }
-  #g2Intro .note { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
+  #g2Intro .note { margin: 0; font-size: 14px; color: var(--muted); text-align: center; text-wrap: balance; } /* Master 4.2.10 (QA 4.2.8 N9): bez osamoteného slova na poslednom riadku („… v tvojom / telefóne.“) */
 
   /* ——— 1 Háčik ——— */
   #g2Intro .hero { position: relative; width: 236px; height: 236px; flex: none; }

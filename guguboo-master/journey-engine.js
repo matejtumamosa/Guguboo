@@ -40,6 +40,7 @@
       window: { anchor: "week", from: 20, to: 36 }, soonLeadDays: 21,
       title: "Vyber si pôrodnicu",
       why: "Aby bolo jasné, kam ísť a čo čakať.", // Master 4.2.6: bez rodu
+      icon: "hospital", // Master 4.2.10 (QA 4.2.8 N5): ikona Pôrodnice (ako oblasť Plánu a dlaždica Prípravy), nie zoznam úloh
       feature: "beforeBirth", prep: "hospital", checkAny: ["prep-hospital-admission"], done: s => !!s.prenatal?.hospital
     },
     {

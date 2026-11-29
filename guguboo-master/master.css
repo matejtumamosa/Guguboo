@@ -1517,3 +1517,31 @@ body.v5-active:has(.g2-window.open) .main::before {
    Pás stlmenej lišty pod oknom ostáva – rovnako ako pod ostatnými krátkymi oknami (Pohyby, Kŕmenie…). */
 :is(html, #g2n#g2n) body.v5-active #v5OMenu > .v5-o-modal-head { position: sticky; top: -20px; z-index: 3; margin-top: -20px; margin-left: -16px; margin-right: -16px; padding: 20px 18px 12px; background: inherit; background-image: none; border-radius: 28px 28px 0 0; }
 @media (max-width: 360px) { :is(html, #g2n#g2n) body.v5-active #v5OMenu > .v5-o-modal-head { top: -16px; margin-top: -16px; margin-left: -12px; margin-right: -12px; padding: 16px 14px 12px; } }
+
+/* ===== Master 4.2.10: opravy po nezávislej kontrole 4.2.8 ===== */
+/* QA 4.2.8 S2: tlačidlá v odpovedi GuguChatu (Začať, Vysvetli mi to, Pripomeň o týždeň, ✓ Vybavené, Plán ›) – v noci ich staré pravidlo
+   tlačidiel (v5-mobile.css, button:not(.primary) → pozadie bubliny) menilo na tučný text bez tvaru. V noci ako tlačidlá Plánu (4.2.4, 4.2.8 N3):
+   nočná fialová pilulka --v5-brand-soft, text #c6bcff (≈ 7,5 : 1), vnútorný obrys. Naliehavé (Zavolať 155 / 112) ostávajú svetlé (QA-81).
+   Výška aspoň 44 px aj cez deň (predtým 38 px); Kontakty na pomoc si nechávajú 48 px (pravidlo vyššie má väčšiu váhu). */
+:is(html, #g2n#g2n) body.v5-active .v2-chat-action { min-height: 44px !important; }
+:is(html, #g2n#g2n#g2n#g2n) body.v5-active.night .v2-chat-action:not(.v2-chat-action-urgent) {
+  background: var(--v5-brand-soft, #302d4b) !important; background-image: none !important; color: #c6bcff !important;
+  border: 0 !important; border-radius: 999px !important; box-shadow: inset 0 0 0 1px rgba(198, 188, 255, .22) !important;
+}
+/* QA 4.2.8 N7: GuguChat – pás pod plávajúcim poľom (odsadenie okna ~42 px) bol priehľadný, pri posúvaní v ňom presvital obsah
+   („Kontakty na pomoc“). Plná farba pozadia pod poľom = tieň posunutý nadol (do posúvania sa nepočíta, nič nepridá na konci); deň aj noc. */
+:is(html, #g2n#g2n) body.v5-active .g2-chat-dock { box-shadow: 0 56px 0 0 var(--v5-bg) !important; }
+/* QA 4.2.8 N5: Moja pôrodnica (aj Podpora pre mamu) – nadpis je v hlavičke okna (g2SyncHead), prázdna hlavička obsahu už nerobí
+   ~34 px medzeru pod hlavičkou. Dlaždice „Čo chceš pripraviť?“ (podnadpis ostáva v obsahu) bez zmeny. */
+#v5PrenatalContent > .v5-flow-head:not(:has(> h1:not(.g2-head-moved), > h2:not(.g2-head-moved), > p)) { display: none; }
+.g2-prenatal-back svg.ph { width: 17px !important; height: 17px !important; }
+:is(html, #g2n#g2n#g2n#g2n) body.v5-active .g2-prenatal-back { background: transparent !important; background-image: none !important; border-color: transparent !important; box-shadow: none !important; }
+/* Farba podľa oblasti (pravidlo 2A, okno jednou farbou): Praktické zoznamy po pôrode patria vo Všetko do Rodiny – štvorčeky ikon
+   zelené (deň aj noc cez tokeny --g2-rod*), hlavička zoznamu ako pred pôrodom v Mame (4.2.5 N5) – plocha karty a jemný okraj farby oblasti.
+   Zaškrtávanie a tlačidlá ostávajú vo farbe značky; pruh postupu v noci už je zelený (4.2.6). */
+:is(html, #g2n#g2n#g2n) body.v5-active:not(.expecting-mode) #v5Checklists :is(.v5-checklist-rows, .v5-checklist-detail-head) .v5-icon {
+  background: var(--g2-rod-bg) !important; color: var(--g2-rod) !important;
+}
+:is(html, #g2n#g2n#g2n) body.v5-active:not(.expecting-mode) #v5Checklists .v5-checklist-detail-head {
+  background: var(--v5-surface, #fff) !important; background-image: none !important; border-color: color-mix(in srgb, var(--g2-rod) 18%, transparent) !important;
+}

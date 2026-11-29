@@ -215,7 +215,7 @@
       preview.profile = { ...preview.profile, ...profilePatch() };
       const plan = J.compute(preview);
       const item = (plan.what_is_relevant_now || []).find(entry => !/na svete/i.test(entry.title || "")) || plan.next_best_action;
-      return item ? { t: item.title, y: item.note || item.why || "" } : null;
+      return item ? { t: item.title, y: item.note || item.why || "", ic: item.icon || "" /* Master 4.2.10 (QA 4.2.8 N5): vlastná ikona úlohy (Pôrodnica, Taška) */ } : null;
     } catch (error) { return null; }
   }
 
@@ -581,7 +581,7 @@
     $("fact").innerHTML = fact;
     $("fact").hidden = !fact;
     $("today").hidden = !step;
-    $("today").innerHTML = step ? "<span class='dot' aria-hidden='true'>" + V5.icon("checklist") + "</span><div class='t'><span class='lbl'>Na domove ťa čaká</span><strong>" + esc(step.t) + "</strong>" + (step.y ? "<p>" + esc(step.y) + "</p>" : "") + "</div>" : "";
+    $("today").innerHTML = step ? "<span class='dot' aria-hidden='true'>" + V5.icon(step.ic || "checklist") + "</span><div class='t'><span class='lbl'>Na domove ťa čaká</span><strong>" + esc(step.t) + "</strong>" + (step.y ? "<p>" + esc(step.y) + "</p>" : "") + "</div>" : "";
   }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 

@@ -337,6 +337,21 @@
 
   // ——— GuguChat: zámery ———
   const has = (text, words) => words.some(word => text.includes(word));
+  // Master 4.2.10 (QA 4.2.8 S4): „Bábätko plače, čo mám robiť?“ dostalo zoznam úloh Plánu (spúšťač „čo mám robiť“).
+  // Plač (plače, plač, kričí, neutíši sa…) je téma: bábätko → tá istá bezpečná odpoveď ako „Bábätko veľa plače“ (pediater, E5),
+  // mama („mama / manželka plače“) → nálada (rovnaká odpoveď ako „plačem“). Bez podmetu: po pôrode bábätko, v tehotenstve mama.
+  // Text je bez diakritiky (norm). „plačem“ (placem) a „placenta“ sem nepatria – majú vlastné pravidlá.
+  const CRY_WORD = /(^|[^a-z])(place|plac|placu|placom|placuce|placuci|placuca|plak[a-z]*|kric[a-z]*|revie|reve|vresti|vriesti|(ne)?utis[a-z]*)(?![a-z])/;
+  const CRY_BABY = /(^|[^a-z])(babat[a-z]*|babo|bobo|dieta[a-z]*|dietk[a-z]*|malick[a-z]*|malink[a-z]*|maly|mala|male|maleho|malu|syn[a-z]*|dcer[a-z]*|novoroden[a-z]*|drob[ce]c[a-z]*)(?![a-z])/;
+  const CRY_MAMA = /(^|[^a-z])(mama|mamina|maminka|mamka|manzelk[a-z]*|partnerk[a-z]*|zena|zenu|priatelk[a-z]*|frajerk[a-z]*)(?![a-z])/;
+  const cryWho = (t, withBaby) => !CRY_WORD.test(t) ? null : CRY_BABY.test(t) ? "baby" : CRY_MAMA.test(t) ? "mama" : withBaby ? "baby" : "mama";
+  // Master 4.2.10 (QA 4.2.8 S4): „čo mám (teraz) robiť / urobiť“ s ďalšou témou („…, keď bábätko nespí“) nie je otázka na Plán –
+  // téma má prednosť; ak ju GuguChat nepozná, dá pokojnú odpoveď „Na toto zatiaľ nemám overenú odpoveď“, nie zoznam úloh.
+  const DO_WHAT = /co (mam|mame|treba|by som mal|by som mala|by sme mali)( teraz| dnes| dalej| potom)? (robit|urobit|spravit)|co robit/g;
+  const DO_WHAT_FILL = /(^|[^a-z])(teraz|dnes|dalej|potom|este|prosim|tak|uz|vlastne|ja|my|a|aj|no|hm|hej|ahoj|pomoc|pomoz|pomozte|mi|nam)(?![a-z])/g;
+  // Čas a obdobie („pred pôrodom“, „tento týždeň“) tému nemenia – „Čo mám robiť pred pôrodom?“ ostáva otázka na Plán.
+  const DO_WHAT_WHEN = /co ma (teraz )?caka|co ma teraz|dalsi krok|co teraz|(pred|po) porod(om|e)?|(tento|tomto|buduci|dalsi) (tyzden|tyzdni|mesiac|mesiaci)|v tehotenstve|s babatkom|na zaciatok|najprv|v (prvom|druhom|tretom) trimestri/g;
+  const doWhatTopic = t => { const rest = t.replace(DO_WHAT, " ").replace(DO_WHAT_WHEN, " ").replace(DO_WHAT_FILL, " ").replace(/[^a-z0-9]+/g, " ").trim(); return rest.length >= 3; };
 
   function planAnswer(ctx, plan, focus) {
     const items = [...plan.what_is_relevant_now, ...plan.what_is_coming];
@@ -549,7 +564,7 @@
         const prompt = tampon ? p.padsAsk : pregnancy ? p.pregnancyAsk : p.askPrompt;
         return { level: "content", text: (tampon ? p.padsTitle : pregnancy ? p.pregnancyTitle : "Menštruácia po pôrode") + "\n\n" + items.map(x => "• " + x).join("\n") + "\n\n" + p.doctorLine + "\n\n(Zdroj: NHS · overené " + p.checked + ")", actions: [askAction("me", prompt), { label: "Menštruačný kalendár", kind: "feature", value: "period" }, ...sourceAction(p.source)] };
       }
-      if (has(t, ["baby blues", "popor", "depres", "smutn", "placem", "uzkost", "nezvladam"])) {
+      if (has(t, ["baby blues", "popor", "depres", "smutn", "placem", "uzkost", "nezvladam"]) || cryWho(t, withBaby) === "mama" /* Master 4.2.10 (QA 4.2.8 S4): „mama plače“ */) {
         // PL 15. 11.: baby blues + jedna veta „kedy sa ozvať“ + kontakty na pomoc + otázka (bez zoznamu prejavov).
         const m = post.mood;
         return { level: "support", text: m.blues + "\n\n" + m.help + "\n\nLinka dôvery Nezábudka je nonstop a bezplatne: 0800 800 566.\n\n(Zdroj: NHS · overené " + post.checked + ")", actions: [askAction("me", m.askPrompt), { label: "Nálada a spánok", kind: "go", value: "mama|[data-v2-mama-section='mood']" }, { label: "Kontakty na pomoc", kind: "urgentinfo", value: "mama" }] };
@@ -625,7 +640,10 @@
       return { level: "urgent", text: "Pri tomto je najlepšie ozvať sa hneď odborníkovi – to nemusíš posudzovať.\n\n" + (SAFE().E[id]?.text || ""), actions: [{ label: "Dôležité kontakty", kind: "feature", value: "contacts" }, { label: "Zavolať 155", kind: "tel", value: "155" }] };
     }
     // Po pôrode dá náladu konkrétnejšie (baby blues, NHS) obsahová odpoveď nižšie.
-    if (!(withBaby && has(t, ["baby blues", "popor", "depres", "smutn", "placem", "uzkost", "nezvladam"])) && has(t, ["smutn", "nezvladam", "depres", "uzkost", "panik", "som unaven", "vycerpan", "placem", "do placu", "chce sa mi plakat", "je mi tazko", "potrebujem pomoc", "som na dne", "nema to zmysel", "nevladzem", "uz nevladzem"])) {
+    // Master 4.2.10 (QA 4.2.8 S4): plač – kto plače (bábätko → odpoveď pri príznakoch nižšie, mama → nálada).
+    //   Po pôrode dostane „mama plače“ odpoveď o baby blues (contentAnswer), v tehotenstve túto.
+    const cry = cryWho(t, withBaby);
+    if (!(withBaby && (cry === "mama" || has(t, ["baby blues", "popor", "depres", "smutn", "placem", "uzkost", "nezvladam"]))) && (cry === "mama" || has(t, ["smutn", "nezvladam", "depres", "uzkost", "panik", "som unaven", "vycerpan", "placem", "do placu", "chce sa mi plakat", "je mi tazko", "potrebujem pomoc", "som na dne", "nema to zmysel", "nevladzem", "uz nevladzem"]))) {
       return { level: "support", text: "To, čo cítiš, je dôležité a môžeš sa o to s niekým podeliť.\n\nSkús dnes jednu malú vec len pre seba a povedz niekomu blízkemu, ako sa máš. Ak to trvá dlhšie alebo sa to zhoršuje, porozprávaj sa so svojím lekárom alebo pôrodnou asistentkou – je to bežná a správna vec.", actions: [{ label: "Môj súkromný denník", kind: "feature", value: "privateSpace" }, { label: "Čas pre teba", kind: "me" }, { label: "Linka Nezábudka 0800 800 566", kind: "tel", value: "0800800566" }] };
     }
 
@@ -641,7 +659,7 @@
     if (withBaby && ctx.baby_age_days !== null && ctx.baby_age_days < 91 && has(t, ["horuck", "teplot", "horuca", "horuci", "horuce", "38", "39", "40"])) {
       return { level: "urgent", text: (SAFE().E.E4?.text || "") + "\n\n" + safeSourceLine(), actions: [{ label: "Dôležité kontakty", kind: "feature", value: "contacts" }, askAction("baby", question), { label: "Kontakty na pomoc", kind: "urgentinfo", value: "" }] };
     }
-    if (has(t, ["krc" /* Master 4.0.1: kŕč v bruchu (nie núdza E0) */, "vyrazk", "vyrazil", "flak", "horuck", "teplot", "kasl", "kasel", "nadch", "hnack", "zvraca", "vraca ", "alergi", "zihlav", "kolik", "neje", "nechce jest", "zltacz", "zlte", "pupok", "zapal", "bolest", "boli ho", "boli ju", "boli ma", "svrbi", "nespi", "stale place", "vela place"])) {
+    if (cry === "baby" /* Master 4.2.10 (QA 4.2.8 S4): plač bábätka = tá istá odpoveď ako „Bábätko veľa plače“ */ || has(t, ["krc" /* Master 4.0.1: kŕč v bruchu (nie núdza E0) */, "vyrazk", "vyrazil", "flak", "horuck", "teplot", "kasl", "kasel", "nadch", "hnack", "zvraca", "vraca ", "alergi", "zihlav", "kolik", "neje", "nechce jest", "zltacz", "zlte", "pupok", "zapal", "bolest", "boli ho", "boli ju", "boli ma", "svrbi", "nespi", "stale place", "vela place"])) {
       return {
         level: "support",
         text: "Toto ti posúdiť neviem – to patrí lekárovi. Môžem ti to zapísať ako otázku pre " + (withBaby ? "pediatra" : "lekára") + ", aby to bolo na kontrole po ruke.\n\n" +
@@ -655,7 +673,9 @@
     }
 
     // 2. Plán a úlohy.
-    if (has(t, ["co ma caka", "co ma teraz", "co mam urobit", "co mam robit", "plan", "dalsi krok", "co teraz"])) return planAnswer(ctx, plan, "all");
+    // Master 4.2.10 (QA 4.2.8 S4): „čo mám robiť“ + iná téma → Plán nie (téma nižšie, inak pokojné „nemám overenú odpoveď“).
+    const doWhat = t.replace(DO_WHAT, " ") !== t, doWhatOther = doWhat && doWhatTopic(t);
+    if (!doWhatOther && (doWhat || has(t, ["co ma caka", "co ma teraz", "co mam urobit", "co mam robit", "plan", "dalsi krok", "co teraz"]))) return planAnswer(ctx, plan, "all");
     if (has(t, ["vybavit", "co musim", "co este", "uloh", "pripravit pred porodom"])) return planAnswer(ctx, plan, "tasks");
     if (has(t, ["task", "zbal"])) return itemAnswer("preg.bag", "Taška do pôrodnice je v Príprave na pôrod.");
     if (has(t, ["porodnic"])) return itemAnswer("preg.hospital", "Pôrodnicu si ulož v Príprave na pôrod.");

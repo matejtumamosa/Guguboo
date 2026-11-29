@@ -110,6 +110,10 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
 - Master 4.2.7: `document` = Doklady (list s ohnutým rohom a riadkami; `book` ostáva knižkám), `birthPrep` = Príprava na pôrod (srdce s fajkou; nie `checklist` – úlohy, `listChecks` – Plán, `bag` – Taška, `memory` – srdce bez fajky).
 - Master 4.2.8 (QA 4.2.7 S3): `birthPrep` = **cumlík** (štít, cumeľ a krúžok) namiesto srdca s fajkou – srdce sa pri 16–20 px pletlo s `memory`
   (Naše momenty) a `heartbeat` (Prvé razy). Ikona Prípravy nesmie byť srdce, taška, zoznam, kalendár, knižka, list, dom ani nemocnica.
+- Master 4.2.10: `birthPrep` = **postieľka** (stĺpiky s plnými guľkami, oblúk čela, spodná priečka a tri priečky; linková, ťah 16) – nahrádza cumlík
+  (pri 17–20 px abstraktný, významom „bábätko“). Výber Product Lead (Samo ho nechal na ňom), návrh `prepCrib` z `guguboo-master/prototyp-ikona-priprava.html`.
+  Zoznam zakázaných tvarov platí ďalej (nie srdce, taška, zoznam, kalendár, knižka, list, dom ani nemocnica); test S3 („Kontrola 4.2.8“) stráži,
+  aby sa nepodobala ikonám s blízkym významom ani spánku (`sleepZ`, `moon`).
 
 ## Pohyb
 - Jemné animácie; vždy rešpektuj `prefers-reduced-motion` (bez animácie, rovno výsledok).

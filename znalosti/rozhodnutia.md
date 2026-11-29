@@ -3,6 +3,39 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-29 – Product Lead (Master 4.2.10: ikona Prípravy = postieľka, opravy po kontrole 4.2.8)
+- **Ikona Prípravy na pôrod = postieľka** (`birthPrep`; stĺpiky s guľkami, oblúk čela, priečky – návrh „Postieľka“ z
+  `guguboo-master/prototyp-ikona-priprava.html`). Samo výber nechal na Product Leadovi („nechám výber na teba“) a požiadal dokončiť bez neho.
+  Prečo postieľka: význam „miesto pre bábätko je pripravené – môže prísť domov“ sedí na prípravu, v appke nemá dvojníka (podobnosť s ikonami
+  ≤ 0,41, z blízkych významom najviac `document` 0,32), nepletie sa s Taškou (`bag`) ani s budúcim darčekom („Darovať Guguboo“). Pri 17 px pôsobí
+  trochu ako mriežka – postieľku z nej robia guľky na stĺpikoch a oblúk. Cumlík (4.2.8) pri malej veľkosti pôsobil abstraktne a hovoril „bábätko“.
+- **Pôrodnica – tlačidlá podľa okna, ktoré otvárajú:** „Podrobná príprava“ → **„Taška do pôrodnice“** (otvára Tašku); „Späť“ → **„‹ Plán“**
+  (Moja pôrodnica z Plánu) alebo **„‹ Príprava na pôrod“** (z dlaždíc) – ako odkaz dole v Taške. „Uložiť pôrodnicu“ bez zmeny.
+  Taška otvorená z Mojej pôrodnice má odkaz dole „‹ Moja pôrodnica“.
+- **Opravy po nezávislej kontrole 4.2.8:**
+  - **S2:** tlačidlá v odpovedi GuguChatu (Začať, Vysvetli mi to, Pripomeň o týždeň, ✓ Vybavené, Plán ›) sú v noci pilulky ako tlačidlá Plánu
+    (`--v5-brand-soft`, text `#c6bcff`, vnútorný obrys), cez deň bez zmeny; výška aspoň 44 px (predtým 38). Naliehavé (Zavolať 155 / 112) ostávajú svetlé.
+  - **S3:** krok späť cez Pôrodnicu – Taška → späť = Moja pôrodnica → späť = dlaždice Prípravy (alebo Plán) → Domov; bez kroku naprázdno
+    (rovnako Príprava → Taška → späť → späť = Domov).
+  - **S4:** GuguChat – plač bábätka („Bábätko plače, čo mám robiť?“, „kričí“, „neutíši sa“, s diakritikou aj bez) dostane tú istú bezpečnú odpoveď
+    ako „Bábätko veľa plače“ (pediater + E5 z `g2-safety.js`, nový obsah žiadny); „mama / manželka plače“ = odpoveď o nálade. „Čo mám robiť“
+    s inou témou už nie je otázka na Plán – téma má prednosť, inak pokojné „Na toto zatiaľ nemám overenú odpoveď“. Samotné „Čo mám robiť?“
+    ostáva Plán. E0 (núdza) má stále prednosť.
+  - **N2:** Aktivity – farba textu = token `--t-ink` (predtým vlastná `#393342`, v noci `#f7eef8`).
+  - **N4:** karta týždňa na 320 × 568 – veľkosť (napr. „· 48,6 cm“) ostane za koncom prirovnania v druhom riadku, ak sa zmestí; na nový riadok
+    (bez bodky) ide len vtedy, keď ním začína riadok. Predtým išla na 3. riadok, ktorý karta orezala (19., 24., 25., 34., 36.–38. týždeň). Text bez zmeny.
+  - **N5:** Moja pôrodnica – bez prázdneho miesta pod hlavičkou; úloha „Vyber si pôrodnicu“ má ikonu `hospital` v Pláne aj na konci úvodu.
+  - **N6:** nadpisy blokov v Tvojom mesiaci a Tvojom týždni majú text v `<span>` – predložky sa prilepia („u mnohých“), nadpis je flex.
+  - **N7:** GuguChat – pás pod poľom na písanie je nepriehľadný (pri posúvaní v ňom nepresvitá obsah).
+  - **N8:** Aktivity – „Vyskúšali sme“ / „Iný nápad“ vždy na jednom riadku: vedľa seba, kým sa zmestia, inak pod sebou (320 px).
+  - **N9:** úvod – veta „Bez reklám. Údaje ostávajú len v tvojom telefóne.“ sa zalomí vyvážene (bez osamoteného slova).
+  - **N10:** `net::ERR_UNKNOWN_URL_SCHEME` sa nepodarilo zopakovať (prechod všetkými funkciami pred aj po pôrode, s fotkami aj úvodom bez chyby);
+    takto by sa prejavil len obrázok s neprevedeným odkazom `media:` alebo otvorenie `tel:` / `sms:` – v appke sú ošetrené. Nemenené.
+- **Farba podľa oblasti (2A):** Praktické zoznamy po pôrode patria vo Všetko do Rodiny – štvorčeky ikon zelené (zoznam oblastí aj hlavička zoznamu),
+  hlavička na ploche karty s jemným zeleným okrajom (ako pred pôrodom v Mame, 4.2.5). Zaškrtávanie a tlačidlá vo farbe značky.
+- Súhrn testov skloňuje počty („1 známy nález“, „2 známe nálezy“, „5 známych nálezov“; „1 červený“, „3 zelené“).
+- Testy: sada „Kontrola 4.2.10“ v `test.html` (I1, S2–S4, N2, N4–N9, F1, Z1); S3 v „Kontrola 4.2.8“ overuje postieľku.
+
 ## 2026-11-29 – Samo (Master 4.2.9: Tvoje telo od 36. týždňa)
 - **Od 36. týždňa je na domove skratka Tvoje telo namiesto „Otázky pre lekára“.** Otázky pre lekára sú vtedy dielom kruhu (predvolene) a skratka
   ich zdvojovala s rovnakou ikonou – proti pravidlu 2.2.2 „čo je v kruhu, nie je skratkou“ (nález QA 4.2.7 S4). Tvoje telo je skratkou aj do

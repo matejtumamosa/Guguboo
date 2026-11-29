@@ -2,13 +2,24 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.9)_
+_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.10)_
 
 ## Verzia
 
+- **Master 4.2.10 – ikona Prípravy = postieľka, opravy po kontrole 4.2.8** (pozri `rozhodnutia.md`; výber ikony nechal Samo na Product Leadovi):
+  `birthPrep` = postieľka (`prototyp-ikona-priprava.html`, označená ako vybraná). Opravy: S2 tlačidlá GuguChatu v noci ako pilulky, ≥ 44 px;
+  S3 späť cez Pôrodnicu o jeden krok (Taška → Moja pôrodnica → dlaždice / Plán), bez kroku naprázdno; tlačidlo „Taška do pôrodnice“ (predtým
+  „Podrobná príprava“), odkaz dole „‹ Plán“ / „‹ Príprava na pôrod“ / „‹ Moja pôrodnica“; S4 GuguChat – plač bábätka = bezpečná odpoveď ako
+  „Bábätko veľa plače“, „čo mám robiť“ s inou témou nie je Plán; N2 token v Aktivitách; N4 veľkosť na karte týždňa na 320 × 568; N5 bez medzery
+  pod hlavičkou Mojej pôrodnice, ikona `hospital` pri úlohe; N6 predložky v nadpisoch Tvojho mesiaca; N7 nepriehľadný pás pod poľom GuguChatu;
+  N8 tlačidlá Aktivít na jeden riadok; N9 vyvážené zalomenie v úvode; Praktické zoznamy po pôrode zelené (Rodina); súhrn testov skloňuje počty.
+  Sada testov „Kontrola 4.2.10“. CACHE ostáva `guguboo-m-app-4.2`.
+  **Ostáva:** N10 (`net::ERR_UNKNOWN_URL_SCHEME`) sa nepodarilo zopakovať – nemenené; „Podpora pre mamu“ v Príprave má ešte odkaz „Späť“
+  (nie „‹ Príprava na pôrod“); otázka „…nechce piť z fľaše“ dostane odpoveď o výbave (Kŕmenie) – staršie, mimo rozsahu.
+
 - **Master 4.2.9 – od 36. týždňa skratka Tvoje telo namiesto Otázok pre lekára** (Samo 29. 11., QA 4.2.7 S4): Otázky sú vtedy v kruhu,
   skratka ich zdvojovala. Ak si Otázky z kruhu odstránili („Čo sledujem v kruhu“), skratka Otázky ostáva. Test „Kontrola 4.2.9“ Q1.
-  **Ostáva:** nová ikona Prípravy na pôrod – návrhy v `guguboo-master/prototyp-ikona-priprava.html`, čaká na výber Sama (cumlík zatiaľ ostáva).
+  **Ostáva:** ~~nová ikona Prípravy na pôrod~~ (4.2.10: postieľka).
 
 - **Master 4.2.8 – pokojnejšie písmo (variant D)** (pozri `rozhodnutia.md`, Samo 29. 11.; porovnanie `guguboo-master/prototyp-pismo.html`):
   Hlavné a Odkaz 600, Bežné a Drobné 400, tmavá `#3a3350`, v noci `#ebe6f5` / `#bfb9cf`; bežiaci čas ostáva 800. Písmo s rozsahom 400–800
