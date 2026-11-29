@@ -2,9 +2,13 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.8)_
+_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.9)_
 
 ## Verzia
+
+- **Master 4.2.9 – od 36. týždňa skratka Tvoje telo namiesto Otázok pre lekára** (Samo 29. 11., QA 4.2.7 S4): Otázky sú vtedy v kruhu,
+  skratka ich zdvojovala. Ak si Otázky z kruhu odstránili („Čo sledujem v kruhu“), skratka Otázky ostáva. Test „Kontrola 4.2.9“ Q1.
+  **Ostáva:** nová ikona Prípravy na pôrod – návrhy v `guguboo-master/prototyp-ikona-priprava.html`, čaká na výber Sama (cumlík zatiaľ ostáva).
 
 - **Master 4.2.8 – pokojnejšie písmo (variant D)** (pozri `rozhodnutia.md`, Samo 29. 11.; porovnanie `guguboo-master/prototyp-pismo.html`):
   Hlavné a Odkaz 600, Bežné a Drobné 400, tmavá `#3a3350`, v noci `#ebe6f5` / `#bfb9cf`; bežiaci čas ostáva 800. Písmo s rozsahom 400–800

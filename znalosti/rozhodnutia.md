@@ -3,6 +3,12 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-29 – Samo (Master 4.2.9: Tvoje telo od 36. týždňa)
+- **Od 36. týždňa je na domove skratka Tvoje telo namiesto „Otázky pre lekára“.** Otázky pre lekára sú vtedy dielom kruhu (predvolene) a skratka
+  ich zdvojovala s rovnakou ikonou – proti pravidlu 2.2.2 „čo je v kruhu, nie je skratkou“ (nález QA 4.2.7 S4). Tvoje telo je skratkou aj do
+  19. týždňa (ružová, Mama). Ak si Otázky z kruhu odstránili („Čo sledujem v kruhu“), skratka Otázky ostáva ako predtým.
+- **Ikona Prípravy na pôrod:** cumlík (4.2.8) Samovi nesedí – dizajnér pripravuje ďalšie návrhy (`guguboo-master/prototyp-ikona-priprava.html`).
+
 ## 2026-11-29 – Samo (Master 4.2.8: pokojnejšie písmo + opravy po kontrole 4.2.7)
 - **Variant D z `guguboo-master/prototyp-pismo.html`:** Hlavné 600 · 18/24 (predtým 700), Bežné 400 · 15/22 (predtým 500), Drobné 400 · 14/20
   (predtým 500), Odkaz 600 · 15/20 (predtým 700), štítok lišty 400 · 14/16, polia 400 · 16/24. Tmavá textu `#3a3350` (predtým `#29243a`),

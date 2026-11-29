@@ -2744,8 +2744,13 @@
               short("calendar", "g2-c-rod", "Kalendár", "", "data-v5-feature='calendar'")
             ]
           : [
+              // Master 4.2.9 (Samo 29. 11., QA 4.2.7 S4): od 36. t. sú Otázky pre lekára v kruhu – skratka by ich zdvojila
+              // (pravidlo 2.2.2 „čo je v kruhu, nie je skratkou“) → na ich mieste Tvoje telo. Ak si Otázky z kruhu odstránili
+              // („Čo sledujem v kruhu“), skratka Otázky ostáva ako predtým.
               pregnancyWeek >= 36
-                ? short("doctorQ", "g2-c-baby", doctorQuestionsShortcut, doctorQuestions("me").filter(item => !item.done).length ? doctorQuestions("me").filter(item => !item.done).length + " pripravené" : "zapísať otázku", "data-v5-book-section='questions'")
+                ? (g2qPreChosen().includes("question")
+                  ? short("mama", "g2-c-mama", "Tvoje telo", "", "data-v2-mama-section='body'")
+                  : short("doctorQ", "g2-c-baby", doctorQuestionsShortcut, doctorQuestions("me").filter(item => !item.done).length ? doctorQuestions("me").filter(item => !item.done).length + " pripravené" : "zapísať otázku", "data-v5-book-section='questions'"))
                 : short("leaf", "g2-c-mama", "Čo je bežné", "Telo, spánok, trávenie", "data-v2-mama-section='troubles'"),
               short("calendar", "g2-c-rod", "Kalendár", "", "data-v5-feature='calendar'"),
               short(features.beforeBirth.icon /* Master 4.2.7: vlastná ikona Prípravy */, "g2-c-mama" /* Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame (ružová) */, features.beforeBirth /* Master 4.2.7: label + short */, "taška, pôrodnica", "data-v5-feature='beforeBirth'")

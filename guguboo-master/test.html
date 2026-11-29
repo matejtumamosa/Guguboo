@@ -2708,6 +2708,33 @@
       // Master 4.2.8 (Samo 29. 11. 2026): pokojnejšie písmo – variant D (prototyp-pismo.html). Hlavné a Odkaz 600, Bežné a Drobné 400,
       // tmavá #3a3350 (noc #ebe6f5), sivá #5d5768 (noc #bfb9cf), značka bez zmeny; 800 len bežiaci čas. Písmo s rozsahom 400–800.
       // QA: karta „Ďalšia úloha“ v okne oblasti Plánu v noci tmavá (starší nález z 4.2.7).
+      name: "Kontrola 4.2.9",
+      tests: {
+        "Q1 (4.2.9, Samo 29. 11.): od 36. t. skratka na domove nezdvojuje Otázky pre lekára z kruhu – je tam Tvoje telo; bez Otázok v kruhu ostáva skratka Otázky": async () => {
+          const cases = [
+            ["37. t. (Otázky v kruhu)", ringSeed("pred", { due: 21 }), true],
+            ["37. t. bez Otázok v kruhu", ringSeed("pred", { due: 21, v5: { ringPre: ["drink", "vit"] } }), false],
+            ["25. t.", ringSeed("pred", { due: 105 }), null]
+          ];
+          for (const [name, data, inRing] of cases) {
+            const app = await bootApp(data, { width: 390, height: 844 });
+            try {
+              const { doc } = app;
+              const shorts = await waitFor(() => { const s = [...doc.querySelectorAll("#home.view.active .g2-short")].filter(isVisible); return s.length === 3 ? s : null; });
+              assert(shorts, name + ": čakal som 3 skratky");
+              const q = shorts.some(s => s.matches("[data-v5-book-section='questions']"));
+              const body = shorts.some(s => s.matches("[data-v2-mama-section='body']"));
+              const ring = ringKeys(doc).includes("question");
+              if (inRing === true) { eq([ring, q, body], [true, false, true], name + ": [Otázky v kruhu, skratka Otázky, skratka Tvoje telo]"); }
+              if (inRing === false) { eq([ring, q], [false, true], name + ": [Otázky v kruhu, skratka Otázky]"); }
+              if (inRing === null) { eq(body, false, name + ": Tvoje telo je skratkou len do 19. a od 36. t."); }
+              eq(app.errors, [], name + ": chyby v konzole");
+            } finally { app.remove(); }
+          }
+        }
+      }
+    },
+    {
       name: "Kontrola 4.2.8",
       tests: {
         "P1 (4.2.8): tokeny písma a farieb = variant D (deň aj noc), Číslo ostáva 800, úvod rovnako": async () => {
