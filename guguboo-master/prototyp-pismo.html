@@ -33,7 +33,9 @@
     .vhead h2 { margin: 0; font: 700 16px/22px Montserrat, "Segoe UI", system-ui, sans-serif; }
     .vhead h2 span { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 8px; background: #eee9ff; color: var(--brand); font-size: 14px; }
     .vhead p { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 20px; }
-    .vhead .tok { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--muted); }
+    .vhead.pick { box-shadow: inset 0 0 0 1.5px #b9aee8; background: linear-gradient(135deg, #f6f0ff, #fff1ec); }
+    .vhead.pick h2::after { content: "výber dizajnu"; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #fff; color: var(--brand); font: 500 12px/18px Montserrat, "Segoe UI", system-ui, sans-serif; vertical-align: 2px; }
+    .tok { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--muted); }
     .sw { display: inline-block; width: 11px; height: 11px; margin: 0 3px 0 0; border-radius: 3px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
     .cell-label { margin: 0 0 6px 2px; color: var(--muted); font-size: 13px; line-height: 18px; }
     .phone { position: relative; width: calc(375px * var(--s)); height: calc(667px * var(--s)); overflow: hidden; border-radius: calc(26px * var(--s));
@@ -86,7 +88,12 @@
     { id: "B", name: "Mäkšie", line: "Nadpisy a odkazy o stupeň tenšie (600), text ostáva 500, tmavá farba mäkšia slivkovo-sivá.",
       w: { main: 600, text: 500, small: 500, link: 600 }, day: { ink: "#3a3350", muted: "#5d5768" }, night: { ink: "#ebe6f5", muted: "#c9c3d8" } },
     { id: "C", name: "Najpokojnejšie", line: "Nadpisy a odkazy 600, všetok ostatný text 400 a celé písmo o odtieň svetlejšie.",
-      w: { main: 600, text: 400, small: 400, link: 600 }, day: { ink: "#453d5c", muted: "#625b70" }, night: { ink: "#e4def0", muted: "#bdb6cc" } }
+      w: { main: 600, text: 400, small: 400, link: 600 }, day: { ink: "#453d5c", muted: "#625b70" }, night: { ink: "#e4def0", muted: "#bdb6cc" } },
+    // D = výber dizajnu po porovnaní s pokojnými appkami (Flo, BabyCenter, What to Expect, Huckleberry, Headspace…, iOS HIG):
+    // text 400 a nadpisy 600 ako všade inde; mäkkosť nesie tenší ťah, nie svetlejšia farba – tmavá ostáva takmer čierna (B),
+    // sivá cez deň bez zmeny (pri tenšom ťahu nie menej kontrastu); v noci jemnejšia biela a sivá o odtieň nižšie, aby ostal rozdiel úrovní.
+    { id: "D", name: "Odporúčané", line: "Ako pokojné appky: nadpisy a odkazy 600, text 400; tmavá ostáva takmer čierna, len mäkšia, sivá cez deň bez zmeny.", pick: true,
+      w: { main: 600, text: 400, small: 400, link: 600 }, day: { ink: "#3a3350", muted: "#5d5768" }, night: { ink: "#ebe6f5", muted: "#bfb9cf" } }
   ];
   const BRAND = { day: "#5f4fb1", night: "#c6bcff" };
   const CONTROL = VARIANTS[0];
@@ -267,9 +274,9 @@
   }
   const PROBES = {
     "Hlavné": ["#v5HeaderTitle", "#g2PlanTitle", ".g2-window.open .g2-window-head h2", ".v5-universal-window-head strong"],
-    "Bežné": [".g2-ask span", ".v2-journey-soon button > span", ".g2-hub-row strong", ".g2q-me-head strong", ".g2q-core .g2q-day"],
-    "Drobné": [".g2-hero-sub", ".g2-today-main small", ".g2-plan-list > header h2", ".g2-hub-row small", "#v5HeaderSubtitle"],
-    "Odkaz": [".g2-today-later", ".g2-window.open .g2-btn", ".g2-window.open .g2-link", ".g2-link", ".v5-text-action", ".g2r-link"]
+    "Bežné": [".g2-ask span", ".v2-journey-text strong", ".v2-journey-soon button > span", ".g2-hub-row strong", ".g2q-me-head strong", ".g2q-core .g2q-day"],
+    "Drobné": [".g2-hero-sub", ".g2-today-main small", ".g2-plan-list > header h2", ".g2-hub-sub", ".g2-hub-row small", "#v5HeaderSubtitle"],
+    "Odkaz": [".g2-today-later", ".v2-journey-actions button", ".g2-window.open .g2-btn", ".g2-window.open .g2-link", ".g2-link", ".v5-text-action", ".g2r-link"]
   };
   function probe(app, root) {
     const { win, doc } = app, out = {};
@@ -320,9 +327,8 @@
   let runId = 0;
   document.body.innerHTML =
     "<h1>Pokojnejšie písmo</h1>" +
-    "<p class='lead'>Skutočná appka Master s vymyslenými údajmi – každý telefón má vlastnú pamäť, tvoje údaje sa nečítajú ani nemenia. " +
-    "Mení sa len hrúbka a farba písma; veľkosti, rozloženie, ikony a farby plôch ostávajú. Stále len tri úrovne textu (Hlavné, Bežné, Drobné) a Odkaz.</p>" +
-    "<p class='lead'>Písmo Montserrat má v appke vlastné súbory s plynulou hrúbkou. Appka dnes zapína len hrúbky 500–800: 600 funguje hneď, 400 by sa zobrazila ako 500 – v C ju prototyp zapne z toho istého súboru.</p>" +
+    "<p class='lead'>Skutočná appka s vymyslenými údajmi (vlastná pamäť každého telefónu, tvoje údaje sa nečítajú ani nemenia). " +
+    "Mení sa len hrúbka a farba písma – veľkosti, rozloženie, ikony a plochy ostávajú, stále tri úrovne textu a Odkaz. Telefóny sa dajú aj ovládať.</p>" +
     "<div class='bar'><div class='seg' role='group' aria-label='Obrazovka' id='ppScene'>" +
     Object.entries(SCENES).map(([k, s]) => "<button type='button' data-scene='" + k + "'>" + esc(s.label) + "</button>").join("") +
     "</div><div class='seg' role='group' aria-label='Veľkosť' id='ppFit'><button type='button' data-fit='1'>Prispôsobiť</button><button type='button' data-fit='0'>100 %</button></div>" +
@@ -330,17 +336,19 @@
     "<div class='grid' id='ppGrid'></div>" +
     "<p class='foot'>Kontrast: pomer jasu textu a plochy, WCAG AA žiada pre bežný text aspoň 4,5 : 1. Tabuľka ráta s najhoršou plochou appky (cez deň najtmavšia, v noci najsvetlejšia – aj farebné plochy Bábätko, Mama, Rodina, Ja). " +
     "Rozdiel Bežné : Drobné ukazuje, či je sivá stále zreteľne svetlejšia ako text. Pod telefónom je meranie priamo v appke: čo naozaj vykreslila a najnižší kontrast textu na obrazovke. " +
-    "„Nepočúva tokeny“ = text s hrúbkou alebo farbou zadanou natvrdo – pri zavedení ho treba dorovnať.</p>";
+    "„Nepočúva tokeny“ = text s hrúbkou alebo farbou zadanou natvrdo – pri zavedení ho treba dorovnať.</p>" +
+    "<p class='foot'>Písmo Montserrat má v appke vlastné súbory s plynulou hrúbkou 100–900, appka ich však zapína len v rozsahu 500–800 (fonts/montserrat.css). " +
+    "Hrúbka 600 preto funguje hneď; 400 by sa zobrazila ako 500 – variant s 400 ju v prototype zapne z toho istého súboru (pri zavedení stačí zmeniť rozsah na 400–800, nový súbor netreba).</p>";
   const grid = document.getElementById("ppGrid");
   const status = document.getElementById("ppStatus");
 
   function setScale() {
     const n = VARIANTS.length, gap = 18, avail = document.documentElement.clientWidth - 32;
-    const s = fit ? Math.max(.5, Math.min(1, (avail - (n - 1) * gap) / (n * 375))) : 1;
+    const s = Math.floor((fit ? Math.max(.5, Math.min(1, (avail - (n - 1) * gap) / (n * 375))) : 1) * 1000) / 1000;
     const root = document.documentElement.style;
-    root.setProperty("--s", String(Math.floor(s * 1000) / 1000));
+    root.setProperty("--s", String(s));
     root.setProperty("--n", String(n));
-    root.setProperty("--colw", Math.max(375 * s, 260) + "px");
+    root.setProperty("--colw", Math.max(375 * s, 220) + "px");
     document.querySelectorAll("#ppFit button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.fit === "1") === fit)));
   }
   addEventListener("resize", setScale);
@@ -355,7 +363,8 @@
     const col = (mode, key) => key === "brand" ? BRAND[mode] : v[mode][key];
     const minOf = (mode, key) => Math.min(...BG[mode].map(([, b]) => ratio(col(mode, key), b)));
     const cellN = r => "<td class='n" + (r < 4.5 ? " bad" : "") + "'>" + num(r) + "</td>";
-    let h = "<div class='card'><h3>Kontrast " + esc(v.id) + " na najhoršej ploche</h3><table><tr><th></th><th>Deň</th><th>Noc</th></tr>";
+    let h = "<div class='card'><h3>" + esc(v.id) + " – farby a kontrast</h3><div class='tok'>" + tokLine(v, "day") + "<br>" + tokLine(v, "night") + "<br>Odkaz " + sw(BRAND.day) + BRAND.day + " / " + sw(BRAND.night) + BRAND.night + " (bez zmeny)</div>" +
+      "<p class='note'>Na najhoršej ploche (pomer : 1):</p><table><tr><th></th><th>Deň</th><th>Noc</th></tr>";
     rows.forEach(([label, key]) => { h += "<tr><td>" + label + "</td>" + cellN(minOf("day", key)) + cellN(minOf("night", key)) + "</tr>"; });
     h += "<tr><td>Na bielej / tmavej karte</td><td class='n'>" + num(ratio(v.day.ink, "#ffffff"), 1) + " / " + num(ratio(v.day.muted, "#ffffff"), 1) + "</td><td class='n'>" +
       num(ratio(v.night.ink, "#1b2130"), 1) + " / " + num(ratio(v.night.muted, "#1b2130"), 1) + "</td></tr>";
@@ -377,8 +386,8 @@
     const sc = SCENES[scene];
     let h = "";
     VARIANTS.forEach(v => {
-      h += "<div class='vhead'><h2><span>" + esc(v.id) + "</span>„" + esc(v.name) + "“</h2><p>" + esc(v.line) + "</p>" +
-        "<div class='tok'>Hlavné " + v.w.main + " · Bežné " + v.w.text + " · Drobné " + v.w.small + " · Odkaz " + v.w.link + "<br>" + tokLine(v, "day") + "<br>" + tokLine(v, "night") + "</div></div>";
+      h += "<div class='vhead" + (v.pick ? " pick" : "") + "'><h2><span>" + esc(v.id) + "</span>„" + esc(v.name) + "“</h2><p>" + esc(v.line) + "</p>" +
+        "<div class='tok'>Hlavné " + v.w.main + " · Bežné " + v.w.text + " · Drobné " + v.w.small + " · Odkaz " + v.w.link + "</div></div>";
     });
     for (const mode of ["day", "night"]) VARIANTS.forEach(v => {
       h += "<div><p class='cell-label'>" + esc(v.id) + " · " + (mode === "day" ? "deň" : "noc") + " · " + esc(sc.label.toLowerCase()) + "</p>" +
