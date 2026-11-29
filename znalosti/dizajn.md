@@ -5,16 +5,23 @@ aby nové veci vyzerali rovnako.
 
 ## Písmo
 - **Montserrat** (záložne `Segoe UI`, `system-ui`). Zdroj pravdy: `guguboo-master/g2-text.css` (Master 3.7), tokeny `--t-*`.
+  Súbor písma je variabilný; `fonts/montserrat.css` má rozsah **400–800** (Master 4.2.8 – predtým 500–800 a 400 sa zobrazila ako 500).
+- **Pokojnejšie písmo – variant D (Master 4.2.8, Samo 29. 11.):** text Regular 400, nadpisy a odkazy 600, tmavá mäkšia `#3a3350`,
+  v noci jemnejšia biela `#ebe6f5` a sivá `#bfb9cf`. Veľkosti, 3 úrovne, sivá cez deň, farba značky a farby plôch bez zmeny.
+  Porovnanie variantov: `guguboo-master/prototyp-pismo.html`.
 - **3 úrovne textu na obrazovke (Master 3.7, platí prednostne):** na jednej obrazovke najviac tri podoby textu + odkaz:
 
 | Úroveň | Token | Hodnota | Farba | Kde |
 |---|---|---|---|---|
-| Hlavné | `--t-main` | 700 · 18/24 px (od 3.9.1, predtým 800) | `--t-ink` | pozdrav, meno bábätka / týždeň, úloha „Dnes stačí jedno“, hlavička obrazovky a okna, nadpis karty |
-| Bežné | `--t-text` | 500 · 15/22 px | `--t-ink` | skratky, hľadanie, „Dnes“ v kruhu, názvy riadkov, odseky, voľby, záložky |
-| Drobné | `--t-small` | 500 · 14/20 px | `--t-muted` (jediná sivá) | podnadpisy, štítky (bez kapitálok), popisky lišty, stav, poznámky, zdroje |
-| Odkaz | `--t-link` | 700 · 15/20 px | `--t-brand` (tlačidlá farbou tlačidla) | ťukateľné textové odkazy („Neskôr“, „… ›“), text tlačidiel |
+| Hlavné | `--t-main` | 600 · 18/24 px (od 4.2.8; 3.9.1 – 4.2.7: 700, predtým 800) | `--t-ink` | pozdrav, meno bábätka / týždeň, úloha „Dnes stačí jedno“, hlavička obrazovky a okna, nadpis karty |
+| Bežné | `--t-text` | 400 · 15/22 px (od 4.2.8, predtým 500) | `--t-ink` | skratky, hľadanie, „Dnes“ v kruhu, názvy riadkov, odseky, voľby, záložky |
+| Drobné | `--t-small` | 400 · 14/20 px (od 4.2.8, predtým 500) | `--t-muted` (jediná sivá) | podnadpisy, štítky (bez kapitálok), popisky lišty, stav, poznámky, zdroje |
+| Odkaz | `--t-link` | 600 · 15/20 px (od 4.2.8, predtým 700) | `--t-brand` (tlačidlá farbou tlačidla) | ťukateľné textové odkazy („Neskôr“, „… ›“), text tlačidiel |
 
-  Výnimky: Číslo 800 24/28 (44/48) len pri bežiacom čase (stred kruhu, časovač v okne) – počty, súhrny a upravovaný čas sú Hlavné;
+  Štítok lišty a osi dňa `--t-label` 400 · 14/16 px, polia `--t-input` 400 · 16/24 px. Hrúbky úrovní aj samostatne (pre pravidlá, ktoré
+  menia len hrúbku): `--t-w-main` 600, `--t-w-text` 400, `--t-w-small` 400, `--t-w-link` 600. Zvýraznenie `b` / `strong` a nadpisy
+  `h1`–`h6` bez vlastného pravidla majú 600 (prehliadač by dal 700). „×“ v stave kruhu („3×“) 600 – o stupeň hrubšie ako stav.
+  Výnimky: Číslo 800 24/28 (44/48) len pri bežiacom čase (stred kruhu, časovač v okne; v 4.2.8 nemenené) – počty, súhrny a upravovaný čas sú Hlavné;
   polia formulárov 16 px (iPhone nepribližuje); ikony a znaky bez písmen sa nerátajú. Aktívna položka lišty a záložky = len farba
   značky, nie hrúbka. Fialová len na odkazy. Žiadne kapitálky ani roztiahnuté písmená (letter-spacing > 0,02 em).
   V okne nič väčšie ako jeho nadpis. Fokus po otvorení okna ide na nadpis (bez rámika); rámik na tlačidlách len pri `:focus-visible`.
@@ -33,15 +40,17 @@ aby nové veci vyzerali rovnako.
 | Štítok | 700 · 13/16 px | sekcia: KAPITÁLKY +.06em `--t-brand` (len v oknách – kicker, skupiny Plánu); inak bez kapitálok `--t-muted` | „Dnes stačí jedno“, lišta, os grafu, kicker týždňa/mesiaca |
 | Číslo | 800 · 24/28 px (veľké 44/48) | `--t-ink` | časovač, počty, Pitný režim |
 
-- Hrúbky len 500/700/800. Kapitálky len Štítok sekcie. Min. 14 px (13 px len Štítok). Stav = farba, nie hrúbka.
-- Farby textu: `--t-ink` `#29243a`, `--t-muted` `#5d5768`, `--t-brand` `#5f4fb1`; noc `#f5f2fb` / `#c9c3d8` / `#c6bcff`.
+- **Hrúbky len 400/600/800** (od 4.2.8; 3.6 – 4.2.7: 500/700/800), 800 len bežiaci čas. Kapitálky len Štítok sekcie. Min. 14 px (13 px len Štítok). Stav = farba, nie hrúbka.
+- Farby textu (od 4.2.8): `--t-ink` `#3a3350` (predtým `#29243a`), `--t-muted` `#5d5768`, `--t-brand` `#5f4fb1`; noc `#ebe6f5` / `#bfb9cf` / `#c6bcff`
+  (predtým `#f5f2fb` / `#c9c3d8`). Úvod rovnako (`--ink` `#3a3350` v `g2-intro.css`). Kontrast: `#3a3350` na bielej ≈ 11,9 : 1, v noci na `#2a2438`
+  `#ebe6f5` ≈ 12,2 : 1 a `#bfb9cf` ≈ 7,9 : 1.
 - Výnimky: odznak týždňa (`.v2-week-badge`). Master 3.9: stav v dieli kruhu = Drobné 14 px (alebo sa v diele vynechá); šípky „›“ „‹“ a „×“ sú ikony `chevronRight` / `chevronLeft` / `close` cez `GugubooV5.glyph(…)` (1em, farba textu).
 
 ## Farby
 | Použitie | Hodnota |
 |---|---|
-| Text | `--v5-ink` / `--g2-ink` `#29243a` |
-| Tlmený text | `--v5-muted` `#5d5768` |
+| Text | `--v5-ink` / `--g2-ink` = `--t-ink` `#3a3350` (od 4.2.8; noc `#ebe6f5`) |
+| Tlmený text | `--v5-muted` = `--t-muted` `#5d5768` (noc `#bfb9cf`) |
 | Značka (fialová, tmavá) | `--v5-brand-dark` `#5f4fb1`, ikony `#6a4fc4` |
 | Fialová svetlá | `#8171ce` |
 | Ružová (srdce, cieľ) | `#f07f98`, text `#d4627d` |
@@ -50,6 +59,7 @@ aby nové veci vyzerali rovnako.
 | Oblasti | Bábätko `#eaf4fb`/`#2f6a8f`, Mama `#fdecf1`/`#a24766`, Rodina `#e5f3ee`/`#24715f`, Ja `#fff7dc`/`#7d5a10` |
 
 Nočný režim (`body.night`) má vlastné hodnoty tých istých tokenov – nové farby pridávaj ako token aj pre noc.
+Svetlé zvýraznené karty (prechod fialová → broskyňa) majú v noci prechod `--g2-hero` `#252a3d` → `#2c2534` – karta týždňa aj „Ďalšia úloha“ v okne oblasti Plánu (4.2.8).
 Oblasti v noci (tokeny `--g2-baby`, `--g2-mama`, `--g2-rod`, `--g2-me` + `-bg` v `master.css`): Bábätko `#2b4166`/`#a9c4f2` (4.2.2, predtým `#24324a` splývala s kartou),
 Mama `#3a2a3a`/`#ffc4d6` (4.2.6, predtým `#f0b0c6` – ikona na vínovej dlaždici slabo čitateľná), Rodina `#1f3530`/`#8fd6c2`, Ja `#3a3424`/`#f2d98e`.
 
@@ -98,6 +108,8 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
   majú ikony v `v2-moments.js` (`FIRST_ICON`, `TL_ICON`), emoji len v obrázku albumu na zdieľanie.
 - Master 4.2.6: `bag` = Taška do pôrodnice (taška so širokým uchom a srdcom; nie `travel` kufor, `shopping` vozík ani `lock`), `hospital` = Pôrodnica (4.2.5).
 - Master 4.2.7: `document` = Doklady (list s ohnutým rohom a riadkami; `book` ostáva knižkám), `birthPrep` = Príprava na pôrod (srdce s fajkou; nie `checklist` – úlohy, `listChecks` – Plán, `bag` – Taška, `memory` – srdce bez fajky).
+- Master 4.2.8 (QA 4.2.7 S3): `birthPrep` = **cumlík** (štít, cumeľ a krúžok) namiesto srdca s fajkou – srdce sa pri 16–20 px pletlo s `memory`
+  (Naše momenty) a `heartbeat` (Prvé razy). Ikona Prípravy nesmie byť srdce, taška, zoznam, kalendár, knižka, list, dom ani nemocnica.
 
 ## Pohyb
 - Jemné animácie; vždy rešpektuj `prefers-reduced-motion` (bez animácie, rovno výsledok).

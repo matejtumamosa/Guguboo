@@ -8,7 +8,7 @@
 const CACHE = "guguboo-m-app-4.2";
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(["app.html", "manifest.webmanifest", "icon-192.png", "fonts/montserrat.css?v=m2.9", "fonts/montserrat-latin.woff2", "fonts/montserrat-latin-ext.woff2"])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(["app.html", "manifest.webmanifest", "icon-192.png", "fonts/montserrat.css?v=m4.2.8", "fonts/montserrat-latin.woff2", "fonts/montserrat-latin-ext.woff2"])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {

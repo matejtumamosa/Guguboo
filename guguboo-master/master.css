@@ -702,16 +702,16 @@ body.v5-active #v2AdminBody .v2-admin-head h2 { font-size: 22px; }
 .g2-cf-card { position: relative; padding-top: 20px; box-shadow: 0 26px 80px rgba(25, 20, 38, .28), inset 0 0 0 1px var(--v5-line, rgba(117, 96, 181, .14)); }
 .g2-cf-card h2 { margin: 0 48px 6px 0; outline: none; }
 .g2-cf-card p[hidden], .g2-cf-field[hidden], .g2-cf [hidden] { display: none !important; }
-.g2-cf-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--v5-ink, #29243a); cursor: pointer; }
+.g2-cf-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--v5-ink, #3a3350); cursor: pointer; }
 .g2-cf-x svg { width: 20px; height: 20px; }
 .g2-cf-x:focus-visible, .g2-cf .g2-confirm-actions button:focus-visible { outline: 3px solid var(--v5-brand, #7b61c8); outline-offset: 2px; }
 .g2-cf-form { margin: 0; }
 .g2-cf-field { display: grid; gap: 6px; margin: 0 0 16px; }
-.g2-cf-field input { width: 100%; min-height: 48px; padding: 0 14px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid var(--v5-line, rgba(92, 75, 139, .14)); background: var(--v5-surface, #fff); color: var(--v5-ink, #29243a); font: 500 16px/24px Montserrat, "Segoe UI", system-ui, sans-serif; }
+.g2-cf-field input { width: 100%; min-height: 48px; padding: 0 14px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid var(--v5-line, rgba(92, 75, 139, .14)); background: var(--v5-surface, #fff); color: var(--v5-ink, #3a3350); font: 500 16px/24px Montserrat, "Segoe UI", system-ui, sans-serif; }
 .g2-cf-danger { min-height: 50px; padding: 11px 17px; border-radius: 15px; border: 1px solid rgba(162, 71, 102, .22); background: #fdecf1; color: #a24766; cursor: pointer; }
 /* noc: staršie nočné pravidlá tlačidiel by prebili ružovú a × by dostal tmavý kruh – preto silnejší selektor */
 :is(html, #g2n#g2n) body.night #g2Ask .g2-cf-danger { background: #4a2d3d !important; border: 1px solid rgba(240, 127, 152, .45) !important; color: #ffc2d0 !important; }
-:is(html, #g2n#g2n) body.night #g2Ask .g2-cf-x { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #f5f2fb !important; }
+:is(html, #g2n#g2n) body.night #g2Ask .g2-cf-x { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--t-ink, #ebe6f5) !important; } /* Master 4.2.8: token (predtým #f5f2fb) */
 :is(html, #g2n#g2n) body.night #g2Ask.g2-confirm { background: rgba(8, 6, 16, .62); }
 body.night .g2-cf-card { background: #2a2438; }
 body.night .g2-cf-field input { background: #1f1a2e; }
@@ -738,7 +738,7 @@ body:has(#home.view.active) #v5PersistentTimers { display: none !important; }
 .g2q-card .g2q-center { gap: 1px; }
 .g2q-card .g2q-center small { font-size: 11.5px; font-weight: 600; max-width: 84px; line-height: 1.15; }
 .g2q-card .g2q-center strong { font-size: 14px; line-height: 1.15; max-width: 84px; }
-.g2q-card .g2q-center .g2q-time { font: 800 22px/1.05 var(--g2-font, Montserrat, sans-serif); font-variant-numeric: tabular-nums; color: #29243a; letter-spacing: -.01em; }
+.g2q-card .g2q-center .g2q-time { font: 800 22px/1.05 var(--g2-font, Montserrat, sans-serif); font-variant-numeric: tabular-nums; color: var(--t-ink, #3a3350) /* Master 4.2.8 */; letter-spacing: -.01em; }
 .g2q-card .g2q-center .g2q-stop { margin-top: 3px; padding: 4px 9px; border-radius: 999px; background: #5f4fb1; color: #fff !important; font: 700 11.5px/1.1 var(--g2-font, Montserrat, sans-serif); white-space: nowrap; }
 .g2q-card .g2q-center .g2q-link { margin-top: 2px; font: 700 11.5px/1.1 var(--g2-font, Montserrat, sans-serif); color: #4a3d99 !important; text-decoration: underline; text-underline-offset: 2px; }
 .g2q-card .g2q-center.is-running { box-shadow: 0 0 0 3px rgba(95, 79, 177, .35), 0 6px 18px rgba(95, 79, 177, .25) !important; }
@@ -879,14 +879,14 @@ body.night .g2q-svg { filter: none; }
 body.night .g2q-sic { opacity: .85; }
 body.night .g2q-sub { opacity: .92; }
 /* Stred: nič nebeží = jemná ikona hodín a „Dnes“ (Samo 24. 11.); beží = ikona dielu, čas a tlačidlo ukončenia */
-.g2q-core { position: absolute; left: 50%; top: 50%; width: var(--g2q-core, 34%); aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; padding: 6px; display: grid; place-content: center; justify-items: center; gap: 2px; background: #fff; color: #29243a; box-shadow: 0 2px 10px rgba(95, 79, 177, .08); cursor: pointer; font-family: Montserrat, "Segoe UI", system-ui, sans-serif; transition: transform .15s; }
+.g2q-core { position: absolute; left: 50%; top: 50%; width: var(--g2q-core, 34%); aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; padding: 6px; display: grid; place-content: center; justify-items: center; gap: 2px; background: #fff; color: var(--t-ink, #3a3350) /* Master 4.2.8: token (predtým #29243a) */; box-shadow: 0 2px 10px rgba(95, 79, 177, .08); cursor: pointer; font-family: Montserrat, "Segoe UI", system-ui, sans-serif; transition: transform .15s; }
 .g2q-core:active { transform: translate(-50%, -50%) scale(.95); }
 .g2q-core:focus-visible { outline: 3px solid var(--v5-brand-dark, #5f4fb1); outline-offset: 3px; }
 .g2q-core .g2q-core-ic { display: grid; color: #5f4fb1; }
 .g2q-core .g2q-core-ic svg.ph { width: 22px !important; height: 22px !important; }
 .g2q-core .g2q-day { font: 600 14.5px/1.1 Montserrat, "Segoe UI", system-ui, sans-serif; color: var(--v5-muted, #5d5768); }
 .g2q-core .g2q-cl { font: 600 12px/1 Montserrat, "Segoe UI", system-ui, sans-serif; color: var(--v5-muted, #5d5768); white-space: nowrap; }
-.g2q-core .g2q-time { font: 800 clamp(18px, 7.5cqw, 23px)/1.05 Montserrat, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #29243a; }
+.g2q-core .g2q-time { font: 800 clamp(18px, 7.5cqw, 23px)/1.05 Montserrat, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--t-ink, #3a3350); } /* Master 4.2.8: bežiaci čas ostáva 800, farba token (predtým #29243a) */
 .g2q-core .g2q-stop { margin-top: 2px; padding: 3px 8px; border-radius: 999px; background: #5f4fb1; color: #fff; font: 700 11px/1.2 Montserrat, "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
 .g2q-core.is-running .g2q-core-ic svg.ph { width: 18px !important; height: 18px !important; }
 @container (max-width: 260px) {
@@ -894,10 +894,10 @@ body.night .g2q-sub { opacity: .92; }
   .g2q-core .g2q-stop { font-size: 10px; padding: 2px 6px; }
   .g2q-core .g2q-time { font-size: 19px; }
 }
-body.night .g2q-core { background: #332b4c; color: #f3effc; box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+body.night .g2q-core { background: #332b4c; color: var(--t-ink, #ebe6f5) /* Master 4.2.8 (predtým #f3effc) */; box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
 body.night .g2q-core .g2q-core-ic { color: #cbbcff; }
-body.night .g2q-core :is(.g2q-day, .g2q-cl) { color: #c9c1dc; }
-body.night .g2q-core .g2q-time { color: #f3effc; }
+body.night .g2q-core :is(.g2q-day, .g2q-cl) { color: var(--t-muted, #bfb9cf); } /* Master 4.2.8 (predtým #c9c1dc) */
+body.night .g2q-core .g2q-time { color: var(--t-ink, #ebe6f5); } /* Master 4.2.8 (predtým #f3effc) */
 body.night .g2q-core .g2q-stop { background: #cbbcff; color: #1f1a2e; }
 /* Okná dielov (miniappky): súhrn, os dňa, mriežka, stĺpčeky, zoznamy na odškrtnutie */
 .g2q-sum { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 10px; }
@@ -987,7 +987,7 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2q-overlay .g2r-
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2q-overlay .g2q-del-link { color: #f3a6bd !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2q-pm-btn.is-main { background: #c6bcff !important; color: #1f1a2e !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2q-side em { background: #c6bcff !important; color: #1f1a2e !important; }
-html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2q-core .g2q-day { color: #c9c1dc !important; font-weight: 600 !important; }
+html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2q-core .g2q-day { color: var(--t-ink) !important; font-weight: var(--t-w-text) !important; } /* Master 4.2.8: ako g2-text.css (Bežné tmavé) – predtým #c9c1dc 600, aj tak prebité */
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2q-core .g2q-stop { background: #cbbcff !important; color: #1f1a2e !important; }
 @media (prefers-reduced-motion: reduce) { .g2q-seg, .g2q-core, .g2q-toggle em, .g2q-toggle em::after { transition: none !important; } .g2q-seg:active { transform: none; } }
 
@@ -1070,7 +1070,7 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) :is(.v2-album-cove
 .g2-ring-sheet-head:has(> span:first-child:empty) { grid-template-columns: minmax(0, 1fr) 44px; }
 .g2-ring-sheet-head > span:first-child:empty { display: none; }
 /* Master 3.9 (QA D6): „×“ v stave kruhu („3×“) rovnako výrazné ako číslica (farba je tá istá – fill textu). */
-:is(html, #g2gl#g2gl) text.g2q-sub tspan.g2q-x { font-weight: 800 !important; }
+:is(html, #g2gl#g2gl) text.g2q-sub tspan.g2q-x { font-weight: var(--t-w-main, 600) !important; } /* Master 4.2.8: o stupeň hrubší ako stav 400 (predtým 800) */
 /* Master 3.9 (QA D2): fajka v „Vybavené“ / „Hotovo“ (Plán) – ikona check vedľa textu */
 :is(html, #g2gl#g2gl) svg.ph.g2-gl-check { vertical-align: -.12em; }
 /* Súkromný denník: zámok v hlavičke = linková ikona (predtým 🔒) */
@@ -1275,7 +1275,7 @@ body.v5-active :is(button, a, [role="button"], summary):focus:not(:focus-visible
    s kontrastom ≥ 3 : 1 k pozadiu (#9a92b8 na #1b2130 ≈ 6 : 1); cez deň bez zmeny. */
 :is(html, #g2n#g2n#g2n) body.v5-active.night .v5-check-toggle { border-color: #9a92b8 !important; }
 :is(html, #g2n#g2n#g2n) body.v5-active.night .v5-check-add :is(input, button) { border: 1px solid #9a92b8 !important; }
-:is(html, #g2n#g2n#g2n) body.v5-active.night .v5-check-add button { color: #f5f2fb !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v5-check-add button { color: var(--t-ink, #ebe6f5) !important; } /* Master 4.2.8: token (predtým #f5f2fb) */
 :is(html, #g2n#g2n#g2n) body.v5-active.night .v5-check-progress { background: #7a7398 !important; } /* ≈ 3,6 : 1 */
 /* Master 4.0.3 (kontrola S2): tiesňové tlačidlá v Kontaktoch na pomoc aspoň 48 px vysoké. */
 :is(html, #g2n#g2n#g2n) body.v5-active .g2-urgent-calls .v2-chat-action { min-height: 48px !important; height: auto !important; padding-block: 12px !important; box-sizing: border-box !important; }
@@ -1500,3 +1500,20 @@ body.v5-active:has(.g2-window.open) .main::before {
 
 /* Master 4.2.7 (Samo 29. 11.): názov na skratke domova je vždy na jednom riadku – krátky názov (features.X.short), nikdy „…“ ani druhý riadok. */
 :is(html, #g2gl#g2gl#g2gl#g2gl) body.v5-active .g2-shorts .g2-short .g2-short-name { white-space: nowrap !important; }
+
+/* ===== Master 4.2.8 (QA, starší nález z 4.2.7): karta „Ďalšia úloha“ / „Vybraná úloha“ v okne oblasti Plánu bola v noci svetlá
+   (#f4efff → #fff6f1) a jej nadpis vo svetlej nočnej farbe takmer nečitateľný. V noci rovnaký prechod ako karta týždňa na domove
+   (--g2-hero #252a3d → #2c2534) a nočný okraj; nadpis --t-ink a štítok --t-muted majú ≥ 4,5 : 1 (test „Kontrola 4.2.8“). ===== */
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v5-org-next-card { background: var(--g2-hero) !important; background-image: var(--g2-hero) !important; border-color: var(--v5-line) !important; }
+/* Master 4.2.8 (QA 4.2.7 V2): „Ako to vybaviť ›“ v karte Ďalšia úloha je textový odkaz (Odkaz – g2-text.css) – bez tmavého obdĺžnika,
+   ktorý mu v noci dávalo staré pravidlo tlačidiel; viac vecí (zoznam) = riadky na nočnej ploche karty, nie biela plocha. */
+:is(html, #g2n#g2n#g2n) body.v5-active .v5-org-next-card .v5-org-info { background: transparent !important; background-image: none !important; border: 0 !important; box-shadow: none !important; text-decoration: none !important; }
+:is(html, #g2n#g2n#g2n) body.v5-active.night .v5-org-next-card .v5-org-info-list .v5-org-info { background: var(--v5-surface) !important; border: 1px solid var(--v5-line) !important; }
+/* Master 4.2.8 (QA 4.2.7 N3): Plán v noci – obrys pilulky „Vybavené“ / „Pripomeň o týždeň“ je vnútorný tieň namiesto rámika (rámik pridával
+   šírku a na 375 px sa tlačidlá zalomili pod seba); šírka je rovnaká ako cez deň. */
+:is(html, #g2n#g2n#g2n#g2n) body.v5-active.night .v2-journey-actions button { border: 0 !important; box-shadow: inset 0 0 0 1px rgba(198, 188, 255, .22) !important; }
+/* Master 4.2.8 (QA 4.2.7 N4): okná #v5OMenu (oblasť Plánu, Starostlivosť…) – hlavička ostáva hore pri posúvaní a je nepriehľadná, ako
+   hlavička okien kruhu (.g2-ring-sheet-head). Rozloženie sa nemení (záporný okraj = odsadenie okna 20 / 16 px, na ≤ 360 px 16 / 12 px).
+   Pás stlmenej lišty pod oknom ostáva – rovnako ako pod ostatnými krátkymi oknami (Pohyby, Kŕmenie…). */
+:is(html, #g2n#g2n) body.v5-active #v5OMenu > .v5-o-modal-head { position: sticky; top: -20px; z-index: 3; margin-top: -20px; margin-left: -16px; margin-right: -16px; padding: 20px 18px 12px; background: inherit; background-image: none; border-radius: 28px 28px 0 0; }
+@media (max-width: 360px) { :is(html, #g2n#g2n) body.v5-active #v5OMenu > .v5-o-modal-head { top: -16px; margin-top: -16px; margin-left: -12px; margin-right: -12px; padding: 16px 14px 12px; } }

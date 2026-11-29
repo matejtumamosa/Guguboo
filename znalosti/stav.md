@@ -2,16 +2,30 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.7)_
+_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.8)_
 
 ## Verzia
+
+- **Master 4.2.8 – pokojnejšie písmo (variant D)** (pozri `rozhodnutia.md`, Samo 29. 11.; porovnanie `guguboo-master/prototyp-pismo.html`):
+  Hlavné a Odkaz 600, Bežné a Drobné 400, tmavá `#3a3350`, v noci `#ebe6f5` / `#bfb9cf`; bežiaci čas ostáva 800. Písmo s rozsahom 400–800
+  (`fonts/montserrat.css`, inak sa 400 zobrazí ako 500), tokeny hrúbky `--t-w-*`, `b` / `strong` / nadpisy bez pravidla 600, natvrdo zapísané
+  hrúbky a farby textu → tokeny (`g2-text.css`, `g2-type.css`, `g2-ring.css`, `master.css`, `g2-intro.css`, `v5-mobile.css`).
+  **Opravy po kontrole 4.2.7 (4.2.7 ide von len so 4.2.8):** V1 úloha Plánu (Taška, Pôrodnica) → späť = Plán, odkaz „‹ Plán“; V2 nočná karta
+  „Ďalšia úloha“ tmavá, „Ako to vybaviť ›“ = Odkaz; S1 iný zoznam v Príprave navrchu; S2 Plán si pri kroku späť pamätá posun; S3 ikona Prípravy
+  na pôrod = cumlík (nie srdce); N1 odkaz dole v zozname z oblasti = názov oblasti; N3 tlačidlá úloh Plánu v noci vedľa seba; N4 hlavička okna
+  oblasti ostáva hore. Sada testov „Kontrola 4.2.8“, kontroly hrúbok 400 / 600 / 800.
+  CACHE ostáva `guguboo-m-app-4.2` (v `sw.js` len nová verzia `fonts/montserrat.css?v=m4.2.8` v zozname pri inštalácii).
+  **Ostáva:** ikony a stav v nočných dieloch kruhu majú ešte `#f5f2fb` (`--g2q-*-ink`, kontrast na jantári – na rozhodnutie, či zjednotiť
+  s `#ebe6f5`); staré obrazovky V1 Nočná pomoc a Sprievodca (len cez starý odkaz) majú 3 úrovne len základne; starý stred kruhu
+  (`.g2-ring-center`) a starý úvod (`.welcome-finish-step`) ostali s `#29243a` – v Master sa nezobrazujú. Na rozhodnutie Sama: skratka „Otázky“
+  od 36. týždňa (duplicita s dielom kruhu), názvy tlačidiel v Pôrodnici, nová ikona Prípravy (cumlík) – potvrdiť.
 
 - **Master 4.2.7 – Plán a Príprava bez prekryvu, jeden vstup do Prípravy, vlastné ikony, skratky na jeden riadok** (pozri `rozhodnutia.md`,
   Samo 29. 11.): oblasť Plánu ukazuje hlavné úlohy a odkaz „Podrobný zoznam v Príprave ›“ (späť vráti oblasť a Plán), „Zoznam do tašky“ otvorí
   Tašku; Príprava na pôrod len s dlaždicami („Vyber oblasť“ pred pôrodom vypnutý); ikony `document` (Doklady) a `birthPrep` (Príprava na pôrod);
   pri otvorenom Pláne svieti na lište Rodina; názov skratky na domove vždy na jednom riadku – krátke názvy „Príprava“, „Otázky“, „Knižka“
   (`features.X.short`), rozpočet prekladu ≤ 61 px. Sada testov „Kontrola 4.2.7“. CACHE ostáva `guguboo-m-app-4.2`.
-  **Ostáva:** v noci je karta „Ďalšia úloha“ v okne oblasti Plánu svetlá a jej nadpis takmer nečitateľný (starší stav, nemenené); pseudopreklad
+  **Ostáva:** ~~v noci je karta „Ďalšia úloha“ v okne oblasti Plánu svetlá~~ (opravené v 4.2.8); pseudopreklad
   × 1,4 sa na 320 px do skratiek nezmestí (test len upozorní – riešiť pri preklade); Praktické zoznamy po pôrode majú štvorčeky ikon fialové;
   `book` ostáva pri položkách Úrady a doklady v hľadaní a pri type „Úrady“ v Kalendári.
 

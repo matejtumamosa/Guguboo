@@ -8,6 +8,8 @@
   const MASTER = true;
   // Master 4.2.7: Praktický zoznam / Pôrodnica otvorené z Plánu – späť (šípka, Esc, systémové späť) vráti do Plánu.
   let checklistFromLink = false, prenatalFromLink = false;
+  let g2PlanTapAt = -1e9; // Master 4.2.8 (QA 4.2.7 V1): čas posledného ťuku na úlohu v Pláne (Plán sa zatvorí skôr, než sa otvorí cieľ)
+  let lastChecklistShown = ""; // Master 4.2.8 (QA 4.2.7 S1): naposledy vykreslený zoznam – iný zoznam sa otvorí navrchu
   const currentView = () => document.querySelector(".view.active")?.id || "home";
   const todayKey = value => {
     const date = value ? new Date(value) : new Date();
@@ -127,8 +129,10 @@
     bag: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M56,96H200L222,200A18,18,0,0,1,204,222H52A18,18,0,0,1,34,200Z'/><path d='M80,96V84a48,48,0,0,1,96,0V96'/></g><path d='M128,190c-5,0-36-19-36-40a18,18,0,0,1,36-7a18,18,0,0,1,36,7c0,21-31,40-36,40Z'/>",
     // Master 4.2.7 (Samo 29. 11.): Doklady = list papiera s ohnutým rohom a riadkami (linkový, ťah 16) – nie knižka (Tehotenská a Zdravotná knižka).
     document: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M150,28H66A10,10,0,0,0,56,38V218a10,10,0,0,0,10,10H190a10,10,0,0,0,10-10V78Z'/><path d='M150,28V78h50'/><path d='M92,130h72M92,170h72'/></g>",
-    // Master 4.2.7 (Samo 29. 11.): Príprava na pôrod = srdce s fajkou (linkové, ťah 16) – iné ako Plán a úlohy (listChecks / checklist), Taška (bag) a Naše momenty (srdce bez fajky).
-    birthPrep: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,216C62,176,28,140,28,100A52,52,0,0,1,128,78A52,52,0,0,1,228,100C228,140,194,176,128,216Z'/><path d='M94,128l24,24l44-46'/></g>",
+    // Master 4.2.7 (Samo 29. 11.): Príprava na pôrod = srdce s fajkou. Master 4.2.8 (QA 4.2.7 S3): srdce s fajkou sa pri 16–20 px pletlo so srdcom
+    // Našich momentov (memory) a Prvých razov (heartbeat) – oboje je vo Všetko. Nová ikona = cumlík (štít, cumeľ a krúžok; linkový, ťah 16):
+    // nie srdce, taška, zoznam, kalendár, knižka, list, dom ani nemocnica; tvar sa nepodobá žiadnej ikone v iconPaths (test „Kontrola 4.2.8“ S3).
+    birthPrep: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,40a28,28,0,0,1,28,28v20H100V68A28,28,0,0,1,128,40Z'/><path d='M60,88H196a20,20,0,0,1,0,40H60a20,20,0,0,1,0-40Z'/><circle cx='128' cy='180' r='40'/><path d='M128,128v12'/></g>",
     handPalm: "<path d='M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z'/>",
     ear: "<path d='M216,104a8,8,0,0,1-16,0,72,72,0,0,0-144,0c0,26.7,8.53,34.92,17.57,43.64C82.21,156,92,165.41,92,188a36,36,0,0,0,36,36c10.24,0,18.45-4.16,25.83-13.09a8,8,0,1,1,12.34,10.18C155.81,233.64,143,240,128,240a52.06,52.06,0,0,1-52-52c0-15.79-5.68-21.27-13.54-28.84C52.46,149.5,40,137.5,40,104a88,88,0,0,1,176,0Zm-38.13,57.08A8,8,0,0,0,166.93,164,8,8,0,0,1,152,160c0-9.33,4.82-15.76,10.4-23.2,6.37-8.5,13.6-18.13,13.6-32.8a48,48,0,0,0-96,0,8,8,0,0,0,16,0,32,32,0,0,1,64,0c0,9.33-4.82,15.76-10.4,23.2-6.37,8.5-13.6,18.13-13.6,32.8a24,24,0,0,0,44.78,12A8,8,0,0,0,177.87,161.08Z'/>",
     check: "<path d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/>",
@@ -4004,7 +4008,11 @@
     overlay.setAttribute("aria-hidden", "true");
   }
 
-  function openPlan() {
+  // Master 4.2.8 (QA 4.2.7 S2): krok späť do Plánu (oblasť → podrobný zoznam → späť → späť) vráti Plán na to isté miesto;
+  // nové otvorenie Plánu (domov, lišta, Všetko) začína navrchu. planScrollTop si pamätá posun pri zatvorení.
+  let planScrollTop = 0;
+  function openPlan(opts) {
+    const restore = Boolean(opts && opts.restore === true);
     let overlay = byId("g2PlanOverlay");
     if (!overlay) {
       document.body.insertAdjacentHTML("beforeend", "<div id='g2PlanOverlay' class='g2-window' role='dialog' aria-modal='true' aria-labelledby='g2PlanTitle' aria-hidden='true'><div class='g2-window-head'><button class='v5-icon-button' type='button' data-g2-plan-close aria-label='Späť'>" + icon("back") + "</button><div><h2 id='g2PlanTitle' tabindex='-1'>Plán</h2></div><button class='v5-icon-button g2-win-search' type='button' data-g2-ask aria-label='Hľadaj alebo sa opýtaj'>" + icon("search") + "</button><button class='v5-icon-button g2-win-x' type='button' data-g2-win-close aria-label='Zavrieť'>" + glyph("close") + "</button></div><div class='g2-window-body' id='g2PlanBody'></div></div>");
@@ -4013,13 +4021,14 @@
     renderPlan();
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
-    overlay.querySelector(".g2-window-body").scrollTop = 0;
+    overlay.querySelector(".g2-window-body").scrollTop = restore ? planScrollTop : 0;
     renderBottomBar(); // Master 4.2.7 (QA): na lište svieti Rodina
-    setTimeout(() => byId("g2PlanTitle")?.focus?.(), 40);
+    setTimeout(() => byId("g2PlanTitle")?.focus?.({ preventScroll: true }), 40);
   }
   function closePlan() {
     const overlay = byId("g2PlanOverlay");
     if (!overlay) return;
+    if (overlay.classList.contains("open")) planScrollTop = overlay.querySelector(".g2-window-body")?.scrollTop || 0; // Master 4.2.8 (QA 4.2.7 S2)
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
     renderBottomBar(); // Master 4.2.7 (QA)
@@ -4501,7 +4510,8 @@
     const category = PLAN_AREA_CHECKLIST[sectionId];
     if (!category || state.profile.status !== "expecting") return false;
     closeAdaptiveOMenu();
-    openChecklistCategory(category, orgFromPlan ? "Plán" : "Späť");
+    // Master 4.2.8 (QA 4.2.7 N1): späť vedie najprv do oblasti – odkaz dole nesie jej názov („‹ Pôrodnica“), nie „Plán“.
+    openChecklistCategory(category, organizationSections().find(section => section.id === sectionId)?.label || "Späť");
     return true;
   }
 
@@ -5409,6 +5419,13 @@
     const visibleCategories = checklistCategories.filter(category => allowedKeys.includes(category[0]));
     const selected = visibleCategories.find(category => category[0] === state.v5.checklistCategory);
     if (state.v5.checklistCategory && !selected) state.v5.checklistCategory = "";
+    // Master 4.2.8 (QA 4.2.7 S1): okno zoznamov (#v5Checklists) sa posúva samo a pamätalo si posun predošlého zoznamu – iný zoznam
+    // sa otvorí navrchu (odfajknutie položky v tom istom zozname posun nemení).
+    if ((state.v5.checklistCategory || "") !== lastChecklistShown) {
+      lastChecklistShown = state.v5.checklistCategory || "";
+      const listView = byId("v5Checklists");
+      if (listView) listView.scrollTop = 0;
+    }
     // Master 4.2.7 (Samo 29. 11.): pred pôrodom jeden vstup – dlaždice Prípravy na pôrod „Čo chceš pripraviť?“; zoznam „Vyber oblasť“
     // (nižšie) je pred pôrodom vypnutý (kód ostáva pre obdobie po pôrode). Ak sa sem dostane späť / história, prepne sa na dlaždice.
     if (!selected && expecting) {
@@ -6808,7 +6825,7 @@
       }
       if (state.v5.adaptiveO.modalSource === "organization") {
         closeAdaptiveOMenu();
-        if (MASTER && orgFromPlan && !byId("g2PlanOverlay")?.classList.contains("open")) openPlan(); // Master 4.0.1 (Kontrola F9): oblasť otvorená z Plánu → späť = Plán
+        if (MASTER && orgFromPlan && !byId("g2PlanOverlay")?.classList.contains("open")) openPlan({ restore: true }); // Master 4.0.1 (Kontrola F9): oblasť otvorená z Plánu → späť = Plán; 4.2.8 (QA 4.2.7 S2): na to isté miesto
         renderHome();
         return;
       }
@@ -7018,6 +7035,9 @@
     // Master 1.8: okná zo zásobníka (Úrady, hľadanie) sa otvoria NAD Plánom – späť vráti do Plánu.
     const g2StacksAbove = event.target.closest("[data-v2-admin-open], [data-v2-journey-open^='admin.'], [data-v5-feature='administration']");
     if (!(MASTER && g2StacksAbove) && event.target.closest("#g2PlanOverlay, #g2MonthOverlay") && event.target.closest("[data-v5-feature], [data-v2-journey-open], [data-v2-admin-open], [data-v2-birth-open], [data-v5-quick-feature], [data-g2-ask], [data-v5-book-section]")) {
+      // Master 4.2.8 (QA 4.2.7 V1): úloha Plánu otvára cieľ až v guguchat.js (openItem → openPrep), keď je Plán už zatvorený –
+      // zapamätáme si, že ťuk prišiel z Plánu, aby zoznam / Pôrodnica vedeli, že späť = Plán.
+      if (event.target.closest("#g2PlanOverlay")) g2PlanTapAt = performance.now();
       closePlan(); closeMonth();
     }
     // Ťuk na lištu zatvorí okná Plán a Tvoj mesiac (stabilná navigácia).
@@ -7707,7 +7727,10 @@
     openPrep(prep) {
       if (prep === "doctor" && window.GugubooAdmin?.open) return window.GugubooAdmin.open("sk.process.vyber_pediatra");
       // Master 4.2.7: z Plánu (úloha) – zoznam / Pôrodnica v Príprave na pôrod, späť vráti do Plánu.
-      const fromPlan = Boolean(byId("g2PlanOverlay")?.classList.contains("open"));
+      // Master 4.2.8 (QA 4.2.7 V1): pri ťuku na úlohu v Pláne je Plán v tejto chvíli už zatvorený (zatvára ho ťuk v v5-mobile.js,
+      // ktorý beží pred guguchat.js) – platí aj čerstvý ťuk z Plánu (g2PlanTapAt), nielen otvorený Plán.
+      const fromPlan = Boolean(byId("g2PlanOverlay")?.classList.contains("open")) || performance.now() - g2PlanTapAt < 1000;
+      g2PlanTapAt = -1e9;
       const checklist = { bag: "hospital", home: "home", equipment: "home", supplies: "home", doctor: "health" }[prep];
       if (checklist) return openChecklistCategory(checklist, fromPlan);
       openFeature("beforeBirth");

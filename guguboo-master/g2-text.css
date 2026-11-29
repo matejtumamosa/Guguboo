@@ -26,31 +26,40 @@
    platili bez prepisovania; rozdelenie tlačidiel/odkazov a farby rieši sekcia „Master 3.7“ na konci súboru.
    Výnimka: polia formulárov 16 px (iPhone pri menšom písme pri písaní priblíži obrazovku). */
 
+/* Master 4.2.8 (Samo 29. 11. 2026, pokojnejšie písmo – variant D z prototyp-pismo.html): Hlavné a Odkaz 600, Bežné a Drobné 400,
+   tmavá mäkšia #3a3350 (predtým #29243a), v noci #ebe6f5 / #bfb9cf (predtým #f5f2fb / #c9c3d8). Hrúbky v appke len 400 / 600 / 800 –
+   800 len bežiaci čas (Číslo, Samo ho nemenil). Písmo musí mať rozsah 400–800 (fonts/montserrat.css), inak sa 400 zobrazí ako 500. */
 html body.v5-active:not(.welcome-mode):not(.intro-only) {
   --t-font: Montserrat, "Segoe UI", system-ui, sans-serif;
-  --t-ink: #29243a; --t-muted: #5d5768; --t-brand: #5f4fb1; --t-on-brand: #fff;
+  --t-ink: #3a3350; --t-muted: #5d5768; --t-brand: #5f4fb1; --t-on-brand: #fff;
   /* P1: jedna čierna, jedna sivá (predtým #302b42/#29243a a #777184/#635d70/#5d5768 naraz) */
   --v5-ink: var(--t-ink) !important; --v5-muted: var(--t-muted) !important; --v5-brand-dark: var(--t-brand) !important;
   --g2-ink: var(--t-ink) !important; --g2-muted: var(--t-muted) !important; --g2-brand-ink: var(--t-brand) !important;
+  /* Master 4.2.8: hrúbky úrovní aj samostatne – pre pravidlá, ktoré menia len hrúbku (lišta, stav v kruhu, zvýraznenie v texte) */
+  --t-w-main: 600; --t-w-text: 400; --t-w-small: 400; --t-w-link: 600;
   /* Master 3.7: 3 úrovne + odkaz (staré názvy = aliasy) */
-  --t-main:    700 18px/24px var(--t-font); /* Master 3.9.1 (Samo): Hlavné 700 namiesto 800 – pozdrav a úloha dňa boli príliš hrubé */
-  --t-text:    500 15px/22px var(--t-font);
-  --t-small:   500 14px/20px var(--t-font);
-  --t-link:    700 15px/20px var(--t-font);
-  --t-input:   500 16px/24px var(--t-font);
+  --t-main:    600 18px/24px var(--t-font); /* Master 4.2.8: 600 (3.9.1: 700, predtým 800) */
+  --t-text:    400 15px/22px var(--t-font); /* Master 4.2.8: 400 (predtým 500) */
+  --t-small:   400 14px/20px var(--t-font);
+  --t-link:    600 15px/20px var(--t-font); /* Master 4.2.8: 600 (predtým 700) */
+  --t-input:   400 16px/24px var(--t-font);
   --t-title:   var(--t-main);
   --t-head:    var(--t-main);
   --t-strong:  var(--t-text);
   --t-body:    var(--t-text);
   --t-caption: var(--t-small);
-  --t-label:   500 14px/16px var(--t-font); /* Drobné s pôvodným riadkovaním štítku (lišta, os dňa) – rozloženie sa nemení */
+  --t-label:   400 14px/16px var(--t-font); /* Drobné s pôvodným riadkovaním štítku (lišta, os dňa) – rozloženie sa nemení */
   --t-num:     800 24px/28px var(--t-font);
   --t-num-l:   800 44px/48px var(--t-font);
 }
-/* Noc (na #2a2438: ink ≈ 14 : 1, muted ≈ 9 : 1, brand ≈ 8,5 : 1) */
+/* Noc (Master 4.2.8 – na #2a2438: ink ≈ 12,2 : 1, muted ≈ 7,9 : 1, brand ≈ 8,5 : 1; deň #3a3350 na bielej ≈ 11,9 : 1) */
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
-  --t-ink: #f5f2fb; --t-muted: #c9c3d8; --t-brand: #c6bcff; --t-on-brand: #1f1a2e;
+  --t-ink: #ebe6f5; --t-muted: #bfb9cf; --t-brand: #c6bcff; --t-on-brand: #1f1a2e;
 }
+/* Master 4.2.8: zvýraznenie (b, strong) a nadpisy (h1–h6, th) bez vlastného pravidla – prehliadač by dal „bold“ / „bolder“ = 700
+   (z textu 400 je „bolder“ 700). V systéme je zvýraznenie 600 (hrúbka Hlavného). Zámerne nízka váha a bez !important –
+   konkrétne pravidlá nižšie (3 úrovne) aj staršie pravidlá s !important majú prednosť. */
+html body.v5-active:not(.welcome-mode):not(.intro-only) :is(b, strong, h1, h2, h3, h4, h5, h6, th) { font-weight: var(--t-w-main); }
 
 /* Štýly ako triedy – pre nový kód (HTML šablóny v JS) */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .t-title { font: var(--t-title) !important; letter-spacing: -.01em !important; text-transform: none !important; color: var(--t-ink) !important; }
@@ -90,7 +99,7 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
   font: var(--t-label) !important; letter-spacing: 0 !important; text-transform: none !important;
 }
 /* P7: aktívna položka lišty len farbou (nie hrúbkou) – farbu nesie g2-type.css */
-:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #v5BottomBar .v5-bottom-action:is(.active, [aria-current="page"]) span { font-weight: 700 !important; }
+:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #v5BottomBar .v5-bottom-action:is(.active, [aria-current="page"]) span { font-weight: var(--t-w-small) !important; } /* Master 4.2.8: hrúbka Drobných (predtým 700, prebité nižšie) */
 /* 6a Štítok sekcie – „Dnes stačí jedno“ (P2: predtým hybrid 14/500) */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(.g2-today-main small, .g2-today > small, .g2-ring-head small) {
   font: var(--t-label) !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: var(--t-brand) !important;
@@ -109,7 +118,7 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 /* 6b Stav v dieli kruhu („bdie 1 h“) je text v SVG. Master 3.9: veľkosť je vždy 14 px na obrazovke = Drobné (v5-mobile.js, fS = 14 × u);
    ak sa do dielu nezmestí, v tom diele sa vynechá (g2qFitRing). Tu len písmo a hrúbka. */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) text.g2q-sub {
-  font-family: var(--t-font) !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important;
+  font-family: var(--t-font) !important; font-weight: var(--t-w-small) !important; /* Master 4.2.8 (predtým 700) */ letter-spacing: 0 !important; text-transform: none !important;
 }
 
 /* ===== Master 3.6.1: riadky hubov a zoznamy, tlačidlá, polia, Popis min. 14 px (P5) ===== */
@@ -223,7 +232,7 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #activities :is(.act2-hero p, .act2-soon > p, .act2-parent > p, .act2-safety, .act2-row-copy small) {
   font: var(--t-caption) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-muted) !important;
 }
-:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #activities .act2-safety strong { font-weight: 700 !important; }
+:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #activities .act2-safety strong { font-weight: var(--t-w-main) !important; } /* Master 4.2.8: „Bezpečne:“ zvýraznené 600 (predtým 700) */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #activities :is(.act2-steps li) {
   font: var(--t-body) !important; letter-spacing: 0 !important; text-transform: none !important;
 }
@@ -249,7 +258,7 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 }
 
 /* Súkromný denník – 750 → 700 */
-:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #privateSpace :is(button, label, strong, b) { font-weight: 700 !important; }
+:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #privateSpace :is(button, label, strong, b) { font-weight: var(--t-w-link) !important; } /* Master 4.2.8: tlačidlá a nadpisy 600 (predtým 700) */
 /* zvyšky z merania 3.6.3: dni pod stĺpcami (7 dní), −/+ v Pitnom režime, čísla v Tehotenskej knižke, „(orientačne)“ */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2q-bars small {
   font: var(--t-label) !important; letter-spacing: 0 !important; text-transform: none !important;
@@ -267,11 +276,11 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 /* ===== Master 3.6.4: úvod (#g2Intro, g2-intro.css) – tie isté štýly; farby úvodu (--ink, --muted, --lav-dark) sú už zhodné s --t-* ===== */
 :is(html, #g2t#g2t) #g2Intro {
   --t-font: Montserrat, "Segoe UI", system-ui, sans-serif;
-  /* Master 3.7: 3 úrovne + odkaz (ako v appke) */
-  --t-main: 700 18px/24px var(--t-font); --t-text: 500 15px/22px var(--t-font); --t-small: 500 14px/20px var(--t-font);
-  --t-link: 700 15px/20px var(--t-font); --t-input: 500 16px/24px var(--t-font);
+  /* Master 3.7: 3 úrovne + odkaz (ako v appke); Master 4.2.8: variant D – 600 / 400 / 400 / 600 (farby úvodu --ink, --muted v g2-intro.css) */
+  --t-main: 600 18px/24px var(--t-font); --t-text: 400 15px/22px var(--t-font); --t-small: 400 14px/20px var(--t-font);
+  --t-link: 600 15px/20px var(--t-font); --t-input: 400 16px/24px var(--t-font);
   --t-title: var(--t-main); --t-head: var(--t-main); --t-strong: var(--t-text);
-  --t-body: var(--t-text); --t-caption: var(--t-small); --t-label: 500 14px/16px var(--t-font);
+  --t-body: var(--t-text); --t-caption: var(--t-small); --t-label: 400 14px/16px var(--t-font);
   --t-num-l: 800 44px/48px var(--t-font);
 }
 /* 1 Titulok – jeden na obrazovku úvodu */
@@ -338,8 +347,8 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 }
 /* Drobné – lišta: aktívna položka len farbou značky (nie hrúbkou); stav v dieli kruhu 500 */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #v5BottomBar .v5-bottom-action span,
-:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #v5BottomBar .v5-bottom-action:is(.active, [aria-current="page"]) span { font-weight: 500 !important; }
-:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) text.g2q-sub { font-weight: 500 !important; }
+:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #v5BottomBar .v5-bottom-action:is(.active, [aria-current="page"]) span { font-weight: var(--t-w-small) !important; } /* Master 4.2.8: token Drobných (predtým 500) */
+:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) text.g2q-sub { font-weight: var(--t-w-small) !important; } /* Master 4.2.8: token Drobných (predtým 500) */
 /* Odkaz – ťukateľné textové odkazy: 700 15, farba značky */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(.g2-today-later, .g2r-link, .v5-text-action, .g2-link, details.g2-more > summary, .v2-chat-help-link, .g2w-src summary, .g2r-info summary) {
   font: var(--t-link) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-brand) !important;
@@ -378,7 +387,7 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
   font: var(--t-text) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-ink) !important;
 }
 /* K4: súkromný denník – popisky polí Bežné (nie 700); tlačidlá v Aktivitách = Odkaz; čipy Aktivít Bežné, počty a oblasť Drobné sivé */
-:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #privateSpace label { font-weight: 500 !important; }
+:is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #privateSpace label { font-weight: var(--t-w-text) !important; } /* Master 4.2.8: Bežné (predtým 500) */
 :is(html, #g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #activities .activities-shell :is(.v5-primary, .v5-secondary) {
   font: var(--t-link) !important; letter-spacing: 0 !important; text-transform: none !important;
 }
@@ -524,17 +533,18 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 :is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-doctor-block :is(p, p b, li) {
   font: var(--t-text) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-ink) !important;
 }
-/* Audit V12: staré obrazovky V1, ktoré sú v Master dostupné (Kontakty na pomoc, Denné záznamy, Zdravie, Rast) – 3 úrovne + Odkaz */
-:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(#urgent, #tracker, #health, #growth) :is(h2, h3) {
+/* Audit V12: staré obrazovky V1, ktoré sú v Master dostupné (Kontakty na pomoc, Denné záznamy, Zdravie, Rast) – 3 úrovne + Odkaz.
+   Master 4.2.8: aj Nočná pomoc (#night) a Sprievodca (#guide) – v Master sa ponúkajú len cez starý odkaz, hrúbky mimo 400/600/800 by ostali. */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(#urgent, #tracker, #health, #growth, #night, #guide) :is(h2, h3) {
   font: var(--t-main) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-ink) !important;
 }
-:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(#urgent, #tracker, #health, #growth) :is(.muted, .pill, small) {
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(#urgent, #tracker, #health, #growth, #night, #guide) :is(.muted, .pill, small) {
   font: var(--t-small) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-muted) !important;
 }
-:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(#urgent, #tracker, #health, #growth) :is(label, p:not(.muted), .report-box, .item strong, .item span:not(.muted)) {
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(#urgent, #tracker, #health, #growth, #night, #guide) :is(label, p:not(.muted), .report-box, .item strong, .item span:not(.muted)) {
   font: var(--t-text) !important; letter-spacing: 0 !important; text-transform: none !important;
 }
-:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(#urgent, #tracker, #health, #growth) :is(button, .contact-actions a) {
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) :is(#urgent, #tracker, #health, #growth, #night, #guide) :is(button, .contact-actions a) {
   font: var(--t-link) !important; letter-spacing: 0 !important; text-transform: none !important;
 }
 /* Audit V12: Nová udalosť – popisky polí Bežné (ako v ostatných formulároch); Profil → Dieťa – fotografia Bežné, „Zobrazí sa
@@ -599,3 +609,17 @@ html body.v5-active.night:not(.welcome-mode):not(.intro-only) {
 /* QA S8: koniec úvodu – veta = Bežné tmavé, zdroj pod ňou = Drobné sivé (predtým rovnaké ako veta). */
 :is(html, #g2t#g2t#g2t) #g2Intro .fact { font: var(--t-text) !important; letter-spacing: 0 !important; color: var(--ink) !important; }
 :is(html, #g2t#g2t#g2t) #g2Intro .fact .src { font: var(--t-small) !important; letter-spacing: 0 !important; color: var(--muted) !important; margin-top: 4px !important; }
+
+/* ===== Master 4.2.8 (Samo 29. 11. 2026): pokojnejšie písmo – variant D (tokeny hore). Zvyšky s vlastnou hrúbkou mimo 400 / 600 / 800 ===== */
+/* Aktivity – „Pre rodiča“: vety CDC (activities.css 500) = Bežné */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #activities .act2-parent-list li {
+  font: var(--t-text) !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+/* Kontakty na pomoc – úvodná veta pri 155 / 112 (starý V1 štýl 700) – zvýraznenie 600, veľkosť bez zmeny */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #urgent .urgent-first-action strong { font-weight: var(--t-w-main) !important; }
+/* Nočná pomoc (starý V1 #night): čísla a texty rýchlych tlačidiel (700) = Odkaz ako tlačidlo */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #night .quick :is(span, strong) { font-weight: var(--t-w-link) !important; }
+/* Poslať prehľad – náhľad správy (master.css 500) = hrúbka Bežného */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .g2q-preview { font-weight: var(--t-w-text) !important; }
+/* Master 4.2.8 (QA 4.2.7 V2): „Ako to vybaviť ›“ v karte Ďalšia úloha (v2.css 800 13 px) = Odkaz vo farbe značky */
+:is(html, #g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) .v5-org-info { font: var(--t-link) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--t-brand) !important; }

@@ -8,7 +8,7 @@
     --lav-line: #e3dcf7;
     --pink: #f6d9e3;
     --pink-soft: #fdf0f4;
-    --ink: #29243a;
+    --ink: #3a3350;              /* Master 4.2.8 (variant D): mäkšia tmavá, ako --t-ink v appke (predtým #29243a) */
     --muted: #5d5768;            /* na #fbf8f7 ≈ 6,6 : 1 */
     --bg: #fbf8f7;
     --card: #ffffff;

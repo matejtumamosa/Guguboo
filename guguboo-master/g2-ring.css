@@ -20,7 +20,7 @@
 .g2r-act.big small { color: #f1edff; }
 .g2r-act.big i { background: rgba(255, 255, 255, .2); color: #fff; }
 .g2r-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
-.g2r-part { min-height: 64px; border: 0; border-radius: 18px; color: #29243a; font: 700 16px/1.2 Montserrat, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.g2r-part { min-height: 64px; border: 0; border-radius: 18px; color: var(--t-ink, #3a3350) /* Master 4.2.8: token tmavej (predtým #29243a) */; font: 700 16px/1.2 Montserrat, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
 .g2r-p1 { background: #fde4ec; } .g2r-p2 { background: #ffe8d4; } .g2r-p3 { background: #ebe3fc; } /* Master 4.2.2 (QA S11): Opora fialová (neutrálna), nie modrá Bábätka */
 .g2r-link { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 10px 4px; border: 0; background: transparent; color: var(--v5-brand-dark); font: 700 15px/1 Montserrat, "Segoe UI", system-ui, sans-serif; text-align: left; cursor: pointer; }
 .g2r-lead { margin: 0 0 12px; color: var(--v5-muted); }
@@ -47,7 +47,7 @@
 .g2r-bubble.run { animation: g2rBreath 10s ease-in-out infinite; }
 @keyframes g2rBreath { 0%, 100% { transform: scale(.65); } 40%, 50% { transform: scale(1.2); } }
 .g2r-cue { min-height: 26px; margin: 0; text-align: center; font: 700 20px/1.2 Montserrat, "Segoe UI", system-ui, sans-serif; }
-.g2r-pulse { display: grid; place-items: center; width: 110px; height: 110px; margin: 16px auto 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c9bdf3); color: #29243a; font: 800 18px/1 Montserrat, "Segoe UI", system-ui, sans-serif; transition: transform .45s ease; }
+.g2r-pulse { display: grid; place-items: center; width: 110px; height: 110px; margin: 16px auto 4px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c9bdf3); color: #3a3350; font: 600 18px/1 /* Master 4.2.8: 600 a mäkšia tmavá (predtým 800, #29243a); svetlý kruh aj v noci – farba pevná; v JS sa zatiaľ nepoužíva */ Montserrat, "Segoe UI", system-ui, sans-serif; transition: transform .45s ease; }
 .g2r-pulse.down { transform: scale(.82); }
 .g2-ring-sheet textarea { width: 100%; min-height: 100px; padding: 12px; border-radius: 14px; border: 1.5px solid var(--v5-line); background: var(--v5-surface); color: var(--v5-ink); font: 500 16px/1.45 Montserrat, "Segoe UI", system-ui, sans-serif; box-sizing: border-box; }
 .g2-ring-dim { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: #000; opacity: 0; pointer-events: none; transition: opacity 2s; color: #a9a2bd; font: 600 16px/1.5 Montserrat, "Segoe UI", system-ui, sans-serif; text-align: center; }
@@ -65,9 +65,9 @@ body.night .g2-ring-toast { background: #f5f2fb; color: #1f1a2e; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) :is(button.g2r-act.big, .g2r-btn:not(.ghost), button.g2r-pill[aria-pressed="true"]):not(.primary) { background: #c6bcff !important; background-color: #c6bcff !important; color: #1f1a2e !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-act.big:not(.primary) small { color: #2f2843 !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-act.big:not(.primary) i { background: rgba(31, 26, 46, .12); color: #1f1a2e; }
-html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p1:not(.primary) { background-color: var(--g2q-pink-1) /* Master 4.2.2a (QA S3): nočné odtiene, text ≥ 4,5 : 1 */ !important; color: #f5f2fb !important; }
-html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p2:not(.primary) { background-color: #5c4633 /* Master 4.2.3 (Samo 29. 11.): tlmený jantár – rovnako tmavý a nie sýtejší ako Oddych a Opora (predtým --g2q-peach-3, svietil) */ !important; color: #f5f2fb !important; }
-html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p3:not(.primary) { background-color: var(--g2q-lilac-1) /* Master 4.2.2a (QA S3) */ !important; color: #f5f2fb !important; }
+html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p1:not(.primary) { background-color: var(--g2q-pink-1) /* Master 4.2.2a (QA S3): nočné odtiene, text ≥ 4,5 : 1 */ !important; color: var(--t-ink, #ebe6f5) /* Master 4.2.8: token (predtým #f5f2fb) */ !important; }
+html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p2:not(.primary) { background-color: #5c4633 /* Master 4.2.3 (Samo 29. 11.): tlmený jantár – rovnako tmavý a nie sýtejší ako Oddych a Opora (predtým --g2q-peach-3, svietil) */ !important; color: var(--t-ink, #ebe6f5) /* Master 4.2.8: token (predtým #f5f2fb) */ !important; }
+html body.v5-active.night:not(.welcome-mode):not(.intro-only) button.g2r-part.g2r-p3:not(.primary) { background-color: var(--g2q-lilac-1) /* Master 4.2.2a (QA S3) */ !important; color: var(--t-ink, #ebe6f5) /* Master 4.2.8: token (predtým #f5f2fb) */ !important; }
 html body.v5-active.night:not(.welcome-mode):not(.intro-only) .g2r-check[aria-pressed="true"] .box { background: #c6bcff; box-shadow: none; }
 /* Master 2.4: Počasie a oblečenie (g2-weather.js) */
 .g2w-city label { display: block; margin-bottom: 6px; font-weight: 700; }

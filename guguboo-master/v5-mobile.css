@@ -2,7 +2,7 @@
   --v5-bg: #fbf8f7;
   --v5-surface: #ffffff;
   --v5-surface-soft: #f6f2ff;
-  --v5-ink: #29243a;
+  --v5-ink: #3a3350; /* Master 4.2.8 (variant D), v appke ho určuje --t-ink z g2-text.css */
   --v5-muted: #746f80;
   --v5-line: rgba(92, 75, 139, .14);
   --v5-brand: #7866cb;
@@ -29,7 +29,7 @@ body.v5-active.night {
   --v5-bg: #101421;
   --v5-surface: #1b2130;
   --v5-surface-soft: #252a3d;
-  --v5-ink: #f5f2fb;
+  --v5-ink: #ebe6f5; /* Master 4.2.8 */
   --v5-muted: #b9b5c5;
   --v5-line: rgba(224, 216, 255, .16);
   --v5-brand: #a99af0;
@@ -3049,7 +3049,7 @@ body.v5-active.night:not(.welcome-mode):not(.intro-only) {
   --v5-bg: #101421;
   --v5-surface: #1b2130;
   --v5-surface-soft: #252a3d;
-  --v5-ink: #f5f2fb;
+  --v5-ink: #ebe6f5; /* Master 4.2.8 */
   --v5-muted: #b9b5c5;
   --v5-line: rgba(224, 216, 255, .16);
   --v5-brand: #a99af0;

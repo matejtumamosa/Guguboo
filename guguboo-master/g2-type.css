@@ -1,22 +1,22 @@
 /* Guguboo Master – typografia a farby (Samo 13. 11.: čitateľnosť na mobile – bežný text ~16 px, sekundárny min. 14 px, 12 px len výnimočne;
-   kontrast aj v noci). Montserrat len 500/600/700/800. Podklad: docs/master/GUGUBOO_VISUAL_PROPOSAL.md. Načítava sa po master.css. */
+   kontrast aj v noci). Montserrat len 500/600/700/800. Master 4.2.8 (variant D): tokeny nižšie 400/600 (800 len číslo odznaku) a farby ako g2-text.css. Podklad: docs/master/GUGUBOO_VISUAL_PROPOSAL.md. Načítava sa po master.css. */
 body.v5-active {
   --g2-font: Montserrat, "Segoe UI", system-ui, sans-serif;
-  --g2-ink: #29243a; --g2-muted: #5d5768; --g2-brand-ink: #5f4fb1;
-  --v5-ink: #29243a; --v5-muted: #5d5768; --v5-brand-dark: #5f4fb1;
-  --g2-t-h1: 800 22px/28px var(--g2-font);
-  --g2-t-h2: 700 18px/24px var(--g2-font);
-  --g2-t-title: 700 16px/22px var(--g2-font);
-  --g2-t-body: 500 16px/24px var(--g2-font);
-  --g2-t-caption: 500 14px/20px var(--g2-font);
-  --g2-t-label: 700 13px/18px var(--g2-font);
+  --g2-ink: #3a3350; --g2-muted: #5d5768; --g2-brand-ink: #5f4fb1;
+  --v5-ink: #3a3350; --v5-muted: #5d5768; --v5-brand-dark: #5f4fb1;
+  --g2-t-h1: 600 22px/28px var(--g2-font);
+  --g2-t-h2: 600 18px/24px var(--g2-font);
+  --g2-t-title: 600 16px/22px var(--g2-font);
+  --g2-t-body: 400 16px/24px var(--g2-font);
+  --g2-t-caption: 400 14px/20px var(--g2-font);
+  --g2-t-label: 400 13px/18px var(--g2-font);
   --g2-t-num: 800 20px/24px var(--g2-font);
   font: var(--g2-t-body);
   color: var(--g2-ink);
 }
 body.v5-active.night {
-  --g2-ink: #f5f2fb; --g2-muted: #c9c3d8; --g2-brand-ink: #c6bcff;
-  --v5-ink: #f5f2fb; --v5-muted: #c9c3d8; --v5-brand-dark: #c6bcff;
+  --g2-ink: #ebe6f5; --g2-muted: #bfb9cf; --g2-brand-ink: #c6bcff;
+  --v5-ink: #ebe6f5; --v5-muted: #bfb9cf; --v5-brand-dark: #c6bcff;
 }
 
 /* Úrovne (namerané miesta pod 14 px – audit 13. 11.) */
@@ -57,10 +57,10 @@ body.v5-active .v5-bottom-action span { font: 700 12.5px/16px var(--g2-font) !im
 body.v5-active.night #v5Home .g2-ring-center { background: linear-gradient(145deg, #ece6fb, #d9cff3) !important; }
 body.v5-active.night #v5Home .g2-ring-center :is(strong, small) { color: #29243a !important; }
 body.v5-active.night #v5Home .g2-all { background: #7b6bc8 !important; color: #fff !important; }
-body.v5-active.night #v5Home .g2-hero .v5-baby-avatar:not(:has(img)) { background: #3a3452 !important; color: #f5f2fb !important; border-color: rgba(255,255,255,.12) !important; }
+body.v5-active.night #v5Home .g2-hero .v5-baby-avatar:not(:has(img)) { background: #3a3452 !important; color: var(--t-ink, #ebe6f5) !important; /* Master 4.2.8 (predtým #f5f2fb) */ border-color: rgba(255,255,255,.12) !important; }
 /* QA-65: číslo týždňa v odznaku v noci */
 body.v5-active.night #v5Home .v2-week-badge { background: #3a3452 !important; }
-body.v5-active.night #v5Home .v2-week-badge :is(b, small) { color: #f5f2fb !important; }
+body.v5-active.night #v5Home .v2-week-badge :is(b, small) { color: var(--t-ink, #ebe6f5) !important; } /* Master 4.2.8 (predtým #f5f2fb) */
 
 /* QA 1.6 – záverečný test */
 /* QA-80: karty, ktoré mali v noci denné svetlé pozadie so svetlým textom */
@@ -86,7 +86,8 @@ body.v5-active .g2-hero-sub { white-space: normal !important; display: -webkit-b
 body.v5-active #v5BottomBar .v5-bottom-action span { color: var(--g2-muted) !important; }
 body.v5-active #v5BottomBar .v5-bottom-action .v5-nav-icon { color: var(--g2-muted) !important; }
 body.v5-active #v5BottomBar .v5-bottom-action:is(.active, [aria-current="page"]) :is(span, .v5-nav-icon) { color: var(--g2-brand-ink) !important; }
-body.v5-active #v5BottomBar .v5-bottom-action:is(.active, [aria-current="page"]) span { font-weight: 800 !important; }
+/* Master 4.2.8: aktívna položka len farbou, hrúbka = Drobné (predtým 800; g2-text.css to aj tak prebíja tokenom --t-w-small) */
+body.v5-active #v5BottomBar .v5-bottom-action:is(.active, [aria-current="page"]) span { font-weight: var(--t-w-small, 400) !important; }
 /* V3: fakty v Tehotenskej knižke v noci – tmavý podklad (predtým biely text na bielom) */
 body.v5-active.night .v2-book-facts div { background: #3a3452 !important; }
 body.v5-active.night .v2-book-facts :is(b, span) { color: var(--g2-ink) !important; }

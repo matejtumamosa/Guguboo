@@ -33,7 +33,7 @@
     // Master 4.0.1 (Kontrola F9): Esc ide o krok (Starostlivosť → Plač, teplota a iné → Teplota → Esc = späť), × zavrie;
     // oblasť Plánu (Vybaviť…) sa dá znova otvoriť, keď sa späť vracia z obrazovky, ktorú otvorila (Oznámenie).
     { id: "v5OOverlay", kind: "sheet", escBack: true, back: oBack, close: () => V5.closeAdaptiveOMenu(), reopen: () => V5.reopenOrganizationMenu?.(), canReopen: rc => rc.org },
-    { id: "g2PlanOverlay", kind: "full", back: () => V5.closePlan(), close: () => V5.closePlan(), reopen: () => V5.openPlan() },
+    { id: "g2PlanOverlay", kind: "full", back: () => V5.closePlan(), close: () => V5.closePlan(), reopen: () => V5.openPlan({ restore: true }) /* Master 4.2.8 (QA 4.2.7 S2): späť do Plánu na to isté miesto */ },
     { id: "g2MonthOverlay", kind: "full", back: () => V5.closeMonth(), close: () => V5.closeMonth(), reopen: () => V5.openMonth() },
     { id: "v2AdminOverlay", kind: "full", back: () => window.GugubooAdmin?.stepBack?.(), close: () => window.GugubooAdmin?.close?.() },
     // Master 2.0: Čas pre teba (g2-ring.js) – krátka akcia, späť o krok v rámci okna, × / Esc zavrie

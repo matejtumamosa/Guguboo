@@ -1394,17 +1394,17 @@
       }
     },
     {
-      // Master 3.6: jednotná typografia (g2-text.css). Master 3.7: na obrazovke najviac 3 úrovne textu (Hlavné 700 18 od 3.9.1,
-      // Bežné 500 15, Drobné 500 14) + Odkaz 700 15; Číslo (časovač, počty) len v oknách. Kombinácia = veľkosť + hrúbka,
+      // Master 3.6: jednotná typografia (g2-text.css). Master 3.7: na obrazovke najviac 3 úrovne textu (Hlavné 600 18 od 4.2.8, 3.9.1 – 4.2.7: 700,
+      // Bežné 400 15, Drobné 400 14) + Odkaz 600 15 (Master 4.2.8 – variant D, predtým 500 / 500 / 700); Číslo (časovač, počty) len v oknách. Kombinácia = veľkosť + hrúbka,
       // nepočítajú sa ikony a znaky bez písmen (›, ×, ＋, emoji) ani čísla bežiaceho časovača.
       name: "Typografia (Master 3.7 – 3 úrovne textu)",
       tests: {
-        "Domov pred pôrodom: ≤ 4 kombinácie písma, nič pod 13 px, hrúbky len 500/700/800": async () => {
+        "Domov pred pôrodom: ≤ 4 kombinácie písma, nič pod 13 px, hrúbky len 400/600/800": async () => {
           const app = await bootApp(ringSeed("pred"));
           // Master 4.2.1: v pomalšom prehliadači sa obsah týždňa načíta neskôr – dovtedy je v hero dočasný odznak s číslom (20/800).
           try { await waitFor(() => app.doc.querySelector("#home .g2-fruit-badge"), 3000); typeCheck(app, "domov pred pôrodom", 4); } finally { app.remove(); }
         },
-        "Domov po pôrode (so záznamami v kruhu): ≤ 4 kombinácie písma, nič pod 13 px, hrúbky len 500/700/800": async () => {
+        "Domov po pôrode (so záznamami v kruhu): ≤ 4 kombinácie písma, nič pod 13 px, hrúbky len 400/600/800": async () => {
           const app = await bootApp(ringSeed("po", { extra: { events: [ev("Kŕmenie", 25, { method: "Dojčenie", side: "Ľavý prsník", value: "Dojčenie · Ľavý prsník · 12 min" }), ev("Spánok", 70, { value: "40 min · denný" }), ev("Plienka", 12, { value: "Cikalo", diaper: { type: "wet" } })] } }));
           try { typeCheck(app, "domov po pôrode", 4); } finally { app.remove(); }
         },
@@ -1454,8 +1454,8 @@
             } finally { app.remove(); }
           }
         },
-        // Master 3.9.1 (Samo 27. 11.): Hlavné 700 namiesto 800 – pozdrav a úloha dňa boli príliš hrubé.
-        "Hlavné = 700: pozdrav, meno bábätka / týždeň, úloha dňa a nadpis okna (pred aj po pôrode)": async () => {
+        // Master 3.9.1 (Samo 27. 11.): Hlavné 700 namiesto 800 – pozdrav a úloha dňa boli príliš hrubé. Master 4.2.8 (variant D): Hlavné 600.
+        "Hlavné = 600 (od 4.2.8; 3.9.1 – 4.2.7: 700): pozdrav, meno bábätka / týždeň, úloha dňa a nadpis okna (pred aj po pôrode)": async () => {
           for (const kind of ["pred", "po"]) {
             const app = await bootApp(ringSeed(kind));
             try {
@@ -1464,12 +1464,12 @@
               assert(els.every(Boolean), kind + ": chýba pozdrav, meno/týždeň alebo úloha dňa");
               doc.querySelector("#home.view.active .g2q-core").click(); await sleep(400);
               els.push(doc.getElementById("g2qTitle"));
-              eq(els.map(el => win.getComputedStyle(el).fontWeight + "/" + win.getComputedStyle(el).fontSize), ["700/18px", "700/18px", "700/18px", "700/18px"], kind + ": pozdrav, meno/týždeň, úloha, nadpis okna");
+              eq(els.map(el => win.getComputedStyle(el).fontWeight + "/" + win.getComputedStyle(el).fontSize), ["600/18px", "600/18px", "600/18px", "600/18px"], kind + ": pozdrav, meno/týždeň, úloha, nadpis okna");
               eq(app.errors, [], "chyby v konzole");
             } finally { app.remove(); }
           }
         },
-        // Master 3.9.1: okná, ktoré predtým test nekontroloval – v každom ≤ 5 kombinácií, nič pod 13 px, hrúbky 500/700/800,
+        // Master 3.9.1: okná, ktoré predtým test nekontroloval – v každom ≤ 5 kombinácií, nič pod 13 px, hrúbky 400/600/800 (od 4.2.8),
         // bez kapitálok a roztiahnutých písmen (> 0,02 em) a nič väčšie ako nadpis okna (okrem bežiaceho času).
         "Ďalšie okná: prehliadka, úvod, zdieľanie, Profily rodiny, záloha, oznámenie, denník, Plán, Kalendár, okná kruhu (pred aj po)": async () => {
           for (const kind of ["pred", "po"]) {
@@ -1533,7 +1533,7 @@
               const cs = app.win.getComputedStyle(app.doc.body), v = n => cs.getPropertyValue(n).trim();
               assert(v("--t-ink") && v("--t-muted"), "tokeny --t-* chýbajú (g2-text.css sa nenačítal?)");
               eq([v("--v5-ink"), v("--v5-muted"), v("--g2-muted")], [v("--t-ink"), v("--t-muted"), v("--t-muted")], night ? "noc" : "deň");
-              eq(v("--t-muted"), night ? "#c9c3d8" : "#5d5768", "tlmená farba");
+              eq(v("--t-muted"), night ? "#bfb9cf" : "#5d5768", "tlmená farba");
             } finally { app.remove(); }
           }
         }
@@ -2034,7 +2034,7 @@
           } finally { app.remove(); }
         },
         // Master 4.2.1: opravy po nezávislej kontrole snímok 4.2 (S1, S2, S3, S6, N6).
-        "Kontrola 4.2.1: jeden názov Nálada a spánok, skupiny Všetko nie sú Hlavné, Starostlivosť v modrej bez iskry, Prvé razy 500": async () => {
+        "Kontrola 4.2.1: jeden názov Nálada a spánok, skupiny Všetko nie sú Hlavné, Starostlivosť v modrej bez iskry, Prvé razy Bežné (od 4.2.8 400)": async () => {
           const app = await bootApp(seed("po"), { width: 390, height: 844 });
           try {
             const { doc, win } = app, V5 = win.GugubooV5, out = [];
@@ -2059,7 +2059,7 @@
             V5.openFeature("memories"); await sleep(300); await waitFor(() => doc.querySelector(".view.active [data-v5-moments-section='firsts']"));
             doc.querySelector(".view.active [data-v5-moments-section='firsts']").click();
             const tile = await waitFor(() => doc.querySelector(".view.active .v2-first-grid strong"));
-            if (!tile || win.getComputedStyle(tile).fontWeight !== "500") out.push("Prvé razy: názov dlaždice nie je 500");
+            if (!tile || win.getComputedStyle(tile).fontWeight !== "400") out.push("Prvé razy: názov dlaždice nie je Bežné 400"); // Master 4.2.8: Bežné 400 (predtým 500)
             V5.openFeature("mama"); await sleep(300);
             const water = await waitFor(() => doc.querySelector(".view.active .v2-mama-water"));
             if (water && /pridať pohár/.test(water.textContent)) out.push("Mama: ostal odkaz „pridať pohár“");
@@ -2533,7 +2533,7 @@
       // Master 4.2.4: opravy po nezávislej kontrole snímok 4.2.3 (S1–S3, N1–N8).
       name: "Kontrola 4.2.4",
       tests: {
-        "S1, N1 (4.2.4): Plán – Vybavené a Pripomeň o týždeň sú tlačidlá aj v noci (pilulka odlíšená od karty, text ≥ 4,5 : 1, Odkaz 700 15)": async () => {
+        "S1, N1 (4.2.4): Plán – Vybavené a Pripomeň o týždeň sú tlačidlá aj v noci (pilulka odlíšená od karty, text ≥ 4,5 : 1, Odkaz 600 15 od 4.2.8)": async () => {
           const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
           for (const night of [false, true]) {
             const app = await bootApp(seed("pred", { night }), { width: 390, height: 844 });
@@ -2551,7 +2551,7 @@
                   const r = (Math.max(lum(bg), lum(fg)) + .05) / (Math.min(lum(bg), lum(fg)) + .05);
                   if (r < 4.5) out.push(name + ": kontrast " + r.toFixed(2));
                 }
-                if (cs.fontSize !== "15px" || cs.fontWeight !== "700") out.push(name + ": písmo " + cs.fontSize + "/" + cs.fontWeight + " (čakal som Odkaz 15/700)");
+                if (cs.fontSize !== "15px" || cs.fontWeight !== "600") out.push(name + ": písmo " + cs.fontSize + "/" + cs.fontWeight + " (čakal som Odkaz 15/600)"); // Master 4.2.8: Odkaz 600
               });
               eq(out, [], where);
               eq(app.errors, [], "chyby v konzole");
@@ -2668,7 +2668,7 @@
             if (!small) out.push("chýba „Malá chvíľa“");
             else {
               const cs = win.getComputedStyle(small);
-              if (cs.fontSize !== "14px" || cs.fontWeight !== "500" || cs.color !== muted) out.push("„Malá chvíľa“ " + cs.fontSize + "/" + cs.fontWeight + " " + cs.color + " (čakal som Drobné " + muted + ")");
+              if (cs.fontSize !== "14px" || cs.fontWeight !== "400" || cs.color !== muted) /* Master 4.2.8: Drobné 400 */ out.push("„Malá chvíľa“ " + cs.fontSize + "/" + cs.fontWeight + " " + cs.color + " (čakal som Drobné " + muted + ")");
             }
             V5.openFeature("memories");
             (await waitFor(() => doc.querySelector(".view.active [data-v5-moments-section='firsts']"))).click();
@@ -2698,6 +2698,304 @@
               const hm = doc.getElementById("home");
               if (hm.scrollHeight > hm.clientHeight + 1) out.push("domov sa posúva (" + hm.scrollHeight + " > " + hm.clientHeight + ")");
               eq(out, [], w + " × " + h);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        }
+      }
+    },
+    {
+      // Master 4.2.8 (Samo 29. 11. 2026): pokojnejšie písmo – variant D (prototyp-pismo.html). Hlavné a Odkaz 600, Bežné a Drobné 400,
+      // tmavá #3a3350 (noc #ebe6f5), sivá #5d5768 (noc #bfb9cf), značka bez zmeny; 800 len bežiaci čas. Písmo s rozsahom 400–800.
+      // QA: karta „Ďalšia úloha“ v okne oblasti Plánu v noci tmavá (starší nález z 4.2.7).
+      name: "Kontrola 4.2.8",
+      tests: {
+        "P1 (4.2.8): tokeny písma a farieb = variant D (deň aj noc), Číslo ostáva 800, úvod rovnako": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("po", { night }), { settle: 300 });
+            try {
+              const { doc, win } = app, where = night ? "noc" : "deň", cs = win.getComputedStyle(doc.body), v = n => cs.getPropertyValue(n).trim().toLowerCase();
+              const probe = tok => { const p = doc.createElement("span"); p.textContent = "Aa"; p.style.font = "var(" + tok + ")"; doc.body.appendChild(p); const c = win.getComputedStyle(p), r = [c.fontWeight, c.fontSize, c.lineHeight].join(" "); p.remove(); return r; };
+              eq(["--t-main", "--t-text", "--t-small", "--t-link", "--t-label", "--t-input"].map(probe),
+                ["600 18px 24px", "400 15px 22px", "400 14px 20px", "600 15px 20px", "400 14px 16px", "400 16px 24px"], where + ": Hlavné, Bežné, Drobné, Odkaz, štítok, pole");
+              eq(["--t-w-main", "--t-w-text", "--t-w-small", "--t-w-link"].map(v), ["600", "400", "400", "600"], where + ": hrúbky úrovní");
+              eq(["--t-ink", "--t-muted", "--t-brand"].map(v), night ? ["#ebe6f5", "#bfb9cf", "#c6bcff"] : ["#3a3350", "#5d5768", "#5f4fb1"], where + ": farby textu");
+              eq([v("--v5-ink"), v("--g2-ink")], [v("--t-ink"), v("--t-ink")], where + ": staré tokeny = --t-ink");
+              eq(probe("--t-num"), "800 24px 28px", where + ": Číslo (bežiaci čas) ostáva 800");
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+          const intro = await bootApp(seed("uvod"), { settle: 300 });
+          try {
+            const { doc, win } = intro, R = doc.getElementById("g2Intro");
+            assert(R, "úvod sa nezobrazil");
+            const rs = win.getComputedStyle(R);
+            eq([rs.getPropertyValue("--ink").trim().toLowerCase(), rs.getPropertyValue("--muted").trim().toLowerCase()], ["#3a3350", "#5d5768"], "úvod: farby");
+            const h1 = R.querySelector(".screen.on h1"), btn = doc.getElementById("g2i-next");
+            assert(h1 && btn, "úvod: chýba nadpis alebo tlačidlo");
+            eq([win.getComputedStyle(h1).fontWeight, win.getComputedStyle(btn).fontWeight], ["600", "600"], "úvod: nadpis (Hlavné) a tlačidlo (Odkaz)");
+            eq(intro.errors, [], "chyby v konzole");
+          } finally { intro.remove(); }
+        },
+        "P2 (4.2.8): písmo Montserrat má rozsah 400–800 – hrúbka 400 sa naozaj vykreslí tenšie (užšie) ako 500": async () => {
+          const css = await (await fetch("fonts/montserrat.css", { cache: "no-store" })).text();
+          eq((css.match(/font-weight:\s*400 800;/g) || []).length, 2, "fonts/montserrat.css: rozsah 400 800 v oboch častiach (latin, latin-ext)");
+          assert(!/font-weight:\s*500 800/.test(css), "fonts/montserrat.css: ostal rozsah 500 800");
+          const app = await bootApp(seed("pred"), { settle: 300 });
+          try {
+            const { doc } = app, text = "Dnes stačí jedno – ľahká prechádzka";
+            await Promise.all(["400", "500", "600"].map(w => doc.fonts.load(w + " 16px Montserrat", text)));
+            await doc.fonts.ready;
+            const faces = [...doc.fonts].filter(f => f.family.replace(/["']/g, "") === "Montserrat");
+            assert(faces.length >= 2 && faces.every(f => /^400 800$/.test(f.weight)), "FontFace.weight: " + faces.map(f => f.weight).join(", "));
+            const width = w => { const p = doc.createElement("span"); p.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:" + w + " 16px Montserrat"; p.textContent = text; doc.body.appendChild(p); const x = p.getBoundingClientRect().width; p.remove(); return x; };
+            const [w4, w5, w6] = [400, 500, 600].map(width);
+            assert(w4 < w5 - 1 && w5 < w6 - 1, "šírka textu 400 / 500 / 600: " + [w4, w5, w6].map(x => x.toFixed(1)).join(" / ") + " px (400 sa vykresľuje ako 500?)");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "P3 (4.2.8): viditeľný text má len 400 / 600 / 800 (800 len bežiaci čas) – domov pred aj po pôrode, Plán, Mama, Všetko, okno kruhu": async () => {
+          const out = [];
+          const scan = (app, where, root) => {
+            const { doc, win } = app, walker = doc.createTreeWalker(root || doc.body, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+              const el = walker.currentNode.parentElement, text = walker.currentNode.nodeValue.trim();
+              if (!text || !el || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|OPTION)$/.test(el.tagName) || !/[\p{L}\p{N}]/u.test(text) || el.closest(".v5-sr-only, .sr-only") || !isVisible(el)) continue;
+              const w = win.getComputedStyle(el).fontWeight;
+              if (!["400", "600", "800"].includes(w) || (w === "800" && !el.closest(".g2q-time, .g2r-timer, .v5-timer-pill"))) out.push(where + ": " + w + " „" + text.slice(0, 30) + "“");
+            }
+          };
+          for (const kind of ["pred", "po"]) {
+            const extra = kind === "po"
+              ? { extra: { events: [ev("Kŕmenie", 25, { method: "Dojčenie", side: "Ľavý prsník", value: "Dojčenie · Ľavý prsník · 12 min" }), ev("Spánok", 70, { value: "40 min · denný" }), ev("Plienka", 12, { value: "Cikalo", diaper: { type: "wet" } })] } }
+              : { v5: { babyMoves: [{ id: "m1", time: new Date().toISOString() }] } };
+            const app = await bootApp(ringSeed(kind, extra), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5;
+              const reset = async () => { try { doc.querySelector("#g2QuickOverlay.open [data-g2q='close']")?.click(); V5.closePlan?.(); V5.closeDrawer?.(); V5.windowCloseAll?.(); V5.openHome(); } catch (_) { /* nič */ } await sleep(200); };
+              scan(app, kind + " domov");
+              const screens = [
+                ["Plán", async () => { V5.openPlan(); return waitFor(() => doc.querySelector("#g2PlanOverlay.open")); }],
+                ["Mama", async () => { doc.querySelector("[data-v2-tab='mama']").click(); return waitFor(() => doc.querySelector(".view.active:not(#home)")); }],
+                ["Všetko", async () => { V5.openDrawer(); return waitFor(() => doc.querySelector("#v5DrawerOverlay")); }],
+                ["okno kruhu " + (kind === "po" ? "Kŕmenie" : "Pohyby"), async () => { tapSeg(app, kind === "po" ? "feed" : "move"); return waitFor(() => doc.querySelector("#g2QuickOverlay.open")); }]
+              ];
+              for (const [name, open] of screens) {
+                await reset();
+                const root = await open(); await sleep(350);
+                if (!root) { out.push(kind + " " + name + ": okno sa neotvorilo"); continue; }
+                scan(app, kind + " " + name, root);
+              }
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+          eq([...new Set(out)], [], "hrúbky mimo 400/600/800");
+        },
+        "P4 (4.2.8, QA): karta „Ďalšia úloha“ v okne oblasti Plánu – v noci tmavá, nadpis aj štítok ≥ 4,5 : 1 (aj cez deň)": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("pred", { night }), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, where = night ? "noc" : "deň";
+              V5.openPlan();
+              (await waitFor(() => doc.querySelector("#g2PlanOverlay.open [data-g2-org='home']")))?.click();
+              const card = await waitFor(() => { const c = doc.querySelector("#v5OOverlay.open .v5-org-next-card"); return c && isVisible(c) ? c : null; });
+              assert(card, where + ": karta Ďalšia úloha sa neukázala");
+              assert(card.querySelector("h3") && card.querySelector(":scope > small"), where + ": v karte chýba nadpis alebo štítok");
+              eq(contrastIssues(app, card), [], where + ": kontrast textu v karte");
+              if (night) {
+                const bgs = backgroundsOf(win, card.querySelector("h3"));
+                assert(bgs.every(b => lumOf(b) < .1), "noc: karta je svetlá (" + bgs.map(b => [b.r, b.g, b.b].map(Math.round).join(",")).join(" | ") + ")");
+              }
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "P5 (4.2.8): kontrast všetkého viditeľného textu na domove ≥ 4,5 : 1 – pred aj po pôrode, deň aj noc": async () => {
+          const out = [];
+          for (const kind of ["pred", "po"]) for (const night of [false, true]) {
+            const app = await bootApp(contrastSeed(kind, night), { width: 375, height: 667 });
+            try {
+              await waitFor(() => app.doc.querySelector("#home.view.active .g2-hero-text h1"));
+              contrastIssues(app, app.doc.body).forEach(t => out.push(kind + (night ? " noc" : " deň") + ": " + t));
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+          eq(out, [], "kontrast na domove");
+        },
+        // ——— Master 4.2.8: opravy po nezávislej kontrole 4.2.7 (QA 4.2.7 V1, V2, S1–S3, N1, N3, N4) ———
+        "V1 (QA 4.2.7): úloha v Pláne, ktorá otvorí zoznam (Zbaľ tašku) alebo Pôrodnicu (Vyber si pôrodnicu) – skutočný ťuk; späť šípkou, Esc aj systémovým späť = Plán, odkaz dole „‹ Plán“": async () => {
+          const out = [];
+          for (const [task, due, view] of [["preg.bag", 21, "v5Checklists"], ["preg.hospital", 105, "v5Prenatal"]]) {
+            const app = await bootApp(ringSeed("pred", { due }), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5;
+              const open = id => Boolean(doc.getElementById(id)?.classList.contains("open"));
+              const backs = {
+                "šípka": () => doc.querySelector("#" + view + ".view.active .v5-universal-window-head [data-v5-window-back]").click(),
+                "Esc": () => win.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })),
+                "systémové späť": () => win.dispatchEvent(new win.PopStateEvent("popstate", { state: null })),
+                "odkaz dole": () => (doc.querySelector("#" + view + ".view.active .v5-check-categories-button[data-v5-window-back]") || doc.querySelector("#" + view + ".view.active .v5-actions [data-v5-window-back]")).click()
+              };
+              for (const [how, back] of Object.entries(backs)) {
+                try { V5.windowCloseAll?.(); V5.closePlan?.(); V5.openHome(); } catch (_) { /* nič */ }
+                await sleep(800); // predošlý krok späť je starší ako 700 ms
+                V5.openPlan();
+                const btn = await waitFor(() => doc.querySelector("#g2PlanOverlay.open .v2-journey-main[data-v2-journey-open='" + task + "']"));
+                if (!btn) { out.push(task + ": úloha nie je v Pláne"); break; }
+                btn.click(); // skutočný ťuk – zachytí ho v5-mobile.js (zatvorí Plán) aj guguchat.js (otvorí cieľ)
+                const target = await waitFor(() => doc.querySelector("#" + view + ".view.active") && !open("g2PlanOverlay"));
+                if (!target) { out.push(task + " (" + how + "): neotvorilo sa " + view + " (aktívne " + V5.currentView() + ")"); continue; }
+                await sleep(300);
+                if (view === "v5Checklists") {
+                  const foot = doc.querySelector("#v5Checklists.view.active .v5-check-categories-button");
+                  if (!foot || !foot.hasAttribute("data-v5-window-back") || foot.textContent.trim() !== "Plán") out.push(task + ": odkaz dole „" + (foot && foot.textContent.trim()) + "“ (čakal som „‹ Plán“)");
+                }
+                back();
+                const plan = await waitFor(() => open("g2PlanOverlay"), 3000);
+                if (!plan) out.push(task + " – späť (" + how + ") nevrátilo Plán (aktívne " + V5.currentView() + ", lišta " + (doc.querySelector("#v5BottomBar .v5-bottom-action.active span")?.textContent || "–") + ")");
+              }
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+          eq(out, [], "späť do Plánu");
+        },
+        "V2 (QA 4.2.7): karta Ďalšia úloha – „Ako to vybaviť ›“ je Odkaz (600 15, farba značky, bez tmavého obdĺžnika), deň aj noc, ≥ 4,5 : 1": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("po", { night }), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, where = night ? "noc" : "deň";
+              V5.openPlan();
+              (await waitFor(() => doc.querySelector("#g2PlanOverlay.open [data-g2-org='documents']")))?.click();
+              const link = await waitFor(() => { const l = doc.querySelector("#v5OOverlay.open .v5-org-next-card .v5-org-info"); return l && isVisible(l) ? l : null; });
+              assert(link, where + ": v karte chýba „Ako to vybaviť“");
+              const cs = win.getComputedStyle(link), brand = win.getComputedStyle(doc.body).getPropertyValue("--t-brand").trim();
+              const probe = doc.createElement("i"); probe.style.color = brand; doc.body.appendChild(probe); const brandRgb = win.getComputedStyle(probe).color; probe.remove();
+              eq([cs.fontWeight, cs.fontSize, cs.color], ["600", "15px", brandRgb], where + ": písmo a farba odkazu");
+              eq(rgbaOf(cs.backgroundColor)?.a || 0, 0, where + ": odkaz má pozadie (" + cs.backgroundColor + ")");
+              eq(contrastIssues(app, link.closest(".v5-org-next-card")), [], where + ": kontrast v karte");
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "S1 (QA 4.2.7): iný zoznam v Príprave na pôrod sa otvorí navrchu (nezdedí posun predošlého zoznamu)": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            V5.openFeature("beforeBirth");
+            await waitFor(() => doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-bag']"));
+            await sleep(300); // dlaždice sa po otvorení ešte raz prekreslia – ťuknúť na pripojený prvok
+            doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-bag']")?.click();
+            const list = await waitFor(() => doc.querySelector("#v5Checklists.view.active") && doc.getElementById("v5Checklists"));
+            assert(list, "Taška sa neotvorila");
+            await sleep(200);
+            list.scrollTop = 400;
+            await sleep(100);
+            assert(list.scrollTop > 100, "okno zoznamu sa neposúva (scrollTop " + list.scrollTop + ") – zmenil sa posuvný prvok?");
+            doc.querySelector("#v5Checklists.view.active .v5-universal-window-head [data-v5-window-back]").click();
+            await waitFor(() => doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-home']"));
+            await sleep(300);
+            doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-home']")?.click();
+            const h1 = await waitFor(() => { const h = doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head h1"); return h && h.textContent === "Doma" ? h : null; });
+            assert(h1, "Doma sa neotvorilo");
+            await sleep(150);
+            eq(list.scrollTop, 0, "Doma: posun okna");
+            // odfajknutie položky v tom istom zozname posun nemení
+            list.scrollTop = 200; await sleep(100);
+            const before = list.scrollTop;
+            doc.querySelector("#v5Checklists.view.active .v5-check-toggle, #v5Checklists.view.active .v5-check-item-card input")?.click();
+            await sleep(200);
+            eq(Math.abs(list.scrollTop - before) <= 2, true, "odfajknutie zmenilo posun (" + before + " → " + list.scrollTop + ")");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "S2 (QA 4.2.7): Plán si pamätá posun – oblasť → Podrobný zoznam → späť → späť vráti Plán na to isté miesto; nové otvorenie Plánu je navrchu": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            const open = id => Boolean(doc.getElementById(id)?.classList.contains("open"));
+            V5.openPlan();
+            const row = await waitFor(() => doc.querySelector("#g2PlanOverlay.open .g2-plan-areas-list [data-g2-org='home']"));
+            assert(row, "v Pláne chýba oblasť Doma");
+            const body = doc.querySelector("#g2PlanOverlay .g2-window-body");
+            row.scrollIntoView({ block: "center" }); await sleep(150);
+            const pos = body.scrollTop;
+            assert(pos > 100, "Plán sa neposunul k oblastiam (" + pos + ")");
+            row.click();
+            (await waitFor(() => { const l = doc.querySelector("#v5OOverlay.open [data-g2-org-detail='home']"); return l && isVisible(l) ? l : null; }))?.click();
+            assert(await waitFor(() => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head h1")), "podrobný zoznam sa neotvoril");
+            await sleep(200);
+            doc.querySelector("#v5Checklists.view.active .v5-universal-window-head [data-v5-window-back]").click();
+            assert(await waitFor(() => open("v5OOverlay")), "späť nevrátilo oblasť");
+            await sleep(200);
+            doc.querySelector("#v5OOverlay.open [data-v5-o-back]").click();
+            assert(await waitFor(() => open("g2PlanOverlay") && !open("v5OOverlay")), "späť z oblasti nevrátilo Plán");
+            await sleep(200);
+            eq(Math.abs(body.scrollTop - pos) <= 2, true, "posun Plánu " + pos + " → " + body.scrollTop);
+            // nové otvorenie (nie krok späť) začína navrchu
+            V5.closePlan(); await sleep(800); V5.openPlan(); await sleep(200);
+            eq(body.scrollTop, 0, "nové otvorenie Plánu");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "S3 (QA 4.2.7): ikona Prípravy na pôrod (birthPrep) nie je srdce a tvarom sa nepodobá žiadnej inej ikone (pri 24 px)": async () => {
+          const app = await bootApp(seed("pred"), { settle: 300 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, PX = 24;
+            const bodyOf = name => { const x = doc.createElement("div"); x.innerHTML = V5.icon(name); return x.querySelector("svg").innerHTML; };
+            const mask = body => new Promise(resolve => {
+              const img = new win.Image();
+              img.onload = () => { const c = doc.createElement("canvas"); c.width = c.height = PX; const g = c.getContext("2d"); g.drawImage(img, 0, 0, PX, PX); const d = g.getImageData(0, 0, PX, PX).data, m = []; for (let i = 3; i < d.length; i += 4) m.push(d[i] > 80 ? 1 : 0); resolve(m); };
+              img.onerror = () => resolve(null);
+              img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' width='" + PX + "' height='" + PX + "' style='color:#000' fill='#000'>" + body + "</svg>");
+            });
+            const sim = (a, b) => { let i = 0, u = 0; for (let k = 0; k < a.length; k++) { if (a[k] && b[k]) i++; if (a[k] || b[k]) u++; } return u ? i / u : 0; };
+            const prep = bodyOf("birthPrep"), mine = await mask(prep);
+            assert(mine && mine.some(Boolean), "ikonu birthPrep sa nepodarilo vykresliť");
+            const close = [];
+            for (const name of V5.iconNames().filter(n => n !== "birthPrep")) {
+              const body = bodyOf(name);
+              if (body === prep) { close.push(name + " (rovnaká)"); continue; }
+              const m = await mask(body);
+              if (m) { const s = sim(mine, m); if (s >= .5 || (["memory", "heartbeat"].includes(name) && s >= .4)) close.push(name + " " + s.toFixed(2)); }
+            }
+            eq(close, [], "podobné ikony (Jaccard pri 24 px, srdcia ≥ 0,4; pre porovnanie: srdce s fajkou ~ heartbeat bolo 0,70, ~ memory 0,53, memory ~ heartbeat 0,45)");
+            eq(V5.features.beforeBirth.icon, "birthPrep", "Príprava na pôrod – ikona funkcie");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "N3 (QA 4.2.7): Plán na 375 px – „Vybavené“ a „Pripomeň o týždeň“ vedľa seba (deň aj noc)": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("pred", { night }), { width: 375, height: 667 });
+            try {
+              const { doc } = app, where = night ? "noc" : "deň";
+              // telefón má prekryvné posuvníky (nezaberajú šírku) – v testovacom rámci na počítači by klasický posuvník Plánu ubral ~15 px
+              const st = doc.createElement("style"); st.textContent = "*{scrollbar-width:none!important}*::-webkit-scrollbar{width:0!important;height:0!important}"; doc.head.appendChild(st);
+              app.win.GugubooV5.openPlan();
+              const rows = await waitFor(() => { const r = [...doc.querySelectorAll("#g2PlanOverlay.open .v2-journey-actions")].filter(isVisible); return r.length ? r : null; });
+              assert(rows, where + ": v Pláne nie sú tlačidlá úloh");
+              const bad = rows.filter(r => { const b = [...r.querySelectorAll("button")].filter(isVisible); return b.length === 2 && Math.abs(b[0].getBoundingClientRect().top - b[1].getBoundingClientRect().top) > 1; });
+              eq(bad.length, 0, where + ": tlačidlá pod sebou v " + bad.length + " z " + rows.length + " úloh");
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "N4 (QA 4.2.7): okno oblasti Plánu – hlavička ostáva hore pri posúvaní a je nepriehľadná (deň aj noc)": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("pred", { night }), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, where = night ? "noc" : "deň";
+              win.GugubooV5.openPlan();
+              (await waitFor(() => doc.querySelector("#g2PlanOverlay.open [data-g2-org='home']")))?.click();
+              const sheet = await waitFor(() => doc.querySelector("#v5OOverlay.open #v5OMenu"));
+              assert(sheet, where + ": okno oblasti sa neotvorilo");
+              await sleep(400);
+              const head = sheet.querySelector(":scope > .v5-o-modal-head");
+              const top0 = head.getBoundingClientRect().top;
+              sheet.scrollTop = 160; await sleep(150);
+              assert(sheet.scrollTop > 40, where + ": okno sa neposúva");
+              const sTop = sheet.getBoundingClientRect().top, hTop = head.getBoundingClientRect().top;
+              eq(hTop >= sTop - 1 && hTop <= top0 + 1, true, where + ": hlavička odišla s obsahom (okno " + sTop.toFixed(0) + ", hlavička " + hTop.toFixed(0) + ")");
+              eq(rgbaOf(win.getComputedStyle(head).backgroundColor)?.a, 1, where + ": hlavička nie je nepriehľadná");
               eq(app.errors, [], "chyby v konzole");
             } finally { app.remove(); }
           }
@@ -2755,7 +3053,7 @@
               const tok = (name, prop = "color") => { const p = doc.createElement("i"); p.style[prop] = win.getComputedStyle(doc.body).getPropertyValue(name).trim(); doc.body.appendChild(p); const c = win.getComputedStyle(p)[prop]; p.remove(); return c; };
               const mamaBg = tok("--g2-mama-bg", "backgroundColor");
               const open = id => Boolean(doc.getElementById(id)?.classList.contains("open"));
-              for (const [area, list] of [["home", "Doma"], ["hospital", "Taška do pôrodnice"], ["admin", "Doklady"]]) {
+              for (const [area, list, label] of [["home", "Doma", "Doma"], ["hospital", "Taška do pôrodnice", "Pôrodnica"], ["admin", "Doklady", "Doklady"]]) {
                 try { V5.windowCloseAll?.(); V5.closePlan?.(); V5.openHome(); } catch (_) { /* nič */ }
                 await sleep(800); // krok späť z predošlej oblasti je starší ako 700 ms (inak g2-windows berie nové otvorenie ako súčasť kroku späť)
                 V5.openPlan();
@@ -2772,7 +3070,8 @@
                 if (!ic) out.push(area + ": zoznam nie je ružový (Mama)");
                 if (open("g2PlanOverlay") || open("v5OOverlay")) out.push(area + ": Plán alebo oblasť ostali otvorené nad zoznamom");
                 const foot = doc.querySelector("#v5Checklists.view.active .v5-check-categories-button");
-                if (!foot || !foot.hasAttribute("data-v5-window-back") || !/Plán/.test(foot.textContent)) out.push(area + ": odkaz dole nevedie späť do Plánu (" + (foot && foot.textContent.trim()) + ")");
+                // Master 4.2.8 (QA 4.2.7 N1): späť vedie najprv do oblasti – odkaz dole nesie jej názov („‹ Pôrodnica“), nie „Plán“
+                if (!foot || !foot.hasAttribute("data-v5-window-back") || foot.textContent.trim() !== label) out.push(area + ": odkaz dole „" + (foot && foot.textContent.trim()) + "“ (čakal som názov oblasti „" + label + "“)");
                 // späť (šípka v hlavičke) = oblasť Plánu, ďalší krok späť = Plán
                 doc.querySelector("#v5Checklists.view.active .v5-universal-window-head [data-v5-window-back]").click();
                 const org = await waitFor(() => open("v5OOverlay") && doc.querySelector("#v5OMenuBody [data-g2-org-detail='" + area + "']"));
@@ -3233,7 +3532,7 @@
               if (note.nextElementSibling) out.push("veta nie je posledná v karte");
               const c = win.getComputedStyle(note), before = win.getComputedStyle(note, "::before");
               if (before.content !== "none" && before.display !== "none") out.push("má odrážku (::before)");
-              if (c.fontSize !== "14px" || c.fontWeight !== "500") out.push("písmo " + c.fontSize + " / " + c.fontWeight + " (čakané Drobné 14 / 500)");
+              if (c.fontSize !== "14px" || c.fontWeight !== "400") out.push("písmo " + c.fontSize + " / " + c.fontWeight + " (čakané Drobné 14 / 400)"); // Master 4.2.8
               if (c.color !== tok("--t-muted")) out.push("farba " + c.color + " (čakané --t-muted " + tok("--t-muted") + ")");
               const head = note.parentElement.querySelector("h3");
               if (head && Math.abs(note.getBoundingClientRect().left - head.getBoundingClientRect().left) > 1.5) out.push("poznámka nie je zarovnaná s nadpisom karty");
@@ -3585,11 +3884,11 @@
     const list = [...s.combos].map(([k, t]) => k + " „" + t + "“").join(" · ");
     assert(s.combos.size <= max, where + ": " + s.combos.size + " kombinácií (max. " + max + "): " + list);
     eq(s.small, [], where + ": text pod 13 px");
-    eq(s.weights.filter(w => !["500", "700", "800"].includes(w)), [], where + ": hrúbky mimo 500/700/800");
+    eq(s.weights.filter(w => !["400", "600", "800"].includes(w)), [], where + ": hrúbky mimo 400/600/800"); // Master 4.2.8 (variant D): predtým 500/700/800
     eq(app.errors, [], "chyby v konzole");
   }
   // Master 3.9.1: kontrola jedného okna – roots = obsah okna (jeden alebo viac prvkov), head = nadpis okna.
-  // ≤ max kombinácií (veľkosť + hrúbka; ikony a znaky bez písmen/číslic sa nerátajú), nič pod 13 px, hrúbky 500/700/800,
+  // ≤ max kombinácií (veľkosť + hrúbka; ikony a znaky bez písmen/číslic sa nerátajú), nič pod 13 px, hrúbky 400/600/800 (Master 4.2.8),
   // žiadne kapitálky ani letter-spacing > 0,02 em a žiadny text väčší ako nadpis okna – okrem bežiaceho času (.g2q-time, .g2r-timer).
   function windowTypeCheck(app, where, roots, head, max = 5) {
     const { win, doc } = app;
@@ -3620,7 +3919,7 @@
     });
     assert(combos.size <= max, where + ": " + combos.size + " kombinácií (max. " + max + "): " + [...combos].map(([k, t]) => k + " " + t).join(" · "));
     eq(small, [], where + ": text pod 13 px");
-    eq([...weights].filter(w => !["500", "700", "800"].includes(w)), [], where + ": hrúbky mimo 500/700/800");
+    eq([...weights].filter(w => !["400", "600", "800"].includes(w)), [], where + ": hrúbky mimo 400/600/800"); // Master 4.2.8 (variant D)
     eq(caps, [], where + ": kapitálky alebo roztiahnuté písmená");
     eq(big, [], where + ": text väčší ako nadpis okna (" + headSize + " px)");
     eq(app.errors, [], where + ": chyby v konzole");

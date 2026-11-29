@@ -3,6 +3,41 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-29 – Samo (Master 4.2.8: pokojnejšie písmo + opravy po kontrole 4.2.7)
+- **Variant D z `guguboo-master/prototyp-pismo.html`:** Hlavné 600 · 18/24 (predtým 700), Bežné 400 · 15/22 (predtým 500), Drobné 400 · 14/20
+  (predtým 500), Odkaz 600 · 15/20 (predtým 700), štítok lišty 400 · 14/16, polia 400 · 16/24. Tmavá textu `#3a3350` (predtým `#29243a`),
+  sivá cez deň bez zmeny `#5d5768`; v noci `#ebe6f5` / `#bfb9cf` (predtým `#f5f2fb` / `#c9c3d8`); farba značky bez zmeny (`#5f4fb1`, noc `#c6bcff`).
+  Hrúbky v appke len **400 / 600 / 800**; **Číslo (bežiaci čas) ostáva 800** – Samo ho nemenil. Veľkosti, 3 úrovne a farby plôch bez zmeny.
+- **Prečo (Samo):** „hrubý tmavý čierny text je proti hodnotám appky (pokojný sprievodca)“. Dizajnér porovnal 12 appiek a smerníc (Flo, BabyCenter,
+  What to Expect, Pregnancy+, Ovia, Huckleberry, Peanut, Kinedu, Wonder Weeks, Headspace, Calm, iOS HIG): text Regular 400, nadpisy 600–700,
+  takmer čierna s nádychom farby, v noci teplá lomená biela. Mäkkosť nesie tenší ťah, nie svetlejšia farba – preto D, nie C (C = tenké aj
+  svetlé písmo – číta sa horšie).
+- **Technicky:** písmo `fonts/montserrat.css` má rozsah `font-weight: 400 800` (súbory sú variabilné 100–900; pri rozsahu 500–800 sa 400 zobrazila
+  ako 500). Nové tokeny hrúbky `--t-w-main/-text/-small/-link` (pravidlá, ktoré menia len hrúbku: lišta, stav v kruhu, „Bezpečne:“ v Aktivitách,
+  denník). Zvýraznenie `b` / `strong` a nadpisy bez vlastného pravidla = 600 (predtým prehliadačové 700); „×“ v stave kruhu („3×“) 600 (predtým 800).
+  Natvrdo zapísané `#29243a` / `#f5f2fb` pri texte → tokeny (diely Času pre teba, stred kruhu, „+“ v zoznamoch v noci, × v potvrdzovacom okne).
+  Staršie tokeny v `g2-type.css` a `v5-mobile.css` zladené s D. Ponechané: farba ikon a stavu v nočných dieloch kruhu (`--g2q-*-ink` `#f5f2fb` –
+  kontrast na jantári vyladený v 4.2.2a), starý stred kruhu `.g2-ring-center` / `.g2q-center` (v Master sa nezobrazuje), plochy (tmavá bublina „Uložené“).
+- **Opravy po nezávislej kontrole 4.2.7 (Product Lead; 4.2.7 ide von len spolu so 4.2.8):**
+  - **V1 (vysoké):** úloha v Pláne, ktorá otvára zoznam alebo Moju pôrodnicu („Zbaľ tašku do pôrodnice“, „Vyber si pôrodnicu“) – späť (šípka, Esc,
+    systémové späť, odkaz dole) vráti Plán a odkaz dole je „‹ Plán“. Príčina: ťuk v Pláne Plán zatvoril skôr, než `guguchat.js` otvoril cieľ, a
+    `openPrep` už nevidel otvorený Plán; teraz si appka pamätá čerstvý ťuk z Plánu (`g2PlanTapAt` vo `v5-mobile.js`).
+  - **V2 (vysoké):** karta „Ďalšia úloha“ / „Vybraná úloha“ v okne oblasti Plánu je v noci tmavá – prechod `--g2-hero` ako karta týždňa (predtým
+    svetlá, nadpis 1,02 : 1); „Ako to vybaviť ›“ je Odkaz (600 15, farba značky) bez tmavého obdĺžnika, ktorý mu v noci dávalo staré pravidlo tlačidiel.
+  - **S1:** iný zoznam v Príprave na pôrod sa otvorí navrchu (okno `#v5Checklists` si pamätalo posun predošlého zoznamu).
+  - **S2:** krok späť do Plánu (oblasť → Podrobný zoznam → späť → späť) vráti Plán na to isté miesto; nové otvorenie Plánu začína navrchu.
+  - **S3:** ikona Prípravy na pôrod (`birthPrep`) = **cumlík** (štít, cumeľ, krúžok; linkový, ťah 16). Srdce s fajkou sa pri 16–20 px pletlo so srdcom
+    Našich momentov a Prvých razov (oboje vo Všetko). Zvažované: kolíska (pri 20 px pôsobila ako košík / radiátor a pletie sa s kočíkom Bábätka),
+    kočík, zavinovačka a body sú už obsadené, darček je blízko tašky. Cumlík je jednoznačný už pri 16 px a nepodobá sa žiadnej ikone v appke.
+  - **N1:** odkaz dole v zozname otvorenom z oblasti Plánu nesie názov oblasti („‹ Doma“, „‹ Pôrodnica“, „‹ Doklady“) – späť vedie najprv do oblasti.
+  - **N3:** Plán v noci – obrys tlačidiel „Vybavené“ / „Pripomeň o týždeň“ je vnútorný tieň namiesto rámika, na 375 px ostanú vedľa seba.
+  - **N4:** okno oblasti Plánu (a ostatné okná `#v5OMenu`) – hlavička ostáva hore pri posúvaní a je nepriehľadná (ako okná kruhu). Stlmený pás
+    lišty pod oknom ostáva – rovnako ako pod ostatnými krátkymi oknami.
+  - Nemenené (čaká na Sama): skratka „Otázky“ od 36. týždňa (duplicita s dielom kruhu), názvy tlačidiel v Pôrodnici.
+- Testy: sada „Kontrola 4.2.8“ v `test.html` (P1–P5: tokeny D deň aj noc aj v úvode, rozsah písma 400–800 a 400 užšie ako 500, na viditeľnom texte
+  len 400 / 600 / 800 na domove, v Pláne, Mame, Všetko a v okne kruhu, nočná karta Ďalšia úloha, kontrast domova; V1, V2, S1, S2, S3, N3, N4 –
+  opravy po kontrole 4.2.7; N1 v teste C2 sady 4.2.7). Kontroly hrúbok v sade Typografia a v sadách 4.2.x prepnuté na 400 / 600 / 800.
+
 ## 2026-11-29 – Samo (Master 4.2.7)
 - **Plán a Príprava na pôrod sa neprekrývajú:** oblasť Plánu (Doma, Pôrodnica, Doklady) ukazuje len hlavné úlohy; podrobný zoznam je jeden –
   v Príprave na pôrod. V okne oblasti je odkaz „Podrobný zoznam v Príprave ›“ (Doma → Doma, Pôrodnica → Taška do pôrodnice, Doklady → Doklady);
