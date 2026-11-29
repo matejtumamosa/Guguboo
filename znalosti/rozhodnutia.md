@@ -3,6 +3,29 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-29 – Samo (Master 4.2.7)
+- **Plán a Príprava na pôrod sa neprekrývajú:** oblasť Plánu (Doma, Pôrodnica, Doklady) ukazuje len hlavné úlohy; podrobný zoznam je jeden –
+  v Príprave na pôrod. V okne oblasti je odkaz „Podrobný zoznam v Príprave ›“ (Doma → Doma, Pôrodnica → Taška do pôrodnice, Doklady → Doklady);
+  „Zoznam do tašky“ pri úlohách Pôrodnice otvorí rovno Tašku (predtým dlaždice Prípravy). Zoznam otvorený z Plánu: späť (šípka, Esc, systémové
+  späť aj odkaz dole „‹ Plán“) vráti oblasť a potom Plán; rovnako úlohy Plánu, ktoré otvárajú zoznam alebo Moju pôrodnicu. Farba = okno: oblasť
+  v Pláne zelená (Rodina), zoznam v Príprave ružový (Mama). Fajky úloh ostávajú prepojené ako doteraz. Po pôrode Plán bez zmeny – jeho oblasti
+  (Doma, Doklady, Rodina) nemajú rovnaký podrobný zoznam (Praktické zoznamy po pôrode sú Zdravie, Lekár, Starostlivosť, Cesta).
+- **Príprava na pôrod má jeden vstup – dlaždice „Čo chceš pripraviť?“.** Zoznam „Vyber oblasť“ sa pred pôrodom už neukazuje (Praktické zoznamy,
+  späť zo zoznamu, história – všetko vedie na dlaždice); kód zoznamu ostáva pre obdobie po pôrode.
+- **Vlastné ikony:** Doklady = `document` (list s ohnutým rohom a riadkami; predtým knižka `book` ako Tehotenská a Zdravotná knižka) – v Pláne,
+  Príprave, zozname Doklady aj pri úlohách „Skontrolovať doklady rodiča“ a „Rodný list“; Príprava na pôrod = `birthPrep` (srdce s fajkou;
+  predtým `checklist` ako úlohy Plánu) – domov, Všetko, hľadanie, Mama. Taška ostáva `bag`.
+- **Lišta:** pri otvorenom Pláne svieti Rodina (Plán patrí Rodine), nie Domov – rovnako ako Príprava → Mama (4.2.3).
+- **Názov na skratke domova je vždy na jednom riadku** – na každej šírke (aj 320 px) a v každom budúcom jazyku; nikdy „…“ ani druhý riadok.
+  Funkcia môže mať **krátky názov len pre skratku** (údaj `short` pri funkcii, `features.X.short`, alebo `{ label, short }` pri skratke –
+  preklad dodá vlastný); plný názov ostáva v hlavičke okna, vo Všetko, v hľadaní a v `aria-label` skratky. Krátke názvy: Príprava na pôrod →
+  „Príprava“, Otázky pre lekára → „Otázky“, Zdravotná knižka → „Knižka“. Starostlivosť, Čo je bežné, Tvoje telo, Kalendár, Aktivity a Zúbky
+  bez zmeny (Starostlivosť má na 320 px po zmene okraj ≥ 8 px bez zmeny názvu aj písma). **Rozpočet pre preklad:** krátky názov ≤ 61 px pri
+  14 px (≈ 8 znakov). Prečo (Samo): Guguboo má byť európska / svetová appka – zalomené názvy pôsobia pokazene a dlhšie jazyky (DE, HU, FI) by
+  to zhoršili. Meranie: `guguboo-v2/docs/ux-master/audit-skratky-4.2.7.md`.
+- Testy: sada „Kontrola 4.2.7“ v `test.html` (C5 meria jeden riadok a okraj vo všetkých obdobiach na 320 × 568 a 360 × 780, pseudopreklad × 1,4
+  len ako upozornenie). Testy 4.2.3 (skratka „Príprava / na pôrod“), 4.2.5 (N5) a 4.2.6 (B9, B10) upravené – zoznam „Vyber oblasť“ už nie je.
+
 ## 2026-11-29 – Samo (Master 4.2.6)
 - **Jeden názov pre jednu oblasť:** „Doma“ (nie „Domov pre bábätko“) a „Doklady“ (nie „Doklady a vybavovanie“ ani „Vybaviť“) – v Pláne,
   Príprave na pôrod, Praktických zoznamoch aj v odpovediach GuguChatu. Overené, že ide o tú istú oblasť: úlohy Plánu „Doma“ sa odfajknú

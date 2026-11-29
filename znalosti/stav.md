@@ -2,9 +2,18 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.6)_
+_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.7)_
 
 ## Verzia
+
+- **Master 4.2.7 – Plán a Príprava bez prekryvu, jeden vstup do Prípravy, vlastné ikony, skratky na jeden riadok** (pozri `rozhodnutia.md`,
+  Samo 29. 11.): oblasť Plánu ukazuje hlavné úlohy a odkaz „Podrobný zoznam v Príprave ›“ (späť vráti oblasť a Plán), „Zoznam do tašky“ otvorí
+  Tašku; Príprava na pôrod len s dlaždicami („Vyber oblasť“ pred pôrodom vypnutý); ikony `document` (Doklady) a `birthPrep` (Príprava na pôrod);
+  pri otvorenom Pláne svieti na lište Rodina; názov skratky na domove vždy na jednom riadku – krátke názvy „Príprava“, „Otázky“, „Knižka“
+  (`features.X.short`), rozpočet prekladu ≤ 61 px. Sada testov „Kontrola 4.2.7“. CACHE ostáva `guguboo-m-app-4.2`.
+  **Ostáva:** v noci je karta „Ďalšia úloha“ v okne oblasti Plánu svetlá a jej nadpis takmer nečitateľný (starší stav, nemenené); pseudopreklad
+  × 1,4 sa na 320 px do skratiek nezmestí (test len upozorní – riešiť pri preklade); Praktické zoznamy po pôrode majú štvorčeky ikon fialové;
+  `book` ostáva pri položkách Úrady a doklady v hľadaní a pri type „Úrady“ v Kalendári.
 
 - **Master 4.2.6 – Praktické zoznamy, Taška, Plán v Rodine** (pozri `rozhodnutia.md`, Samo 29. 11.): jeden názov oblasti „Doma“ a „Doklady“
   (Plán, Príprava na pôrod, Praktické zoznamy, GuguChat; staré názvy ako synonymá v hľadaní), Taška s vlastnou ikonou `bag` (Príprava,

@@ -85,6 +85,10 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
 - Zalomenie (Master 4.2.2, 4.2.2a): predložka/spojka (a, i, o, u, v, z, s, k, po, na, do, od, za, zo, vo, ku, so, bez, pri, pod, nad, pre, cez) sa „prilepí“ k ďalšiemu slovu, dátum a „·“ k slovu pred nimi, číslo k jednotke
   (`<g2-nb>`, `white-space: nowrap`, systémovo v `v5-mobile.js` – `g2NbWrap`); text sa nemení. Netýka sa polí, hlavičky okna a textu priamo vo flex/grid.
 - Odznak týždňa (`.v2-week-badge`): číslo + „TÝŽDEŇ“, prechod `#f3eeff` → `#fff1ea`.
+- **Skratky na domove (Master 4.2.7):** názov (`.g2-short-name`) vždy na jednom riadku na každej šírke (aj 320 px) a v každom jazyku – nikdy „…“
+  ani druhý riadok (`white-space: nowrap`). Dlhý názov má krátky tvar len pre skratku (`features.X.short`: „Príprava“, „Otázky“, „Knižka“), plný
+  ostáva inde aj v `aria-label`. Rozpočet krátkeho názvu pre preklad ≤ 61 px pri 14 px (≈ 8 znakov); od 360 px má stĺpec 86,7 px, na 320 px
+  si tri názvy delia 232 px. Okraj textu v dlaždici ≥ 8 px (3.9).
 
 ## Ikony
 - Linkové SVG 24×24 z `iconPaths` vo `v5-mobile.js`, volané cez `GugubooV5.icon("meno")`.
@@ -93,6 +97,7 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
   (srdiečko), `onesie` (prvá vec pre bábätko), `smile`, `laugh`, `roll` (pretočenie), `sit`, `crawl`, `stand`. Prvé razy a časová os
   majú ikony v `v2-moments.js` (`FIRST_ICON`, `TL_ICON`), emoji len v obrázku albumu na zdieľanie.
 - Master 4.2.6: `bag` = Taška do pôrodnice (taška so širokým uchom a srdcom; nie `travel` kufor, `shopping` vozík ani `lock`), `hospital` = Pôrodnica (4.2.5).
+- Master 4.2.7: `document` = Doklady (list s ohnutým rohom a riadkami; `book` ostáva knižkám), `birthPrep` = Príprava na pôrod (srdce s fajkou; nie `checklist` – úlohy, `listChecks` – Plán, `bag` – Taška, `memory` – srdce bez fajky).
 
 ## Pohyb
 - Jemné animácie; vždy rešpektuj `prefers-reduced-motion` (bez animácie, rovno výsledok).

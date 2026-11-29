@@ -2485,18 +2485,18 @@
             } finally { app.remove(); }
           }
         },
-        "5: skratka sa zalomí „Príprava / na pôrod“ (390, 375 a 320 px), text ostáva rovnaký": async () => {
+        "5: skratka Prípravy na pôrod (390, 375 a 320 px) – od 4.2.7 krátky názov „Príprava“ na jednom riadku, plný názov v aria-label": async () => {
+          // Master 4.2.7 (Samo 29. 11.): pôvodne (4.2.3) sa skratka zalamovala „Príprava / na pôrod“ – nové pravidlo: názov skratky vždy na jednom riadku.
           for (const [w, h] of [[390, 844], [375, 667], [320, 568]]) {
             const app = await bootApp(seed("pred"), { width: w, height: h });
             try {
               const { doc, win } = app, out = [];
-              const name = await waitFor(() => { const n = doc.querySelector("#home .g2-short[data-v5-feature='beforeBirth'] .g2-short-name"); return n && n.querySelector("g2-nb") ? n : null; });
-              assert(name, w + ": názov skratky bez prilepenej predložky");
-              eq(name.textContent, "Príprava na pôrod", "text skratky");
-              const nb = [...name.querySelectorAll("g2-nb")].find(x => x.textContent === "na pôrod");
-              if (!nb) out.push("„na pôrod“ nie je spolu: " + JSON.stringify([...name.querySelectorAll("g2-nb")].map(x => x.textContent)));
-              else if (nb.getClientRects().length > 1) out.push("„na pôrod“ na dvoch riadkoch");
-              if (win.getComputedStyle(nb || name).whiteSpace !== "nowrap") out.push("„na pôrod“ sa môže zalomiť");
+              const name = await waitFor(() => doc.querySelector("#home .g2-short[data-v5-feature='beforeBirth'] .g2-short-name"));
+              assert(name, w + ": chýba skratka Príprava na pôrod");
+              eq(name.textContent, "Príprava", "text skratky");
+              if (!/Príprava na pôrod/.test(name.closest(".g2-short").getAttribute("aria-label") || "")) out.push("aria-label bez plného názvu");
+              const r = doc.createRange(); r.selectNodeContents(name);
+              if ([...r.getClientRects()].filter(x => x.width > 0).length !== 1) out.push("názov nie je na jednom riadku");
               const card = name.closest(".g2-short").getBoundingClientRect(), nr = name.getBoundingClientRect();
               if (nr.left < card.left - .5 || nr.right > card.right + .5) out.push("názov preteká z karty");
               eq(out, [], w + " × " + h);
@@ -2705,6 +2705,217 @@
       }
     },
     {
+      // Master 4.2.7 (Samo 29. 11.): Príprava na pôrod má jeden vstup (dlaždice), oblasť Plánu otvorí podrobný zoznam v Príprave
+      // (späť do Plánu), vlastné ikony Doklady (document) a Príprava na pôrod (birthPrep), pri otvorenom Pláne svieti na lište Rodina.
+      name: "Kontrola 4.2.7",
+      tests: {
+        "C1 (4.2.7): Príprava na pôrod má len dlaždice „Čo chceš pripraviť?“ – Praktické zoznamy, odkaz dole aj späť zo zoznamu vedú na dlaždice, „Vyber oblasť“ nikde": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            const tiles = async label => {
+              const v = await waitFor(() => doc.querySelector("#v5Prenatal.view.active .v5-choice-grid .v5-choice") && doc.querySelector("#v5Prenatal.view.active"));
+              if (!v) { out.push(label + ": dlaždice Prípravy sa neukázali (aktívne " + V5.currentView() + ")"); return; }
+              if (/Vyber oblasť/.test(doc.querySelector(".view.active").textContent)) out.push(label + ": „Vyber oblasť“");
+              if (!/Čo chceš pripraviť\?/.test(v.textContent)) out.push(label + ": chýba „Čo chceš pripraviť?“");
+            };
+            V5.openFeature("beforeBirth");
+            await tiles("Príprava na pôrod");
+            V5.openFeature("checklists");
+            await tiles("Praktické zoznamy");
+            V5.openChecklistCategory("hospital");
+            await waitFor(() => doc.querySelector("#v5Checklists.view.active [data-v5-check-home]"));
+            await sleep(300); // zoznam sa po otvorení ešte raz prekreslí – ťuknúť na pripojený prvok
+            const back = doc.querySelector("#v5Checklists.view.active [data-v5-check-home]");
+            if (!back) out.push("Taška: chýba odkaz späť na Prípravu");
+            else { back.click(); await tiles("odkaz dole z Tašky"); }
+            V5.openChecklistCategory("documents");
+            await waitFor(() => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head"));
+            V5.universalWindowBack();
+            await tiles("späť z Dokladov");
+            if (doc.querySelector("#v5ChecklistsContent .v5-checklist-rows")) out.push("pred pôrodom ostal zoznam oblastí „Vyber oblasť“");
+            eq(out, [], "jeden vstup");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+          // po pôrode ostávajú Praktické zoznamy bez zmeny (zoznam oblastí)
+          const post = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = post, V5 = win.GugubooV5;
+            V5.openFeature("checklists");
+            const rows = await waitFor(() => { const r = doc.querySelectorAll("#v5Checklists.view.active .v5-checklist-rows button"); return r.length ? r : null; });
+            assert(rows && rows.length === 4, "po pôrode: Praktické zoznamy majú zoznam 4 oblastí");
+            eq(post.errors, [], "chyby v konzole");
+          } finally { post.remove(); }
+        },
+        "C2 (4.2.7): oblasť Plánu (Doma, Pôrodnica, Doklady) otvorí podrobný zoznam v Príprave na pôrod (ružový); späť vráti oblasť a potom Plán": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("pred", { night }), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, out = [], where = night ? "noc" : "deň";
+              const tok = (name, prop = "color") => { const p = doc.createElement("i"); p.style[prop] = win.getComputedStyle(doc.body).getPropertyValue(name).trim(); doc.body.appendChild(p); const c = win.getComputedStyle(p)[prop]; p.remove(); return c; };
+              const mamaBg = tok("--g2-mama-bg", "backgroundColor");
+              const open = id => Boolean(doc.getElementById(id)?.classList.contains("open"));
+              for (const [area, list] of [["home", "Doma"], ["hospital", "Taška do pôrodnice"], ["admin", "Doklady"]]) {
+                try { V5.windowCloseAll?.(); V5.closePlan?.(); V5.openHome(); } catch (_) { /* nič */ }
+                await sleep(800); // krok späť z predošlej oblasti je starší ako 700 ms (inak g2-windows berie nové otvorenie ako súčasť kroku späť)
+                V5.openPlan();
+                const row = await waitFor(() => doc.querySelector("#g2PlanOverlay.open .g2-plan-areas-list [data-g2-org='" + area + "']"));
+                if (!row) { out.push(area + ": v Pláne chýba oblasť"); continue; }
+                row.click();
+                const link = await waitFor(() => { const l = doc.querySelector("#v5OOverlay.open #v5OMenuBody [data-g2-org-detail='" + area + "']"); return l && isVisible(l) ? l : null; });
+                if (!link) { out.push(area + ": v okne oblasti chýba odkaz na podrobný zoznam"); continue; }
+                if (!/Podrobný zoznam/.test(link.textContent)) out.push(area + ": text odkazu „" + link.textContent.trim() + "“");
+                link.click();
+                const h1 = await waitFor(() => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head h1"));
+                if (!h1 || h1.textContent !== list) { out.push(area + ": otvorilo sa „" + (h1 && h1.textContent) + "“ namiesto „" + list + "“"); continue; }
+                const ic = await waitFor(() => { const e = doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head .v5-icon"); return e && win.getComputedStyle(e).backgroundColor === mamaBg ? e : null; }, 3000);
+                if (!ic) out.push(area + ": zoznam nie je ružový (Mama)");
+                if (open("g2PlanOverlay") || open("v5OOverlay")) out.push(area + ": Plán alebo oblasť ostali otvorené nad zoznamom");
+                const foot = doc.querySelector("#v5Checklists.view.active .v5-check-categories-button");
+                if (!foot || !foot.hasAttribute("data-v5-window-back") || !/Plán/.test(foot.textContent)) out.push(area + ": odkaz dole nevedie späť do Plánu (" + (foot && foot.textContent.trim()) + ")");
+                // späť (šípka v hlavičke) = oblasť Plánu, ďalší krok späť = Plán
+                doc.querySelector("#v5Checklists.view.active .v5-universal-window-head [data-v5-window-back]").click();
+                const org = await waitFor(() => open("v5OOverlay") && doc.querySelector("#v5OMenuBody [data-g2-org-detail='" + area + "']"));
+                if (!org) { out.push(area + ": späť zo zoznamu nevrátilo oblasť Plánu (aktívne " + V5.currentView() + ")"); continue; }
+                doc.querySelector("#v5OOverlay.open [data-v5-o-back]")?.click();
+                const plan = await waitFor(() => open("g2PlanOverlay") && !open("v5OOverlay"));
+                if (!plan) out.push(area + ": späť z oblasti nevrátilo Plán");
+              }
+              // „Zoznam do tašky“ pri úlohe Pôrodnice otvorí rovno Tašku (nie dlaždice Prípravy)
+              try { V5.windowCloseAll?.(); V5.closePlan?.(); V5.openHome(); } catch (_) { /* nič */ }
+              await sleep(800); // krok späť z predošlej oblasti je starší ako 700 ms (inak g2-windows berie nové otvorenie ako súčasť kroku späť)
+              V5.openPlan();
+              (await waitFor(() => doc.querySelector("#g2PlanOverlay.open [data-g2-org='hospital']")))?.click();
+              const act = await waitFor(() => doc.querySelector("#v5OOverlay.open [data-v5-org-action]"));
+              if (act) {
+                act.click();
+                const h1 = await waitFor(() => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head h1"));
+                if (!h1 || h1.textContent !== "Taška do pôrodnice") out.push("„Zoznam do tašky“ otvoril " + V5.currentView());
+              }
+              eq(out, [], where);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+          // po pôrode Plán bez odkazu (oblasti Plánu nemajú rovnaký zoznam)
+          const post = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = post, V5 = win.GugubooV5;
+            V5.openPlan();
+            (await waitFor(() => doc.querySelector("#g2PlanOverlay.open [data-g2-org]")))?.click();
+            const body = await waitFor(() => doc.querySelector("#v5OOverlay.open #v5OMenuBody .v5-icon") && doc.getElementById("v5OMenuBody"));
+            assert(body, "po pôrode: okno oblasti sa neotvorilo");
+            eq(Boolean(body.querySelector("[data-g2-org-detail]")), false, "po pôrode odkaz na Prípravu");
+            eq(post.errors, [], "chyby v konzole");
+          } finally { post.remove(); }
+        },
+        "C3 (4.2.7): vlastné ikony – Doklady (document) a Príprava na pôrod (birthPrep) sú iné navzájom aj od checklist, bag, book a ikon Plánu; všade, kde sú": async () => {
+          const app = await bootApp(seed("pred"), { width: 390, height: 844 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            ["document", "birthPrep"].forEach(n => { if (!V5.iconNames().includes(n)) out.push("v iconPaths chýba " + n); });
+            const iconOf = name => { const x = doc.createElement("div"); x.innerHTML = V5.icon(name); return x.querySelector("svg")?.innerHTML; };
+            const docIc = iconOf("document"), prep = iconOf("birthPrep");
+            if (docIc === prep) out.push("Doklady = Príprava");
+            ["checklist", "bag", "book", "listChecks", "clipboard", "administration", "memory", "hospital", "home", "cards"].forEach(n => {
+              if (iconOf(n) === docIc) out.push("Doklady = " + n);
+              if (iconOf(n) === prep) out.push("Príprava = " + n);
+            });
+            eq(V5.features.beforeBirth.icon, "birthPrep", "Príprava na pôrod – ikona funkcie");
+            const other = Object.entries(V5.features).filter(([k, f]) => k !== "beforeBirth" && ["birthPrep", "document"].includes(f.icon)).map(([k]) => k);
+            eq(other, [], "iná funkcia s ikonou Prípravy alebo Dokladov");
+            const same = (where, el, want, name) => { if (!el) out.push(where + ": chýba"); else if (el.innerHTML !== want) out.push(where + ": nie je ikona " + name); };
+            // domov (skratka od 20. t. – seed „pred“ je ~28. t.), hľadanie, Mama, Všetko, okno Prípravy, zoznam Doklady, Plán
+            same("domov – skratka Príprava", await waitFor(() => doc.querySelector("#home .g2-short[data-v5-feature='beforeBirth'] svg")), prep, "birthPrep");
+            if (!V5.searchApps("príprava na pôrod").some(h => h.id === "beforeBirth")) out.push("hľadanie: Príprava na pôrod chýba");
+            V5.openFeature("mama");
+            same("Mama – Príprava", await waitFor(() => doc.querySelector("#v5Mama.view.active [data-v5-feature='beforeBirth'] .v5-icon svg")), prep, "birthPrep");
+            try { V5.windowCloseAll?.(); V5.openHome(); } catch (_) { /* nič */ }
+            V5.openDrawer?.();
+            same("Všetko – Príprava", await waitFor(() => doc.querySelector("#v5Drawer [data-v5-feature='beforeBirth'] svg")), prep, "birthPrep");
+            V5.closeDrawer?.();
+            V5.openFeature("beforeBirth");
+            same("Príprava – Doklady", await waitFor(() => doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-documents'] .v5-icon svg")), docIc, "document");
+            V5.openChecklistCategory("documents");
+            same("zoznam Doklady – hlavička", await waitFor(() => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head .v5-icon svg")), docIc, "document");
+            try { V5.windowCloseAll?.(); V5.openHome(); } catch (_) { /* nič */ }
+            V5.openPlan();
+            same("Plán – oblasť Doklady", await waitFor(() => doc.querySelector("#g2PlanOverlay.open [data-g2-org='admin'] .v5-icon svg")), docIc, "document");
+            V5.closePlan();
+            eq(out, [], "ikony");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "C4 (4.2.7): pri otvorenom Pláne svieti na lište Rodina (nie Domov); po zatvorení znova Domov": async () => {
+          for (const kind of ["pred", "po"]) {
+            const app = await bootApp(seed(kind), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5;
+              const active = () => doc.querySelector("#v5BottomBar [data-v2-tab][aria-current='page']")?.dataset.v2Tab || "";
+              eq(await waitFor(() => active() === "home" ? "home" : null), "home", kind + ": na domove svieti " + active());
+              V5.openPlan();
+              eq(await waitFor(() => active() === "family" ? "family" : null), "family", kind + ": s Plánom svieti " + active());
+              V5.closePlan();
+              eq(await waitFor(() => active() === "home" ? "home" : null), "home", kind + ": po zatvorení Plánu svieti " + active());
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "C5 (4.2.7, Samo 29. 11.): názov skratky na domove je na jednom riadku a ≥ 8 px od okraja dlaždice – 10., 25., 37. t., 20 dní, 6 a 13 mesiacov; 320 × 568 aj 360 × 780 (+ pseudopreklad × 1,4 len ako upozornenie)": async () => {
+          const periods = [["10. t.", ringSeed("pred", { due: 210 })], ["25. t.", ringSeed("pred", { due: 105 })], ["37. t.", ringSeed("pred", { due: 21 })],
+            ["20 dní", ringSeed("po", { birth: -20 })], ["6 mesiacov", ringSeed("po", { birth: -183 })], ["13 mesiacov", ringSeed("po", { birth: -396 })]];
+          const out = [], warn = [];
+          const measure = (doc, b) => {
+            const n = b.querySelector(".g2-short-name"), r = doc.createRange(); r.selectNodeContents(n);
+            const rects = [...r.getClientRects()].filter(x => x.width > 0), t = r.getBoundingClientRect(), c = b.getBoundingClientRect();
+            return { lines: rects.length, left: t.left - c.left, right: c.right - t.right, width: t.width };
+          };
+          for (const [w, h] of [[320, 568], [360, 780]]) {
+            for (const [name, data] of periods) {
+              const app = await bootApp(data, { width: w, height: h });
+              try {
+                const { doc, win } = app;
+                const shorts = await waitFor(() => { const s = [...doc.querySelectorAll("#home.view.active .g2-short")].filter(isVisible); return s.length === 3 ? s : null; });
+                if (!shorts) { out.push(name + " " + w + ": nie sú 3 skratky"); continue; }
+                await sleep(200);
+                const names = [];
+                shorts.forEach(b => {
+                  const label = name + " " + w + " × " + h + ": „" + b.querySelector(".g2-short-name").textContent + "“";
+                  names.push(b.querySelector(".g2-short-name").textContent);
+                  const m = measure(doc, b);
+                  if (m.lines !== 1) out.push(label + " na " + m.lines + " riadkoch");
+                  if (m.left < 7.5 || m.right < 7.5) out.push(label + " okraj " + m.left.toFixed(1) + " / " + m.right.toFixed(1) + " px (min. 8)");
+                  if (/…|\.\.\./.test(b.querySelector(".g2-short-name").textContent)) out.push(label + " so skratkou „…“");
+                  // plný názov ostáva v prístupnom názve skratky
+                  const full = b.getAttribute("aria-label") || b.querySelector(".g2-short-name").textContent;
+                  if (!full.toLowerCase().includes(b.querySelector(".g2-short-name").textContent.toLowerCase())) out.push(label + ": aria-label „" + full + "“");
+                });
+                // pseudopreklad: každý názov o 40 % dlhší (opakujú sa jeho znaky) – len upozornenie (rozpočet pre preklad ≤ 61 px pri 14 px)
+                shorts.forEach(b => {
+                  const n = b.querySelector(".g2-short-name"), orig = n.textContent;
+                  let longer = orig; while (longer.length < Math.ceil(orig.length * 1.4)) longer += orig[longer.length % orig.length];
+                  n.textContent = longer;
+                });
+                await sleep(50);
+                shorts.forEach(b => {
+                  const m = measure(doc, b), t = b.querySelector(".g2-short-name").textContent;
+                  if (m.lines !== 1 || m.left < 7.5 || m.right < 7.5) warn.push(name + " " + w + ": „" + t + "“ (" + m.width.toFixed(0) + " px) – " + (m.lines !== 1 ? m.lines + " riadky" : "okraj " + Math.min(m.left, m.right).toFixed(1) + " px"));
+                });
+                names.forEach(t => {
+                  const p = doc.createElement("span"); p.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:500 14px Montserrat, 'Segoe UI', system-ui, sans-serif";
+                  p.textContent = t; doc.body.appendChild(p);
+                  if (p.getBoundingClientRect().width > 61) warn.push("„" + t + "“ má pri 14 px " + p.getBoundingClientRect().width.toFixed(0) + " px – nad rozpočet prekladu 61 px");
+                  p.remove();
+                });
+                eq(app.errors, [], "chyby v konzole");
+              } finally { app.remove(); }
+            }
+          }
+          if (warn.length) { window.__g2Warn427 = [...new Set(warn)]; console.warn("Kontrola 4.2.7 C5 – pseudopreklad × 1,4 (len upozornenie):\n" + window.__g2Warn427.join("\n")); }
+          eq(out, [], "jeden riadok a okraj ≥ 8 px");
+        }
+      }
+    },
+    {
       // Master 4.2.6: Praktické zoznamy / Taška (predložky, nočný pruh, ikona v noci, „0 z 13“, medzera pri políčku), Plán (bez rodu,
       // odsadenie, zelené ikony = Rodina), Tvoj mesiac (zdroj vľavo, odkaz vo farbe značky); Samo 29. 11.: Doma, Doklady, ikona tašky.
       name: "Kontrola 4.2.6",
@@ -2881,8 +3092,9 @@
             ["Taška", "Doma", "Doklady"].forEach(n => { if (!(choices || []).includes(n)) out.push("Príprava: chýba „" + n + "“ (" + JSON.stringify(choices) + ")"); });
             if (OLD.test(doc.querySelector("#v5Prenatal.view.active").textContent)) out.push("Príprava: starý názov");
             V5.openFeature("checklists");
-            const rows = await waitFor(() => { const r = [...doc.querySelectorAll("#v5Checklists.view.active .v5-checklist-rows strong")].map(s => s.textContent.trim()); return r.length ? r : null; });
-            eq(rows, ["Doklady", "Taška do pôrodnice", "Doma"], "Praktické zoznamy pred pôrodom");
+            // Master 4.2.7 (Samo 29. 11.): pred pôrodom už nie je zoznam „Vyber oblasť“ – Praktické zoznamy otvoria dlaždice Prípravy.
+            const rows = await waitFor(() => { const r = [...doc.querySelectorAll("#v5Prenatal.view.active .v5-choice strong")].map(s => s.textContent.trim()); return r.length ? r : null; });
+            ["Taška", "Doma", "Doklady"].forEach(n => { if (!(rows || []).includes(n)) out.push("Praktické zoznamy pred pôrodom: chýba „" + n + "“ (" + JSON.stringify(rows) + ")"); });
             V5.openChecklistCategory("home");
             const h1 = await waitFor(() => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head h1"));
             eq(h1 && h1.textContent, "Doma", "nadpis zoznamu");
@@ -2913,9 +3125,7 @@
             V5.openFeature("beforeBirth");
             const choice = await waitFor(() => doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-bag'] .v5-icon svg"));
             if (!isBag(choice)) out.push("Príprava: Taška bez ikony tašky");
-            V5.openFeature("checklists");
-            const row = await waitFor(() => doc.querySelector("#v5Checklists.view.active [data-v5-check-category='hospital'] .v5-icon svg"));
-            if (!isBag(row)) out.push("Praktické zoznamy: Taška bez ikony tašky");
+            // Master 4.2.7: riadky „Vyber oblasť“ pred pôrodom už nie sú – Taška je dlaždica Prípravy (vyššie) a hlavička zoznamu (nižšie).
             V5.openChecklistCategory("hospital");
             const head = await waitFor(() => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head .v5-icon svg"));
             if (!isBag(head)) out.push("Taška – hlavička bez ikony tašky");
@@ -3069,11 +3279,12 @@
               assert(ic, where + ": Taška sa neotvorila");
               const c = win.getComputedStyle(ic);
               if (c.backgroundColor !== mamaBg || c.color !== mama) out.push("Taška: štvorček " + c.backgroundColor + " / " + c.color + " (čakané " + mamaBg + " / " + mama + ")");
+              // Master 4.2.7: pred pôrodom zoznam oblastí „Vyber oblasť“ nie je – Praktické zoznamy otvoria dlaždice Prípravy (ružové).
               V5.openFeature("checklists");
-              const rows = await waitFor(() => { const r = [...doc.querySelectorAll("#v5Checklists.view.active .v5-checklist-rows .v5-icon")]; return r.length ? r : null; });
-              assert(rows, where + ": zoznam oblastí chýba");
-              await sleep(100);
-              [...doc.querySelectorAll("#v5Checklists.view.active .v5-checklist-rows .v5-icon")].forEach((r, i) => { const s = win.getComputedStyle(r); if (s.backgroundColor !== mamaBg || s.color !== mama) out.push("oblasť " + (i + 1) + ": " + s.backgroundColor + " / " + s.color); });
+              const rows = await waitFor(() => { const r = [...doc.querySelectorAll("#v5Prenatal.view.active .v5-choice .v5-icon")]; return r.length ? r : null; });
+              assert(rows, where + ": dlaždice Prípravy chýbajú");
+              await sleep(300);
+              [...doc.querySelectorAll("#v5Prenatal.view.active .v5-choice .v5-icon")].forEach((r, i) => { const s = win.getComputedStyle(r); if (s.backgroundColor !== mamaBg || s.color !== mama) out.push("dlaždica " + (i + 1) + ": " + s.backgroundColor + " / " + s.color); });
               eq(out, [], where);
               eq(app.errors, [], "chyby v konzole");
             } finally { app.remove(); }

@@ -6,6 +6,8 @@
   const byId = id => document.getElementById(id);
   // Master Beta 1.0 – vývojová verzia (variant K-4): nový domov, lišta so 4 položkami, GuguChat ako pole, okno Plán.
   const MASTER = true;
+  // Master 4.2.7: Praktický zoznam / Pôrodnica otvorené z Plánu – späť (šípka, Esc, systémové späť) vráti do Plánu.
+  let checklistFromLink = false, prenatalFromLink = false;
   const currentView = () => document.querySelector(".view.active")?.id || "home";
   const todayKey = value => {
     const date = value ? new Date(value) : new Date();
@@ -123,6 +125,10 @@
     hospital: "<path d='M248,208h-8V128a16,16,0,0,0-16-16H168V48a16,16,0,0,0-16-16H56A16,16,0,0,0,40,48V208H32a8,8,0,0,0,0,16H248a8,8,0,0,0,0-16Zm-24-80v80H168V128ZM56,48h96V208H136V160a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48H56Zm64,160H88V168h32ZM72,96a8,8,0,0,1,8-8H96V72a8,8,0,0,1,16,0V88h16a8,8,0,0,1,0,16H112v16a8,8,0,0,1-16,0V104H80A8,8,0,0,1,72,96Z'/>",
     // Master 4.2.6 (Samo 29. 11.): Taška do pôrodnice = taška so širokým uchom a srdcom (linková, ťah 16) – iná ako Cestovanie (kufor), Nákup (vozík) a zámok (úzky vysoký oblúk).
     bag: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M56,96H200L222,200A18,18,0,0,1,204,222H52A18,18,0,0,1,34,200Z'/><path d='M80,96V84a48,48,0,0,1,96,0V96'/></g><path d='M128,190c-5,0-36-19-36-40a18,18,0,0,1,36-7a18,18,0,0,1,36,7c0,21-31,40-36,40Z'/>",
+    // Master 4.2.7 (Samo 29. 11.): Doklady = list papiera s ohnutým rohom a riadkami (linkový, ťah 16) – nie knižka (Tehotenská a Zdravotná knižka).
+    document: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M150,28H66A10,10,0,0,0,56,38V218a10,10,0,0,0,10,10H190a10,10,0,0,0,10-10V78Z'/><path d='M150,28V78h50'/><path d='M92,130h72M92,170h72'/></g>",
+    // Master 4.2.7 (Samo 29. 11.): Príprava na pôrod = srdce s fajkou (linkové, ťah 16) – iné ako Plán a úlohy (listChecks / checklist), Taška (bag) a Naše momenty (srdce bez fajky).
+    birthPrep: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M128,216C62,176,28,140,28,100A52,52,0,0,1,128,78A52,52,0,0,1,228,100C228,140,194,176,128,216Z'/><path d='M94,128l24,24l44-46'/></g>",
     handPalm: "<path d='M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z'/>",
     ear: "<path d='M216,104a8,8,0,0,1-16,0,72,72,0,0,0-144,0c0,26.7,8.53,34.92,17.57,43.64C82.21,156,92,165.41,92,188a36,36,0,0,0,36,36c10.24,0,18.45-4.16,25.83-13.09a8,8,0,1,1,12.34,10.18C155.81,233.64,143,240,128,240a52.06,52.06,0,0,1-52-52c0-15.79-5.68-21.27-13.54-28.84C52.46,149.5,40,137.5,40,104a88,88,0,0,1,176,0Zm-38.13,57.08A8,8,0,0,0,166.93,164,8,8,0,0,1,152,160c0-9.33,4.82-15.76,10.4-23.2,6.37-8.5,13.6-18.13,13.6-32.8a48,48,0,0,0-96,0,8,8,0,0,0,16,0,32,32,0,0,1,64,0c0,9.33-4.82,15.76-10.4,23.2-6.37,8.5-13.6,18.13-13.6,32.8a24,24,0,0,0,44.78,12A8,8,0,0,0,177.87,161.08Z'/>",
     check: "<path d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/>",
@@ -335,10 +341,10 @@
     babyHub: { label: "Bábätko", description: "Vývoj, starostlivosť, zdravie", icon: "baby", tier: "free", view: "v5BabyHub" },
     familyHub: { label: "Rodina", description: "Momenty, kalendár, úrady", icon: "family", tier: "free", view: "v5FamilyHub" },
     period: { label: "Menštruačný kalendár", description: "Zápis a odhad", icon: "calendarDots", tier: "free", view: "v5Period" },
-    childBook: { label: "Zdravotná knižka", description: "Prehliadky, rast, očkovanie", icon: "book", tier: "free", view: "v5ChildBook" },
+    childBook: { label: "Zdravotná knižka", short: "Knižka" /* Master 4.2.7: krátky názov len pre skratku na domove */, description: "Prehliadky, rast, očkovanie", icon: "book", tier: "free", view: "v5ChildBook" },
     announce: { label: "Oznámiť tehotenstvo", description: "Kartička pre blízkych", icon: "cards", tier: "free", view: "v5Announce" },
     voice: { label: "Môj hlas pre bábätko", description: "Uspávanka tvojím hlasom", icon: "voice", tier: "free", view: "v5Voice" },
-    beforeBirth: { label: "Príprava na pôrod", description: "Taška a pôrodnica", icon: "checklist", tier: "free", view: "v5Prenatal" },
+    beforeBirth: { label: "Príprava na pôrod", short: "Príprava" /* Master 4.2.7: krátky názov len pre skratku na domove */, description: "Taška a pôrodnica", icon: "birthPrep" /* Master 4.2.7 (Samo 29. 11.): vlastná ikona (predtým checklist ako úlohy) */, tier: "free", view: "v5Prenatal" },
     administration: { label: "Úrady a doklady", description: "Dávky, doklady, termíny", icon: "administration", tier: "free", view: "v5Utility" },
     products: { label: "Výbava a produkty", description: "Čo máme a čo dokúpiť", icon: "products", tier: "premium", view: "v5Utility" },
     family: { label: "Úlohy v rodine", description: "Kto čo urobí", icon: "usersThree", tier: "premium", view: "v5Utility" },
@@ -513,9 +519,9 @@
       ["v5-bag-home", "Oblečenie na odchod domov", "home", "Oblečenie pre teba aj bábätko na cestu domov.", { feature: "beforeBirth", label: "Zoznam do tašky" }]
     ] },
     // Master 4.2.6 (Samo 29. 11.): jeden názov oblasti „Doklady“ (predtým „Vybaviť“ / „Doklady a vybavovanie“) – tie isté úlohy ako zoznam Doklady.
-    { id: "admin", label: "Doklady", shortLabel: "Doklady", description: "Kontakty a doklady po ruke.", icon: "book", start: 150, tasks: [
+    { id: "admin", label: "Doklady", shortLabel: "Doklady", description: "Kontakty a doklady po ruke.", icon: "document" /* Master 4.2.7: ikona Dokladov */, start: 150, tasks: [
       ["v5-health-pediatrician", "Vybrať pediatra", "health", "", null, ["sk.process.vyber_pediatra"]],
-      ["v5-doc-id", "Skontrolovať doklady rodiča", "book", "Platné doklady do pôrodnice a na úrady."],
+      ["v5-doc-id", "Skontrolovať doklady rodiča", "document" /* Master 4.2.7 */, "Platné doklady do pôrodnice a na úrady."],
       ["v5-prenatal-insurance", "Overiť zdravotnú poisťovňu", "contacts", "", null, ["sk.process.zdravotne_poistenie_novorodenca"]],
       ["v5-prenatal-help", "Dohodnúť pomoc po návrate domov", "family", "Kto pomôže s nákupom, varením a domácnosťou."],
       // Robí sa raz – odfajkne sa samo po zdieľaní kartičky (state.v5.announceDone).
@@ -530,8 +536,8 @@
       ["v5-post-pharmacy", "Uložiť kontakt na lekáreň", "contacts", "Najbližšia lekáreň po ruke.", { feature: "contacts", label: "Otvoriť kontakty" }],
       ["v5-post-help-plan", "Dohodnúť, kto dnes pomôže", "family", "Povedz, s čím ti dnes môže niekto pomôcť."]
     ] },
-    { id: "documents", label: "Doklady", shortLabel: "Doklady", description: "Doklady na jednom mieste.", icon: "book", start: 30, tasks: [
-      ["v5-admin-birth", "Rodný list", "book", "", null, ["sk.document.rodny_list"]],
+    { id: "documents", label: "Doklady", shortLabel: "Doklady", description: "Doklady na jednom mieste.", icon: "document" /* Master 4.2.7: ikona Dokladov aj po pôrode */, start: 30, tasks: [
+      ["v5-admin-birth", "Rodný list", "document" /* Master 4.2.7: doklad */, "", null, ["sk.document.rodny_list"]],
       ["v5-admin-insurance", "Zdravotná poisťovňa dieťaťa", "health", "", null, ["sk.process.zdravotne_poistenie_novorodenca"]],
       ["v5-admin-pediatrician", "Pediater", "contacts", "", null, ["sk.process.prihlasenie_k_pediatrovi"]],
       ["v5-admin-benefits", "Príspevky a rodičovské dávky", "shopping", "Na čo máš nárok po narodení.", null, ["sk.benefit.prispevok_pri_narodeni", "sk.benefit.pridavok_na_dieta", "sk.benefit.rodicovsky_prispevok", "sk.benefit.danovy_bonus"]]
@@ -1005,6 +1011,15 @@
       renderFirst100();
       return;
     }
+    // Master 4.2.7: zoznam / Pôrodnica otvorené z Plánu → späť do Plánu (obrazovka pod ním a okno oblasti sa vrátia cez g2-windows).
+    if ((view === "v5Checklists" && checklistFromLink) || (view === "v5Prenatal" && prenatalFromLink)) {
+      checklistFromLink = false;
+      prenatalFromLink = false;
+      state.v5.checklistCategory = "";
+      state.v5.prenatalSection = "home";
+      persist();
+      return goBack();
+    }
     if (view === "v5Checklists" && state.v5.checklistCategory) {
       state.v5.checklistCategory = "";
       if (state.profile.status === "expecting") {
@@ -1132,6 +1147,8 @@
   // Ktorá oblasť lišty je práve aktívna (aj keď je otvorená aplikácia vo vnútri oblasti).
   function activeTab() {
     const view = currentView();
+    // Master 4.2.7 (QA): otvorený Plán patrí Rodine – na lište svieti Rodina, nie Domov (ako Príprava → Mama v 4.2.3).
+    if (MASTER && byId("g2PlanOverlay")?.classList.contains("open")) return "family";
     if (view === "home") return "home";
     if (view === "guguChat") return "chat";
     const key = activeFeatureId();
@@ -2701,7 +2718,15 @@
       const glasses = n => n + (n === 1 ? " pohár" : n > 1 && n < 5 ? " poháre" : " pohárov");
       // Master 4.2.3 (Samo 29. 11., kontrola snímok): názov v <span> – <strong> je flex a g2NbWrap text priamo vo flexe vynecháva;
       // v span-e predložku prilepí („Príprava / na pôrod“, nie „Príprava na / pôrod“). Text ostáva rovnaký.
-      const short = (iconName, cls, label, status, attrs, running) => "<button class='g2-short " + cls + (running ? " is-running" : "") + "' type='button' " + attrs + "><span class='g2-short-ic'>" + icon(iconName, "duo") + "</span><strong><span class='g2-short-name'>" + escapeHtml(label) + "</span></strong>" + (status ? "<small>" + escapeHtml(status) + "</small>" : "") + "</button>"; // Master 3.3: prázdny podnadpis sa nekreslí
+      // Master 4.2.7 (Samo 29. 11.): názov na skratke je vždy na jednom riadku (aj 320 px, aj v preklade). Skratka môže mať krátky
+      // názov – údaj `short` pri funkcii (features.X.short, napr. „Príprava“) alebo { label, short }; plný názov ostáva všade inde
+      // (hlavička okna, Všetko, hľadanie) aj v aria-label skratky. Bez krátkeho názvu sa ukáže plný. Nikdy „…“ ani druhý riadok.
+      const short = (iconName, cls, name, status, attrs, running) => {
+        const full = typeof name === "object" ? name.label : name;
+        const shown = (typeof name === "object" && name.short) || full;
+        return "<button class='g2-short " + cls + (running ? " is-running" : "") + "' type='button' " + attrs + (shown !== full ? " aria-label='" + escapeHtml(full + (running && status ? ", " + status : "")) + "'" : "") + "><span class='g2-short-ic'>" + icon(iconName, "duo") + "</span><strong><span class='g2-short-name'>" + escapeHtml(shown) + "</span></strong>" + (status ? "<small>" + escapeHtml(status) + "</small>" : "") + "</button>"; // Master 3.3: prázdny podnadpis sa nekreslí
+      };
+      const doctorQuestionsShortcut = { label: "Otázky pre lekára", short: "Otázky" }; // Master 4.2.7: krátky názov skratky
       // Domov bez posúvania (Samo 13. 11.; UX Architekt + UI Designer): 3 skratky podľa obdobia, Pitie nie je na domove (je v Mame).
       const timerStatus = state.sleepTimer?.active ? "spí od " + formatClock(state.sleepTimer.start) : state.v5.feedingTimer.active ? "kŕmenie prebieha" : "";
       // Master 2.1: Pohyby, Kontrola a Otázky sú v kruhu → skratky ukazujú iné časti (bez opakovania).
@@ -2716,16 +2741,16 @@
             ]
           : [
               pregnancyWeek >= 36
-                ? short("doctorQ", "g2-c-baby", "Otázky pre lekára", doctorQuestions("me").filter(item => !item.done).length ? doctorQuestions("me").filter(item => !item.done).length + " pripravené" : "zapísať otázku", "data-v5-book-section='questions'")
+                ? short("doctorQ", "g2-c-baby", doctorQuestionsShortcut, doctorQuestions("me").filter(item => !item.done).length ? doctorQuestions("me").filter(item => !item.done).length + " pripravené" : "zapísať otázku", "data-v5-book-section='questions'")
                 : short("leaf", "g2-c-mama", "Čo je bežné", "Telo, spánok, trávenie", "data-v2-mama-section='troubles'"),
               short("calendar", "g2-c-rod", "Kalendár", "", "data-v5-feature='calendar'"),
-              short("checklist", "g2-c-mama" /* Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame (ružová) */, features.beforeBirth.label, "taška, pôrodnica", "data-v5-feature='beforeBirth'")
+              short(features.beforeBirth.icon /* Master 4.2.7: vlastná ikona Prípravy */, "g2-c-mama" /* Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame (ružová) */, features.beforeBirth /* Master 4.2.7: label + short */, "taška, pôrodnica", "data-v5-feature='beforeBirth'")
             ])
         : (() => {
             const days = age?.days ?? 0;
             const sRec = short("clock", "g2-c-baby", "Denné záznamy", "prehľad dňa", "data-g2-day-open");
             const sCare = short("swaddle", "g2-c-baby", features.care.label, "plač, teplota, lekár" /* Master 4.0.1 (Kontrola N15) */, "data-v5-feature='care'");
-            const sBook = short("book", "g2-c-baby", "Zdravotná knižka", "prehliadky, očkovanie", "data-v5-feature='childBook'");
+            const sBook = short(features.childBook.icon, "g2-c-baby", features.childBook /* Master 4.2.7: label + short */, "prehliadky, očkovanie", "data-v5-feature='childBook'");
             const sAct = short("blocks", "g2-c-baby", "Aktivity", "nápad na dnes", "data-v5-feature='activities'");
             const sCal = short("calendar", "g2-c-rod", "Kalendár", "", "data-v5-feature='calendar'");
             // Samo 13. 11.: „Starostlivosť o bábätko“ (pôvodne „Keď sa bábätko trápi“, premenované 15. 11. – pokojný tón) ostáva na domove celý 1. rok (vtedy je najviac neistoty); Zdravotná knižka je v Bábätku a vo Všetko.
@@ -3167,7 +3192,15 @@
       section.tasks.map(task => {
         const done = Boolean(state.checks[task[0]]);
         return "<button type='button' class='" + (done ? "is-done" : "") + "' data-v5-org-toggle='" + task[0] + "' aria-pressed='" + String(done) + "'><span class='v5-icon'>" + icon(task[2]) + "</span><strong>" + escapeHtml(task[1]) + "</strong><b aria-hidden='true'>" + (done ? "✓" : "") + "</b><span class='v5-sr-only'>" + (done ? "Hotové – ťuknutím zrušíš" : "Nehotové – ťuknutím označíš") + "</span></button>";
-      }).join("") + "</div><button class='v5-check-categories-button' type='button' data-v5-o-back>" + icon("back") + " Späť na Plán</button>"; // Master 4.0 (Audit T6)
+      }).join("") + "</div>" + organizationDetailLink(section) + "<button class='v5-check-categories-button' type='button' data-v5-o-back>" + icon("back") + " Späť na Plán</button>"; // Master 4.0 (Audit T6)
+  }
+
+  // Master 4.2.7 (Samo 29. 11.): Plán ukazuje v oblasti len hlavné úlohy; podrobný zoznam je jeden – v Príprave na pôrod
+  // (Doma → Doma, Pôrodnica → Taška do pôrodnice, Doklady → Doklady). Po pôrode Plán nemá oblasť s tým istým zoznamom – bez odkazu.
+  function organizationDetailLink(section) {
+    if (state.profile.status !== "expecting" || !PLAN_AREA_CHECKLIST[section.id]) return "";
+    const list = checklistCategories.find(category => category[0] === PLAN_AREA_CHECKLIST[section.id]);
+    return "<p class='g2-org-detail'><button class='g2-link' type='button' data-g2-org-detail='" + section.id + "' aria-label='" + escapeHtml("Podrobný zoznam " + (list ? list[1] : section.label) + " v Príprave na pôrod") + "'>Podrobný zoznam v Príprave " + glyph("chevronRight") + "</button></p>";
   }
 
   // Overené položky „Úrady a doklady“ prepojené s úlohou (content/life-admin-sk.js cez v2-admin.js).
@@ -3261,8 +3294,9 @@
         organizationTaskButtons(task),
         "</div>"
       ].join("") : "<button type='button' class='v2-org-row' data-v2-org-focus='" + escapeHtml(task[0]) + "'><span class='v5-icon'>" + icon(task[2]) + "</span><strong>" + noOrphan(escapeHtml(task[1])) + "</strong><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>").join(""),
-      completed.length ? "<details class='v5-org-completed'><summary>Hotové · " + completed.length + "</summary>" + completed.map(task => "<div><span>✓</span>" + escapeHtml(task[1]) + "</div>").join("") + "</details>" : ""
-    ].join("") : "<div class='v5-o-modal-confirm' data-v5-org-done><span>✓</span><h3>Táto časť je hotová</h3><p>Ďalšie oblasti sú v Pláne.</p><button class='v5-primary' type='button' data-v5-o-back>Späť na Plán</button><button class='v5-secondary' type='button' data-v5-org-list>Zobraziť položky</button></div>";
+      completed.length ? "<details class='v5-org-completed'><summary>Hotové · " + completed.length + "</summary>" + completed.map(task => "<div><span>✓</span>" + escapeHtml(task[1]) + "</div>").join("") + "</details>" : "",
+      organizationDetailLink(section) // Master 4.2.7
+    ].join("") : "<div class='v5-o-modal-confirm' data-v5-org-done><span>✓</span><h3>Táto časť je hotová</h3><p>Ďalšie oblasti sú v Pláne.</p><button class='v5-primary' type='button' data-v5-o-back>Späť na Plán</button><button class='v5-secondary' type='button' data-v5-org-list>Zobraziť položky</button>" + organizationDetailLink(section) /* Master 4.2.7 */ + "</div>";
   }
 
   // ——— Denný súhrn (pripomienka #13) ———
@@ -3875,6 +3909,7 @@
   // z okna na hlavnú obrazovku (Domov, Bábätko, Mama, Rodina), z hlavnej obrazovky na Domov.
   const G2_BASE_VIEWS = new Set(["home", "v5BabyHub", "v5Mama", "v5FamilyHub"]);
   function windowCloseAll() {
+    checklistFromLink = false; prenatalFromLink = false; // Master 4.2.7
     window.G2Win?.closeLayers?.();
     if (byId("v5OOverlay")?.classList.contains("open")) closeAdaptiveOMenu();
     if (byId("v5QuickRecordOverlay")?.classList.contains("open")) closeQuickRecord();
@@ -3979,6 +4014,7 @@
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
     overlay.querySelector(".g2-window-body").scrollTop = 0;
+    renderBottomBar(); // Master 4.2.7 (QA): na lište svieti Rodina
     setTimeout(() => byId("g2PlanTitle")?.focus?.(), 40);
   }
   function closePlan() {
@@ -3986,6 +4022,7 @@
     if (!overlay) return;
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
+    renderBottomBar(); // Master 4.2.7 (QA)
   }
   document.addEventListener("input", event => {
     if (event.target.id === "g2Q") {
@@ -4072,6 +4109,15 @@
     }
     if (feature.view === "v5Checklists") {
       state.v5.checklistCategory = "";
+      checklistFromLink = false;
+      // Master 4.2.7 (Samo 29. 11.): pred pôrodom jeden vstup do Prípravy na pôrod – dlaždice „Čo chceš pripraviť?“ (nie zoznam „Vyber oblasť“).
+      if (state.profile.status === "expecting") {
+        state.v5.prenatalSection = "home";
+        persist();
+        routeTo("v5Prenatal");
+        renderPrenatal();
+        return;
+      }
       persist();
       routeTo("v5Checklists");
       renderChecklists();
@@ -4079,6 +4125,7 @@
     }
     if (feature.view === "v5Prenatal") {
       state.v5.prenatalSection = "home";
+      prenatalFromLink = false; // Master 4.2.7
       persist();
       routeTo("v5Prenatal");
       renderPrenatal();
@@ -4440,11 +4487,22 @@
     announce("Uložené.");
   }
 
-  function openChecklistCategory(category) {
+  // Master 4.2.7 (Samo 29. 11.): fromLink = zoznam otvorený z Plánu (oblasť alebo úloha) – späť vráti do Plánu, nie na dlaždice Prípravy.
+  function openChecklistCategory(category, fromLink) {
     state.v5.checklistCategory = category;
+    checklistFromLink = fromLink ? (typeof fromLink === "string" ? fromLink : "Plán") : false; // text odkazu dole
     persist();
     routeTo("v5Checklists");
     renderChecklists();
+  }
+  // Master 4.2.7: podrobný zoznam oblasti Plánu = zoznam v Príprave na pôrod (rovnaké názvy oblastí, žiadny druhý zoznam).
+  const PLAN_AREA_CHECKLIST = { home: "home", hospital: "hospital", admin: "documents" };
+  function openPlanAreaList(sectionId) {
+    const category = PLAN_AREA_CHECKLIST[sectionId];
+    if (!category || state.profile.status !== "expecting") return false;
+    closeAdaptiveOMenu();
+    openChecklistCategory(category, orgFromPlan ? "Plán" : "Späť");
+    return true;
   }
 
   function utilityRemoveButton(section, index, label = "Odobrať") {
@@ -5313,7 +5371,7 @@
   ];
 
   const checklistVisuals = {
-    documents: ["book", "Doklady"],
+    documents: ["document", "Doklady"], // Master 4.2.7 (Samo 29. 11.): ikona Dokladov (predtým knižka)
     hospital: ["bag", "Taška"], // Master 4.2.6 (Samo 29. 11.): Taška do pôrodnice má vlastnú ikonu tašky
     home: ["home", "Domov"],
     health: ["health", "Zdravie"],
@@ -5351,6 +5409,19 @@
     const visibleCategories = checklistCategories.filter(category => allowedKeys.includes(category[0]));
     const selected = visibleCategories.find(category => category[0] === state.v5.checklistCategory);
     if (state.v5.checklistCategory && !selected) state.v5.checklistCategory = "";
+    // Master 4.2.7 (Samo 29. 11.): pred pôrodom jeden vstup – dlaždice Prípravy na pôrod „Čo chceš pripraviť?“; zoznam „Vyber oblasť“
+    // (nižšie) je pred pôrodom vypnutý (kód ostáva pre obdobie po pôrode). Ak sa sem dostane späť / história, prepne sa na dlaždice.
+    if (!selected && expecting) {
+      target.innerHTML = "";
+      if (currentView() === "v5Checklists") {
+        state.v5.prenatalSection = "home";
+        persist();
+        skipHistory = true;
+        switchView("v5Prenatal");
+        renderPrenatal();
+      }
+      return;
+    }
     if (!selected) {
       // Master 4.0 (Audit V5, V11): oblasti ako bežné riadky zoznamu (ikona · názov Bežné · „0 z 4“ Drobné · ›) – predtým dlaždice
       // s orezanými kapitálkami 8–9 px („ZDRAVI“, „STAROS/VOSŤ“) a druhý nadpis „Vyber oblasť“ 25 px pod hlavičkou okna.
@@ -5387,7 +5458,10 @@
       "</div>",
       (selected[4] || []).map(source => "<a class='v2-source' href='" + escapeHtml(source[1]) + "' target='_blank' rel='noopener noreferrer'>Zdroj: " + escapeHtml(source[0]) + " ↗</a>").join(""),
       "<div class='v5-check-add'><input id='v5ChecklistCustom' maxlength='80' placeholder='Vlastná položka'><button type='button' data-v5-action='add-checklist-custom' aria-label='Pridať vlastnú položku'>" + icon("plus") + "</button></div>",
-      "<button class='v5-check-categories-button' type='button' data-v5-check-home>", icon("back"), expecting ? " Príprava na pôrod" : " Všetky zoznamy", "</button>",
+      // Master 4.2.7: zoznam otvorený z Plánu – odkaz dole robí to isté ako späť (návrat do Plánu), nie skok na dlaždice Prípravy.
+      checklistFromLink && expecting
+        ? "<button class='v5-check-categories-button' type='button' data-v5-window-back>" + icon("back") + " " + escapeHtml(checklistFromLink) + "</button>"
+        : "<button class='v5-check-categories-button' type='button' data-v5-check-home>" + icon("back") + (expecting ? " Príprava na pôrod" : " Všetky zoznamy") + "</button>",
       "</section>"
     ].join("");
   }
@@ -5403,14 +5477,14 @@
         choice("prenatal-hospital", "Pôrodnica", "Kontakt a vlastné pokyny.", "hospital" /* Master 4.2.5 (QA N4): jedna ikona pre Pôrodnicu */) +
         choice("prenatal-bag", "Taška", "Mama · bábätko · odchod.", "bag" /* Master 4.2.6 (Samo 29. 11.) */) +
         choice("prenatal-home", "Doma" /* Master 4.2.4 (QA N7) */, "Spánok · prebaľovanie · cesta.", "home") +
-        choice("prenatal-documents", "Doklady" /* Master 4.2.6 (Samo 29. 11.): jeden názov oblasti (predtým „Doklady a vybavovanie“) */, "Pediater · poisťovňa · pomoc.", "book") +
+        choice("prenatal-documents", "Doklady" /* Master 4.2.6 (Samo 29. 11.): jeden názov oblasti (predtým „Doklady a vybavovanie“) */, "Pediater · poisťovňa · pomoc.", "document" /* Master 4.2.7 */) +
         choice("prenatal-mother", "Podpora pre mamu", "Pomoc po návrate domov.", "family") +
         "</div>";
     } else if (section === "hospital") {
       content = "<div class='v5-form-card'><label>Názov pôrodnice<input id='v5PrenatalHospital' value='" + escapeHtml(state.prenatal.hospital || "") + "' placeholder='napr. Pôrodnica Ružinov'></label>" +
         "<label>Kontakt alebo vchod – nepovinné<input id='v5PrenatalHospitalContact' value='" + escapeHtml(state.prenatal.hospitalContact || "") + "' placeholder='telefón, nočný vchod'></label>" +
         "<label>Vlastné pokyny pôrodnice<textarea id='v5PrenatalHospitalDetails' placeholder='Čo priniesť, návštevy, partner pri pôrode…'>" + escapeHtml(state.prenatal.hospitalDetails || "") + "</textarea></label></div>" +
-        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-prenatal-hospital'>Uložiť pôrodnicu</button><button class='v5-secondary' type='button' data-v5-action='open-prenatal-original'>Podrobná príprava</button><button class='v5-text-action' type='button' data-v5-prenatal-home>Späť</button></div>";
+        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-prenatal-hospital'>Uložiť pôrodnicu</button><button class='v5-secondary' type='button' data-v5-action='open-prenatal-original'>Podrobná príprava</button><button class='v5-text-action' type='button' " + (prenatalFromLink ? "data-v5-window-back" : "data-v5-prenatal-home") /* Master 4.2.7: z Plánu späť do Plánu */ + ">Späť</button></div>";
     } else if (section === "mother") {
       content = "<div class='v5-form-card'><label>Čo chcem mať pripravené pre seba<textarea id='v5PrenatalMotherNote' placeholder='Oblečenie, hygiena, pohodlie, podpora…'>" + escapeHtml(state.prenatal.motherNote || "") + "</textarea></label>" +
         "<label>Kto mi môže pomôcť – nepovinné<input id='v5PrenatalHelper' value='" + escapeHtml(state.prenatal.helper || "") + "' placeholder='meno alebo kontakt'></label></div>" +
@@ -6545,10 +6619,18 @@
       if (task[4].feature === "calendar") {
         closeAdaptiveOMenu();
         openCalendarModal();
+      } else if (task[4].feature === "beforeBirth" && openPlanAreaList(state.v5.organizationSection)) {
+        // Master 4.2.7: „Zoznam do tašky“ otvorí rovno zoznam Taška do pôrodnice v Príprave na pôrod (predtým dlaždice Prípravy).
       } else {
         openFeature(task[4].feature);
       }
       return task[4].done ? announce("Úloha je splnená.") : undefined;
+    }
+    // Master 4.2.7 (Samo 29. 11.): oblasť Plánu → podrobný zoznam v Príprave na pôrod; späť vráti oblasť a Plán.
+    const orgDetail = event.target.closest("[data-g2-org-detail]");
+    if (orgDetail) {
+      openPlanAreaList(orgDetail.dataset.g2OrgDetail);
+      return;
     }
     // „Už mám vybavené“ v detaile dokladu odfajkne aj úlohu v kruhu, ku ktorej doklad patrí.
     const adminDone = event.target.closest("[data-v2-admin-done]");
@@ -7624,10 +7706,12 @@
     // Master: položka Plánu otvorí detail jednej veci v novej appke (nie starú obrazovku V1 „Pred narodením“).
     openPrep(prep) {
       if (prep === "doctor" && window.GugubooAdmin?.open) return window.GugubooAdmin.open("sk.process.vyber_pediatra");
+      // Master 4.2.7: z Plánu (úloha) – zoznam / Pôrodnica v Príprave na pôrod, späť vráti do Plánu.
+      const fromPlan = Boolean(byId("g2PlanOverlay")?.classList.contains("open"));
       const checklist = { bag: "hospital", home: "home", equipment: "home", supplies: "home", doctor: "health" }[prep];
-      if (checklist) return openChecklistCategory(checklist);
+      if (checklist) return openChecklistCategory(checklist, fromPlan);
       openFeature("beforeBirth");
-      if (prep === "hospital") { state.v5.prenatalSection = "hospital"; persist(); renderPrenatal(); }
+      if (prep === "hospital") { state.v5.prenatalSection = "hospital"; prenatalFromLink = fromPlan; persist(); renderPrenatal(); }
     },
     MASTER,
     nbWrap: root => g2NbWrap(root) /* Master 4.2.2 (QA S7): test.html */

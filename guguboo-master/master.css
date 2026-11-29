@@ -1492,3 +1492,11 @@ body.v5-active:has(.g2-window.open) .main::before {
 :is(html, #g2t#g2t#g2t#g2t) body.v5-active:not(.welcome-mode):not(.intro-only) #g2MonthOverlay a.v2-source {
   color: var(--t-brand) !important; text-decoration: none !important; border-bottom: 0 !important;
 }
+
+/* Master 4.2.7 (Samo 29. 11.): oblasť Plánu – odkaz na podrobný zoznam v Príprave na pôrod (Odkaz, vľavo pod úlohami). */
+#v5OMenuBody .g2-org-detail { margin: 16px 0 6px; text-align: left; }
+#v5OMenuBody .v5-o-modal-confirm .g2-org-detail { text-align: center; }
+:is(html, #g2n#g2n) body.v5-active #v5OMenuBody .g2-org-detail .g2-link { display: inline-block; margin: 0; padding: 12px 0; min-height: 44px; text-align: left; line-height: 20px; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+
+/* Master 4.2.7 (Samo 29. 11.): názov na skratke domova je vždy na jednom riadku – krátky názov (features.X.short), nikdy „…“ ani druhý riadok. */
+:is(html, #g2gl#g2gl#g2gl#g2gl) body.v5-active .g2-shorts .g2-short .g2-short-name { white-space: nowrap !important; }
