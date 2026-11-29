@@ -3,6 +3,22 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-29 – Product Lead (Master 4.2.5: drobné nálezy)
+- **Karta týždňa:** keď sa „· 37,6 cm“ zalomí (320 px), druhý riadok začína „37,6 cm“ – bodka sa na zalomení skryje (ostáva pre čítačku);
+  v jednom riadku ostáva „karfiol · 37,6 cm“. Zalomenie meria JS (`g2HeroDot`), text v DOM sa nemení.
+- **Skloňovanie čísla so slovom:** pri rozsahu rozhoduje posledné číslo – „0–1 mesiac“, „1–2 / 2–3 / 3–4 mesiace“, „4–6 mesiacov“
+  (odznak Tvojho mesiaca aj popis čipov pre čítačku; na čipe ostáva „mes.“). Rovnako „1 deň / 2 dni / 5 dní“ (dni do termínu, GuguChat
+  „o N dní“, Naše momenty, starší kód), „1 fotografia / 2 fotografie“, „1 prvý raz / 2 prvé razy“, „1 položka / 2 položky“.
+- **Tvoj mesiac:** „Každé bábätko je iné a má vlastné tempo.“ je poznámka pod zoznamom (Drobné sivé), nie odrážka; text bez zmeny.
+- **Pôrodnica má vlastnú ikonu** `hospital` (budova s krížikom, Phosphor ako ostatné) – oblasť Plánu aj voľba v Príprave na pôrod
+  (predtým ikona úloh / Plánu, resp. špendlík). Taška ostáva so zoznamom.
+- **Podstránky Prípravy na pôrod** (Taška, Doma, Doklady = Praktické zoznamy pred pôrodom) majú štvorčeky ikon vo farbe Mamy; zaškrtávanie
+  a tlačidlá ostávajú vo farbe značky. Po pôrode Praktické zoznamy bez zmeny.
+- **Plán a Tvoj mesiac** sa otvárajú cez rovnaký závoj ako ostatné okná (rgba(40, 33, 51, .32) + rozmazanie 11 px), nie tmavý tieň bez rozmazania.
+- **Všetko – „Telo po pôrode“:** zalomenie nespôsobuje prilepená predložka – na 390 px sa názov nezmestí (113 px textu, 110 px miesta);
+  bez prilepenia by bolo „Telo po / pôrode“. Na 430 px je v jednom riadku. Nemenené (zmena odsadení dlaždíc = dizajn); test overuje,
+  že sa názov dlaždice zalomí len vtedy, keď sa nezmestí.
+
 ## 2026-11-29 – Product Lead (Master 4.2.4: opravy po nezávislej kontrole snímok 4.2.3)
 - **Plán:** „Vybavené“ a „Pripomeň o týždeň“ sú aj v noci tlačidlá – nočná fialová pilulka `--v5-brand-soft` s textom `#c6bcff`
   (≥ 4,5 : 1), text = Odkaz 700 15 (deň aj noc). Štítok „Príprava podľa oblastí“ zarovnaný s „Teraz“.

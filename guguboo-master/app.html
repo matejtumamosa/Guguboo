@@ -3118,13 +3118,13 @@
     }
   </style>
   <link rel="stylesheet" href="v4-upgrade.css">
-  <script>window.GUGUBOO_V2_VERSION = "Master 4.2.4";</script>
+  <script>window.GUGUBOO_V2_VERSION = "Master 4.2.5";</script>
   <link rel="stylesheet" href="v5-mobile.css?v=m1.6c">
   <link rel="stylesheet" href="private-space.css?v=1">
   <link rel="stylesheet" href="teeth.css?v=1">
   <link rel="stylesheet" href="activities.css?v=m4.0.3">
   <link rel="stylesheet" href="v2.css?v=m3.2">
-  <link rel="stylesheet" href="master.css?v=m4.2.4">
+  <link rel="stylesheet" href="master.css?v=m4.2.5">
   <link rel="stylesheet" href="g2-icons.css?v=m1.4">
   <link rel="stylesheet" href="g2-type.css?v=m1.9.1a">
   <link rel="stylesheet" href="g2-intro.css?v=m4.2.1">
@@ -7064,7 +7064,7 @@
       renderBirthCard();
       $("babyNameLabel").textContent = name;
       $("babyAgeLabel").textContent = expecting
-        ? [sexText, dueDays === null ? "ešte čakáme - nastav termín" : (dueDays >= 0 ? `${dueDays} dní do termínu` : `${Math.abs(dueDays)} dní po termíne`)].filter(Boolean).join(" · ")
+        ? [sexText, dueDays === null ? "ešte čakáme - nastav termín" : (dueDays >= 0 ? `${slovakDays(dueDays)} do termínu` : `${slovakDays(Math.abs(dueDays))} po termíne`)].filter(Boolean).join(" · ")
         : [sexText, days === null ? "nastav profil dieťaťa" : `${days}. deň života`].filter(Boolean).join(" · ");
       if ($("homeBabyName")) $("homeBabyName").textContent = name;
       if ($("homeBabyMeta")) $("homeBabyMeta").textContent = expecting
@@ -7168,7 +7168,7 @@
       if ($("pregnancyFruit")) $("pregnancyFruit").textContent = sizeText || "-";
       if ($("pregnancyFruitText")) $("pregnancyFruitText").textContent = week ? "a stále rastie :)" : "zadáš termín a ukážem ti veľkosť";
       if ($("pregnancyTrimester")) $("pregnancyTrimester").textContent = !week ? "-" : (week < 13 ? "1. trimester" : week < 28 ? "2. trimester" : "3. trimester");
-      if ($("pregnancyDaysLeft")) $("pregnancyDaysLeft").textContent = dueLeft === null ? "-" : (dueLeft >= 0 ? `${dueLeft} dní` : `${Math.abs(dueLeft)} dní po termíne`);
+      if ($("pregnancyDaysLeft")) $("pregnancyDaysLeft").textContent = dueLeft === null ? "-" : (dueLeft >= 0 ? slovakDays(dueLeft) : `${slovakDays(Math.abs(dueLeft))} po termíne`);
       if ($("pregnancyGrowthAdvice")) {
         const advice = pregnancyAdvice(week);
         $("pregnancyGrowthAdvice").innerHTML = advice.map(item => `<div class="item"><main><strong>${escapeHtml(item)}</strong><span class="muted small">Praktický krok pre toto obdobie.</span></main></div>`).join("");
@@ -7181,7 +7181,7 @@
       if ($("supportGuideText")) $("supportGuideText").textContent = expecting
         ? "Vyber, čo chceš pred pôrodom upratať. Dám ti otázky pre úrad, Sociálnu poisťovňu alebo zamestnávateľa – bez toho, aby Guguboo nahrádzalo právnika."
         : "Vyber, čo riešiš po narodení. Pomôžem ti oddeliť automatické veci od tých, ktoré treba overiť alebo niekomu poslať.";
-      $("beforeBirthTitle").textContent = dueDays === null ? "Nemusíš mať nič v hlave." : (dueDays >= 0 ? `${dueDays} dní do termínu` : `${Math.abs(dueDays)} dní po termíne`);
+      $("beforeBirthTitle").textContent = dueDays === null ? "Nemusíš mať nič v hlave." : (dueDays >= 0 ? `${slovakDays(dueDays)} do termínu` : `${slovakDays(Math.abs(dueDays))} po termíne`);
       $("beforeBirthText").textContent = dueDays === null
         ? "Guguboo ťa krok po kroku prevedie prípravou na pôrod aj prvé dni doma — nastav termín a appka ukáže, čo má práve teraz najväčší zmysel."
         : "Nemusíš riešiť všetko naraz. Guguboo vyberie najbližšie praktické kroky podľa toho, koľko času zostáva.";
@@ -7708,7 +7708,7 @@
         ["Posledné jedlo", feedText],
         ["Prebalenie", diaperText],
         ["Najbližšia úloha", taskText],
-        ["Nákup", shoppingCount ? `${shoppingCount} položiek v zozname. Otvor nákup a kúp presne značku, veľkosť a typ.` : "Nákupný zoznam je prázdny."]
+        ["Nákup", shoppingCount ? `${shoppingCount} ${shoppingCount === 1 ? "položka" : shoppingCount < 5 ? "položky" : "položiek"} v zozname. Otvor nákup a kúp presne značku, veľkosť a typ.` : "Nákupný zoznam je prázdny."]
       ].map(([title, text]) => `<div class="age-card"><b>${escapeHtml(title)}</b><span>${escapeHtml(text)}</span></div>`).join("");
       wrap.innerHTML = overviewHtml;
       const fatherPanel = $("fatherHomePanel");
@@ -7725,7 +7725,7 @@
       const growth = state.growth.slice(-8).map(g => `- ${g.date ? new Date(g.date + "T00:00:00").toLocaleDateString("sk-SK") : fmtTime(g.created)} · ${[g.weight, g.height, g.head].filter(Boolean).join(" · ")}${g.note ? " · " + g.note : ""}`).join("\n") || "- bez rastových meraní";
       return `Report
 Dieťa: ${name}
-Vek: ${ageDays() === null ? "nezadaný" : ageDays() + " dní"}
+Vek: ${ageDays() === null ? "nezadaný" : slovakDays(ageDays())}
 Dátum narodenia: ${state.profile.birth || "-"}
 Čas narodenia: ${state.profile.birthTime || "-"}
 Miesto narodenia: ${state.profile.birthPlace || "-"}
@@ -8219,6 +8219,7 @@ Otázky:
       updateWelcomeFruitAvatar();
     }
 
+    // Master 4.2.5 (QA N2): aj starší kód (dni do termínu, vek, report) skloňuje „1 deň / 2 dni / 5 dní“ cez slovakDays.
     function slovakDays(count) {
       const n = Math.abs(count);
       if (n === 1) return `${count} deň`;
@@ -9525,7 +9526,7 @@ Otázky:
       const t = text.toLowerCase();
       const urgentLine = "Ak dieťa ťažko dýcha, modrá, nereaguje, má kŕče, opuch tváre/jazyka, silné krvácanie, vážny úraz alebo máš pocit akútneho stavu, volaj 155/112.";
       const age = ageDays();
-      const babyAge = age === null ? "vek nie je zadaný" : `${age} dní`;
+      const babyAge = age === null ? "vek nie je zadaný" : slovakDays(age);
 
       const immediateRedFlags = [
         "nedýcha", "nedycha", "bezvedom", "nereaguje", "nepreberá", "neprebera",
@@ -10031,8 +10032,8 @@ Otázky:
   <script src="journey-engine.js?v=m4.2.2a"></script>
   <script src="baby-figure.js?v=m4.2"></script>
   <script src="g2-safety.js?v=m4.0.1"></script>
-  <script src="v5-mobile.js?v=m4.2.4"></script>
-  <script src="guguchat.js?v=m4.2.4"></script>
+  <script src="v5-mobile.js?v=m4.2.5"></script>
+  <script src="guguchat.js?v=m4.2.5"></script>
   <script src="v2-birth.js?v=m4.0"></script>
   <script src="v2-tour.js?v=m4.0"></script>
   <script src="v2-announce.js?v=m4.0"></script>

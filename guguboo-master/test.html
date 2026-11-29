@@ -2642,7 +2642,7 @@
               if (!/^Asi ako .+ · \S/.test(sub.textContent)) out.push("text: " + sub.textContent);
               const size = sub.querySelector(".g2-hero-size");
               if (!/^· /.test(size.textContent)) out.push("bodka nie je pri údaji: " + size.textContent);
-              if (size.getClientRects().length > 1) out.push("„" + size.textContent + "“ na dvoch riadkoch");
+              if (new Set([...size.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top))).size > 1) /* Master 4.2.5 (QA N1): bodka je vlastný <span> – počítajú sa riadky, nie fragmenty */ out.push("„" + size.textContent + "“ na dvoch riadkoch");
               if (size.getBoundingClientRect().right > sub.closest(".g2-hero").getBoundingClientRect().right) out.push("údaj preteká z karty");
               eq(out, [], w + " × " + h);
               eq(app.errors, [], "chyby v konzole");
@@ -2697,6 +2697,193 @@
               if (home.bottom - t.bottom < 16) out.push("pod kartou len " + Math.round(home.bottom - t.bottom) + " px (tieň sa oreže)");
               const hm = doc.getElementById("home");
               if (hm.scrollHeight > hm.clientHeight + 1) out.push("domov sa posúva (" + hm.scrollHeight + " > " + hm.clientHeight + ")");
+              eq(out, [], w + " × " + h);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        }
+      }
+    },
+    {
+      // Master 4.2.5: drobné nálezy (N1–N7) – bodka na zalomení karty týždňa, skloňovanie mesiacov, poznámka o tempe, ikona Pôrodnice,
+      // podstránky Prípravy vo farbe Mamy, závoj Plánu, zalomenie dlaždíc vo Všetko.
+      name: "Kontrola 4.2.5",
+      tests: {
+        "N1 (4.2.5): karta týždňa – na zalomení bez „·“ na začiatku riadku (320 px), na 390 px „karfiol · 37,6 cm“ v jednom riadku; text sa nemení": async () => {
+          for (const [w, h] of [[320, 568], [390, 844]]) {
+            const app = await bootApp(seed("pred"), { width: w, height: h });
+            try {
+              const { doc, win } = app, out = [];
+              const sub = await waitFor(() => doc.querySelector("#home .g2-hero-sub .g2-hero-size .g2-hero-dot") && doc.querySelector("#home .g2-hero-sub"));
+              assert(sub, w + ": chýba údaj o veľkosti");
+              await sleep(150);
+              const size = sub.querySelector(".g2-hero-size"), dot = size.querySelector(".g2-hero-dot");
+              if (!/^Asi ako .+ · \S/.test(sub.textContent)) out.push("text sa zmenil: " + sub.textContent);
+              const line = parseFloat(win.getComputedStyle(sub).lineHeight) || 20;
+              const wrapped = size.getBoundingClientRect().top - sub.getBoundingClientRect().top > line / 2;
+              const dotShown = dot.getBoundingClientRect().width > 2;
+              if (wrapped && dotShown) out.push("druhý riadok začína „·“");
+              if (wrapped && Math.abs(size.getBoundingClientRect().left - sub.getBoundingClientRect().left) > 1.5) out.push("„" + size.textContent.trim() + "“ nezačína na začiatku riadku");
+              if (!wrapped && !dotShown) out.push("v jednom riadku chýba „·“");
+              if (w === 390 && wrapped) out.push("390 px: údaj sa zalomil (" + sub.textContent + ")");
+              if (w === 320 && !wrapped) out.push("320 px: test čakal zalomenie – over seed (" + sub.textContent + ")");
+              eq(out, [], w + " × " + h);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "N2 (4.2.5): Tvoj mesiac – „0–1 mesiac“, „1–2 mesiace“ … „4–6 mesiacov“ (odznak aj popis čipov); Naše momenty skloňujú dni, fotografie a prvé razy": async () => {
+          const app = await bootApp(seed("po"), { width: 390, height: 844 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            const want = n => n === 1 ? "mesiac" : n >= 2 && n <= 4 ? "mesiace" : "mesiacov";
+            V5.openMonth();
+            const ids = await waitFor(() => { const b = [...doc.querySelectorAll("#g2MonthOverlay .v2-week-strip button")]; return b.length ? b.map(x => x.dataset.g2Month) : null; });
+            assert(ids, "chýbajú obdobia");
+            for (const id of ids) {
+              doc.querySelector("#g2MonthOverlay .v2-week-strip [data-g2-month='" + id + "']").click();
+              const kicker = await waitFor(() => { const k = doc.querySelector("#g2MonthOverlay .g2-month-kicker"); return k && k.textContent.startsWith(id.replace("-", "–") + " ") ? k : null; });
+              const expected = id.replace("-", "–") + " " + want(Number(id.split("-")[1]));
+              if (!kicker || !kicker.textContent.startsWith(expected)) out.push("odznak " + id + ": „" + (kicker?.textContent || "") + "“, čakané „" + expected + "“");
+              const chip = doc.querySelector("#g2MonthOverlay .v2-week-strip [data-g2-month='" + id + "']");
+              if (!(chip.getAttribute("aria-label") || "").startsWith(expected)) out.push("čip " + id + ": „" + chip.getAttribute("aria-label") + "“");
+            }
+            V5.closeMonth();
+            V5.openFeature("memories");
+            const story = await waitFor(() => [...doc.querySelectorAll(".view.active small")].find(s => /prv(ý|é|ých) ra/.test(s.textContent)), 3000);
+            if (story && /\b1 dní|\b[2-4] dní|\b1 fotografií|\b[2-4] fotografií|\b0 prvé|\b1 prvých/.test(story.textContent)) out.push("Naše momenty: „" + story.textContent + "“");
+            eq(out, [], "skloňovanie");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "N3 (4.2.5): Tvoj mesiac – „Každé bábätko je iné a má vlastné tempo.“ je poznámka pod zoznamom (Drobné sivé, bez odrážky)": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("po", { night }), { width: 390, height: 844 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, out = [], where = night ? "noc" : "deň";
+              const tok = name => { const p = doc.createElement("i"); p.style.color = win.getComputedStyle(doc.body).getPropertyValue(name).trim(); doc.body.appendChild(p); const c = win.getComputedStyle(p).color; p.remove(); return c; };
+              V5.openMonth();
+              const note = await waitFor(() => [...doc.querySelectorAll("#g2MonthOverlay .v2-size-dev p")].find(p => /^Každé bábätko je iné a má vlastné tempo\.$/.test(p.textContent.trim())));
+              assert(note, where + ": veta chýba");
+              if (!note.classList.contains("g2-month-tempo")) out.push("veta je odrážka zoznamu");
+              if (note.nextElementSibling) out.push("veta nie je posledná v karte");
+              const c = win.getComputedStyle(note), before = win.getComputedStyle(note, "::before");
+              if (before.content !== "none" && before.display !== "none") out.push("má odrážku (::before)");
+              if (c.fontSize !== "14px" || c.fontWeight !== "500") out.push("písmo " + c.fontSize + " / " + c.fontWeight + " (čakané Drobné 14 / 500)");
+              if (c.color !== tok("--t-muted")) out.push("farba " + c.color + " (čakané --t-muted " + tok("--t-muted") + ")");
+              const head = note.parentElement.querySelector("h3");
+              if (head && Math.abs(note.getBoundingClientRect().left - head.getBoundingClientRect().left) > 1.5) out.push("poznámka nie je zarovnaná s nadpisom karty");
+              eq(out, [], where);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "N4 (4.2.5): Pôrodnica má vlastnú ikonu (budova s krížikom) – v Pláne aj v Príprave na pôrod, nie ikonu Plánu": async () => {
+          const app = await bootApp(seed("pred"), { width: 390, height: 844 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            const iconOf = name => { const x = doc.createElement("div"); x.innerHTML = V5.icon(name); return x.querySelector("svg")?.innerHTML; };
+            assert(V5.iconNames().includes("hospital"), "v iconPaths chýba ikona hospital");
+            V5.openPlan();
+            const row = await waitFor(() => [...doc.querySelectorAll("#g2PlanOverlay .g2-plan-areas-list .v5-row-card")].find(r => r.querySelector("strong")?.textContent.trim() === "Pôrodnica"));
+            assert(row, "Plán: oblasť Pôrodnica chýba");
+            const planIc = row.querySelector(".v5-icon svg")?.innerHTML;
+            if (planIc !== iconOf("hospital")) out.push("Plán: Pôrodnica nemá ikonu hospital");
+            if (planIc === iconOf("checklist")) out.push("Plán: Pôrodnica má ikonu úloh / Plánu");
+            V5.closePlan();
+            V5.openFeature("beforeBirth");
+            const choice = await waitFor(() => doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-hospital']"));
+            if (!choice || choice.querySelector(".v5-icon svg")?.innerHTML !== iconOf("hospital")) out.push("Príprava na pôrod: Pôrodnica nemá rovnakú ikonu ako v Pláne");
+            eq(out, [], "ikona Pôrodnice");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "N5 (4.2.5): podstránky Prípravy na pôrod (Taška, zoznam oblastí) majú štvorčeky ikon vo farbe Mamy – deň aj noc; po pôrode bez zmeny": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("pred", { night }), { width: 390, height: 844 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, out = [], where = night ? "noc" : "deň";
+              const tok = (name, prop = "color") => { const p = doc.createElement("i"); p.style[prop] = win.getComputedStyle(doc.body).getPropertyValue(name).trim(); doc.body.appendChild(p); const c = win.getComputedStyle(p)[prop]; p.remove(); return c; };
+              const mamaBg = tok("--g2-mama-bg", "backgroundColor"), mama = tok("--g2-mama");
+              V5.openFeature("beforeBirth");
+              const bag = await waitFor(() => doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-bag']"));
+              assert(bag, where + ": Taška chýba");
+              V5.openChecklistCategory("hospital"); // to isté, čo ťuk na Tašku (prenatal-bag → openChecklistCategory("hospital")), bez závislosti od animácie okna
+              const headIc = () => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail-head .v5-icon");
+              await waitFor(() => { const e = headIc(); return e && win.getComputedStyle(e).backgroundColor === mamaBg ? e : null; }, 3000); // okno sa môže ešte raz prekresliť
+              const ic = headIc();
+              assert(ic, where + ": Taška sa neotvorila");
+              const c = win.getComputedStyle(ic);
+              if (c.backgroundColor !== mamaBg || c.color !== mama) out.push("Taška: štvorček " + c.backgroundColor + " / " + c.color + " (čakané " + mamaBg + " / " + mama + ")");
+              V5.openFeature("checklists");
+              const rows = await waitFor(() => { const r = [...doc.querySelectorAll("#v5Checklists.view.active .v5-checklist-rows .v5-icon")]; return r.length ? r : null; });
+              assert(rows, where + ": zoznam oblastí chýba");
+              await sleep(100);
+              [...doc.querySelectorAll("#v5Checklists.view.active .v5-checklist-rows .v5-icon")].forEach((r, i) => { const s = win.getComputedStyle(r); if (s.backgroundColor !== mamaBg || s.color !== mama) out.push("oblasť " + (i + 1) + ": " + s.backgroundColor + " / " + s.color); });
+              eq(out, [], where);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+          const app = await bootApp(seed("po"), { width: 390, height: 844 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            const p = doc.createElement("i"); p.style.backgroundColor = win.getComputedStyle(doc.body).getPropertyValue("--g2-mama-bg").trim(); doc.body.appendChild(p); const mamaBg = win.getComputedStyle(p).backgroundColor; p.remove();
+            V5.openFeature("checklists");
+            const rows = await waitFor(() => { const r = [...doc.querySelectorAll("#v5Checklists.view.active .v5-checklist-rows .v5-icon")]; return r.length ? r : null; });
+            assert(rows, "po pôrode: Praktické zoznamy chýbajú");
+            eq(rows.filter(r => win.getComputedStyle(r).backgroundColor === mamaBg).length, 0, "po pôrode Praktické zoznamy nie sú ružové (patria Rodine)");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "N6 (4.2.5): Plán sa otvára cez rovnaký závoj ako ostatné okná (farba + rozmazanie), nie tmavý tieň bez rozmazania": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("pred", { night }), { width: 390, height: 844 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, out = [], where = night ? "noc" : "deň";
+              const veil = () => { const s = win.getComputedStyle(doc.querySelector(".main"), "::before"); return s.content === "none" || s.content === "normal" ? null : s.backgroundColor + " " + (s.backdropFilter || s.webkitBackdropFilter); };
+              V5.openFeature("calendar");
+              const cal = await waitFor(() => doc.querySelector("#v5Calendar.view.active") && veil());
+              assert(cal, where + ": Kalendár bez závoja – test nemá s čím porovnať");
+              V5.windowCloseAll?.();
+              V5.openHome?.();
+              await waitFor(() => !veil());
+              V5.openPlan();
+              const plan = await waitFor(() => doc.querySelector("#g2PlanOverlay.open") && veil());
+              if (plan !== cal) out.push("Plán: závoj „" + plan + "“, ostatné okná „" + cal + "“");
+              if (!/blur/.test(plan || "")) out.push("Plán: závoj bez rozmazania");
+              const shadow = win.getComputedStyle(doc.querySelector("#g2PlanOverlay")).boxShadow;
+              if (/0px 0px 0px \d{3,}px/.test(shadow)) out.push("Plán: stále tmavý tieň cez celú obrazovku (" + shadow + ")");
+              V5.closePlan();
+              await waitFor(() => !veil());
+              if (veil()) out.push("závoj ostal po zatvorení Plánu");
+              eq(out, [], where);
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "N7 (4.2.5): Všetko – názov dlaždice sa zalomí len vtedy, keď sa do riadku nezmestí (prilepená predložka zlom nevynúti)": async () => {
+          for (const [w, h] of [[390, 844], [430, 932], [320, 568]]) {
+            const app = await bootApp(seed("po"), { width: w, height: h });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5, out = [];
+              V5.openDrawer();
+              const tiles = await waitFor(() => { const t = [...doc.querySelectorAll("#v5DrawerOverlay .g2-tile")].filter(isVisible); return t.length > 6 ? t : null; });
+              assert(tiles, w + ": dlaždice chýbajú");
+              await sleep(100);
+              tiles.forEach(tile => {
+                const name = tile.querySelector(":scope > span:not(.g2-tile-ic)");
+                if (!name) return;
+                const cs = win.getComputedStyle(tile), ic = tile.querySelector(".g2-tile-ic");
+                const avail = tile.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (ic ? ic.getBoundingClientRect().width + (parseFloat(cs.columnGap) || 0) : 0);
+                const probe = name.cloneNode(true);
+                probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;width:auto;max-width:none";
+                tile.appendChild(probe);
+                const natural = probe.getBoundingClientRect().width;
+                probe.remove();
+                const lh = parseFloat(win.getComputedStyle(name).lineHeight) || 22;
+                const lines = Math.round(name.getBoundingClientRect().height / lh);
+                if (lines > 1 && natural <= avail - 0.5) out.push("„" + name.textContent.trim() + "“ na " + lines + " riadkoch, hoci sa zmestí (" + natural.toFixed(1) + " ≤ " + avail.toFixed(1) + " px)");
+              });
               eq(out, [], w + " × " + h);
               eq(app.errors, [], "chyby v konzole");
             } finally { app.remove(); }

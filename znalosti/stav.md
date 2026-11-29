@@ -2,9 +2,18 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.4)_
+_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.5)_
 
 ## Verzia
+
+- **Master 4.2.5 – drobné nálezy** (pozri `rozhodnutia.md`): karta týždňa bez „·“ na začiatku zalomeného riadku, skloňovanie
+  „1–2 mesiace“ / „4–6 mesiacov“ a „2 dni“ / „5 dní“ (aj GuguChat, Naše momenty, starší kód), „Každé bábätko je iné…“ ako poznámka pod
+  zoznamom, Pôrodnica s vlastnou ikonou `hospital`, podstránky Prípravy na pôrod ružové, Plán a Tvoj mesiac s rovnakým závojom
+  (rozmazanie) ako ostatné okná. „Telo po pôrode“ vo Všetko sa na 390 px láme, lebo sa nezmestí (nie kvôli prilepenej predložke) – nemenené.
+  Sada testov „Kontrola 4.2.5“. CACHE ostáva `guguboo-m-app-4.2`.
+  **Ostáva (mimo rozsahu):** v položkách Praktických zoznamov (Taška…) ostávajú predložky na konci riadku („zápisnica o / určení“) – položka
+  je `<label>`, ktorý `g2NbWrap` vynecháva; Praktické zoznamy po pôrode sú ešte fialové (nie farba Rodiny); skratka Príprava na pôrod
+  na domove má tú istú ikonu ako Plán a Taška.
 
 - **Master 4.2.4 – opravy po kontrole snímok 4.2.3** (pozri `rozhodnutia.md`): Plán v noci s tlačidlami (pilulky), oblasť „Doma“,
   Tvoj mesiac bez žiary čipu, ikony Telo po pôrode (lotos) a Kontrola po pôrode (stetoskop), „· 37,6 cm“ spolu, poznámka v Mame

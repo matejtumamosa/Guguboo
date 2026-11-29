@@ -343,7 +343,7 @@
     if (!items.length) return { text: "Teraz nemáš nič naliehavé. Keď sa niečo priblíži, ozvem sa.", actions: [] };
     const tasks = focus === "tasks" ? items.filter(item => item.type === "task") : items;
     const first = tasks[0] || items[0];
-    const lines = tasks.slice(0, 4).map(item => "• " + item.title + (item.horizon === "soon" ? " (o " + item.startsInDays + " dní)" : ""));
+    const lines = tasks.slice(0, 4).map(item => "• " + item.title + (item.horizon === "soon" ? " (o " + item.startsInDays + (item.startsInDays === 1 ? " deň" : item.startsInDays >= 2 && item.startsInDays <= 4 ? " dni" : " dní") + ")" /* Master 4.2.5 (QA N2) */ : ""));
     const intro = focus === "tasks"
       ? (tasks.length === 1 ? "Z dôležitých vecí ti zostáva jedna." : "Z dôležitých vecí ti zostávajú " + tasks.length + ".")
       : "Teraz je dôležité:";
@@ -369,7 +369,7 @@
     const placed = [...plan.what_is_relevant_now, ...plan.what_is_coming, ...plan.later, ...plan.done].find(entry => entry.id === id);
     if (!item) return { text: fallbackText, actions: [] };
     if (placed?.done) return { text: "„" + item.title + "“ už máš hotové.", actions: [{ label: "Otvoriť", kind: "open", value: id }, { label: "Vrátiť ako nehotové", kind: "undo", value: id }] };
-    const when = !placed ? "" : placed.horizon === "now" ? "Teraz je na to vhodný čas." : placed.horizon === "soon" ? "Bude to aktuálne o " + placed.startsInDays + " dní." : "Na toto je ešte čas – ozvem sa.";
+    const when = !placed ? "" : placed.horizon === "now" ? "Teraz je na to vhodný čas." : placed.horizon === "soon" ? "Bude to aktuálne o " + placed.startsInDays + (placed.startsInDays === 1 ? " deň." : placed.startsInDays >= 2 && placed.startsInDays <= 4 ? " dni." : " dní.") /* Master 4.2.5 (QA N2) */ : "Na toto je ešte čas – ozvem sa.";
     return { text: item.title + ".\n" + (item.why || "") + (when ? "\n\n" + when : ""), item: id, actions: itemActions(item) };
   }
 

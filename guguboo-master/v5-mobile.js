@@ -17,6 +17,8 @@
   })[character]);
   // Master 4.0.2 (kontrola snímok): bez osamoteného krátkeho slova na konci zalomeného názvu – nezalomiteľná medzera pred ním.
   const noOrphan = html => String(html).replace(/ ([^ ]{1,7})$/, " $1");
+  // Master 4.2.5 (QA N2): číslo + slovo po slovensky – 1 mesiac, 2–4 mesiace, 0 a 5+ mesiacov (pri rozsahu „1–2“ rozhoduje posledné číslo).
+  const skPlural = (n, one, few, many) => { const k = Math.abs(Number(n)); return k === 1 ? one : k >= 2 && k <= 4 ? few : many; };
   // Master 2.9 (Plán F1): fotky a nahrávky môžu byť v IndexedDB (odkaz media:<id>, g2-media.js) – src pre <img> a zvuk.
   const mediaImgSrc = value => (window.G2Media ? window.G2Media.srcAttr(value) : "src='" + escapeHtml(value) + "'");
   const mediaAudioSrc = value => (window.G2Media ? window.G2Media.cached(value) : value || "");
@@ -117,6 +119,8 @@
     bandaids: "<path d='M184.57,128l27.71-27.72a40,40,0,1,0-56.56-56.56L128,71.43,100.28,43.72a40,40,0,1,0-56.56,56.56L71.43,128,43.72,155.72a40,40,0,1,0,56.56,56.56L128,184.57l27.72,27.71a40,40,0,1,0,56.56-56.56ZM167,55A24,24,0,1,1,201,89l-27.72,27.72L139.31,82.75Zm-5.09,73L128,161.94,94.06,128,128,94.06ZM55,89h0A24,24,0,1,1,89,55l27.72,27.72L82.75,116.69ZM89,201A24,24,0,1,1,55,167l27.72-27.72,33.94,33.94Zm112,0A24,24,0,0,1,167,201l-27.72-27.72,33.94-33.94L201,167A24,24,0,0,1,201,201Zm-85-73a12,12,0,1,1,12,12A12,12,0,0,1,116,128Z'/>",
     dropHalf: "<path d='M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM200,144a70.57,70.57,0,0,1-.46,8H136V136h63.64Q200,140,200,144ZM183.39,88H136V72h36.89A175.85,175.85,0,0,1,183.39,88ZM136,200h37.19A71.67,71.67,0,0,1,136,215.54Zm0-16V168h59.87a72,72,0,0,1-8,16Zm0-64V104h55.39a116.84,116.84,0,0,1,5.45,16Zm23.89-64H136V32.6A257.22,257.22,0,0,1,159.89,56ZM56,144c0-50,42.26-92.71,64-111.4V215.54A72.08,72.08,0,0,1,56,144Z'/>",
     stethoscope: "<path d='M220,160a12,12,0,1,1-12-12A12,12,0,0,1,220,160Zm-4.55,39.29A48.08,48.08,0,0,1,168,240H144a48.05,48.05,0,0,1-48-48V151.49A64,64,0,0,1,40,88V40a8,8,0,0,1,8-8H72a8,8,0,0,1,0,16H56V88a48,48,0,0,0,48.64,48c26.11-.34,47.36-22.25,47.36-48.83V48H136a8,8,0,0,1,0-16h24a8,8,0,0,1,8,8V87.17c0,32.84-24.53,60.29-56,64.31V192a32,32,0,0,0,32,32h24a32.06,32.06,0,0,0,31.22-25,40,40,0,1,1,16.23.27ZM232,160a24,24,0,1,0-24,24A24,24,0,0,0,232,160Z'/>",
+    // Master 4.2.5 (QA N4): Pôrodnica = budova s krížikom (Phosphor Hospital, linková ako ostatné) – v Pláne, Príprave na pôrod aj Praktických zoznamoch.
+    hospital: "<path d='M248,208h-8V128a16,16,0,0,0-16-16H168V48a16,16,0,0,0-16-16H56A16,16,0,0,0,40,48V208H32a8,8,0,0,0,0,16H248a8,8,0,0,0,0-16Zm-24-80v80H168V128ZM56,48h96V208H136V160a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48H56Zm64,160H88V168h32ZM72,96a8,8,0,0,1,8-8H96V72a8,8,0,0,1,16,0V88h16a8,8,0,0,1,0,16H112v16a8,8,0,0,1-16,0V104H80A8,8,0,0,1,72,96Z'/>",
     handPalm: "<path d='M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z'/>",
     ear: "<path d='M216,104a8,8,0,0,1-16,0,72,72,0,0,0-144,0c0,26.7,8.53,34.92,17.57,43.64C82.21,156,92,165.41,92,188a36,36,0,0,0,36,36c10.24,0,18.45-4.16,25.83-13.09a8,8,0,1,1,12.34,10.18C155.81,233.64,143,240,128,240a52.06,52.06,0,0,1-52-52c0-15.79-5.68-21.27-13.54-28.84C52.46,149.5,40,137.5,40,104a88,88,0,0,1,176,0Zm-38.13,57.08A8,8,0,0,0,166.93,164,8,8,0,0,1,152,160c0-9.33,4.82-15.76,10.4-23.2,6.37-8.5,13.6-18.13,13.6-32.8a48,48,0,0,0-96,0,8,8,0,0,0,16,0,32,32,0,0,1,64,0c0,9.33-4.82,15.76-10.4,23.2-6.37,8.5-13.6,18.13-13.6,32.8a24,24,0,0,0,44.78,12A8,8,0,0,0,177.87,161.08Z'/>",
     check: "<path d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/>",
@@ -247,6 +251,7 @@
     bandaids: "<path d='M206.63,94.63,173.25,128,128,82.75l33.37-33.38a32,32,0,0,1,45.26,45.26ZM49.37,161.37a32,32,0,0,0,45.26,45.26L128,173.25,82.75,128ZM82.75,128,128,82.75,94.63,49.37A32,32,0,0,0,49.37,94.63Zm90.5,0L128,173.25l33.37,33.38a32,32,0,0,0,45.26-45.26Z' opacity='.2'/>",
     dropHalf: "<path d='M208,144a80,80,0,0,1-80,80V16S208,72,208,144Z' opacity='.2'/>",
     stethoscope: "<path d='M240,160a32,32,0,1,1-32-32A32,32,0,0,1,240,160Z' opacity='.2'/>",
+    hospital: "<path d='M160,48V216H128V160H80v56H48V48a8,8,0,0,1,8-8h96A8,8,0,0,1,160,48Z' opacity='.2'/>", // Master 4.2.5 (QA N4)
     handPalm: "<path d='M208,116v36a80,80,0,0,1-160,0V76a20,20,0,0,1,40,0V44a20,20,0,0,1,40,0V60a20,20,0,0,1,40,0v56a20,20,0,0,1,40,0Z' opacity='.2'/>",
     ear: "<path d='M208,104c0,40-14.44,72-48,112-8.07,9.77-18.34,16-32,16a44,44,0,0,1-44-44c0-41.49-36-28-36-84a80,80,0,0,1,160,0Z' opacity='.2'/>",
     check: "<path d='M232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Z' opacity='.2'/>",
@@ -499,7 +504,7 @@
       ["v5-home-clothes", "Základné oblečenie", "products", "Pár kúskov na prvé dni."],
       ["v5-prenatal-car-seat", "Autosedačka na cestu domov", "travel", "Ak pôjdete z pôrodnice autom, autosedačka sa hodí pripraviť vopred." /* Master 4.0 (Audit T92) */]
     ] },
-    { id: "hospital", label: "Pôrodnica", shortLabel: "Taška", description: "Taška po malých častiach.", icon: "checklist", start: 30, tasks: [
+    { id: "hospital", label: "Pôrodnica", shortLabel: "Taška", description: "Taška po malých častiach.", icon: "hospital" /* Master 4.2.5 (QA N4): nie ikona Plánu */, start: 30, tasks: [
       ["v5-bag-mother", "Veci pre mamu", "profile", "Na pobyt v pôrodnici.", { feature: "beforeBirth", label: "Zoznam do tašky" }],
       ["v5-bag-baby", "Veci pre bábätko", "baby", "Oblečenie a potreby pre bábätko na prvé dni v pôrodnici.", { feature: "beforeBirth", label: "Zoznam do tašky" }],
       ["v5-bag-hygiene", "Hygiena a praktické potreby", "bath", "Drogéria a drobnosti, ktoré sa v pôrodnici zídu.", { feature: "beforeBirth", label: "Zoznam do tašky" }],
@@ -1106,7 +1111,7 @@
     if (!state.profile.due) return "Doplň termín";
     const days = window.GugubooJourney?.dueDays?.(state.profile.due) ?? NaN;
     if (!Number.isFinite(days)) return "Doplň termín";
-    if (days > 1) return days + " dní do termínu";
+    if (days > 1) return skCount(days, "deň", "dni", "dní") + " do termínu"; // Master 4.2.5 (QA N2): „2 dni“, „5 dní“
     if (days === 1) return "Zajtra je termín";
     if (days === 0) return "Dnes je termín";
     return "Termín už prešiel";
@@ -1391,7 +1396,21 @@
     if (timers && timers.classList.contains("active") && timers.offsetHeight) barTop = Math.min(barTop, timers.getBoundingClientRect().top);
     // Master 1.8: 12 px nad lištou – posledný riadok („Dnes stačí jedno“) nezaniká v tieni lišty ani na 375 × 667.
     document.documentElement.style.setProperty("--g2-home-h", Math.max(0, Math.floor(barTop - top - 12)) + "px");
+    g2HeroDot();
   }
+  // Master 4.2.5 (QA N1): „· 37,6 cm“ zalomené na druhý riadok → bez bodky na začiatku riadku („37,6 cm“); v jednom riadku ostáva
+  // „karfiol · 37,6 cm“. Meria sa poloha údaja voči prvému riadku (CSS samo zalomenie nespozná); text v DOM sa nemení.
+  function g2HeroDot() {
+    document.querySelectorAll("#home .g2-hero-sub .g2-hero-size").forEach(size => {
+      const sub = size.closest(".g2-hero-sub");
+      size.classList.remove("is-wrapped");
+      const rect = size.getClientRects()[0];
+      if (!rect || !sub.offsetHeight) return;
+      const line = parseFloat(getComputedStyle(sub).lineHeight) || 20;
+      if (rect.top - sub.getBoundingClientRect().top > line / 2) size.classList.add("is-wrapped");
+    });
+  }
+  if (document.fonts?.ready) document.fonts.ready.then(() => g2FitHome()); // šírka textu až s načítaným Montserratom
   window.addEventListener("resize", () => { requestAnimationFrame(g2FitHome); setTimeout(g2FitHome, 60); });
   // ——— Master 2.2 (Samo 15. 11.): kruh na domove = rýchle záznamy, jedno pravidlo pre všetky obdobia ———
   // Diel = jedna vec (pod názvom „naposledy“). Stred = len bežiaci časovač, inak „Dnes“ (prehľad dnešných zápisov).
@@ -2727,7 +2746,7 @@
         : "";
       // Master 4.2.4 (QA N4): „· 37,6 cm“ sa zalomí spolu (bodka ide na nový riadok s údajom, nie na koniec riadku) – text sa nemení.
       const heroSubHtml = heroSub && heroSub.includes(" · ")
-        ? escapeHtml(heroSub.slice(0, heroSub.indexOf(" · "))) + " <span class='g2-hero-size' data-no-nb>· " + escapeHtml(heroSub.slice(heroSub.indexOf(" · ") + 3)) + "</span>"
+        ? escapeHtml(heroSub.slice(0, heroSub.indexOf(" · "))) + " <span class='g2-hero-size' data-no-nb><span class='g2-hero-dot'>· </span>" /* Master 4.2.5 (QA N1): bodka sa na zalomení skryje (g2HeroDot) */ + escapeHtml(heroSub.slice(heroSub.indexOf(" · ") + 3)) + "</span>"
         : escapeHtml(heroSub);
       const heroHtml = [
         "<section class='g2-hero'><div class='g2-hero-top'>", expecting ? fruitBadge : babyAvatar,
@@ -3906,13 +3925,16 @@
     const idx = periods.indexOf(p);
     const meta = window.GugubooContent.babyMonths.meta || {};
     const text = v => Array.isArray(v) ? v.map(x => (x && x.sk) || (typeof x === "string" ? x : "")).filter(Boolean) : v && v.sk ? [v.sk] : typeof v === "string" ? [v] : [];
-    const block = (title, v, cls) => { const lines = text(v); return lines.length ? "<section class='v2-size-dev " + (cls || "") + "'><h3>" + title + "</h3>" + lines.map(l => "<p>" + escapeHtml(l) + "</p>").join("") + "</section>" : ""; };
-    const strip = periods.map(x => "<button type='button' class='" + [x === p ? "is-selected" : "", x === current ? "is-current" : ""].join(" ").trim() + "' data-g2-month='" + escapeHtml(x.id) + "' aria-pressed='" + String(x === p) + "'><b>" + escapeHtml(String(x.id).replace("-", "–")) + "</b><small>" + (x === current ? "teraz" : "mes.") + "</small></button>").join("");
+    // Master 4.2.5 (QA N3): poznámka (napr. „Každé bábätko je iné…“) ide pod zoznam ako Drobné sivé, nie ako ďalšia odrážka.
+    const block = (title, v, cls, note) => { const lines = text(v); return lines.length ? "<section class='v2-size-dev " + (cls || "") + "'><h3>" + title + "</h3>" + lines.map(l => "<p>" + escapeHtml(l) + "</p>").join("") + (note ? "<p class='g2-month-tempo'>" + escapeHtml(note) + "</p>" : "") + "</section>" : ""; };
+    // Master 4.2.5 (QA N2): obdobie s mesiacom v správnom tvare – „0–1 mesiac“, „1–2 mesiace“, „4–6 mesiacov“ (podľa posledného čísla).
+    const monthRange = id => String(id).replace("-", "–") + " " + skPlural(String(id).split("-").pop(), "mesiac", "mesiace", "mesiacov");
+    const strip = periods.map(x => "<button type='button' class='" + [x === p ? "is-selected" : "", x === current ? "is-current" : ""].join(" ").trim() + "' data-g2-month='" + escapeHtml(x.id) + "' aria-label='" + escapeHtml(monthRange(x.id) + (x === current ? ", teraz" : "")) + "' aria-pressed='" + String(x === p) + "'><b>" + escapeHtml(String(x.id).replace("-", "–")) + "</b><small>" + (x === current ? "teraz" : "mes.") + "</small></button>").join("");
     body.innerHTML = [
       "<div class='v2-week-strip' role='group' aria-label='Vyber obdobie'>", strip, "</div>",
       overYear ? "<p class='g2-note'>Obsah Tvojho mesiaca je zatiaľ do 1. roka.</p>" : "", // Master 4.0.1 (Kontrola N10)
-      "<section class='g2-hero'><div class='g2-hero-text'><small class='g2-month-kicker'>", escapeHtml(String(p.id).replace("-", "–")), " mesiacov", p === current ? " · teraz" : "", "</small><h1>", escapeHtml(p.title || ""), "</h1></div></section>",
-      block("Čo sa v tomto období u mnohých bábätiek môže diať" /* Master 4.0.1 (Kontrola OBSAH N13): rámec pre všetky vety bloku, nie fakt o vlastnom dieťati */, (Array.isArray(p.development) && p.development.length ? p.development.concat([{ sk: "Každé bábätko je iné a má vlastné tempo." }]) : p.development)), // Master 4.0 (Audit Z6): bez normy, s vetou o vlastnom tempe
+      "<section class='g2-hero'><div class='g2-hero-text'><small class='g2-month-kicker'>", escapeHtml(monthRange(p.id)), p === current ? " · teraz" : "", "</small><h1>", escapeHtml(p.title || ""), "</h1></div></section>",
+      block("Čo sa v tomto období u mnohých bábätiek môže diať" /* Master 4.0.1 (Kontrola OBSAH N13): rámec pre všetky vety bloku, nie fakt o vlastnom dieťati */, p.development, "", Array.isArray(p.development) && p.development.length ? "Každé bábätko je iné a má vlastné tempo." : ""), // Master 4.0 (Audit Z6): bez normy, s vetou o vlastnom tempe; 4.2.5 (QA N3) pod zoznamom
       block("Pre bežný deň", p.everyday),
       Number(String(p.id).split("-")[1]) <= 3 && window.G2Safety?.sleepLink ? "<p class='g2-note'>" + window.G2Safety.sleepLink() + "</p>" : "", // Master 4.0 (Audit Z8): bezpečný spánok – len odkaz na jedno miesto
       block("Nápad na hru", p.play),
@@ -5115,7 +5137,7 @@
     const days = new Set(allMoments.map(item => item.date || todayKey(item.created))).size;
     const photos = allMoments.filter(item => item.photo).length;
     target.innerHTML = flowHead("Naše momenty", "Náš príbeh", "", 0, 1) +
-      "<div class='v5-story-output-grid'><section><span>100</span><div><strong>Prvých 100 dní spolu</strong><small>" + days + " dní · " + photos + " fotografií · " + state.v5.firstMoments.length + " prvých razov</small></div></section>" +
+      "<div class='v5-story-output-grid'><section><span>100</span><div><strong>Prvých 100 dní spolu</strong><small>" + skCount(days, "deň", "dni", "dní") + " · " + skCount(photos, "fotografia", "fotografie", "fotografií") + " · " + skCount(state.v5.firstMoments.length, "prvý raz", "prvé razy", "prvých razov") /* Master 4.2.5 (QA N2) */ + "</small></div></section>" +
       "<section><span>1</span><div><strong>Prvý rok spolu</strong><small>Príbeh bude priebežne rásť z rovnakých momentov.</small></div></section></div>" +
       "<div class='v5-info-box'>Výstup si pred uložením alebo tlačou skontroluješ. Chýbajúci deň nevadí.</div>" +
       "<button class='v5-check-categories-button' type='button' data-v5-moments-home>" + icon("back") + " Naše momenty</button>" /* Master 4.0.2: jednotný odkaz späť */;
@@ -5373,7 +5395,7 @@
     let content = "";
     if (section === "home") {
       content = "<div class='v5-choice-grid'>" +
-        choice("prenatal-hospital", "Pôrodnica", "Kontakt a vlastné pokyny.", "pin") +
+        choice("prenatal-hospital", "Pôrodnica", "Kontakt a vlastné pokyny.", "hospital" /* Master 4.2.5 (QA N4): jedna ikona pre Pôrodnicu */) +
         choice("prenatal-bag", "Taška", "Mama · bábätko · odchod.", "checklist") +
         choice("prenatal-home", "Doma" /* Master 4.2.4 (QA N7) */, "Spánok · prebaľovanie · cesta.", "home") +
         choice("prenatal-documents", "Doklady a vybavovanie" /* Master 4.0 (Audit T94) */, "Pediater · poisťovňa · pomoc.", "book") +
