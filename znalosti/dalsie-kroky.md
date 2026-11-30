@@ -89,7 +89,7 @@ Po teste sa rozhodne: spustenie guguboo.com, GuguChat ako AI (hlavne navigátor 
 - **Zvuk na upokojenie:** znejú dážď a more prirodzene? Ak nie, nahradiť krátkymi nahrávkami s voľnou licenciou.
 - **GuguChat:** na aké otázky nemá odpoveď a ako často.
 - **Na rozhodnutie Sama:** ikony „Zápisy pre lekára“ a „Na kontrolu so sebou“; „mama plače“ v GuguChate má zatiaľ len odkaz
-  na Náladu a Kontakty na pomoc; ako počítať týždeň (39+0) a kedy sa mení vek bábätka (dnes o poludní).
+  na Náladu a Kontakty na pomoc. (Týždeň a vek rozhodnuté v 4.3.1: dovŕšené týždne, deň pribudne o polnoci.)
 
 ## Kde čo nájdeš
 

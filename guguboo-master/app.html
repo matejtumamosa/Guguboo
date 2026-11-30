@@ -10,7 +10,9 @@
       if (/[?&]frame=1/.test(window.location.search)) document.documentElement.classList.add("v2-in-frame");
       // Rovnaké pravidlo ako vo frame.html (inak by sa telefón na šírku prehadzoval tam a späť).
       if (window.top === window.self && Math.min(window.innerWidth, screen.width) > 560) {
-        window.location.replace("frame.html" + window.location.hash);
+        // Master 4.3.1: ukážkový režim (?ukazka=uvod | pred | po) sa prenesie do rámčeka telefónu.
+        const ukazka = new URLSearchParams(window.location.search).get("ukazka");
+        window.location.replace("frame.html" + (ukazka ? "?ukazka=" + encodeURIComponent(ukazka) : "") + window.location.hash);
       }
     })();
   </script>
@@ -3118,7 +3120,7 @@
     }
   </style>
   <link rel="stylesheet" href="v4-upgrade.css">
-  <script>window.GUGUBOO_V2_VERSION = "Master 4.3";</script>
+  <script>window.GUGUBOO_V2_VERSION = "Master 4.3.1";</script>
   <link rel="stylesheet" href="v5-mobile.css?v=m4.2.8">
   <link rel="stylesheet" href="private-space.css?v=1">
   <link rel="stylesheet" href="teeth.css?v=1">
@@ -3127,7 +3129,7 @@
   <link rel="stylesheet" href="master.css?v=m4.2.11">
   <link rel="stylesheet" href="g2-icons.css?v=m1.4">
   <link rel="stylesheet" href="g2-type.css?v=m4.2.8">
-  <link rel="stylesheet" href="g2-intro.css?v=m4.2.10">
+  <link rel="stylesheet" href="g2-intro.css?v=m4.3.1">
   <link rel="stylesheet" href="g2-ring.css?v=m4.3">
   <link rel="stylesheet" href="g2-text.css?v=m4.2.8"><!-- Master 3.7: 3 úrovne textu (Hlavné · Bežné · Drobné) + Odkaz – musí byť posledný CSS -->
 </head>
@@ -5663,7 +5665,8 @@
                      { id: "d2", type: "Plienka", value: "Cikalo", created: ago(60), diaper: { type: "wet", reason: "Cikalo" } }], // Master 4.0 (Audit F51)
             v5: { tourDone: true } }
         : { profile: { status: "expecting", due: day(280 - 14 * 7 - 2), country: "SK" }, user: { name: "Lucia" }, onboarded: true, v5: { tourDone: true } };
-      const mem = new Map([[storeKey, JSON.stringify(demo)]]);
+      // Master 4.3.1 (Samo 30. 11.): ?ukazka=uvod = appka od úvodu bez údajov (na skúšanie a pre testerky), nič sa neuloží.
+      const mem = new Map(g2Demo === "uvod" ? [] : [[storeKey, JSON.stringify(demo)]]);
       return { getItem: k => mem.has(k) ? mem.get(k) : null, setItem: (k, v) => { mem.set(k, String(v)); }, removeItem: k => { mem.delete(k); } };
     })() : null;
     const appStorage = g2DemoStore || {
@@ -6625,7 +6628,7 @@
     function pregnancyWeek(dueValue = state.profile.due) {
       const dueDays = dueValue ? calcDueDays(dueValue) : null;
       if (dueDays === null) return null;
-      return Math.max(1, Math.min(42, 40 - Math.floor(dueDays / 7)));
+      return Math.max(1, Math.min(42, 40 - Math.ceil(dueDays / 7))); // Master 4.3.1: dovŕšené týždne (39+0 až 39+6 = 39.), ako journey-engine.js
     }
 
     // V2: ovocný obrázok (8 obrázkov na celé tehotenstvo) nahradilo číslo týždňa – obrázok nesedel
@@ -10029,10 +10032,10 @@ Otázky:
   </script>
   <script src="g2-media.js?v=m2.9"></script><!-- Master 2.9: fotky a nahrávky v IndexedDB (pred v5-mobile.js) -->
   <script src="v4-upgrade.js?v=m2.8"></script>
-  <script src="journey-engine.js?v=m4.2.10"></script>
+  <script src="journey-engine.js?v=m4.3.1"></script>
   <script src="baby-figure.js?v=m4.2"></script>
   <script src="g2-safety.js?v=m4.0.1"></script>
-  <script src="v5-mobile.js?v=m4.2.11"></script>
+  <script src="v5-mobile.js?v=m4.3.1"></script>
   <script src="guguchat.js?v=m4.2.11"></script>
   <script src="v2-birth.js?v=m4.0"></script>
   <script src="v2-tour.js?v=m4.0"></script>
@@ -10047,7 +10050,7 @@ Otázky:
   <script src="teeth.js?v=m4.0.1"></script>
   <script src="activities.js?v=m4.0.2"></script>
   <script src="g2-windows.js?v=m4.2.8"></script>
-  <script src="g2-intro.js?v=m4.2.10"></script>
+  <script src="g2-intro.js?v=m4.3.1"></script>
   <script src="g2-ring.js?v=m4.3"></script>
   <script src="g2-weather.js?v=m4.0.1"></script>
   <script src="g2-backup.js?v=m4.2"></script>

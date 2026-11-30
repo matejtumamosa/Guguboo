@@ -298,11 +298,11 @@
       name: "Týždeň tehotenstva (journey-engine.js – jeden výpočet pre celú appku)",
       tests: {
         "Termín dnes = 40. týždeň": () => eq(J().pregnancyWeek(dueIn(0), FIXED_NOW), 40),
-        "Termín o 1, 6 dní = 40. týždeň; o 8 dní = 39.": () => eq([1, 6, 8].map(d => J().pregnancyWeek(dueIn(d), FIXED_NOW)), [40, 40, 39]),
+        "Termín o 1, 6 dní = 39. týždeň (39+6, 39+1); o 8 dní = 38. (Master 4.3.1: dovŕšené týždne)": () => eq([1, 6, 8].map(d => J().pregnancyWeek(dueIn(d), FIXED_NOW)), [39, 39, 38]),
         "Termín o 140 dní (20 týždňov) = 20. týždeň": () => eq(J().pregnancyWeek(dueIn(140), FIXED_NOW), 20),
-        "Termín o 141 dní = 20. týždeň; o 146 dní = 20.; o 147 = 19.": () => eq([141, 146, 147].map(d => J().pregnancyWeek(dueIn(d), FIXED_NOW)), [20, 20, 19]),
+        "Termín o 141, 146 a 147 dní = 19. týždeň (19+6, 19+1, 19+0); o 148 = 18. (Master 4.3.1)": () => eq([141, 146, 147, 148].map(d => J().pregnancyWeek(dueIn(d), FIXED_NOW)), [19, 19, 19, 18]),
         "Začiatok: termín o 273 dní = 1. týždeň, o 280 a viac dní ostáva 1 (spodná hranica)": () => eq([273, 280, 300].map(d => J().pregnancyWeek(dueIn(d), FIXED_NOW)), [1, 1, 1]),
-        "Po termíne: 1 deň = 41., 14 dní = 42., 60 dní ostáva 42 (horná hranica)": () => eq([-1, -14, -60].map(d => J().pregnancyWeek(dueIn(d), FIXED_NOW)), [41, 42, 42]),
+        "Po termíne: 1 deň = 40. (40+1), 7 dní = 41., 14 dní = 42., 60 dní ostáva 42 (horná hranica; Master 4.3.1)": () => eq([-1, -7, -14, -60].map(d => J().pregnancyWeek(dueIn(d), FIXED_NOW)), [40, 41, 42, 42]),
         "Prázdny alebo chybný termín = žiadny týždeň (null)": () => eq(["", null, "abc", "2026-13"].map(v => J().pregnancyWeek(v, FIXED_NOW)), [null, null, null, null]),
         "Na hodine dňa nezáleží (00:05 aj 23:55 = ten istý týždeň)": () => {
           const due = "2027-01-04";
@@ -317,18 +317,16 @@
           const stage = days => J().context({ profile: { status: "born", birth: iso(addDays(-days, afternoon)) } }, afternoon).life_stage;
           eq([0, 42, 43, 365, 366].map(stage), ["postpartum", "postpartum", "baby", "baby", "parenthood"]);
         },
-        "Nález na rozhodnutie: vek bábätka v dňoch závisí od hodiny (pred poludním o deň menej)": () => {
-          // context() počíta vek od dátumu narodenia o 12:00 (toDate) a zaokrúhľuje nadol; týždeň tehotenstva je kalendárny (bez hodín).
-          const birth = iso(addDays(-42, FIXED_NOW));
-          const at = h => J().context({ profile: { status: "born", birth } }, new Date(2026, 10, 16, h, 0, 0)).baby_age_days;
-          if (at(10) !== at(14)) known("narodenie pred 42 dňami: o 10:00 = " + at(10) + " dní, o 14:00 = " + at(14) + " dní (fáza sa mení o poludní, nie o polnoci).");
+        "Vek bábätka v kalendárnych dňoch – deň pribudne o polnoci (Samo 30. 11., Master 4.3.1)": () => {
+          // Predtým od narodenia o 12:00 → pred poludním o deň menej. Teraz kalendárne dni (ako babyAge vo v5-mobile.js).
+          const birth = "2026-10-05"; // 42 dní pred 16. 11. 2026
+          const at = (d, h) => J().context({ profile: { status: "born", birth } }, new Date(2026, 10, d, h, 0, 0)).baby_age_days;
+          eq([at(16, 0), at(16, 10), at(16, 14), at(16, 23), at(17, 0)], [42, 42, 42, 42, 43], "vek o 0:00, 10:00, 14:00, 23:00 a na druhý deň o 0:00");
         },
         "Bez termínu aj narodenia = nastavenie (setup)": () => eq(J().context({ profile: {} }, FIXED_NOW).life_stage, "setup"),
-        "Nález na rozhodnutie: hranica týždňa (39+0 a 39+1 sú v rôznych týždňoch)": () => {
-          // Vzorec 40 − floor(dni do termínu / 7) = zaokrúhlenie nahor: deň 274–280 (39+1 až 40+0) je „40.“, deň 273 (39+0) je „39.“.
-          // Podľa zvyklosti „N. týždeň = N−1 ukončených týždňov“ by 39+0 malo byť 40. a 40+0 už 41. Nemeníme bez rozhodnutia PL / Content.
-          const w273 = J().pregnancyWeek(dueIn(7), FIXED_NOW), w274 = J().pregnancyWeek(dueIn(6), FIXED_NOW);
-          if (w273 !== w274) known("deň 273 (39+0) = " + w273 + ". týždeň, deň 274 (39+1) = " + w274 + ". týždeň – čaká na rozhodnutie konvencie.");
+        "Týždeň tehotenstva = dovŕšené týždne (39+0 až 39+6 = 39. týždeň, ako tehotenská knižka a NHS; Samo 30. 11., Master 4.3.1)": () => {
+          // dni do termínu → týždeň: 7 (39+0) a 1 (39+6) = 39, 0 (40+0) = 40, 8 (38+6) = 38, −1 (40+1) = 40
+          eq([7, 6, 1, 0, 8, -1, -7].map(d => J().pregnancyWeek(dueIn(d), FIXED_NOW)), [39, 39, 39, 40, 38, 40, 41], "hranice týždňa");
         }
       }
     },

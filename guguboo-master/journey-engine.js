@@ -147,7 +147,9 @@
     return Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / DAY);
   }
   function weekFromDueDays(dueDays) {
-    return dueDays === null || !Number.isFinite(dueDays) ? null : Math.min(42, Math.max(1, 40 - Math.floor(dueDays / 7)));
+    // Master 4.3.1 (Samo 30. 11.): týždeň = dovŕšené týždne ako v tehotenskej knižke a v NHS („39+0 až 39+6“ = 39. týždeň); predtým
+    // 40 − floor(dni / 7) menilo týždeň o deň neskôr (39+0 = 39., ale 39+1 už 40.).
+    return dueDays === null || !Number.isFinite(dueDays) ? null : Math.min(42, Math.max(1, 40 - Math.ceil(dueDays / 7)));
   }
   const asArray = value => Array.isArray(value) ? value : [value];
 
@@ -168,7 +170,10 @@
       pregnancy_week: null, due_days: null, baby_age_days: null
     };
     if (born) {
-      const age = daysBetween(birth, now);
+      // Master 4.3.1 (Samo 30. 11.): vek v kalendárnych dňoch – deň pribudne o polnoci (predtým od narodenia o 12:00, takže až na poludnie);
+      // rovnako ako babyAge() vo v5-mobile.js. Pri zlom dátume ostáva pôvodný výpočet.
+      const cal = calendarDueDays(profile.birth, now);
+      const age = cal === null ? daysBetween(birth, now) : -cal;
       ctx.baby_age_days = age;
       ctx.life_stage = age <= 42 ? "postpartum" : age <= 365 ? "baby" : "parenthood";
     } else if (due) {

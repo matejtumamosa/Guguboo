@@ -152,7 +152,7 @@
   const SEED = "<svg viewBox='0 0 48 48' aria-hidden='true'><circle cx='24' cy='24' r='15' fill='#f7eefc' stroke='#e4d8f6' stroke-width='1.5'/><circle cx='24' cy='24' r='4.2' fill='#f3bfb2' stroke='#dc9d90' stroke-width='1.2'/><circle cx='17' cy='17' r='1.6' fill='#fff'/></svg>";
   const artFor = info => info.comparison ? Fig.fruitSvg(info.comparison) : SEED;
   const artKey = info => info.comparison ? Fig.fruitKey(info.comparison) : "seed";
-  const weekFromDue = due => Math.min(42, Math.max(1, 40 - Math.floor(diffDays(due, today) / 7)));   // ako journey-engine.js
+  const weekFromDue = due => Math.min(42, Math.max(1, 40 - Math.ceil(diffDays(due, today) / 7)));   // ako journey-engine.js (Master 4.3.1: dovŕšené týždne)
 
   // ——— Hlavná veta aha momentu (docs/master/HLAVNA_VETA.md): len pole a index, text vždy z obsahu so zdrojom ———
   const WEEK_LINE = {

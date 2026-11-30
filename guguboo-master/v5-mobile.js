@@ -7212,7 +7212,7 @@
     if (event.target.closest("[data-v2-visit-save]")) {
       const date = byId("v2VisitDate")?.value || todayKey();
       const due = state.profile.due ? new Date(state.profile.due + "T00:00:00") : null;
-      const visitWeek = due ? Math.max(1, Math.min(42, 40 - Math.floor(Math.round((due - new Date(date + "T00:00:00")) / 86400000) / 7))) : null;
+      const visitWeek = due ? Math.max(1, Math.min(42, 40 - Math.ceil(Math.round((due - new Date(date + "T00:00:00")) / 86400000) / 7) /* Master 4.3.1: dovŕšené týždne */)) : null;
       const nextDate = byId("v2VisitNext")?.value || "";
       state.v5.prenatalVisits ||= [];
       state.v5.prenatalVisits.push({

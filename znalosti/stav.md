@@ -6,6 +6,9 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
 
+- **Master 4.3.1:** odkaz `app.html?ukazka=uvod` (od úvodu, v rámčeku telefónu, nič sa neuloží), automatické vyplnenie v úvode bez modrého poľa,
+  týždeň = dovŕšené týždne (39+0 = 39.), vek bábätka sa mení o polnoci.
+
 - **Ďalej: test s prvými testerkami** (Samo 30. 11.: Master 4.3 je pripravená) – kroky, zber dát a harmonogram v `znalosti/dalsie-kroky.md`.
   Najbližšie: iPhone (Samo), prístup pre testerky (náhľad alebo guguboo.com), nábor, inštrukcie, „testovacia správa“ v appke.
 
@@ -228,7 +231,7 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 - Otvorené po 3.4: v 36.+ t. je na domove skratka „Otázky pre lekára“ aj diel „Pre lekára“ (duplicita – rozhodne Samo);
   Bruško a Hlas sú už len v Našich momentoch; vety o Pitie/Na brušku bez noriem – overiť v teste s mamami.
 - Fáza 1 ďalej: časová os nárokov (náhľad) · rozmazanie na iPhone 16e (úloha #9) · kontrola na iPhone a Androide · test s mamami. Prototyp kvetu namiesto kruhu (`prototyp-kvet.html`) – rozpracovaný.
-- Na rozhodnutie: ako počítať týždeň (39+0 = 39. alebo 40.), vek v dňoch sa mení o poludní; Menštruačný kalendár ešte sám hodnotí menštruáciu > 7 dní (audit #28).
+- ~~Ako počítať týždeň a vek~~ (4.3.1: dovŕšené týždne, vek o polnoci). Na rozhodnutie: Menštruačný kalendár ešte sám hodnotí menštruáciu > 7 dní (audit #28).
 - Spustenie guguboo.com: PR #8 (čaká na Sama – keď sa začne testovanie).
 - Web guguboo.com: zapnúť Netlify Form detection, doplniť dátum účinnosti a e-mail na pozvánky v `sukromie.html`,
   právnik pred spustením. Potom web + Master nahradia V1 na guguboo.com (cez PR do `main`).

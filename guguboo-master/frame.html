@@ -8,7 +8,8 @@
        Celý telefón sa zmenší tak, aby bol vždy celý na jednej obrazovke. -->
   <script>
     // Na telefóne (úzka obrazovka) rámček netreba – rovno appka na celú obrazovku.
-    if (window.top === window.self && Math.min(window.innerWidth, screen.width) <= 560) window.location.replace("app.html" + window.location.hash);
+    // Master 4.3.1: ?ukazka=… (napr. uvod – od začiatku, nič sa neuloží) ide ďalej do appky.
+    if (window.top === window.self && Math.min(window.innerWidth, screen.width) <= 560) window.location.replace("app.html" + window.location.search + window.location.hash);
   </script>
   <style>
     :root { color-scheme: light; }
@@ -35,7 +36,9 @@
   <!-- Master 4.0 (Audit F46): bez „web-share“ v allow – Chrome ho hlásil ako neznámu funkciu v konzole; náhľad na počítači zdieľanie nepotrebuje. -->
   <script>
     // Hash (#...) z adresy pošli do appky v rámčeku.
-    if (window.location.hash) document.querySelector(".phone").src = "app.html?frame=1" + window.location.hash;
+    // Master 4.3.1: aj ukážkový režim (?ukazka=uvod | pred | po) – appka v rámčeku telefónu ho dostane tiež.
+    const ukazka = new URLSearchParams(window.location.search).get("ukazka");
+    if (window.location.hash || ukazka) document.querySelector(".phone").src = "app.html?frame=1" + (ukazka ? "&ukazka=" + encodeURIComponent(ukazka) : "") + window.location.hash;
     // Zmenšenie celého telefónu, aby sa zmestil do okna (okraj 24 px).
     function fit() {
       const scale = Math.min(1, (window.innerHeight - 32) / 874, (window.innerWidth - 32) / 450);

@@ -3,6 +3,16 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo (Master 4.3.1: odkaz „od úvodu“ v rámčeku, automatické vyplnenie, týždeň a vek)
+- **`app.html?ukazka=uvod`** = appka od úvodu bez údajov, nič sa neuloží (na skúšanie a ukážky). Na počítači sa otvorí v rámčeku telefónu
+  (`frame.html` prenesie parameter `ukazka` – aj `pred` a `po`). Predtým `test.html?nahlad=uvod` bol bez rámčeka.
+- **Úvod – automatické vyplnenie prehliadača** (napr. meno) už nedáva do poľa modrý obdĺžnik a čierny text – pole vyzerá ako vyplnené ručne.
+- **Týždeň tehotenstva = dovŕšené týždne** (Samo podľa odporúčania PL): 39+0 až 39+6 = „39. týždeň“ – rovnaké číslo ako pred „+“ v tehotenskej
+  knižke a ako v textoch NHS („You're 39 weeks pregnant“). Predtým sa týždeň menil o deň neskôr (39+0 = 39., 39+1 už 40.). Jeden výpočet
+  `40 − ceil(dni do termínu / 7)` v `journey-engine.js`, `app.html` (pregnancyWeek), úvode a pri návšteve lekára v Kalendári.
+- **Vek bábätka v kalendárnych dňoch** – deň pribudne o polnoci (predtým až na poludnie, v `journey-engine.js`; `babyAge()` už počítal kalendárne).
+- Oba bývalé „nálezy na rozhodnutie“ v `test.html` sú teraz riadne testy.
+
 ## 2026-11-30 – Samo (appka pripravená na prvé testerky)
 - **Master 4.3 je pripravená na prvé testerky** – uzavretý test s 5–8 mamami, nie verejné spustenie. Ďalšie kroky, zber dát a harmonogram:
   `znalosti/dalsie-kroky.md` (pre Sama aj Mateja).

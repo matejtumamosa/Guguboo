@@ -445,3 +445,10 @@ body.g2-intro-on :is(#v5BottomBar, #v5Header, .v2-tour-resume) { display: none !
 #g2Intro .today .dot svg { width: 20px !important; height: 20px !important; }
 /* Master 4.2.1 (kontrola N5): zdroj s dátumom overenia je dlhší – samostatný riadok, smie sa zalomiť (na 320 px sa neoreže). */
 #g2Intro .fact .src { display: block; margin: 2px 0 0; white-space: normal; }
+/* Master 4.3.1 (Samo 30. 11.): automatické vyplnenie prehliadača (napr. meno) dávalo do poľa modrý obdĺžnik a čiernu farbu – pole vyzerá
+   rovnako ako vyplnené ručne (biele pozadie poľa, farba textu ako v úvode). */
+#g2Intro .input input:-webkit-autofill, #g2Intro .input input:-webkit-autofill:hover, #g2Intro .input input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important; box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: var(--ink, #3a3350) !important; caret-color: var(--ink, #3a3350); transition: background-color 600000s 0s;
+}
+#g2Intro .input input:autofill { box-shadow: 0 0 0 1000px #fff inset !important; -webkit-text-fill-color: var(--ink, #3a3350) !important; } /* samostatne – neznámy selektor by zrušil celé pravidlo */
