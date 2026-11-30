@@ -3,6 +3,13 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo (Master 4.3.5: zoznam Doma – bez košíka, „Pre mamu“ s vankúšmi)
+- **„Postieľka alebo prenosná postieľka“** (predtým „…alebo košík“ – NHS „Moses basket“; Samo: košík je u nás nezvyčajný a nejasný).
+- **Doma → nová skupina „Pre mamu“:** „Vankúše pod bruško a medzi kolená (aj tehotenský vankúš)“. Samo: „aby aj mama vedela dobre ležať“.
+  Zdroj NHS Tiredness and sleep problems in pregnancy (overené 30. 11. 2026): „You can try supporting your bump with pillows and putting
+  a pillow between your knees.“ Rovnaká veta v Mame → Únava a spánok: „NHS uvádza, že môže pomôcť podoprieť bruško vankúšmi a dať vankúš
+  medzi kolená.“ (informatívne, bez rozkazu).
+
 ## 2026-11-30 – Samo (Master 4.3.4: povinné mená v úvode, druhé ťuknutie na záložku ju zavrie)
 - **Úvod – mená sú povinné** pred aj po pôrode: tvoje meno vždy; meno bábätka, pred pôrodom stačí „Ešte nemáme vybrané“ (uloží sa „Bábätko“).
   Kým chýbajú, „Pokračovať“ je neaktívne; po ťuku sa pod prázdnym poľom ukáže pokojná veta („Napíš, ako ťa môžeme oslovovať.“, „Napíš meno

@@ -29,7 +29,7 @@ window.GugubooContent.vybava = {
       id: "sleep", checklist: "home",
       words: ["postielk", "matrac", "kosik", "spaci vak", "plachty", "perink", "vankus", "kde bude spat", "spanie babatka"],
       title: "Spánok",
-      items: ["postieľka, prenosná postieľka alebo košík", "pevný rovný matrac, ktorý presne sedí – bez medzier (nový)", "nepremokavý chránič matraca", "aspoň 4 napínacie plachty", "2 spacie vaky alebo plachty a deka – bez periny a vankúša"],
+      items: ["postieľka alebo prenosná postieľka" /* Master 4.3.5 (Samo 30. 11.): bez „košíka“ (NHS „Moses basket“ – u nás nezvyčajný, Samo: „blbosť“) */, "pevný rovný matrac, ktorý presne sedí – bez medzier (nový)", "nepremokavý chránič matraca", "aspoň 4 napínacie plachty", "2 spacie vaky alebo plachty a deka – bez periny a vankúša"],
       when: "Miesto na spánok priprav ešte pred pôrodom – bábätko ho potrebuje hneď po príchode domov."
     },
     {

@@ -61,12 +61,14 @@ window.GugubooContent.mamaPregnancy = {
       emoji: "🌙",
       common: ["Únava, aj veľká, je v tehotenstve bežná, najmä v prvých 12 týždňoch."],
       // Informácia (nie rada pri príznaku) – audit #19e, #33.
-      info: ["NHS uvádza, že najbezpečnejšie je zaspávať na boku – ľavom alebo pravom."],
+      info: ["NHS uvádza, že najbezpečnejšie je zaspávať na boku – ľavom alebo pravom.",
+        // Master 4.3.5 (Samo 30. 11.): ako mama pohodlne leží – NHS, overené 30. 11. 2026 (stránka last reviewed 11 March 2024).
+        "NHS uvádza, že môže pomôcť podoprieť bruško vankúšmi a dať vankúš medzi kolená."],
       askText: "Ak sa cítiš smutne alebo beznádejne, môže pomôcť porozprávať sa s lekárom alebo pôrodnou asistentkou.", // Master 4.0.1 (Kontrola OBSAH N25): bez rozkazu
       askPrompt: "Som veľmi unavená a zle spím.",
       source: "https://www.nhs.uk/pregnancy/common-symptoms/tiredness/",
       reviewed: "11. 3. 2024",
-      evidence: "It's common to feel tired, or even exhausted … especially in the first 12 weeks … The safest position to go to sleep is on your side, either left or right."
+      evidence: "It's common to feel tired, or even exhausted … especially in the first 12 weeks … The safest position to go to sleep is on your side, either left or right. … You can try supporting your bump with pillows and putting a pillow between your knees."
     },
     {
       id: "constipation",

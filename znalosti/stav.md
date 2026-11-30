@@ -6,6 +6,8 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
 
+- **Master 4.3.5:** zoznam Doma bez košíka, nová skupina „Pre mamu“ (vankúše pod bruško a medzi kolená, NHS); veta aj v Mame → Únava a spánok.
+
 - **Master 4.3.4:** mená v úvode povinné (pred aj po pôrode), druhé ťuknutie na záložku Bábätko / Mama / Rodina ju zavrie.
 
 - **Master 4.3.3:** Oznámiť tehotenstvo v hľadaní a GuguChate otvorí rovno kartičku.

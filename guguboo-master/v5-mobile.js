@@ -5404,7 +5404,7 @@
     ], [["NHS – Pack your bag for labour", "https://www.nhs.uk/pregnancy/labour-and-birth/preparing-for-the-birth/pack-your-bag-for-labour/"], ["slovensko.sk – doklady k dohode o mene", "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_narodenie-sprievodca/"]]],
     ["home", "Doma" /* Master 4.2.6 (Samo 29. 11.): jeden názov oblasti (predtým „Domov pre bábätko“) – ako v Pláne a Príprave */, "Netreba všetko nové – nový má byť matrac a autosedačka.", [
       ["#v5-home-sleep", "Spánok"],
-      ["home-crib", "Postieľka, prenosná postieľka alebo košík"],
+      ["home-crib", "Postieľka alebo prenosná postieľka"] /* Master 4.3.5 (Samo 30. 11.): bez „košíka“ (NHS „Moses basket“ – u nás nezvyčajný) */,
       ["home-mattress", "Pevný rovný matrac, ktorý presne sedí – bez medzier (nový)"],
       ["home-cover", "Nepremokavý chránič matraca"],
       ["home-sheets", "Aspoň 4 napínacie plachty"],
@@ -5433,8 +5433,12 @@
       ["home-breastpads", "Vložky do podprsenky a krém na bradavky"],
       ["home-pump", "Odsávačka"],
       ["home-muslins", "Mušelínky na odgrgnutie"],
-      ["home-formula", "Pri umelom mlieku: fľaše s cumlíkmi, sterilizátor, kefky a mlieko"]
-    ], [["NHS – What to buy for your newborn baby", "https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/what-to-buy-for-your-newborn-baby/"]]],
+      ["home-formula", "Pri umelom mlieku: fľaše s cumlíkmi, sterilizátor, kefky a mlieko"],
+      // Master 4.3.5 (Samo 30. 11.: „chýba mi tam niečo pre mamu – aby vedela dobre ležať“). NHS (Tiredness and sleep problems in pregnancy,
+      // overené 30. 11. 2026): „You can try supporting your bump with pillows and putting a pillow between your knees.“ – vec, nie rada.
+      ["#home-mom", "Pre mamu"],
+      ["home-mom-pillows", "Vankúše pod bruško a medzi kolená (aj tehotenský vankúš)"]
+    ], [["NHS – What to buy for your newborn baby", "https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/what-to-buy-for-your-newborn-baby/"], ["NHS – Tiredness and sleep problems in pregnancy", "https://www.nhs.uk/pregnancy/common-symptoms/tiredness/"]]],
     ["health", "Zdravie a kontakty", "Pediater, poisťovňa a lekáreň", [
       ["v5-health-pediatrician", "Vybraný pediater"],
       ["v5-health-pharmacy", "Najbližšia lekáreň"],
