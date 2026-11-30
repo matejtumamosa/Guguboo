@@ -1534,8 +1534,8 @@ body.v5-active:has(.g2-window.open) .main::before {
 /* QA 4.2.8 N5: Moja pôrodnica (aj Podpora pre mamu) – nadpis je v hlavičke okna (g2SyncHead), prázdna hlavička obsahu už nerobí
    ~34 px medzeru pod hlavičkou. Dlaždice „Čo chceš pripraviť?“ (podnadpis ostáva v obsahu) bez zmeny. */
 #v5PrenatalContent > .v5-flow-head:not(:has(> h1:not(.g2-head-moved), > h2:not(.g2-head-moved), > p)) { display: none; }
-.g2-prenatal-back svg.ph { width: 17px !important; height: 17px !important; }
-:is(html, #g2n#g2n#g2n#g2n) body.v5-active .g2-prenatal-back { background: transparent !important; background-image: none !important; border-color: transparent !important; box-shadow: none !important; }
+/* Master 4.2.11 (QA 4.2.10 N1): odkaz dole v Mojej pôrodnici je .v5-check-categories-button ako v Taške (ikona 16 px, bez pozadia) –
+   vlastné pravidlá .g2-prenatal-back (ikona 17 px, priehľadné pozadie) už netreba; trieda ostáva ako háčik pre testy. */
 /* Farba podľa oblasti (pravidlo 2A, okno jednou farbou): Praktické zoznamy po pôrode patria vo Všetko do Rodiny – štvorčeky ikon
    zelené (deň aj noc cez tokeny --g2-rod*), hlavička zoznamu ako pred pôrodom v Mame (4.2.5 N5) – plocha karty a jemný okraj farby oblasti.
    Zaškrtávanie a tlačidlá ostávajú vo farbe značky; pruh postupu v noci už je zelený (4.2.6). */
@@ -1545,3 +1545,29 @@ body.v5-active:has(.g2-window.open) .main::before {
 :is(html, #g2n#g2n#g2n) body.v5-active:not(.expecting-mode) #v5Checklists .v5-checklist-detail-head {
   background: var(--v5-surface, #fff) !important; background-image: none !important; border-color: color-mix(in srgb, var(--g2-rod) 18%, transparent) !important;
 }
+
+/* ===== Master 4.2.11: opravy po nezávislej kontrole 4.2.10 ===== */
+/* QA 4.2.10 S6: Plán od 37. týždňa – karta „Bábätko je na svete?“ podľa 3 úrovní: nadpis Hlavné (predtým 16/600), „Prepnúť na prvé dni“
+   Drobné 14 px v jedinej sivej (predtým 12 px), ikona `baby` (ako vo Všetko; retest S-B) v štvorčeku namiesto znaku ♡ 24 px
+   s natvrdo zapísanou farbou – v Pláne farba Rodiny ako ostatné ikony Plánu (pravidlo vyššie), inde farba značky. Deň aj noc cez tokeny. */
+.v2-journey-transition > .v5-icon { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 14px; font-size: 0; color: var(--v5-brand-dark); background: var(--v5-brand-soft); }
+:is(html, #g2t#g2t#g2t#g2t) body.v5-active .v2-journey-transition strong { font: var(--t-main) !important; color: var(--t-ink) !important; letter-spacing: 0 !important; text-transform: none !important; }
+:is(html, #g2t#g2t#g2t#g2t) body.v5-active .v2-journey-transition small { font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; text-transform: none !important; }
+/* QA 4.2.10 N4: Plán – popis úlohy („Aby bolo jasné, kam ísť a čo čakať.“) bez osamoteného slova na poslednom riadku. Text sa nemení. */
+#g2PlanOverlay .v2-journey-text :is(strong, small) { text-wrap: pretty; }
+/* QA 4.2.10 S8: Aktivity v noci – štvorčeky ikon (zoznam, Čoskoro aj Skúsme dnes) mali denné pastely (#fdecf2, broskyňa, modrá) na tmavom
+   riadku. Farby podľa druhu aktivity ostávajú (cez deň bez zmeny), v noci ich nočný náprotivok: Pohyb modrá, Blízkosť ružová, Objavovanie
+   zelená = nočné tokeny oblastí (--g2-baby*, --g2-mama*, --g2-rod*); Reč broskyňa = tlmený jantár #5c4633 ako nočný čip Telo v Mame (4.2.3)
+   s broskyňovou #f6c89f (5,7 : 1). Ikony ≥ 4,5 : 1. Skúsme dnes už nie fialová výnimka (4.0.1) – rovnaká farba ako jej riadok v zozname. */
+:is(html, #g2n#g2n#g2n) body.v5-active.night #activities .act2-pohyb { --tone: var(--g2-baby-bg); --tone-ink: var(--g2-baby); }
+:is(html, #g2n#g2n#g2n) body.v5-active.night #activities .act2-rec { --tone: #5c4633; --tone-ink: #f6c89f; }
+:is(html, #g2n#g2n#g2n) body.v5-active.night #activities .act2-vztah { --tone: var(--g2-mama-bg); --tone-ink: var(--g2-mama); }
+:is(html, #g2n#g2n#g2n) body.v5-active.night #activities .act2-objavovanie { --tone: var(--g2-rod-bg); --tone-ink: var(--g2-rod); }
+:is(html, #g2n#g2n#g2n) body.v5-active.night #activities .act2-icon { background: var(--tone, var(--v5-brand-soft)) !important; color: var(--tone-ink, #c6bcff) !important; }
+/* Master 4.2.11 (retest 4.2.10): štítok druhu na karte „Skúsme dnes“ v noci vo farbe druhu ako jeho štvorček (predtým fialový). */
+:is(html, #g2n#g2n#g2n) body.v5-active.night #activities .act2-domain { background: var(--tone, var(--v5-brand-soft)) !important; color: var(--tone-ink, #c6bcff) !important; }
+/* Master 4.2.11 (retest 4.2.10): ikona v tlačidle GuguChatu („Vybavené“, „Plán ›“) nie je nalepená na texte – flex zahodí medzeru v texte. */
+:is(html, #g2n#g2n) body.v5-active .v2-chat-action { gap: .3em; }
+/* Master 4.2.11 (retest 4.2.10 N4): názov úlohy v Pláne bez osamoteného slova („Oznámenie narodenia / matrike“) – pri krátkom názve
+   `pretty` nepomôže, `balance` rozdelí riadky rovnomerne. Text sa nemení. */
+#g2PlanOverlay .v2-journey-text strong { text-wrap: balance; }

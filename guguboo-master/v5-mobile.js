@@ -12,7 +12,19 @@
   let checklistFromHospital = false;
   let g2PlanTapAt = -1e9; // Master 4.2.8 (QA 4.2.7 V1): čas posledného ťuku na úlohu v Pláne (Plán sa zatvorí skôr, než sa otvorí cieľ)
   let lastChecklistShown = ""; // Master 4.2.8 (QA 4.2.7 S1): naposledy vykreslený zoznam – iný zoznam sa otvorí navrchu
+  let lastPrenatalShown = ""; // Master 4.2.11 (retest 4.2.10): naposledy vykreslená časť Prípravy – nové otvorenie navrchu
   const currentView = () => document.querySelector(".view.active")?.id || "home";
+  // Master 4.2.11 (retest 4.2.10): prehliadač si pamätá posun skrytého okna a po jeho zobrazení ho sám vráti – Moja pôrodnica sa po
+  // zrolovaní k odkazu dole ďalej otvárala o 72 px nižšie a pole „Názov pôrodnice“ bolo pod hlavičkou (nastavenie posunu pri otvorení
+  // prehliadač prepísal). Pri odchode z Prípravy na pôrod sa posun vynuluje, kým je okno ešte viditeľné.
+  const resetPrenatalScroll = () => { const prenatal = byId("v5Prenatal"); if (prenatal?.classList.contains("active")) prenatal.scrollTop = 0; };
+  {
+    const baseSwitchView = switchView;
+    switchView = function (id) {
+      if (id !== "v5Prenatal") resetPrenatalScroll();
+      return baseSwitchView.apply(this, arguments);
+    };
+  }
   const todayKey = value => {
     const date = value ? new Date(value) : new Date();
     const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
@@ -2960,6 +2972,10 @@
     const extra = [
       // Master 4.2.6 (Samo 29. 11.): Taška do pôrodnice v hľadaní s vlastnou ikonou tašky (otvorí zoznam v Príprave na pôrod).
       expecting ? g2Item("bag", "Taška do pôrodnice", "V Príprave na pôrod", "bag", "Mama", "data-v5-today-action='hospital'", "taska taska do porodnice zbalit balit co zbalit veci do porodnice") : null,
+      // Master 4.2.11 (QA 4.2.10 S7): „Doklady“ (oblasť v Príprave a v Pláne, jeden názov od 4.2.6) – GuguChat na názov ukáže zoznam Doklady.
+      expecting ? g2Item("documents", "Doklady", "V Príprave na pôrod", "document", "Mama", "data-v5-today-action='documents'", "doklady doklad") : null,
+      // Master 4.2.11 (QA 4.2.10 S7): Otázky pre lekára po pôrode (Pre mňa, Pre bábätko) – pred pôrodom sú v katalógu v skupine Bábätko.
+      expecting ? null : g2Item("questions", "Otázky pre lekára", "Pre mňa a pre bábätko", "doctorQ", "Bábätko", "data-g2-questions-open", "otazky otazka lekar pediater opytat zabudnem"),
       g2Item("urgent", "Kontakty na pomoc", expecting ? "Pôrodnica, záchranka a blízki" : "Pediater, pohotovosť a blízki" /* Master 4.0 (Audit F13) */, "contacts", "Rodina", "data-v5-urgent", "pomoc pohotovost zachranka krvacanie bolest boli lekarska sluzba 155 112 linka"),
       g2Item("mamaHub", "Mama", "Tvoje telo, pitie a nálada", "mama", "Mama", "data-v5-feature='mama'", "mama ja moje telo pitie nalada"),
       g2Item("profile", "Nastavenia a profil", "Údaje o tebe a bábätku", "profile", "Rodina", "data-v5-feature='profiles'", "nastavenia profil udaje meno termin datum porodu narodenie zmenit nocny rezim"),
@@ -3054,6 +3070,27 @@
     const { hits, crisis } = g2Hits(query);
     if (crisis) return [];
     return hits.slice(0, 3).map(hit => ({ label: hit.item.label, attrs: hit.item.attrs, id: hit.item.id }));
+  }
+  // Master 4.2.11 (QA 4.2.10 S7): GuguChat – otázka je len názov miesta v appke („Kalendár“, „Tvoje telo“, „príprava na pôrod“, aj
+  // „kde je Nákup?“) → to miesto s presným názvom z katalógu Všetko (plný aj krátky názov skratky). Ak názov nesedí presne, stačí krátka
+  // otázka (najviac 3 slová), v ktorej KAŽDÉ slovo presne sedí na jedno miesto (napr. „nákupný zoznam“ → Nákup). Inak nič (GuguChat
+  // odpovie ako doteraz). Nevolá answer() – g2Hits ho volá kvôli krízovým vetám, tu by vznikla slučka.
+  function findPlace(query) {
+    const clean = value => normalized(value).replace(/[^a-z0-9]+/g, " ").trim();
+    let q = clean(query);
+    if (!q || /(odtiek|odteka|praskl|plodov|krvac|necitim pohyb|nehybe|kontrakc|mzitk|bezvedom|nedycha|zmodr)/.test(q)) return null;
+    q = q.replace(/^(kde (je|su|najdem|mam|najst)|otvor( mi)?|ukaz( mi)?|chcem( ist)?( do| na)?|ideme( do| na)?|prosim)( |$)/, "").replace(/ prosim$/, "").trim();
+    if (!q) return null;
+    const cat = g2Catalog();
+    const all = [...cat.groups.flatMap(([, items]) => items), ...cat.extra];
+    const names = item => [item.label, features[item.id]?.short].filter(Boolean).map(clean);
+    const exact = all.find(item => names(item).includes(q));
+    const pick = item => item && { label: item.label, attrs: item.attrs, id: item.id };
+    if (exact) return pick(exact);
+    const words = q.split(" ").filter(w => (w.length > 2 || w === "pn") && !G2_STOP.has(w));
+    if (!words.length || words.length > 3) return null;
+    const scored = all.filter(item => g2Score(item.label + " " + item.sub + " " + item.keys, words) >= 3 * words.length);
+    return scored.length === 1 ? pick(scored[0]) : null; // viac miest rovnako dobre = nejasné → bez „nájdeš tu“
   }
   function g2Chips() {
     const cat = g2Catalog();
@@ -3941,7 +3978,8 @@
   // z okna na hlavnú obrazovku (Domov, Bábätko, Mama, Rodina), z hlavnej obrazovky na Domov.
   const G2_BASE_VIEWS = new Set(["home", "v5BabyHub", "v5Mama", "v5FamilyHub"]);
   function windowCloseAll() {
-    checklistFromLink = false; prenatalFromLink = false; checklistFromHospital = false; // Master 4.2.7, 4.2.10
+    checklistFromLink = false; prenatalFromLink = false; checklistFromHospital = false; lastPrenatalShown = ""; // Master 4.2.7, 4.2.10, 4.2.11
+    resetPrenatalScroll(); // Master 4.2.11: kým je okno ešte viditeľné (prehliadač by posun po ďalšom otvorení vrátil)
     window.G2Win?.closeLayers?.();
     if (byId("v5OOverlay")?.classList.contains("open")) closeAdaptiveOMenu();
     if (byId("v5QuickRecordOverlay")?.classList.contains("open")) closeQuickRecord();
@@ -5521,7 +5559,20 @@
     if (!target) return;
     state.prenatal ||= {};
     const section = state.v5.prenatalSection || "home";
+    // Master 4.2.11 (retest 4.2.10): Moja pôrodnica si pamätala posun – po zrolovaní k odkazu dole sa ďalšie otvorenie začalo nižšie a pole
+    // „Názov pôrodnice“ bolo pod hlavičkou. Iná časť a každé nové otvorenie (openPrep, zatvorenie okien) = navrchu, ako zoznamy v 4.2.8.
+    if (section !== lastPrenatalShown) {
+      lastPrenatalShown = section;
+      const prenatalView = byId("v5Prenatal");
+      if (prenatalView) prenatalView.scrollTop = 0;
+    }
     let content = "";
+    // Master 4.2.11 (QA 4.2.10 N1): odkaz dole presne ako v Taške („‹ Moja pôrodnica“, .v5-check-categories-button) – samostatne pod
+    // tlačidlami, ikona 16 px zarovnaná na stred textu (predtým v .v5-actions: šípka ~3 px vyššie a odsadenie o 22 px iné ako v Taške).
+    // N2: z Plánu „‹ Plán“, z domova („Dnes stačí jedno“) „‹ Domov“ – oboje = krok späť; z dlaždíc „‹ Príprava na pôrod“.
+    const prenatalBack = prenatalFromLink
+      ? "<button class='v5-check-categories-button g2-prenatal-back' type='button' data-v5-window-back>" + icon("back") + " " + escapeHtml(typeof prenatalFromLink === "string" ? prenatalFromLink : "Plán") + "</button>"
+      : "<button class='v5-check-categories-button g2-prenatal-back' type='button' data-v5-prenatal-home>" + icon("back") + " Príprava na pôrod</button>";
     if (section === "home") {
       content = "<div class='v5-choice-grid'>" +
         choice("prenatal-hospital", "Pôrodnica", "Kontakt a vlastné pokyny.", "hospital" /* Master 4.2.5 (QA N4): jedna ikona pre Pôrodnicu */) +
@@ -5534,13 +5585,13 @@
       content = "<div class='v5-form-card'><label>Názov pôrodnice<input id='v5PrenatalHospital' value='" + escapeHtml(state.prenatal.hospital || "") + "' placeholder='napr. Pôrodnica Ružinov'></label>" +
         "<label>Kontakt alebo vchod – nepovinné<input id='v5PrenatalHospitalContact' value='" + escapeHtml(state.prenatal.hospitalContact || "") + "' placeholder='telefón, nočný vchod'></label>" +
         "<label>Vlastné pokyny pôrodnice<textarea id='v5PrenatalHospitalDetails' placeholder='Čo priniesť, návštevy, partner pri pôrode…'>" + escapeHtml(state.prenatal.hospitalDetails || "") + "</textarea></label></div>" +
-        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-prenatal-hospital'>Uložiť pôrodnicu</button><button class='v5-secondary' type='button' data-v5-action='open-prenatal-original'>Taška do pôrodnice</button><button class='v5-text-action g2-prenatal-back' type='button' " + (prenatalFromLink ? "data-v5-window-back" : "data-v5-prenatal-home") /* Master 4.2.7: z Plánu späť do Plánu */ + ">" + icon("back") + (prenatalFromLink ? " Plán" : " Príprava na pôrod") + "</button></div>";
+        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-prenatal-hospital'>Uložiť pôrodnicu</button><button class='v5-secondary' type='button' data-v5-action='open-prenatal-original'>Taška do pôrodnice</button></div>" + prenatalBack /* Master 4.2.7: z Plánu späť do Plánu; 4.2.11 (QA 4.2.10 N1, N2) */;
       // Master 4.2.10 (QA 4.2.8 S3, N5): tlačidlo nesie názov okna, ktoré otvorí („Taška do pôrodnice“, predtým „Podrobná príprava“);
       // odkaz dole ako v Taške – „‹ Plán“ (z Plánu) alebo „‹ Príprava na pôrod“ (z dlaždíc), predtým „Späť“. „Uložiť pôrodnicu“ bez zmeny.
     } else if (section === "mother") {
       content = "<div class='v5-form-card'><label>Čo chcem mať pripravené pre seba<textarea id='v5PrenatalMotherNote' placeholder='Oblečenie, hygiena, pohodlie, podpora…'>" + escapeHtml(state.prenatal.motherNote || "") + "</textarea></label>" +
         "<label>Kto mi môže pomôcť – nepovinné<input id='v5PrenatalHelper' value='" + escapeHtml(state.prenatal.helper || "") + "' placeholder='meno alebo kontakt'></label></div>" +
-        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-prenatal-mother'>Uložiť poznámku</button><button class='v5-text-action' type='button' data-v5-prenatal-home>Späť</button></div>";
+        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-prenatal-mother'>Uložiť poznámku</button></div>" + prenatalBack /* Master 4.2.11: rovnaký odkaz dole ako Moja pôrodnica (predtým „Späť“, stav 4.2.10) */;
     }
     target.innerHTML = flowHead("Príprava na pôrod", section === "home" ? "Čo chceš pripraviť?" : section === "hospital" ? "Moja pôrodnica" : "Podpora pre mamu", "", 0, 1) + content;
   }
@@ -5550,7 +5601,7 @@
     // Len obsah, ktorého každé tvrdenie má overený doslovný citát zo zdroja (pravidlo „nevymýšľať“).
     const weekly = week ? window.GugubooV2?.pregnancyWeek?.(week) : null;
     if (weekly) {
-      const sentences = text => String(text || "").split(/(?<=[.!?])\s+/).map(item => item.trim()).filter(Boolean);
+      const sentences = g2Sentences; // Master 4.2.11 (QA 4.2.10 S5): bodka za číslom nie je koniec vety
       return {
         baby: [...sentences(weekly.baby), ...(weekly.size ? ["Veľkosť: " + weekly.size] : [])],
         mother: sentences(weekly.you),
@@ -5582,8 +5633,14 @@
   // Text sa nemení – len sa rozdelí. Dlhá prvá veta sa rozdelí pri prvom „ a “ (po 2. slove), slová ostávajú rovnaké.
   // Master 4.0 (Audit Z23): dátum overenia týždňov tehotenstva pri zdroji rieši g2WeeksChecked() (spoločne s Audit T36).
 
+  // Master 4.2.11 (QA 4.2.10 S5): JEDNO delenie textu na vety pre celú appku. Koniec vety = „.“ „!“ „?“ za písmenom (nie za číslom)
+  // a ďalšia veta začína veľkým písmenom – „až do 3. trimestra (od 28. týždňa)“, „V 41. týždni“ sa nerozdelí. Predtým sa NHS text
+  // v Tvojom týždni a v Mame › Tvoje telo lámal na „…až do 3.“ / „trimestra (od 28.“. Text sa nemení, len sa správne rozdelí.
+  function g2Sentences(text) {
+    return String(text || "").split(/(?<=[^\d\s][.!?])\s+(?=[A-ZÁÄČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ])/).map(item => item.trim()).filter(Boolean);
+  }
   function g2FirstSentence(text, cls) {
-    const sentences = String(text || "").split(/(?<=[^\d\s][.!?])\s+(?=[A-ZÁÄČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ])/).map(item => item.trim()).filter(Boolean);
+    const sentences = g2Sentences(text);
     if (!sentences.length) return "";
     let first = sentences[0];
     let rest = sentences.slice(1);
@@ -5608,7 +5665,7 @@
       target.innerHTML = "<div class='v5-empty'>Doplň termín pôrodu v profile a ukážeme ti, aké veľké je bábätko.</div>";
       return;
     }
-    const split = text => String(text || "").split(/(?<=[.!?])\s+/).map(item => item.trim()).filter(Boolean);
+    const split = g2Sentences; // Master 4.2.11 (QA 4.2.10 S5): „…až do 3. trimestra“ sa nerozdelí
     const list = items => items.map(sentence => "<p>" + escapeHtml(sentence) + "</p>").join("");
     const baby = split(data.baby);
     const figure = MASTER ? window.GugubooBabyFigure : null;
@@ -5712,7 +5769,7 @@
     if (section === "body") {
       const week = Math.max(4, mamaWeek || currentWeek || 4);
       const data = window.GugubooV2?.babySize?.(week);
-      const split = text => String(text || "").split(/(?<=[.!?])\s+/).map(item => item.trim()).filter(Boolean);
+      const split = g2Sentences; // Master 4.2.11 (QA 4.2.10 S5): Mama › Tvoje telo bez odrážok rozdelených pri čísle
       const you = split(data?.you);
       const tip = split(data?.tip);
       target.innerHTML = [
@@ -6881,6 +6938,7 @@
         openChecklistCategory("hospital");
         return announce("Otváram checklist Taška do pôrodnice.");
       }
+      if (action === "documents") return openChecklistCategory("documents"); // Master 4.2.11 (QA 4.2.10 S7): Doklady z GuguChatu
       openFeature(action);
       return;
     }
@@ -7758,7 +7816,7 @@
     // Master 4.0 (Audit F5): jeden výpočet veku bábätka (aj pre Zúbky a test.html)
     babyAge, ageData,
     renderHome, renderBottomBar, renderDrawer, persist, announce, icon, glyph /* Master 3.9 */, escapeHtml, features,
-    iconNames: () => Object.keys(iconPaths), searchApps, /* Master 3.0: test.html, GuguChat */ rerenderMoments: () => renderFirst100(), rerenderPeriod: () => (currentView() === "v5Period" ? renderPeriod() : renderMama()), daySummaryData, calendarItems,
+    iconNames: () => Object.keys(iconPaths), searchApps, /* Master 3.0: test.html, GuguChat */ findPlace, sentences: g2Sentences, /* Master 4.2.11 (QA 4.2.10 S7, S5): GuguChat, test.html */ rerenderMoments: () => renderFirst100(), rerenderPeriod: () => (currentView() === "v5Period" ? renderPeriod() : renderMama()), daySummaryData, calendarItems,
     // Master: položka Plánu otvorí detail jednej veci v novej appke (nie starú obrazovku V1 „Pred narodením“).
     openPrep(prep) {
       if (prep === "doctor" && window.GugubooAdmin?.open) return window.GugubooAdmin.open("sk.process.vyber_pediatra");
@@ -7767,10 +7825,13 @@
       // ktorý beží pred guguchat.js) – platí aj čerstvý ťuk z Plánu (g2PlanTapAt), nielen otvorený Plán.
       const fromPlan = Boolean(byId("g2PlanOverlay")?.classList.contains("open")) || performance.now() - g2PlanTapAt < 1000;
       g2PlanTapAt = -1e9;
+      // Master 4.2.11 (QA 4.2.10 N2): z riadku „Dnes stačí jedno“ na domove – späť (šípka, Esc, systémové späť aj odkaz dole „‹ Domov“)
+      // vráti rovno Domov, nie dlaždice Prípravy na pôrod, ktoré nebolo vidno. Rovnako zoznam (Taška, Doma) otvorený z domova.
+      const from = fromPlan ? "Plán" : currentView() === "home" ? "Domov" : false;
       const checklist = { bag: "hospital", home: "home", equipment: "home", supplies: "home", doctor: "health" }[prep];
-      if (checklist) return openChecklistCategory(checklist, fromPlan);
+      if (checklist) return openChecklistCategory(checklist, from);
       openFeature("beforeBirth");
-      if (prep === "hospital") { state.v5.prenatalSection = "hospital"; prenatalFromLink = fromPlan; persist(); renderPrenatal(); }
+      if (prep === "hospital") { state.v5.prenatalSection = "hospital"; prenatalFromLink = from; lastPrenatalShown = ""; /* Master 4.2.11: navrchu */ persist(); renderPrenatal(); }
     },
     MASTER,
     nbWrap: root => g2NbWrap(root) /* Master 4.2.2 (QA S7): test.html */

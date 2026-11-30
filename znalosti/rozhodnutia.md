@@ -3,6 +3,56 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Product Lead (Master 4.2.11: opravy po kontrole 4.2.10)
+- **V1 (vysoké, bezpečnosť) – GuguChat rozpozná ďalšie formulácie núdze.** Len rozpoznanie, odpovede sú tie isté ako doteraz (nový obsah žiadny):
+  „(dieťa / bábätko) sa dusí“, „zadúša sa“, „zamodralo“, „je ochabnuté / ochablé“ = E0 ako prvá veta (ako „ťažko dýcha“); pád („spadlo z prebaľovacieho
+  pultu / z postele / z gauča“, „bábätko spadlo na zem“), úder do hlavy („udrel si hlavu“, „buchlo sa do hlavy“) a prehltnutá batéria, magnet či ostrý
+  predmet = naliehavá odpoveď „Pri tomto je najlepšie ozvať sa hneď odborníkovi…“ + E0 a tlačidlá 155 / 112. S diakritikou aj bez; má prednosť pred
+  každou témou (Prebaľovanie), plačom aj náladou. Bez poplachu: spadnutý cumlík / fľaša, „spadol mi tlak“, ochabnuté brušné svaly, dusená zelenina.
+- **GuguChat – smerovanie:**
+  - **S1:** „čo mám robiť“ s rolou („ako partner / otec / manžel / mama“) alebo časom („v 3. týždni“) = Plán ako pred 4.2.10; s papiermi, rodným
+    listom, materskou… = odpoveď Úrady (bez modulu Úradov Plán). Iná téma („…, keď bábätko nespí“) ostáva mimo Plánu.
+  - **S2:** plač / krik – kto: iný človek alebo zviera („manžel na mňa kričí“, „susedia kričia“, „plače mi pes“, „staršie dieťa plače“) = „Na toto
+    zatiaľ nemám overenú odpoveď.“ bez vety o pediatrovi (pri blízkom dospelom tlačidlo Kontakty na pomoc – okno o mame); prvá osoba („kričím na dieťa“,
+    „mám chuť kričať“, „plačem“) = existujúca odpoveď o nálade; bez podmetu = bábätko. Keď je v otázke aj nálada pýtajúceho („…a ja už nevládzem“),
+    má prednosť odpoveď o nálade.
+  - **S3:** plač bábätka aj v tehotenstve = odpoveď o bábätku (pediater + E5), nie o mame (gynekológ + E1).
+  - **S4:** „mama / manželka / partnerka plače“ (pýta sa blízky) = len navigácia „Tu sú Nálada a spánok (pred pôrodom Nálada a podpora) a Kontakty
+    na pomoc – aj pre blízkeho človeka.“ s týmito tlačidlami; nie „To, čo cítiš…“. Nový zdravotný obsah žiadny.
+  - **S7:** napísaný názov miesta („Kalendár“, „Tvoje telo“, „Pitný režim“, „Doklady“…) = „<Názov> nájdeš tu:“ + tlačidlo s presným názvom
+    (ženské názvy v 4. páde ako inde v appke – „Prípravu na pôrod nájdeš tu:“). Krátka otázka, ktorej každé slovo sedí na jediné miesto
+    („nákupný zoznam“ → Nákup, po pôrode „Doklady“ → Úrady a doklady), tiež. Inak bez zmeny. Do hľadania pribudli Doklady (pred pôrodom, zoznam
+    v Príprave) a Otázky pre lekára (po pôrode).
+  - **N4:** „Vybavené“ s ikonou fajky (nie znak ✓); „som plačlivá / plačlivý“ = odpoveď o nálade.
+- **S5:** jedno delenie textu na vety pre celú appku (`GugubooV5.sentences`) – bodka za číslom nie je koniec vety. NHS texty sa už nelámu na
+  „…až do 3.“ / „trimestra (od 28.“ (Tvoj týždeň › Čo sa práve vyvíja a Tvoje telo, Mama › Tvoje telo, karta týždňa na domove). Text sa nemení.
+- **S6:** Plán od 37. týždňa – karta „Bábätko je na svete?“ podľa 3 úrovní (nadpis Hlavné, „Prepnúť na prvé dni“ Drobné 14 px), ikona `baby`
+  (rovnaká ako „Bábätko je na svete“ vo Všetko a v hľadaní; `swaddle` je Starostlivosť) v štvorčeku farby Rodiny namiesto znaku ♡ s natvrdo zapísanou farbou.
+- **S8:** Aktivity v noci – štvorčeky ikon v nočných odtieňoch farby druhu aktivity (Pohyb modrá, Blízkosť ružová, Objavovanie zelená = nočné tokeny
+  oblastí; Reč = tlmený jantár `#5c4633` s `#f6c89f` ako nočný čip Telo); aj karta „Skúsme dnes“ (predtým fialová výnimka 4.0.1). Cez deň bez zmeny.
+- **N1:** odkaz dole v Mojej pôrodnici (aj Podpora pre mamu, predtým „Späť“) je ten istý ako v Taške – `.v5-check-categories-button`, ikona 16 px
+  na strede textu, rovnaké odsadenie.
+- **N2:** Moja pôrodnica (aj Taška / Doma) otvorená z riadku „Dnes stačí jedno“ – späť (šípka, Esc, odkaz dole „‹ Domov“) vráti rovno Domov.
+- **N4:** Plán – popis úlohy bez osamoteného slova na poslednom riadku (`text-wrap: pretty`).
+- **Po nezávislom reteste 4.2.11 (Product Lead, pred nahratím):**
+  - **Bezpečnosť:** E0 aj pri 1. osobe („nemôžem dýchať“, „nemôžem sa nadýchnuť“) a „nemôže / nevie chytiť dych“, „je ako handrová bábika“, „je bledé
+    a studené“; naliehavá odpoveď aj pri páde v 1. osobe („spadla som na schodoch“, „pošmykla som sa“), veci na hlavu („telefón mu spadol na hlavu“)
+    a batérii v ústach („má v ústach batériu“, „olízala batériu“). Bez poplachu: spadnutá vec bez bábätka („spadla mi fľaša zo stola“, „spadol mi
+    cumlík z postieľky“) a varenie („ako dlho zadusiť mrkvu“, „dusí sa mäso“); „dusí sa mäsom“ ostáva núdza.
+  - „mala som chuť kričať“, „včera som kričala na malú“, „nakričal som na dcéru“ = odpoveď o nálade (predtým „mala“ = „malá“ → pediater).
+  - V tehotenstve „bábätko má horúčku / nespí / kašle“ = odpoveď o bábätku (pediater + E5); o plode („v brušku“, „kope“, pohyby) ostáva odpoveď pre mamu.
+  - Ikona karty „Bábätko je na svete?“ = `baby` (S6 vyššie); „Vybavené“ v GuguChate – medzera medzi fajkou a textom; štítok druhu na karte „Skúsme
+    dnes“ v noci vo farbe druhu; názov úlohy v Pláne `text-wrap: balance` („Oznámenie narodenia / matrike“ bez osamoteného slova).
+  - Moja pôrodnica sa pri každom novom otvorení začne navrchu – prehliadač si posun skrytého okna pamätal a po zobrazení ho vrátil (o 72 px nižšie,
+    pole „Názov pôrodnice“ pod hlavičkou); posun sa vynuluje pri odchode z okna.
+  - Nemenené (na neskôr): presná zhoda s názvom miesta v GuguChate pred témami („Nálada a spánok“, „Kontakty na pomoc“, „Taška do pôrodnice“ po pôrode,
+    „Cviky“, „Dýchaj so mnou“, „Čo beriem“ – teraz téma alebo „nemám overenú odpoveď“); GuguChat → „Doklady ›“ → späť ukáže dlaždice Prípravy
+    (krok naprázdno); po pôrode odpoveď o nálade začína „V prvom týždni po pôrode…“ aj 6 mesiacov po pôrode (existujúci obsah).
+- **Na rozhodnutie Sama:** ikony „Zápisy pre lekára“ a „Na kontrolu so sebou“ (nemenené); ikonu postieľky (Príprava na pôrod) overiť 5-sekundovým
+  testom s mamami (QA N3); „mama plače“ má zatiaľ len navigačný text (bez vlastného obsahu pre blízkeho človeka).
+- Testy: sada „Kontrola 4.2.11“ v `test.html` (V1, R1, R2, S1, S2–S4, S5, S6, S7, S8, N1–N2, N4); test S4 v „Kontrola 4.2.10“ upravený – plač bábätka
+  v tehotenstve už má vetu o pediatrovi (S3).
+
 ## 2026-11-29 – Product Lead (Master 4.2.10: ikona Prípravy = postieľka, opravy po kontrole 4.2.8)
 - **Ikona Prípravy na pôrod = postieľka** (`birthPrep`; stĺpiky s guľkami, oblúk čela, priečky – návrh „Postieľka“ z
   `guguboo-master/prototyp-ikona-priprava.html`). Samo výber nechal na Product Leadovi („nechám výber na teba“) a požiadal dokončiť bez neho.

@@ -207,7 +207,7 @@
         soon.map(item => "<button type='button' data-v2-journey-open='" + esc(item.id) + "'><span>" + esc(item.title) + "</span><em>o " + item.startsInDays + " " + (item.startsInDays === 1 ? "deň" : item.startsInDays < 5 ? "dni" : "dní") + "</em></button>").join(""),
         "</div>"
       ].join("") : "",
-      plan.transition ? "<button class='v2-journey-transition' type='button' data-v2-birth-open><span aria-hidden='true'>♡</span><span><strong>Bábätko je na svete?</strong><small>Prepnúť na prvé dni</small></span><span class='v5-row-arrow' aria-hidden='true'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>" : "",
+      plan.transition ? "<button class='v2-journey-transition' type='button' data-v2-birth-open><span class='v5-icon' aria-hidden='true'>" + icon("baby") /* Master 4.2.11 (QA 4.2.10 S6, retest S-B): rovnaká ikona ako „Bábätko je na svete“ vo Všetko a v hľadaní (nie znak ♡; swaddle = Starostlivosť) */ + "</span><span><strong>Bábätko je na svete?</strong><small>Prepnúť na prvé dni</small></span><span class='v5-row-arrow' aria-hidden='true'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>" : "",
       "<footer class='v2-journey-later'><span>", later ? "Ďalších " + later + " vecí počká. Keď príde čas, ozvem sa." : "Zvyšok počká. Keď príde čas, ozvem sa.", "</span>",
       // Bez tlačidla „Opýtať sa GuguChatu“ – GuguChat je v strede spodnej lišty (Samuel 4. 11.).
       "</footer>",
@@ -243,7 +243,7 @@
       "<section class='v2-journey g2-plan-list' aria-label='Plán'><header><small>", esc(J.stageLabel(ctx)), "</small><h2>Teraz</h2></header>",
       now.length ? now.map(journeyCard).join("") : "<p class='v2-journey-empty'>Na teraz je hotovo.</p>",
       soon.length ? "<div class='v2-journey-soon'><h3>Čoskoro</h3>" + soon.map(item => "<button type='button' data-v2-journey-open='" + esc(item.id) + "'><span>" + esc(item.title) + "</span><em>" + (item.startsInDays <= 7 ? "budúci týždeň" : "o pár týždňov") + "</em></button>").join("") + "</div>" : "",
-      plan.transition ? "<button class='v2-journey-transition' type='button' data-v2-birth-open><span aria-hidden='true'>♡</span><span><strong>Bábätko je na svete?</strong><small>Prepnúť na prvé dni</small></span><span class='v5-row-arrow' aria-hidden='true'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>" : "",
+      plan.transition ? "<button class='v2-journey-transition' type='button' data-v2-birth-open><span class='v5-icon' aria-hidden='true'>" + icon("baby") /* Master 4.2.11 (QA 4.2.10 S6, retest S-B): rovnaká ikona ako „Bábätko je na svete“ vo Všetko a v hľadaní (nie znak ♡; swaddle = Starostlivosť) */ + "</span><span><strong>Bábätko je na svete?</strong><small>Prepnúť na prvé dni</small></span><span class='v5-row-arrow' aria-hidden='true'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>" : "",
       "</section>",
       "<button class='v5-row-card g2-plan-areas' type='button' data-g2-org><span class='v5-icon'>", icon("checklist"), "</span><div><strong>Príprava podľa oblastí</strong><span>Doma, taška, doklady</span></div><span class='v5-row-arrow'>" + window.GugubooV5.glyph("chevronRight") + "</span></button>"
     ].join("");
@@ -252,7 +252,8 @@
   function heroWeek(weekNumber) {
     const s = babySize(weekNumber);
     if (!s) return null;
-    const first = (s.baby || "").split(/(?<=\.)\s/)[0] || "";
+    // Master 4.2.11 (QA 4.2.10 S5): bodka za číslom („3. trimester“, „V 41. týždni“) nie je koniec vety – rovnako ako GugubooV5.sentences.
+    const first = (V5.sentences ? V5.sentences(s.baby)[0] : (s.baby || "").split(/(?<=[^\d\s][.!?])\s+(?=[A-ZÁÄČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ])/)[0]) || "";
     return { week: s.week, line: first, length: s.length, comparison: s.comparison };
   }
 
@@ -341,17 +342,52 @@
   // Plač (plače, plač, kričí, neutíši sa…) je téma: bábätko → tá istá bezpečná odpoveď ako „Bábätko veľa plače“ (pediater, E5),
   // mama („mama / manželka plače“) → nálada (rovnaká odpoveď ako „plačem“). Bez podmetu: po pôrode bábätko, v tehotenstve mama.
   // Text je bez diakritiky (norm). „plačem“ (placem) a „placenta“ sem nepatria – majú vlastné pravidlá.
-  const CRY_WORD = /(^|[^a-z])(place|plac|placu|placom|placuce|placuci|placuca|plak[a-z]*|kric[a-z]*|revie|reve|vresti|vriesti|(ne)?utis[a-z]*)(?![a-z])/;
-  const CRY_BABY = /(^|[^a-z])(babat[a-z]*|babo|bobo|dieta[a-z]*|dietk[a-z]*|malick[a-z]*|malink[a-z]*|maly|mala|male|maleho|malu|syn[a-z]*|dcer[a-z]*|novoroden[a-z]*|drob[ce]c[a-z]*)(?![a-z])/;
+  // Master 4.2.11 (QA 4.2.10 S2, S3): kto plače / kričí – "baby" | "mama" (pýta sa niekto iný) | "self" (ja) | "other" (iný podmet) | null.
+  //   „na mňa / na dieťa …“ je predmet, nie podmet – pred hľadaním podmetu sa vynechá („manžel na mňa kričí“ = manžel).
+  //   Prvá osoba („kričím“, „plačem“, „plakala som“, „mám chuť kričať“, „kričím na dieťa“) = ja → odpoveď o nálade (už existuje).
+  //   Iný podmet (manžel, partner, sused, pes, staršie dieťa…) → pokojné „nemám overenú odpoveď“ bez vety o pediatrovi.
+  //   Bez podmetu = bábätko (aj v tehotenstve – „veľa plače“, S3). Pri viacerých podmetoch rozhoduje prvý v otázke.
+  const CRY_WORD = /(^|[^a-z])(place|placu|plac|placom|placuce|placuci|placuca|placucim|placucemu|plak[a-z]*|kric[a-z]*|revie|reve|revu|revat|vresti|vriesti|vrieska[a-z]*|(ne)?utis[a-z]*)(?![a-z])/;
+  // Master 4.2.11 (retest S-A): aj minulý čas – „mala som chuť kričať“, „včera som kričala na malú“, „nakričal som na dcéru“
+  // („mala“ by sa inak bralo ako „malá“ = bábätko a odpoveď by bola o pediatrovi).
+  const CRY_SELF = /(^|[^a-z])(placem|placeme|kricim|kricime|reviem|revem|vrieskam|(roz)?plakala? som|(na|za|vy|po)?kricala? som|revala? som|som sa (roz)?plakala?|som (roz)?plakala?|som (na|za|vy|po)?kricala?|som (vy|za|po)?revala?|(je mi|mi je|som) do placu|do placu|(mam chut|mam sto chuti|chce sa mi|chcelo sa mi|chcem|chcela som|chcel som|idem|musim|mam nutkanie|(mal|mala|mali) (som|sme) (chut|sto chuti|nutkanie))( (si|sa|uz|len|tak|stale|zas|zase|znova|vzdy|tiez|aj))* (plakat|kricat|revat|vrieskat|zakricat|nakricat|rozplakat|vykricat))(?![a-z])/;
+  const CRY_BABY = /(^|[^a-z])(babat[a-z]*|babo|bobo|dieta[a-z]*|dietk[a-z]*|malick[a-z]*|malink[a-z]*|maly|mala|male|maleho|malu|syn[a-z]*|dcer[a-z]*|novoroden[a-z]*|drob[ce]c[a-z]*|dvojc[a-z]*)(?![a-z])/;
   const CRY_MAMA = /(^|[^a-z])(mama|mamina|maminka|mamka|manzelk[a-z]*|partnerk[a-z]*|zena|zenu|priatelk[a-z]*|frajerk[a-z]*)(?![a-z])/;
-  const cryWho = (t, withBaby) => !CRY_WORD.test(t) ? null : CRY_BABY.test(t) ? "baby" : CRY_MAMA.test(t) ? "mama" : withBaby ? "baby" : "mama";
+  // Blízki dospelí (pri nich ponúkne Kontakty na pomoc – okno o mame: E6, Nezábudka); ostatní (sused, zviera…) bez tlačidla.
+  const CRY_CLOSE = /(^|[^a-z])(manzel|manzela|manzelovi|manzelom|partner|partnera|partnerovi|partnerom|muz|muza|muzovi|priatel|priatela|frajer|frajera|svokr[a-z]*|otec|tatko|tatino|ocko|ocino|babk[a-z]*|dedo|dedko|stary otec|stara mama)(?![a-z])/;
+  const CRY_OTHER = /(^|[^a-z])(sused[a-z]*|brat (place|krici|reve)|bracek|braticek|bratik|starsi brat|mladsi brat|sestr[a-z]*|surodenc?[a-z]*|starsi[a-z]*|kamarat[a-z]*|kolega|kolegyn[a-z]*|sef[a-z]*|pes|psik|psy|psa|psov|macka|macky|macic[a-z]*|kocur[a-z]*|zviera[a-z]*|ludia|niekto|deti|detmi|televiz[a-z]*|radio)(?![a-z])/;
+  const CRY_OBJECT = /(^|[^a-z])(na|po|s|so|pre|kvoli|do|od) [a-z]+/g;
+  function cryWho(t) {
+    if (!CRY_WORD.test(t) && !CRY_SELF.test(t)) return null;
+    if (CRY_SELF.test(t)) return "self";
+    const s = t.replace(CRY_OBJECT, "$1 ");
+    const first = [["baby", CRY_BABY], ["mama", CRY_MAMA], ["other", CRY_CLOSE], ["other", CRY_OTHER]]
+      .map(([who, re]) => { const m = re.exec(s); return m ? { who, at: m.index } : null; }).filter(Boolean)
+      .sort((a, b) => a.at - b.at)[0];
+    return first ? first.who : "baby";
+  }
   // Master 4.2.10 (QA 4.2.8 S4): „čo mám (teraz) robiť / urobiť“ s ďalšou témou („…, keď bábätko nespí“) nie je otázka na Plán –
   // téma má prednosť; ak ju GuguChat nepozná, dá pokojnú odpoveď „Na toto zatiaľ nemám overenú odpoveď“, nie zoznam úloh.
   const DO_WHAT = /co (mam|mame|treba|by som mal|by som mala|by sme mali)( teraz| dnes| dalej| potom)? (robit|urobit|spravit)|co robit/g;
-  const DO_WHAT_FILL = /(^|[^a-z])(teraz|dnes|dalej|potom|este|prosim|tak|uz|vlastne|ja|my|a|aj|no|hm|hej|ahoj|pomoc|pomoz|pomozte|mi|nam)(?![a-z])/g;
+  const DO_WHAT_FILL = /(^|[^a-z])(teraz|dnes|dalej|potom|este|prosim|tak|uz|vlastne|ja|my|a|aj|no|hm|hej|ahoj|pomoc|pomoz|pomozte|mi|nam|som|sme|ako)(?![a-z])/g;
   // Čas a obdobie („pred pôrodom“, „tento týždeň“) tému nemenia – „Čo mám robiť pred pôrodom?“ ostáva otázka na Plán.
   const DO_WHAT_WHEN = /co ma (teraz )?caka|co ma teraz|dalsi krok|co teraz|(pred|po) porod(om|e)?|(tento|tomto|buduci|dalsi) (tyzden|tyzdni|mesiac|mesiaci)|v tehotenstve|s babatkom|na zaciatok|najprv|v (prvom|druhom|tretom) trimestri/g;
-  const doWhatTopic = t => { const rest = t.replace(DO_WHAT, " ").replace(DO_WHAT_WHEN, " ").replace(DO_WHAT_FILL, " ").replace(/[^a-z0-9]+/g, " ").trim(); return rest.length >= 3; };
+  // Master 4.2.11 (QA 4.2.10 S1): rola („ako partner / otec / manžel / mama“) a čas („v 3. týždni“, „3. týždeň“) tému nemenia → Plán;
+  // úrady a doklady („s papiermi“, „s rodným listom“, „s materskou“) → odpoveď Úrady (ak modul nie je, Plán). Ostatné = iná téma.
+  const DO_WHAT_ROLE = /(^|[^a-z])(partner|partnerka|otec|tato|tatko|tatino|ocko|ocino|manzel|manzelka|muz|zena|mama|mamina|maminka|rodic|rodicia|rodicka|prvorodicka|buduci|buduca|novy|nova)(?![a-z])/g;
+  const DO_WHAT_TIME = /(^|[^a-z])((v|vo|na|do|od|cez|po|o) )?(\d+\.? ?(tyzdn[a-z]*|tyzden|mesiac[a-z]*|den|dni|dna|dnoch|trimestr[a-z]*)|(prvom|druhom|tretom|stvrtom|piatom|siestom|siedmom|osmom|deviatom|poslednom|tomto|buducom|dalsom) (tyzdni|mesiaci|trimestri|dni))(?![a-z])/g;
+  const DO_WHAT_OFFICE = /(^|[^a-z])(papier[a-z]*|doklad[a-z]*|rodn[a-z]* list[a-z]*|urad[a-z]*|prispev[a-z]*|matersk[a-z]*|rodicovsk[a-z]*|otcovsk[a-z]*|poistov[a-z]*|matrik[a-z]*|davk[a-z]*|pridav[a-z]*|bonus[a-z]*|prihlas[a-z]*|osetrovn[a-z]*|nemocensk[a-z]*|pn)(?![a-z])/g;
+  const doWhatTopic = t => { const rest = t.replace(DO_WHAT, " ").replace(DO_WHAT_WHEN, " ").replace(DO_WHAT_TIME, " ").replace(DO_WHAT_ROLE, " ").replace(DO_WHAT_OFFICE, " ").replace(DO_WHAT_FILL, " ").replace(/[^a-z0-9]+/g, " ").trim(); return rest.length >= 3; };
+  const doWhatOffice = t => { DO_WHAT_OFFICE.lastIndex = 0; const hit = DO_WHAT_OFFICE.test(t); DO_WHAT_OFFICE.lastIndex = 0; return hit; };
+  // Master 4.2.11 (QA 4.2.10 S7): „<Názov> nájdeš tu:“ – názov ako v appke; ženské názvy v 4. páde ako inde v appke („v Príprave na pôrod“),
+  // názov s vetou („Čo je bežné“, „Bábätko je na svete“) v úvodzovkách. Tlačidlo pod tým nesie presný názov.
+  const PLACE_ACC = { "Príprava na pôrod": "Prípravu na pôrod", "Tehotenská knižka": "Tehotenskú knižku", "Zdravotná knižka": "Zdravotnú knižku", "Taška do pôrodnice": "Tašku do pôrodnice", "Nálada a podpora": "Náladu a podporu", "Nálada a spánok": "Náladu a spánok", "Záloha a appka": "Zálohu a appku", "Kartička narodenia": "Kartičku narodenia", "Kontrola po pôrode": "Kontrolu po pôrode", "Mama": "Mamu" };
+  const placeLead = label => (PLACE_ACC[label] || (/(^|\s)(je|Oznámiť)(\s|$)/.test(label) ? "„" + label + "“" : label)) + " nájdeš tu:";
+  // Slová nálady pýtajúceho: MOOD_ALL = pokojná odpoveď „To, čo cítiš…“; po pôrode MOOD_POST = odpoveď o baby blues (NHS, contentAnswer).
+  // Master 4.2.11 (QA 4.2.10 N4): aj „som plačlivá / plačlivý“.
+  const MOOD_POST = ["baby blues", "popor", "depres", "smutn", "placem", "uzkost", "nezvladam", "placliv"];
+  const MOOD_ALL = ["smutn", "nezvladam", "depres", "uzkost", "panik", "som unaven", "vycerpan", "placem", "do placu", "chce sa mi plakat", "je mi tazko", "potrebujem pomoc", "som na dne", "nema to zmysel", "nevladzem", "uz nevladzem", "placliv"];
+  const supportAnswer = () => ({ level: "support", text: "To, čo cítiš, je dôležité a môžeš sa o to s niekým podeliť.\n\nSkús dnes jednu malú vec len pre seba a povedz niekomu blízkemu, ako sa máš. Ak to trvá dlhšie alebo sa to zhoršuje, porozprávaj sa so svojím lekárom alebo pôrodnou asistentkou – je to bežná a správna vec.", actions: [{ label: "Môj súkromný denník", kind: "feature", value: "privateSpace" }, { label: "Čas pre teba", kind: "me" }, { label: "Linka Nezábudka 0800 800 566", kind: "tel", value: "0800800566" }] });
 
   function planAnswer(ctx, plan, focus) {
     const items = [...plan.what_is_relevant_now, ...plan.what_is_coming];
@@ -373,7 +409,7 @@
     const list = [{ label: "Začať", kind: "open", value: item.id }, { label: "Vysvetli mi to", kind: "explain", value: item.id }];
     if (item.type === "task") {
       list.push({ label: "Pripomeň o týždeň", kind: "remind", value: item.id });
-      list.push({ label: "✓ Vybavené", kind: "done", value: item.id });
+      list.push({ label: "Vybavené", kind: "done", value: item.id }); // Master 4.2.11 (QA 4.2.10 N4): fajka je ikona (messageHtml), nie znak ✓ – ako v Pláne
     }
     return list;
   }
@@ -564,7 +600,7 @@
         const prompt = tampon ? p.padsAsk : pregnancy ? p.pregnancyAsk : p.askPrompt;
         return { level: "content", text: (tampon ? p.padsTitle : pregnancy ? p.pregnancyTitle : "Menštruácia po pôrode") + "\n\n" + items.map(x => "• " + x).join("\n") + "\n\n" + p.doctorLine + "\n\n(Zdroj: NHS · overené " + p.checked + ")", actions: [askAction("me", prompt), { label: "Menštruačný kalendár", kind: "feature", value: "period" }, ...sourceAction(p.source)] };
       }
-      if (has(t, ["baby blues", "popor", "depres", "smutn", "placem", "uzkost", "nezvladam"]) || cryWho(t, withBaby) === "mama" /* Master 4.2.10 (QA 4.2.8 S4): „mama plače“ */) {
+      if (has(t, MOOD_POST) || cryWho(t) === "self" /* Master 4.2.11 (QA 4.2.10 S2, S4): ja („kričím“, „plačem“); „mama plače“ má navigáciu v answer() */) {
         // PL 15. 11.: baby blues + jedna veta „kedy sa ozvať“ + kontakty na pomoc + otázka (bez zoznamu prejavov).
         const m = post.mood;
         return { level: "support", text: m.blues + "\n\n" + m.help + "\n\nLinka dôvery Nezábudka je nonstop a bezplatne: 0800 800 566.\n\n(Zdroj: NHS · overené " + post.checked + ")", actions: [askAction("me", m.askPrompt), { label: "Nálada a spánok", kind: "go", value: "mama|[data-v2-mama-section='mood']" }, { label: "Kontakty na pomoc", kind: "urgentinfo", value: "mama" }] };
@@ -614,13 +650,51 @@
     // „vážny úraz“, opuch jazyka / pier. „Kŕč“ v nohe (mama) a v bruchu (tehotenstvo) sem nepatrí – majú pokojnú odpoveď nižšie.
     const legCramp = has(t, ["krc"]) && has(t, ["noh", "lytk", "chodid", "stehn"]);
     const bellyCramp = has(t, ["krc"]) && has(t, ["bruch", "podbrus", "maternic", "menstru"]);
-    const breathing = /(nedycha|nedychal|prestal dychat|prestala dychat|prestalo dychat|(tazko|zle|tazsie|horsie|ledva|slabo|divne|tazkosti s|problem s|problemy s|nemoze|nevie|neda sa|nejde)( sa)?( (mu|jej|mi))? (dycha|dychat|dychanim|dychanie|nadychnut)|(dycha|dychat|dychanie) (tazko|zle|ledva|prerusovane)|lapa po dych|lape po dych|lapam po dych|dusi sa|dusim sa|dusenie|dusil sa|dusila sa|zadusi|zaskocil|zabehlo (mu|jej|mi))/.test(t);
-    const blue = /(modrie|zmodr|modre pery|modra pery|modru pery|cele modre|cely modry|cela modra|je modre|je modra|je modry|modra pokozk|modru pokozk|siv[aeu] pokozk|sive pery|sinav)/.test(t);
-    const unconscious = /(bezvedom|nereaguje|nereagoval|stratil vedomie|stratila vedomie|stratilo vedomie|odpadol|odpadla|odpadlo|omdlel|neda sa (pre|zo)budit|nejde (ho |ju )?(pre|zo)budit|nemozem (ho |ju )?(pre|zo)budit)/.test(t);
+    // Master 4.2.11 (QA 4.2.10 V1 – bezpečnosť): aj obrátený slovosled a ďalšie bežné tvary – „(dieťa / bábätko) sa dusí“, „zadúša sa“,
+    // „zamodralo“, „je ochabnuté“. Len rozpoznanie – odpoveď je tá istá E0 z g2-safety.js (nový obsah žiadny).
+    // Master 4.2.11 (retest V-A): aj 1. osoba („nemôžem dýchať / sa nadýchnuť“) a „nemôže chytiť dych“.
+    // Master 4.2.11 (retest, nízke): dusenie pri varení („ako dlho zadusiť mrkvu“, „dusí sa mäso“) nie je núdza – len keď ide o jedlo
+    // ako podmet / predmet varenia; „dusí sa mäsom“ (zaskočilo) ostáva núdza.
+    const cooking = /(^|[^a-z])(po|za)?dusit (mrkv|zelenin|mas|ryz|zemiak|cibul|kapust|tekvic|brokolic|karfiol|paprik|jablk|hrusk|ovoc)|(^|[^a-z])dusia? sa (maso|masko|mrkva|zelenina|ryza|zemiaky|omacka|kapusta|cibula|jedlo|ovocie|jablka|gulas)(?![a-z])/.test(t);
+    const choking = /(dusi sa|dusim sa|dusenie|dusil sa|dusila sa|dusilo sa|zadusi|zaskocil|zabehlo (mu|jej|mi))/.test(t)
+      || /(^|[^a-z])(sa (mu |jej |mi )?(dusi|dusia|dusil[oa]?|zadusa|zadusi[a-z]*|zadusal[oa]?)|zadus(?!en)[a-z]*)(?![a-z])/.test(t); // „zadusená zelenina“ (varenie) nie
+    const breathing = /(nedycha|nedychal|prestal dychat|prestala dychat|prestalo dychat|(tazko|zle|tazsie|horsie|ledva|slabo|divne|tazkosti s|problem s|problemy s|nemoze|nemozem|nemozes|nemozeme|nevie|neviem|nevladze|nevladzem|neda sa|nejde)( sa)?( (mu|jej|mi))? (dycha|dychat|dychanim|dychanie|nadychnut)|(dycha|dychat|dychanie) (tazko|zle|ledva|prerusovane)|lapa po dych|lape po dych|lapam po dych|(nemoze|nemozem|nemozes|nevie|neviem|nevladze|nevladzem|neda sa|nejde|ledva|tazko)( (mu|jej|mi))? (chytit|chytat|nabrat|lapit) (dych|dychu|vzduch))/.test(t)
+      || (choking && !cooking);
+    const blue = /(modrie|zmodr|zamodr|modre pery|modra pery|modru pery|cele modre|cely modry|cela modra|je modre|je modra|je modry|modra pokozk|modru pokozk|siv[aeu] pokozk|sive pery|sinav)/.test(t);
+    const unconscious = /(bezvedom|nereaguje|nereagoval|stratil vedomie|stratila vedomie|stratilo vedomie|odpadol|odpadla|odpadlo|omdlel|neda sa (pre|zo)budit|nejde (ho |ju )?(pre|zo)budit|nemozem (ho |ju )?(pre|zo)budit)/.test(t)
+      // „je ochabnuté / ochablé“ (bábätko) – nie ochabnuté svaly, brucho či panvové dno mamy po pôrode (to má pokojnú odpoveď Telo po pôrode).
+      || (/(ochabnut|ochabl)/.test(t) && !/(sval|brusn|bruch|panv|koz|prs|plet|zadok|stehn|hradz|pochv|vagin)/.test(t))
+      // Master 4.2.11 (retest, nízke): „je ako handrová bábika“, „je bledé a studené“.
+      || /(ako handrov|(bled[eaiy]|biel[eaiy]) a studen|studen[eaiy] a (bled|biel))/.test(t);
     const seizure = (has(t, ["krc"]) && !legCramp && !bellyCramp) || has(t, ["zachvat", "epilept", "trasie sa cele", "zmieta sa"]);
     const injury = has(t, ["vazny uraz", "vazne sa zranil", "vazne zranen", "vazne sa porani", "opuch jazyka", "opuch pier", "opuchol jazyk", "opuchli pery", "opuchnuty jazyk"]);
     if (breathing || blue || unconscious || seizure || injury) {
       return { level: "urgent", text: SAFE().E.E0?.text || "" /* Master 4.0.1 (Kontrola N1): E0 z g2-safety.js, 155/112 len tam */, actions: [{ label: "Zavolať 155", kind: "tel", value: "155" }, { label: "Zavolať 112", kind: "tel", value: "112" }] };
+    }
+    // Master 4.2.11 (QA 4.2.10 V1 – bezpečnosť): pád („spadlo z prebaľovacieho pultu / z postele / z gauča“), úder do hlavy („udrel si hlavu“,
+    // „buchlo sa do hlavy“) a prehltnutá batéria, magnet či ostrý predmet → tá istá naliehavá odpoveď ako pri krvácaní („ozvať sa hneď
+    // odborníkovi“) + E0 z g2-safety.js a tlačidlá 155 / 112. Má prednosť pred každou témou (Prebaľovanie, plač, nálada). Spadnutý cumlík,
+    // fľaša či hračka a „spadol mi tlak / teplota / mlieko“ nie sú pád človeka – tie sem nepatria.
+    //   Pád: sloveso + odkiaľ („z / zo“ + posteľ, gauč, pult, schody, ruky…) – vždy; „na zem / na hlavu“ alebo bábätko ako podmet – len keď
+    //   nespadla vec (cumlík, fľaša, hračka) ani hodnota (tlak, teplota, mlieko, váha).
+    const fallVerb = /(^|[^a-z])(spadl[oai]?|spadol|padl[oai]?|padol|zletel[oai]?|zvalil[oai]? sa|skotulal[oai]? sa|vypadl[oai]?|vypadol)(?![a-z])/;
+    const fallFrom = /(^|[^a-z])(z|zo|s|so) (prebal|pult|postiel|postel|gauc|sedack|stol|kresl|schod|okn|vysk|ruk|naruc|kocik|autosedack|hojdack|lehatk|skrin|komod|pohovk|matrac|linky|parapet|bicykl|odrazadl|preliezk|smykl|ohradk)/;
+    const fallOnto = /(^|[^a-z])na (hlav|zem|podlah|dlazb|chrbat|brusk|brucho|tvar|hranu|roh)/;
+    const fallWho = /(^|[^a-z])(babat|dieta|dietk|malick|malink|maly|mala|male|syn|dcer|novoroden|drob[ce]c)/;
+    const fallThing = /(cumel|cumlik|dudlik|flas|hrack|telefon|mobil|lyzic|jedl|piskot|plienk|tlak|teplot|horuck|mliek|hladin|cukr|vaha|vahu|hmotnost|cislo|zub|vlas)/;
+    // Master 4.2.11 (retest, nízke): „spadla mi fľaša zo stola“ / „spadol mi cumlík z postieľky“ nie je pád človeka – pri veci len keď je
+    // v otázke aj bábätko; „… spadol na hlavu“ (aj vec – „telefón mu spadol na hlavu“) a pád v 1. osobe („spadla som na schodoch“,
+    // „pošmykla som sa“) áno.
+    const fallSelf = /(^|[^a-z])((spadl[ao]?|spadol|zakopl[ao]?|zakopol) som|som (spadl[ao]?|spadol|zakopl[ao]?|zakopol)|(posmykl[ao]?|posmykol|subl[ao]?|sumol) som sa|som sa (posmykl[ao]?|posmykol|zosmykl[ao]?|zosmykol))(?![a-z])/.test(t);
+    const fallThingT = fallThing.test(t), fallWhoT = fallWho.test(t), fallPlace = fallFrom.test(t) || fallOnto.test(t);
+    const fall = fallSelf || (fallVerb.test(t) && (/(^|[^a-z])na hlav/.test(t) || (!fallThingT && (fallPlace || fallWhoT)) || (fallThingT && fallWhoT && fallPlace)));
+    //   Úder do hlavy: sloveso + „hlava“ alebo „sa / si o / do …“ („udrelo sa o stôl“).
+    const hitVerb = "(udri[a-z]*|udrel[oai]?|buchl[oai]?|buchol|narazil[oai]?|tresl[oai]?|tresol|uder)";
+    const headHit = new RegExp("(^|[^a-z])" + hitVerb + "(?![a-z])").test(t) && (/hlav/.test(t) || new RegExp("(^|[^a-z])" + hitVerb + " (sa|si)( (mu|jej|mi))? (o|do) [a-z]+").test(t));
+    //   Prehltnutá batéria, magnet alebo ostrý predmet.
+    const swallowed = /(^|[^a-z])(prehlt[a-z]*|zjedl[oai]?|zjedol|vdychl[oai]?|vdychol|strcil[oai]? si do (ust|nosa|ucha)|v ustach|olizal[oai]?|olizol|cucal[oai]?|hryzl[oai]?|hryzol|hryzie|cuca)(?![a-z])/.test(t) /* Master 4.2.11 (retest): aj „má v ústach batériu“, „olízala batériu“ */ && /(bateri|baterk|gombik|magnet|ihl|spendlik|sklo|skla|crep|ostr[a-z]* (predmet|vec|kus|kusok|crep|sklo|hrot)|nieco ostre)/.test(t);
+    if (fall || headHit || swallowed) {
+      return { level: "urgent", text: "Pri tomto je najlepšie ozvať sa hneď odborníkovi – to nemusíš posudzovať.\n\n" + (SAFE().E.E0?.text || ""), actions: [{ label: "Zavolať 155", kind: "tel", value: "155" }, { label: "Zavolať 112", kind: "tel", value: "112" }] };
     }
     // Po pôrode je krvácanie niekoľko týždňov bežné – poplach len pri silnom/náhlom krvácaní (NHS).
     // Od 37. týždňa: „mám kontrakcie / začalo to“ bez varovných príznakov → pokojne, podľa pokynov pôrodnice (QA-21).
@@ -640,11 +714,23 @@
       return { level: "urgent", text: "Pri tomto je najlepšie ozvať sa hneď odborníkovi – to nemusíš posudzovať.\n\n" + (SAFE().E[id]?.text || ""), actions: [{ label: "Dôležité kontakty", kind: "feature", value: "contacts" }, { label: "Zavolať 155", kind: "tel", value: "155" }] };
     }
     // Po pôrode dá náladu konkrétnejšie (baby blues, NHS) obsahová odpoveď nižšie.
-    // Master 4.2.10 (QA 4.2.8 S4): plač – kto plače (bábätko → odpoveď pri príznakoch nižšie, mama → nálada).
-    //   Po pôrode dostane „mama plače“ odpoveď o baby blues (contentAnswer), v tehotenstve túto.
-    const cry = cryWho(t, withBaby);
-    if (!(withBaby && (cry === "mama" || has(t, ["baby blues", "popor", "depres", "smutn", "placem", "uzkost", "nezvladam"]))) && (cry === "mama" || has(t, ["smutn", "nezvladam", "depres", "uzkost", "panik", "som unaven", "vycerpan", "placem", "do placu", "chce sa mi plakat", "je mi tazko", "potrebujem pomoc", "som na dne", "nema to zmysel", "nevladzem", "uz nevladzem"]))) {
-      return { level: "support", text: "To, čo cítiš, je dôležité a môžeš sa o to s niekým podeliť.\n\nSkús dnes jednu malú vec len pre seba a povedz niekomu blízkemu, ako sa máš. Ak to trvá dlhšie alebo sa to zhoršuje, porozprávaj sa so svojím lekárom alebo pôrodnou asistentkou – je to bežná a správna vec.", actions: [{ label: "Môj súkromný denník", kind: "feature", value: "privateSpace" }, { label: "Čas pre teba", kind: "me" }, { label: "Linka Nezábudka 0800 800 566", kind: "tel", value: "0800800566" }] };
+    // Master 4.2.10 (QA 4.2.8 S4): plač – kto plače. Master 4.2.11 (QA 4.2.10 S2–S4): bábätko → odpoveď pri príznakoch nižšie (aj
+    // v tehotenstve), ja („plačem“, „kričím na dieťa“) → nálada, mama (pýta sa blízky) → navigácia, iný podmet → „nemám overenú odpoveď“.
+    const cry = cryWho(t);
+    // S4: „mama / manželka / partnerka plače“ – pýta sa blízky človek; odpoveď nie je o pocitoch pýtajúceho („To, čo cítiš…“),
+    // len kam v appke ísť (nový zdravotný obsah žiadny). Pred pôrodom je Nálada a podpora otázka do GuguChatu (ako dlaždica vo Všetko).
+    if (cry === "mama") {
+      const mood = pregnant ? { label: "Nálada a podpora", kind: "ask", value: "Potrebujem pomoc a podporu" } : { label: "Nálada a spánok", kind: "go", value: "mama|[data-v2-mama-section='mood']" };
+      return { level: "support", text: "Tu sú " + mood.label + " a Kontakty na pomoc – aj pre blízkeho človeka.", actions: [mood, { label: "Kontakty na pomoc", kind: "urgentinfo", value: "mama" }] };
+    }
+    // Ja („plačem“, „kričím“, „som plačlivá“): v tehotenstve táto odpoveď, po pôrode odpoveď o baby blues (contentAnswer).
+    if (!(withBaby && (cry === "self" || has(t, MOOD_POST))) && (cry === "self" || has(t, MOOD_ALL))) return supportAnswer();
+    // S2: plače / kričí niekto iný (manžel, sused, pes…) – bez vety o pediatrovi; pri blízkom dospelom Kontakty na pomoc (okno o mame).
+    // Keď je v otázke aj nálada pýtajúceho („…a ja už nevládzem“), má prednosť odpoveď o nálade (vyššie alebo baby blues nižšie).
+    if (cry === "other" && !has(t, MOOD_ALL) && !has(t, MOOD_POST)) {
+      if (!options.dryRun) state.v2.gaps.push({ q: question, stage: ctx.life_stage, at: new Date().toISOString() });
+      if (!options.dryRun) track("chat_gap");
+      return { level: "support", text: "Na toto zatiaľ nemám overenú odpoveď.", actions: CRY_CLOSE.test(t.replace(CRY_OBJECT, "$1 ")) ? [{ label: "Kontakty na pomoc", kind: "urgentinfo", value: "mama" }] : [] };
     }
 
     // 1b. Sprievodca appkou („kde sú fotky?“) – po bezpečnosti, pred ostatným.
@@ -660,12 +746,19 @@
       return { level: "urgent", text: (SAFE().E.E4?.text || "") + "\n\n" + safeSourceLine(), actions: [{ label: "Dôležité kontakty", kind: "feature", value: "contacts" }, askAction("baby", question), { label: "Kontakty na pomoc", kind: "urgentinfo", value: "" }] };
     }
     if (cry === "baby" /* Master 4.2.10 (QA 4.2.8 S4): plač bábätka = tá istá odpoveď ako „Bábätko veľa plače“ */ || has(t, ["krc" /* Master 4.0.1: kŕč v bruchu (nie núdza E0) */, "vyrazk", "vyrazil", "flak", "horuck", "teplot", "kasl", "kasel", "nadch", "hnack", "zvraca", "vraca ", "alergi", "zihlav", "kolik", "neje", "nechce jest", "zltacz", "zlte", "pupok", "zapal", "bolest", "boli ho", "boli ju", "boli ma", "svrbi", "nespi", "stale place", "vela place"])) {
+      // Master 4.2.11 (QA 4.2.10 S3): plač bábätka aj v tehotenstve = odpoveď o bábätku (pediater + E5), nie o mame (gynekológ + E1).
+      // Master 4.2.11 (retest S-C): aj „bábätko má horúčku / nespí / kašle“ v tehotenstve (napr. staršie dieťa) – nie o plode („v brušku“,
+      // „kope“, „pohyby“ ostávajú odpoveď pre mamu).
+      const babyAsk = /(^|[^a-z])(babat[a-z]*|dieta[a-z]*|dietk[a-z]*|malick[a-z]*|malink[a-z]*|syn[a-z]*|dcer[a-z]*|novoroden[a-z]*)(?![a-z])/.test(t)
+        && has(t, ["horuck", "teplot", "vyrazk", "kasl", "kasel", "nadch", "zvraca", "pupok", "zltacz", "nespi", "hnack", "kolik"])
+        && !/(brusk|bruch|kope|kopa|hybe|pohyb|maternic|plod)/.test(t);
+      const forBaby = withBaby || cry === "baby" || babyAsk;
       return {
         level: "support",
-        text: "Toto ti posúdiť neviem – to patrí lekárovi. Môžem ti to zapísať ako otázku pre " + (withBaby ? "pediatra" : "lekára") + ", aby to bolo na kontrole po ruke.\n\n" +
-          (withBaby ? SAFE().line.ped + "\n\n" + (SAFE().E.E5?.text || "") : (pregnant ? SAFE().line.gyn + "\n\n" + (SAFE().E.E1?.text || "") : SAFE().line.post) /* Master 4.0 (Audit Z21): 155 len cez E1 */),
+        text: "Toto ti posúdiť neviem – to patrí lekárovi. Môžem ti to zapísať ako otázku pre " + (forBaby ? "pediatra" : "lekára") + ", aby to bolo na kontrole po ruke.\n\n" +
+          (forBaby ? SAFE().line.ped + "\n\n" + (SAFE().E.E5?.text || "") : (pregnant ? SAFE().line.gyn + "\n\n" + (SAFE().E.E1?.text || "") : SAFE().line.post) /* Master 4.0 (Audit Z21): 155 len cez E1 */),
         actions: [
-          askAction(withBaby ? "baby" : "me", question),
+          askAction(forBaby ? "baby" : "me", question),
           { label: "Dôležité kontakty", kind: "feature", value: "contacts" },
           { label: "Kontakty na pomoc", kind: "urgentinfo", value: "" }
         ]
@@ -674,8 +767,10 @@
 
     // 2. Plán a úlohy.
     // Master 4.2.10 (QA 4.2.8 S4): „čo mám robiť“ + iná téma → Plán nie (téma nižšie, inak pokojné „nemám overenú odpoveď“).
+    // Master 4.2.11 (QA 4.2.10 S1): rola a čas nie sú iná téma (→ Plán); úrady a doklady → odpoveď Úrady nižšie (bez modulu Úradov Plán).
     const doWhat = t.replace(DO_WHAT, " ") !== t, doWhatOther = doWhat && doWhatTopic(t);
-    if (!doWhatOther && (doWhat || has(t, ["co ma caka", "co ma teraz", "co mam urobit", "co mam robit", "plan", "dalsi krok", "co teraz"]))) return planAnswer(ctx, plan, "all");
+    const doWhatAdmin = doWhat && !doWhatOther && doWhatOffice(t) && Boolean(window.GugubooAdmin?.relevant);
+    if (!doWhatOther && !doWhatAdmin && (doWhat || has(t, ["co ma caka", "co ma teraz", "co mam urobit", "co mam robit", "plan", "dalsi krok", "co teraz"]))) return planAnswer(ctx, plan, "all");
     if (has(t, ["vybavit", "co musim", "co este", "uloh", "pripravit pred porodom"])) return planAnswer(ctx, plan, "tasks");
     if (has(t, ["task", "zbal"])) return itemAnswer("preg.bag", "Taška do pôrodnice je v Príprave na pôrod.");
     if (has(t, ["porodnic"])) return itemAnswer("preg.hospital", "Pôrodnicu si ulož v Príprave na pôrod.");
@@ -715,7 +810,7 @@
     if (has(t, ["kartick"])) return withBaby ? itemAnswer("baby.birth-card", "") : { text: "Kartičku narodenia ti pripravím hneď, keď sa bábätko narodí.", actions: [] };
 
     // 6. Úrady – úprimne: overený obsah sa pripravuje, nič z pamäte.
-    if (has(t, ["urad", "prispev", "matersk", "rodicovsk", "davk", "socialn", "rodny list", "matrik", "poistovn", "prihlas", "tehotensk", "bonus", "pridavok"]) && !t.includes("knizk")) {
+    if ((doWhatAdmin /* Master 4.2.11 (QA 4.2.10 S1): „čo mám robiť s papiermi / s rodným listom“ */ || has(t, ["urad", "prispev", "matersk", "rodicovsk", "davk", "socialn", "rodny list", "matrik", "poistovn", "prihlas", "tehotensk", "bonus", "pridavok"])) && !t.includes("knizk")) {
       const adminItems = window.GugubooAdmin?.relevant?.(ctx.life_stage) || [];
       if (adminItems.length) {
         // Najprv to, čo sa pýtajúcej priamo týka (zhoda v názve), potom ostatné pre jej fázu.
@@ -756,6 +851,11 @@
     // 7. Zdvorilosti.
     if (has(t, ["ahoj", "dobry den", "cau", "zdravim"])) return { text: "Ahoj, som GuguChat. S čím ti môžem pomôcť?", actions: [{ label: "Čo ma teraz čaká?", kind: "ask", value: "Čo ma teraz čaká?" }] };
     if (has(t, ["dakujem", "vdaka", "super"])) return { text: "Rado sa stalo. Som tu, keď budeš chcieť.", actions: [] };
+
+    // 7b. Master 4.2.11 (QA 4.2.10 S7): napísaný názov miesta v appke („Kalendár“, „Tvoje telo“, „Pitný režim“…) = cesta tam, nie
+    //     „nemám overenú odpoveď“. Názov presne ako v appke (V5.findPlace – katalóg Všetko; bez volania answer(), nerekurzívne).
+    const place = V5.findPlace?.(question);
+    if (place) return { level: "nav", text: placeLead(place.label), actions: [{ label: place.label, kind: "app", value: place.attrs }] };
 
     // 8. Neviem – úprimne a zapíšem ako medzeru v znalostiach.
     if (!options.dryRun) state.v2.gaps.push({ q: question, stage: ctx.life_stage, at: new Date().toISOString() });
@@ -809,7 +909,9 @@
       if (action.kind === "link") return "<a class='v2-chat-action' href='" + esc(action.value) + "' target='_blank' rel='noopener noreferrer'>" + esc(action.label) + " ↗</a>";
       // Master 3.0: miesto v appke – rovnaké atribúty ako dlaždica v zásuvke (data-v5-feature, data-v2-admin-open…), len povolené data-* atribúty.
       if (action.kind === "app") return /^(\s*data-[a-z0-9-]+(='[^'<>]*')?)+\s*$/.test(action.value || "") ? "<button class='v2-chat-action v2-chat-app' type='button' data-g2-go " + action.value + ">" + esc(action.label) + " " + window.GugubooV5.glyph("chevronRight") + "</button>" : "";
-      return "<button class='v2-chat-action' type='button' data-v2-chat-kind='" + esc(action.kind) + "' data-v2-chat-value='" + esc(action.value || "") + "'>" + esc(action.label) + "</button>";
+      // Master 4.2.11 (QA 4.2.10 N4): „Vybavené“ s ikonou fajky (GugubooV5.glyph) ako v Pláne – staré uložené správy mali v názve znak „✓ “.
+      const label = action.kind === "done" ? window.GugubooV5.glyph("check") + " " + esc(String(action.label || "").replace(/^✓\s*/, "")) : esc(action.label);
+      return "<button class='v2-chat-action' type='button' data-v2-chat-kind='" + esc(action.kind) + "' data-v2-chat-value='" + esc(action.value || "") + "'>" + label + "</button>";
     }).join("");
     return "<div class='v2-msg v2-msg-bot" + (message.level ? " v2-level-" + esc(message.level) : "") + "'>" + messageTextHtml(message.text) + (actions ? "<div class='v2-chat-actions'>" + actions + "</div>" : "") + "</div>";
   }

@@ -71,6 +71,8 @@ Master 4.2.3: Naše momenty celé zelené (Rodina) – Prvé razy, časová os, 
 všade, aj vo Všetko a na lište. Vo Všetko sú všetky položky dlaždice (aj Nálada – na celú šírku, bez šípky).
 Master 4.2.6: Plán patrí Rodine – štvorčeky ikon zelené (aj okno oblasti z Plánu); Pôrodnica je v Pláne zelená, v Príprave ružová (farba = oblasť
 okna). Pruh postupu zoznamov v noci: tmavá dráha `#262d3f` s jemným obrysom, výplň vo farbe oblasti.
+Master 4.2.11: Aktivity majú štvorčeky ikon podľa druhu aktivity (Pohyb modrá, Reč broskyňa, Blízkosť ružová, Objavovanie zelená – `--tone` /
+`--tone-ink`); v noci ich nočný náprotivok (tokeny oblastí `--g2-baby*`, `--g2-mama*`, `--g2-rod*`, Reč `#5c4633` / `#f6c89f`), ikona ≥ 4,5 : 1.
 
 **Kruh na domove – farby dielov ako tokeny (Master 4.2):** `--g2q-<farba>-0…3` (4 zastávky prechodu) a `--g2q-<farba>-ink` (ikona, stav):
 
@@ -114,6 +116,8 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
   (pri 17–20 px abstraktný, významom „bábätko“). Výber Product Lead (Samo ho nechal na ňom), návrh `prepCrib` z `guguboo-master/prototyp-ikona-priprava.html`.
   Zoznam zakázaných tvarov platí ďalej (nie srdce, taška, zoznam, kalendár, knižka, list, dom ani nemocnica); test S3 („Kontrola 4.2.8“) stráži,
   aby sa nepodobala ikonám s blízkym významom ani spánku (`sleepZ`, `moon`).
+- Master 4.2.11: „Bábätko je na svete?“ (Plán od 37. t.) = `baby` ako vo Všetko a v hľadaní (predtým znak ♡; `swaddle` je Starostlivosť); „Vybavené“ v GuguChate = `check`
+  ako v Pláne (predtým znak ✓).
 
 ## Pohyb
 - Jemné animácie; vždy rešpektuj `prefers-reduced-motion` (bez animácie, rovno výsledok).

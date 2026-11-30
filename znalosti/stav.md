@@ -2,9 +2,22 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.10)_
+_Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.2.11)_
 
 ## Verzia
+
+- **Master 4.2.11 – opravy po kontrole 4.2.10** (ide von spolu so 4.2.10; pozri `rozhodnutia.md`): **V1 bezpečnosť** – GuguChat rozpozná „sa dusí“,
+  „zadúša sa“, „zamodralo“, „je ochabnuté“ (E0), pád, úder do hlavy a prehltnutú batériu / magnet (naliehavá odpoveď s E0, 155 / 112) – len
+  rozpoznanie existujúcich odpovedí. S1 „čo mám robiť ako partner / v 3. týždni“ = Plán, „s papiermi / rodným listom“ = Úrady; S2–S4 plač – kto
+  (iný = „nemám overenú odpoveď“ bez pediatra, ja = nálada, bábätko aj v tehotenstve = pediater + E5, mama = navigácia na Náladu a Kontakty na pomoc);
+  S5 jedno delenie viet (`GugubooV5.sentences`, NHS texty sa nelámu pri čísle); S6 karta „Bábätko je na svete?“ v Pláne podľa 3 úrovní s ikonou;
+  S7 názov miesta v GuguChate = „<Názov> nájdeš tu:“; S8 Aktivity v noci v nočných odtieňoch; N1 odkaz dole v Mojej pôrodnici ako v Taške; N2 z domova
+  späť rovno na Domov; N4 „Vybavené“ s ikonou, „plačlivá“, Plán bez osamoteného slova. Sada testov „Kontrola 4.2.11“. CACHE ostáva `guguboo-m-app-4.2`.
+  Po reteste: E0 aj „nemôžem dýchať“, „nemôže chytiť dych“; pád v 1. osobe, vec na hlavu, batéria v ústach naliehavé; bez poplachu pri spadnutej
+  veci a varení; „mala som chuť kričať“ = nálada; príznak bábätka v tehotenstve = pediater; ikona `baby` v Pláne; Moja pôrodnica vždy navrchu.
+  **Ostáva (Samo):** ikony „Zápisy pre lekára“ / „Na kontrolu so sebou“; postieľku overiť 5-sekundovým testom s mamami; „mama plače“ len navigácia.
+  **Ostáva (neskôr):** presná zhoda s názvom miesta v GuguChate pred témami; GuguChat → „Doklady ›“ → späť cez dlaždice Prípravy; odpoveď o nálade
+  „V prvom týždni po pôrode…“ aj neskôr po pôrode.
 
 - **Master 4.2.10 – ikona Prípravy = postieľka, opravy po kontrole 4.2.8** (pozri `rozhodnutia.md`; výber ikony nechal Samo na Product Leadovi):
   `birthPrep` = postieľka (`prototyp-ikona-priprava.html`, označená ako vybraná). Opravy: S2 tlačidlá GuguChatu v noci ako pilulky, ≥ 44 px;
@@ -14,8 +27,8 @@ _Naposledy aktualizované: 29. 11. 2026 (Claude – Master 4.2.10)_
   pod hlavičkou Mojej pôrodnice, ikona `hospital` pri úlohe; N6 predložky v nadpisoch Tvojho mesiaca; N7 nepriehľadný pás pod poľom GuguChatu;
   N8 tlačidlá Aktivít na jeden riadok; N9 vyvážené zalomenie v úvode; Praktické zoznamy po pôrode zelené (Rodina); súhrn testov skloňuje počty.
   Sada testov „Kontrola 4.2.10“. CACHE ostáva `guguboo-m-app-4.2`.
-  **Ostáva:** N10 (`net::ERR_UNKNOWN_URL_SCHEME`) sa nepodarilo zopakovať – nemenené; „Podpora pre mamu“ v Príprave má ešte odkaz „Späť“
-  (nie „‹ Príprava na pôrod“); otázka „…nechce piť z fľaše“ dostane odpoveď o výbave (Kŕmenie) – staršie, mimo rozsahu.
+  **Ostáva:** N10 (`net::ERR_UNKNOWN_URL_SCHEME`) sa nepodarilo zopakovať – nemenené; ~~„Podpora pre mamu“ v Príprave má ešte odkaz „Späť“~~
+  (4.2.11: „‹ Príprava na pôrod“); otázka „…nechce piť z fľaše“ dostane odpoveď o výbave (Kŕmenie) – staršie, mimo rozsahu.
 
 - **Master 4.2.9 – od 36. týždňa skratka Tvoje telo namiesto Otázok pre lekára** (Samo 29. 11., QA 4.2.7 S4): Otázky sú vtedy v kruhu,
   skratka ich zdvojovala. Ak si Otázky z kruhu odstránili („Čo sledujem v kruhu“), skratka Otázky ostáva. Test „Kontrola 4.2.9“ Q1.
