@@ -6,6 +6,8 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
 
+- **Master 4.3.3:** Oznámiť tehotenstvo v hľadaní a GuguChate otvorí rovno kartičku.
+
 - **Master 4.3.2:** v úvode po pôrode bábätko v zavinovačke (nie plod), Kartička narodenia v hľadaní otvorí rovno kartičku.
 
 - **Master 4.3.1:** odkaz `app.html?ukazka=uvod` (od úvodu, v rámčeku telefónu, nič sa neuloží), automatické vyplnenie v úvode bez modrého poľa,

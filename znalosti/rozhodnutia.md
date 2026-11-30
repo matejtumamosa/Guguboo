@@ -3,6 +3,18 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo (rýchlejšie testovanie)
+- **Pri malej oprave stačia testy, ktorých sa zmena týka** (`test.html?test=…`, 1–3 min), potom hneď nahrať. **Celá sada** (~190 testov, ~15 min)
+  raz za deň a pri väčšej verzii (X.Y). Nahrádza pravidlo zo 16. 11. „pred každým commitom celý zelený“. Prečo (Samo): „chcem, aby to bolo čo
+  najrýchlejšie.“ Ak celá sada neskôr niečo nájde, oprava ide v ďalšej verzii.
+
+## 2026-11-30 – Samo (Master 4.3.3: Oznámiť tehotenstvo v hľadaní a v Pláne v Rodine)
+- **Oznámiť tehotenstvo je v Pláne v oblasti Rodina** (Samo 30. 11.) – nová oblasť pred pôrodom, ako po pôrode „Oznámiť narodenie – kartička“; obe
+  oznámenia sú na rovnakom mieste. Doklady majú opäť presne tie isté úlohy ako zoznam Doklady v Príprave (výnimka z 4.2.7 zrušená).
+- **Oznámiť tehotenstvo** (len pred pôrodom): v hľadaní, návrhoch a GuguChate otvorí rovno kartičku (`announce`, ikona `cards`, „Kartička pre blízkych“);
+  predtým viedla do Našich momentov, kde nebola. Kde ešte: Plán → Rodina → „Oznámiť tehotenstvo blízkym“, návrh
+  v hľadaní do 14. týždňa. Odfajkne sa samo po zdieľaní kartičky; zdieľaná kartička je v Našich momentoch na časovej osi („Oznámili sme to blízkym“).
+
 ## 2026-11-30 – Samo (Master 4.3.2: obrázok bábätka v úvode po pôrode, Kartička narodenia v hľadaní)
 - **Úvod po pôrode – náhľad pri dátume narodenia** („10 dní · narodené … · prvý mesiac“) ukazuje bábätko v zavinovačke (`swaddleSvg`) ako koniec
   úvodu; predtým plod zo 40. týždňa („bábätko v brušku“ – Samo: „nerozumiem tej ikone“).

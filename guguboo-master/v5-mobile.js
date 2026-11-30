@@ -544,7 +544,11 @@
       ["v5-health-pediatrician", "Vybrať pediatra", "health", "", null, ["sk.process.vyber_pediatra"]],
       ["v5-doc-id", "Skontrolovať doklady rodiča", "document" /* Master 4.2.7 */, "Platné doklady do pôrodnice a na úrady."],
       ["v5-prenatal-insurance", "Overiť zdravotnú poisťovňu", "contacts", "", null, ["sk.process.zdravotne_poistenie_novorodenca"]],
-      ["v5-prenatal-help", "Dohodnúť pomoc po návrate domov", "family", "Kto pomôže s nákupom, varením a domácnosťou."],
+      ["v5-prenatal-help", "Dohodnúť pomoc po návrate domov", "family", "Kto pomôže s nákupom, varením a domácnosťou."]
+    ] },
+    // Master 4.3.3 (Samo 30. 11.): oznámenie tehotenstva nie je doklad – oblasť Rodina ako po pôrode (tam je Oznámiť narodenie – kartička).
+    // Obe oznámenia sú tak na rovnakom mieste. Doklady majú opäť presne tie isté úlohy ako zoznam Doklady v Príprave na pôrod.
+    { id: "family", label: "Rodina", shortLabel: "Rodina", description: "Blízki a oznámenie.", icon: "family", start: 270, tasks: [
       // Robí sa raz – odfajkne sa samo po zdieľaní kartičky (state.v5.announceDone).
       ["v5-prenatal-announce", "Oznámiť tehotenstvo blízkym", "cards", "Kartička pre blízkych, keď budeš chcieť." /* Master 4.0 (Audit T39) */, { feature: "announce", label: "Vytvoriť kartičku" }]
     ] }
@@ -1425,13 +1429,7 @@
     state.checks ||= {};
     if (state.v5?.announceDone) state.checks["v5-prenatal-announce"] = true;
     if (state.birthCard?.complete) state.checks["v5-post-birth-card"] = true;
-    // Od 12. týždňa (keď väčšina párov tehotenstvo oznamuje) je oznámenie vo Vybaviť ako ďalšia úloha.
-    const admin = prenatalOrganizationSections.find(section => section.id === "admin");
-    const announceIndex = admin.tasks.findIndex(task => task[0] === "v5-prenatal-announce");
-    const week = Number(window.GugubooPregnancyAvatar?.current?.().week || 0);
-    const wantFirst = week >= 12 && !state.checks["v5-prenatal-announce"];
-    if (wantFirst && announceIndex > 0) admin.tasks.unshift(admin.tasks.splice(announceIndex, 1)[0]);
-    if (!wantFirst && announceIndex === 0) admin.tasks.push(admin.tasks.shift());
+    // Master 4.3.3: oznámenie tehotenstva je samostatne v oblasti Rodina – presun na začiatok Dokladov od 12. týždňa už netreba.
     return state.profile.status === "expecting" ? prenatalOrganizationSections : postpartumOrganizationSections;
   }
 
@@ -2979,7 +2977,7 @@
       g2Item("urgent", "Kontakty na pomoc", expecting ? "Pôrodnica, záchranka a blízki" : "Pediater, pohotovosť a blízki" /* Master 4.0 (Audit F13) */, "contacts", "Rodina", "data-v5-urgent", "pomoc pohotovost zachranka krvacanie bolest boli lekarska sluzba 155 112 linka"),
       g2Item("mamaHub", "Mama", "Tvoje telo, pitie a nálada", "mama", "Mama", "data-v5-feature='mama'", "mama ja moje telo pitie nalada"),
       g2Item("profile", "Nastavenia a profil", "Údaje o tebe a bábätku", "profile", "Rodina", "data-v5-feature='profiles'", "nastavenia profil udaje meno termin datum porodu narodenie zmenit nocny rezim"),
-      expecting ? g2Item("announce", "Oznámiť tehotenstvo", "Kartička v Našich momentoch", "memory", "Rodina", "data-v5-feature='memories'", "oznamit oznamenie tehotenstvo karticka povedat rodine") : g2Item("announce", "Kartička narodenia", "Oznám narodenie blízkym", "cards", "Rodina", "data-v5-feature='cards'", "karticka narodenie oznamit oznamenie") /* Master 4.3.2: rovno kartička (predtým Naše momenty – kým kartička nebola hotová, nebola tam) */
+      expecting ? g2Item("announce", "Oznámiť tehotenstvo", "Kartička pre blízkych", "cards", "Rodina", "data-v5-feature='announce'", "oznamit oznamenie tehotenstvo karticka povedat rodine") /* Master 4.3.3: rovno kartička (predtým Naše momenty, kde nebola) */ : g2Item("announce", "Kartička narodenia", "Oznám narodenie blízkym", "cards", "Rodina", "data-v5-feature='cards'", "karticka narodenie oznamit oznamenie") /* Master 4.3.2: rovno kartička (predtým Naše momenty – kým kartička nebola hotová, nebola tam) */
     ].filter(Boolean);
     // Krátke návrhy podľa obdobia – len odkazy na existujúce položky.
     const week = expecting ? Number(window.GugubooPregnancyAvatar?.current?.().week || 0) : 0;
@@ -3480,6 +3478,9 @@
   function openOrganizationMenu(sectionId, reopened) {
     lastOrgSection = sectionId;
     if (!reopened) orgFromPlan = Boolean(byId("g2PlanOverlay")?.classList.contains("open"));
+    // Master 4.3.3: poloha Plánu v momente ťuknutia na oblasť – kým je okno oblasti otvorené, Plán pod ním sa posunie (skryje sa lišta),
+    // a krok späť ho potom vrátil o kus nižšie (pri 4 oblastiach o 54 px). closePlan použije túto polohu.
+    if (!reopened && orgFromPlan) planScrollLock = byId("g2PlanOverlay")?.querySelector(".g2-window-body")?.scrollTop ?? null;
     closeDrawer();
     closeQuickRecord();
     renderOrganizationMenu(sectionId);
@@ -4079,8 +4080,10 @@
   // Master 4.2.8 (QA 4.2.7 S2): krok späť do Plánu (oblasť → podrobný zoznam → späť → späť) vráti Plán na to isté miesto;
   // nové otvorenie Plánu (domov, lišta, Všetko) začína navrchu. planScrollTop si pamätá posun pri zatvorení.
   let planScrollTop = 0;
+  let planScrollLock = null; // Master 4.3.3: poloha Plánu pri otvorení oblasti (openOrganizationMenu)
   function openPlan(opts) {
     const restore = Boolean(opts && opts.restore === true);
+    planScrollLock = null;
     let overlay = byId("g2PlanOverlay");
     if (!overlay) {
       document.body.insertAdjacentHTML("beforeend", "<div id='g2PlanOverlay' class='g2-window' role='dialog' aria-modal='true' aria-labelledby='g2PlanTitle' aria-hidden='true'><div class='g2-window-head'><button class='v5-icon-button' type='button' data-g2-plan-close aria-label='Späť'>" + icon("back") + "</button><div><h2 id='g2PlanTitle' tabindex='-1'>Plán</h2></div><button class='v5-icon-button g2-win-search' type='button' data-g2-ask aria-label='Hľadaj alebo sa opýtaj'>" + icon("search") + "</button><button class='v5-icon-button g2-win-x' type='button' data-g2-win-close aria-label='Zavrieť'>" + glyph("close") + "</button></div><div class='g2-window-body' id='g2PlanBody'></div></div>");
@@ -4090,13 +4093,16 @@
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
     overlay.querySelector(".g2-window-body").scrollTop = restore ? planScrollTop : 0;
+    // Master 4.3.3: po kroku späť Plán ešte raz poskočil (dokresľovanie obsahu nad oblasťami, prehliadač drží kotvu) – na koniec, pri 4
+    // oblastiach o 54 px nižšie. Poloha sa po vykreslení nastaví znova (len ak je Plán stále otvorený).
+    if (restore) { const want = planScrollTop; [0, 80].forEach(ms => setTimeout(() => { if (overlay.classList.contains("open")) overlay.querySelector(".g2-window-body").scrollTop = want; }, ms)); }
     renderBottomBar(); // Master 4.2.7 (QA): na lište svieti Rodina
     setTimeout(() => byId("g2PlanTitle")?.focus?.({ preventScroll: true }), 40);
   }
   function closePlan() {
     const overlay = byId("g2PlanOverlay");
     if (!overlay) return;
-    if (overlay.classList.contains("open")) planScrollTop = overlay.querySelector(".g2-window-body")?.scrollTop || 0; // Master 4.2.8 (QA 4.2.7 S2)
+    if (overlay.classList.contains("open")) planScrollTop = planScrollLock ?? (overlay.querySelector(".g2-window-body")?.scrollTop || 0); // Master 4.2.8 (QA 4.2.7 S2), 4.3.3
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
     renderBottomBar(); // Master 4.2.7 (QA)

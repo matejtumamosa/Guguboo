@@ -2743,6 +2743,26 @@
           }
           eq(out, [], "Čas pre teba – názvy");
         },
+        "Z3 (4.3.3): oznámenie tehotenstva je v Pláne v oblasti Rodina (ako kartička narodenia po pôrode), nie v Dokladoch; hľadanie a GuguChat otvoria rovno kartičku": async () => {
+          const app = await bootApp(ringSeed("pred", { due: 150 }), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            V5.openPlan();
+            const areas = await waitFor(() => { const a = [...doc.querySelectorAll("#g2PlanOverlay .g2-plan-areas-list .v5-row-card strong")]; return a.length ? a.map(x => x.textContent.trim()) : null; });
+            eq(areas, ["Doma", "Pôrodnica", "Doklady", "Rodina"], "oblasti Plánu pred pôrodom");
+            // Počet úloh v riadku oblasti („0 z 1“): Rodina = len oznámenie, Doklady = 4 úlohy ako zoznam Doklady (bez oznámenia).
+            // Obsah okna Rodina: úloha je otvorená (názov v karte) alebo hotová (Hotové · 1 / „Táto časť je hotová“) – podľa testovacích údajov.
+            const total = id => (doc.querySelector("#g2PlanOverlay.open .g2-plan-areas-list [data-g2-org='" + id + "']")?.textContent.match(/z (\d+)/) || [])[1];
+            eq([total("family"), total("admin")], ["1", "4"], "počet úloh v oblastiach Rodina a Doklady");
+            doc.querySelector("#g2PlanOverlay.open .g2-plan-areas-list [data-g2-org='family']")?.click();
+            const body = await waitFor(() => { const b = doc.querySelector("#v5OOverlay.open #v5OMenuBody"); return b && /\S/.test(b.textContent) ? b : null; });
+            if (!/Oznámiť\s+tehotenstvo\s+blízkym|Táto\s+časť\s+je\s+hotová/.test(body?.textContent || "")) /* \s – noOrphan dáva pevnú medzeru */ out.push("Rodina: okno bez oznámenia tehotenstva – " + (body?.textContent || "").slice(0, 80));
+            const a = win.GugubooV2.answer("Oznámiť tehotenstvo", { dryRun: true });
+            if (!(a.actions || []).some(x => /data-v5-feature='announce'/.test(x.value || ""))) out.push("GuguChat „Oznámiť tehotenstvo“ neotvorí kartičku: " + JSON.stringify(a.actions));
+            eq(out, [], "Oznámiť tehotenstvo");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
         "Z2 (4.3): zvuky Dážď, More, Hnedý šum – rovnaká hlasitosť, bez prebudenia, more s vlnami (OfflineAudioContext, nič nehrá)": async () => {
           const app = await bootApp(ringSeed("po"), { settle: 200 });
           try {
@@ -3649,7 +3669,7 @@
             const row = await waitFor(() => doc.querySelector("#g2PlanOverlay.open .g2-plan-areas-list [data-g2-org='home']"));
             assert(row, "v Pláne chýba oblasť Doma");
             const body = doc.querySelector("#g2PlanOverlay .g2-window-body");
-            row.scrollIntoView({ block: "center" }); await sleep(150);
+            row.scrollIntoView({ block: "center", behavior: "instant" }); await sleep(300); // Master 4.3.3: okamžite – plynulý posun ešte bežal a poloha sa zapísala skôr
             const pos = body.scrollTop;
             assert(pos > 100, "Plán sa neposunul k oblastiam (" + pos + ")");
             row.click();
