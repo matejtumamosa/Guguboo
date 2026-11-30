@@ -3,6 +3,12 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo (Master 4.3.6: ďalšie veci pre mamu v zozname Doma)
+- **Pre mamu** (Príprava na pôrod → Doma): pribudli „Popôrodné vložky na prvé týždne po pôrode“ (NHS Tameside & Glossop Maternity – Post birth
+  bleeding: „you will need some maternity pads“) a „Malý vankúš za chrbát pri kŕmení“ (NHS Your post-pregnancy body, last reviewed 20. 7. 2026:
+  „Put a small pillow or cushion behind your waist…“). Overené 30. 11. 2026. Len veci na doma, bez rád (napr. o tampónoch nič). Podprsenky na
+  dojčenie, vložky do podprsenky, krém na bradavky a odsávačka ostávajú v skupine Kŕmenie.
+
 ## 2026-11-30 – Samo (Master 4.3.5: zoznam Doma – bez košíka, „Pre mamu“ s vankúšmi)
 - **„Postieľka alebo prenosná postieľka“** (predtým „…alebo košík“ – NHS „Moses basket“; Samo: košík je u nás nezvyčajný a nejasný).
 - **Doma → nová skupina „Pre mamu“:** „Vankúše pod bruško a medzi kolená (aj tehotenský vankúš)“. Samo: „aby aj mama vedela dobre ležať“.

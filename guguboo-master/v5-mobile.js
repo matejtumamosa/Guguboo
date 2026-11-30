@@ -5437,8 +5437,14 @@
       // Master 4.3.5 (Samo 30. 11.: „chýba mi tam niečo pre mamu – aby vedela dobre ležať“). NHS (Tiredness and sleep problems in pregnancy,
       // overené 30. 11. 2026): „You can try supporting your bump with pillows and putting a pillow between your knees.“ – vec, nie rada.
       ["#home-mom", "Pre mamu"],
-      ["home-mom-pillows", "Vankúše pod bruško a medzi kolená (aj tehotenský vankúš)"]
-    ], [["NHS – What to buy for your newborn baby", "https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/what-to-buy-for-your-newborn-baby/"], ["NHS – Tiredness and sleep problems in pregnancy", "https://www.nhs.uk/pregnancy/common-symptoms/tiredness/"]]],
+      ["home-mom-pillows", "Vankúše pod bruško a medzi kolená (aj tehotenský vankúš)"],
+      // Master 4.3.6 (Samo 30. 11.: „pridaj – to nie je na škodu“), overené 30. 11. 2026 – len vec na doma, bez rady:
+      //   NHS Tameside & Glossop Maternity (Post birth bleeding): „It can be very heavy at first so you will need some maternity pads.“
+      //   NHS Your post-pregnancy body (last reviewed 20 July 2026): „Put a small pillow or cushion behind your waist to support your lower back.“
+      ["home-mom-pads", "Popôrodné vložky na prvé týždne po pôrode"],
+      ["home-mom-back", "Malý vankúš za chrbát pri kŕmení"]
+    ], [["NHS – What to buy for your newborn baby", "https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/what-to-buy-for-your-newborn-baby/"], ["NHS – Tiredness and sleep problems in pregnancy", "https://www.nhs.uk/pregnancy/common-symptoms/tiredness/"],
+      ["NHS – Your post-pregnancy body", "https://www.nhs.uk/conditions/baby/support-and-services/your-post-pregnancy-body/"], ["NHS Tameside & Glossop – Post birth bleeding", "https://www.tamesideandglossopmaternity.nhs.uk/after-birth/recovery/post-birth-bleeding"]]],
     ["health", "Zdravie a kontakty", "Pediater, poisťovňa a lekáreň", [
       ["v5-health-pediatrician", "Vybraný pediater"],
       ["v5-health-pharmacy", "Najbližšia lekáreň"],
