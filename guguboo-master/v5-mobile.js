@@ -4470,12 +4470,12 @@
       overlay = byId("g2AskQ");
       overlay.addEventListener("click", event => {
         event.stopPropagation();
-        if (event.target === overlay || event.target.closest("[data-g2-askq-close]")) return closeAskQuestion();
+        if (event.target === overlay || event.target.closest("[data-g2-askq-close], [data-g2-askq-done]")) return closeAskQuestion(); // Master 4.3.7: „Hotovo“ má vlastnú značku – štýl × (44 px krúžok) sa naň nevzťahuje
         const save = event.target.closest("[data-g2-askq-save]");
         if (save) {
           const value = byId("g2AskQText")?.value || "";
           if (!addDoctorQuestion(value, save.dataset.g2AskqSave)) return byId("g2AskQText")?.focus();
-          byId("g2AskQBody").innerHTML = "<p class='g2r-lead'>Zapísané. Otázku nájdeš v Otázkach pre lekára.</p><button type='button' class='g2r-btn' data-g2-askq-open>Otvoriť otázky</button><button type='button' class='g2r-btn ghost' data-g2-askq-close>Hotovo</button>";
+          byId("g2AskQBody").innerHTML = "<p class='g2r-lead'>Zapísané. Otázku nájdeš v Otázkach pre lekára.</p><button type='button' class='g2r-btn' data-g2-askq-open>Otvoriť otázky</button><button type='button' class='g2r-btn ghost' data-g2-askq-done>Hotovo</button>";
           rerenderMamaIfOpen();
           return;
         }
@@ -6569,6 +6569,9 @@
     const organizationComplete = event.target.closest("[data-v5-org-complete]");
     if (organizationComplete) {
       state.checks[organizationComplete.dataset.v5OrgComplete] = true;
+      // Master 4.3.7 (Matej 30. 11.): úloha Plánu napojená na Úrady (napr. Rodný list, Pediater) sa odfajkne aj v Úradoch a dokladoch.
+      const orgTask = organizationSections().flatMap(section => section.tasks).find(task => task[0] === organizationComplete.dataset.v5OrgComplete);
+      (orgTask?.[5] || []).forEach(adminId => window.GugubooJourney?.markDone?.(state, "admin." + adminId));
       persist();
       renderHome();
       renderOrganizationMenu(state.v5.organizationSection);

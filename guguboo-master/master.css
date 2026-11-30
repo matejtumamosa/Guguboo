@@ -1571,3 +1571,12 @@ body.v5-active:has(.g2-window.open) .main::before {
 /* Master 4.2.11 (retest 4.2.10 N4): názov úlohy v Pláne bez osamoteného slova („Oznámenie narodenia / matrike“) – pri krátkom názve
    `pretty` nepomôže, `balance` rozdelí riadky rovnomerne. Text sa nemení. */
 #g2PlanOverlay .v2-journey-text strong { text-wrap: balance; }
+/* ——— Master 4.3.7 (iPhone – snímky Mateja 30. 11.) ——— */
+/* Hlavička domova: Safari na iPhone kreslil text v prvku s matným sklom (backdrop-filter) rozmazane (GitHub #9). Matné sklo je teraz vo vrstve
+   pod textom (::before) – vzhľad rovnaký, text ostrý. (2.8.3 sklo úplne zrušila a vznikol štvorec za pozdravom – preto nie tak.) */
+body.v5-active #v5Header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; isolation: isolate; }
+body.v5-active #v5Header::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--v5-bg) 88%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+/* Dátum a čas: iPhone dáva poliam vlastnú najmenšiu šírku – v Kartičke narodenia „Dátum“ a „Čas“ presahovali rámik do vedľajšieho stĺpca. */
+body.v5-active :is(input[type="date"], input[type="time"], input[type="datetime-local"]) { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; box-sizing: border-box; }
+body.v5-active :is(input[type="date"], input[type="time"], input[type="datetime-local"])::-webkit-date-and-time-value { text-align: left; }
+body.v5-active .v2-bc-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

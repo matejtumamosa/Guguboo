@@ -215,13 +215,20 @@
     }
     const plan = J.compute(state);
     const planIds = new Set([...plan.what_is_relevant_now, ...plan.what_is_coming].map(item => item.adminId).filter(Boolean));
-    const doneIds = new Set(plan.done.map(item => item.adminId).filter(Boolean));
-    const forStage = relevant(stage === "setup" ? "pregnancy" : stage);
-    const later = allItems().filter(item => !forStage.includes(item) && !(V5.MASTER && stage !== "pregnancy" && stagesFor(item).every(s => s === "pregnancy")));
+    // Master 4.3.7 (Matej, iPhone 30. 11.): vybavené sa ráta bez ohľadu na obdobie – „Určenie otcovstva“ odfajknuté pred pôrodom svietilo
+    // po pôrode znova „Na vybavenie“ (plan.done pozná len úlohy aktuálneho obdobia). Aj „Vybavené“ v Úradoch (admin.<id>) a úloha Plánu.
+    const jDone = state.v2?.journey?.done || {};
+    const doneIds = new Set([
+      ...plan.done.map(item => item.adminId).filter(Boolean),
+      ...Object.keys(jDone).filter(key => key.startsWith("admin.")).map(key => key.slice(6))
+    ]);
+    const forStage = relevant(stage === "setup" ? "pregnancy" : stage).filter(item => !doneIds.has(item.id));
+    const finished = allItems().filter(item => doneIds.has(item.id));
+    const later = allItems().filter(item => !doneIds.has(item.id) && !relevant(stage === "setup" ? "pregnancy" : stage).includes(item) && !(V5.MASTER && stage !== "pregnancy" && stagesFor(item).every(s => s === "pregnancy")));
     const group = (title, items, note) => items.length ? [
       "<section class='v2-admin-group'><h3>", esc(title), "</h3>", note ? "<p>" + esc(note) + "</p>" : "",
       items.map(item => "<button type='button' class='v2-admin-list-item' data-v2-admin-open='" + esc(item.id) + "'><span><strong>" + esc(item.title) + "</strong><small>" + esc(item.authority || item.who || "") + "</small></span><em>" +
-        (doneIds.has(item.id) ? "✓ hotové" : isAutomatic(item) ? "vybaví sa samo" : planIds.has(item.id) ? "aktuálne" : "") + "</em></button>").join(""),
+        (doneIds.has(item.id) ? window.GugubooV5.glyph("check") + " hotové" /* Master 4.3.7: ikona, nie znak ✓ */ : isAutomatic(item) ? "vybaví sa samo" : planIds.has(item.id) ? "aktuálne" : "") + "</em></button>").join(""),
       "</section>"
     ].join("") : "";
     const toDo = forStage.filter(item => !isAutomatic(item));
@@ -234,6 +241,7 @@
       group("Na vybavenie", toDo, ""),
       group("Toto sa vybaví samo", automatic, ""),
       group("Neskôr", later, ""),
+      group("Vybavené", finished, ""), // Master 4.3.7: hotové veci zvlášť a s fajkou, nie medzi „Na vybavenie“
       "<p class='v2-birth-note'>Guguboo nenahrádza právne poradenstvo. O nároku vždy rozhoduje príslušný úrad.</p>"
     ].join("");
   }

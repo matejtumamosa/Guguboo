@@ -2753,6 +2753,26 @@
           }
           eq(out, [], "Čas pre teba – názvy");
         },
+        "Z6 (4.3.7): Úrady – vybavená vec (aj z iného obdobia alebo z Plánu) je v skupine Vybavené, nie Na vybavenie; iPhone viewport-fit=cover; Hotovo v okne otázky nie je krúžok": async () => {
+          const html = await appHtml();
+          assert(/name="viewport"[^>]*viewport-fit=cover/.test(html), "app.html: viewport bez viewport-fit=cover (iPhone: lišta pod systémovým pásikom)");
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app;
+            let tries = 0;
+            while (!win.GugubooAdmin?.openOverview && tries++ < 50) await sleep(100);
+            const A = win.GugubooAdmin, J = win.GugubooJourney;
+            assert(A?.openOverview, "GugubooAdmin.openOverview chýba");
+            J.markDone(win.eval("state"), "admin.sk.process.urcenie_otcovstva");
+            A.openOverview(); await sleep(300);
+            const groups = [...doc.querySelectorAll("#v2AdminOverlay .v2-admin-group")].map(g => ({ title: g.querySelector("h3")?.textContent.trim(), items: [...g.querySelectorAll("strong")].map(s => s.textContent.trim()) }));
+            const where = groups.filter(g => g.items.some(t => /Určenie otcovstva/.test(t))).map(g => g.title);
+            eq(where, ["Vybavené"], "Určenie otcovstva po odfajknutí");
+            const row = [...doc.querySelectorAll("#v2AdminOverlay .v2-admin-list-item")].find(b => /Určenie otcovstva/.test(b.textContent));
+            assert(row?.querySelector("em svg"), "vybavená vec bez ikony fajky");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
         "Z5 (4.3.4): lišta – druhé ťuknutie na otvorenú záložku (Bábätko, Mama, Rodina) ju zavrie a vráti Domov": async () => {
           const out = [];
           for (const kind of ["pred", "po"]) {

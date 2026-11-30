@@ -3,6 +3,16 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo / Matej (Master 4.3.7: opravy z iPhonu)
+- **Spodná lišta nad systémovým pásikom iPhonu:** `viewport-fit=cover` v `app.html` – bez neho iPhone hlásil bezpečné okraje 0 a lišta bola pod
+  pásikom „domov“ (ťuk na Bábätko / Mamu chytilo gesto systému). Lišta a okná už s `env(safe-area-inset-bottom)` počítali.
+- **Rozmazaná hlavička domova (GitHub #9):** matné sklo (`backdrop-filter`) presunuté do vrstvy pod textom (`#v5Header::before`) – vzhľad
+  rovnaký, text ostrý. Treba overiť na iPhone (v prehliadači na počítači sa to nedá).
+- **Úrady a doklady – Vybavené:** odfajknutá vec (v Úradoch, v Pláne aj z iného obdobia – napr. Určenie otcovstva pred pôrodom) je v skupine
+  „Vybavené“ s fajkou, nie medzi „Na vybavenie“. Úloha Plánu napojená na Úrady (Rodný list, Pediater…) sa odfajkne aj v Úradoch.
+- **Kartička narodenia:** polia Dátum a Čas na iPhone nepresahujú rámik (iPhone dáva dátumovým poliam vlastnú šírku).
+- **Otázka pre pediatra:** „Hotovo“ je textové tlačidlo, nie biely krúžok (malo rovnakú značku ako × a preberalo jeho štýl 44 px).
+
 ## 2026-11-30 – Samo (Master 4.3.6: ďalšie veci pre mamu v zozname Doma)
 - **Pre mamu** (Príprava na pôrod → Doma): pribudli „Popôrodné vložky na prvé týždne po pôrode“ (NHS Tameside & Glossop Maternity – Post birth
   bleeding: „you will need some maternity pads“) a „Malý vankúš za chrbát pri kŕmení“ (NHS Your post-pregnancy body, last reviewed 20. 7. 2026:

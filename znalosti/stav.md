@@ -6,6 +6,9 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
 
+- **Master 4.3.7 (iPhone):** lišta nad pásikom iPhonu (viewport-fit=cover), ostrá hlavička (sklo pod textom – overiť na iPhone), Úrady – skupina
+  Vybavené, dátumové polia v Kartičke narodenia, Hotovo v okne otázky.
+
 - **Master 4.3.6:** Pre mamu – popôrodné vložky a malý vankúš za chrbát pri kŕmení (NHS).
 
 - **Master 4.3.5:** zoznam Doma bez košíka, nová skupina „Pre mamu“ (vankúše pod bruško a medzi kolená, NHS); veta aj v Mame → Únava a spánok.
