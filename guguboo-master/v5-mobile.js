@@ -1207,6 +1207,10 @@
   function openTab(id) {
     closeDrawer();
     if (id === "home") return openHome();
+    // Master 4.3.4 (Samo 30. 11.): druhé ťuknutie na otvorenú záložku (Bábätko, Mama, Rodina) ju zavrie – späť na Domov
+    // (záložky nemajú × ani šípku späť – 2.3, a nebolo jasné, ako ponuku schovať).
+    const hubView = { baby: "v5BabyHub", mama: "v5Mama", family: "v5FamilyHub" }[id];
+    if (hubView && currentView() === hubView && !byId("g2PlanOverlay")?.classList.contains("open")) return openHome();
     openFeature(id === "mama" ? "mama" : id === "baby" ? "babyHub" : "familyHub");
     // Z oblasti lišty vedie šípka späť vždy na Domov (nie na predchádzajúcu aplikáciu).
     history = ["home"];

@@ -132,6 +132,15 @@
     "var st=document.createElement('style');st.textContent=':is(html,#g2tq#g2tq#g2tq#g2tq) *,:is(html,#g2tq#g2tq#g2tq#g2tq) *::before,:is(html,#g2tq#g2tq#g2tq#g2tq) *::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}';document.head.appendChild(st);" +
     "window.confirm=function(){return true;};window.alert=function(){};window.open=function(){return null;};" +
     "})();<\/script>";
+  // Master 4.3.4: v úvode sú mená povinné – testy, ktoré prechádzajú úvodom, ich vyplnia (ako používateľka).
+  function fillIntroNames(app, mom = "Testerka", baby = "Ema") {
+    for (const [id, value] of [["g2i-momName", mom], ["g2i-babyName", baby]]) {
+      const el = app.doc.getElementById(id);
+      if (!el || el.disabled) continue;
+      el.value = value;
+      el.dispatchEvent(new app.win.Event("input", { bubbles: true }));
+    }
+  }
   async function bootApp(seed, opts = {}) {
     const html = await appHtml();
     const frame = document.createElement("iframe");
@@ -1518,6 +1527,7 @@
               assert(R, "úvod sa nezobrazil");
               for (let i = 0; i < 5; i++) {
                 if (i === 2) { R.querySelector(".choice[data-choice='" + choice + "']").click(); await sleep(200); }
+                if (i === 4) fillIntroNames(app); // Master 4.3.4: mená sú povinné
                 if (i > 0) { doc.getElementById("g2i-next").click(); await sleep(900); }
                 const screen = R.querySelector(".screen.on");
                 windowTypeCheck(app, "úvod " + choice + " – " + screen.dataset.screen, [screen, R.querySelector(".bottom")], screen.querySelector("h1"));
@@ -2743,6 +2753,57 @@
           }
           eq(out, [], "Čas pre teba – názvy");
         },
+        "Z5 (4.3.4): lišta – druhé ťuknutie na otvorenú záložku (Bábätko, Mama, Rodina) ju zavrie a vráti Domov": async () => {
+          const out = [];
+          for (const kind of ["pred", "po"]) {
+            const app = await bootApp(seed(kind), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5;
+              for (const [tab, view] of [["baby", "v5BabyHub"], ["mama", "v5Mama"], ["family", "v5FamilyHub"]]) {
+                const btn = () => doc.querySelector("[data-v2-tab='" + tab + "']");
+                btn()?.click(); await sleep(400);
+                if (V5.currentView() !== view) { out.push(kind + " " + tab + ": záložka sa neotvorila (" + V5.currentView() + ")"); continue; }
+                btn()?.click(); await sleep(400);
+                if (V5.currentView() !== "home") out.push(kind + " " + tab + ": druhé ťuknutie nevrátilo Domov (" + V5.currentView() + ")");
+              }
+              eq(app.errors, [], kind + ": chyby v konzole");
+            } finally { app.remove(); }
+          }
+          eq(out, [], "záložky na lište");
+        },
+        "Z4 (4.3.4): úvod – mená sú povinné pred aj po pôrode (tvoje meno; meno bábätka alebo pred pôrodom „Ešte nemáme vybrané“)": async () => {
+          const out = [];
+          for (const choice of ["pregnant", "born"]) {
+            const app = await bootApp(seed("uvod"));
+            try {
+              const { doc } = app, R = doc.getElementById("g2Intro"), next = doc.getElementById("g2i-next");
+              for (let i = 1; i < 4; i++) {
+                if (i === 2) { R.querySelector(".choice[data-choice='" + choice + "']").click(); await sleep(200); }
+                next.click(); await sleep(700);
+              }
+              const at = () => R.querySelector(".screen.on")?.dataset.screen;
+              if (at() !== "names") { out.push(choice + ": nedošiel som na mená (" + at() + ")"); continue; }
+              if (next.getAttribute("aria-disabled") !== "true") out.push(choice + ": prázdne mená – Pokračovať nie je neaktívne");
+              next.click(); await sleep(500);
+              if (at() !== "names") out.push(choice + ": prázdne mená pustili ďalej");
+              if (!R.querySelector("[data-screen='names'] .g2i-name-hint")) out.push(choice + ": pri prázdnom poli chýba veta, čo doplniť");
+              fillIntroNames(app, "Testerka", ""); await sleep(100);
+              if (choice === "born") {
+                if (next.getAttribute("aria-disabled") !== "true") out.push("born: bez mena bábätka je Pokračovať aktívne");
+              } else {
+                doc.getElementById("g2i-noName").click(); await sleep(100); // „Ešte nemáme vybrané“
+                if (next.getAttribute("aria-disabled") === "true") out.push("pregnant: „Ešte nemáme vybrané“ nestačí");
+              }
+              if (choice === "born") fillIntroNames(app, "Testerka", "Ema");
+              await sleep(100);
+              if (next.getAttribute("aria-disabled") === "true") out.push(choice + ": vyplnené mená – Pokračovať stále neaktívne");
+              next.click(); await sleep(900);
+              if (at() !== "aha") out.push(choice + ": s menami nepustilo ďalej (" + at() + ")");
+              eq(app.errors, [], choice + ": chyby v konzole");
+            } finally { app.remove(); }
+          }
+          eq(out, [], "povinné mená v úvode");
+        },
         "Z3 (4.3.3): oznámenie tehotenstva je v Pláne v oblasti Rodina (ako kartička narodenia po pôrode), nie v Dokladoch; hľadanie a GuguChat otvoria rovno kartičku": async () => {
           const app = await bootApp(ringSeed("pred", { due: 150 }), { width: 375, height: 667 });
           try {
@@ -3310,6 +3371,7 @@
             assert(R, "úvod sa nezobrazil");
             for (let i = 0; i < 5; i++) {
               if (i === 2) { R.querySelector(".choice[data-choice='pregnant']").click(); await sleep(200); }
+              if (i === 4) fillIntroNames(intro); // Master 4.3.4: mená sú povinné
               if (i > 0) { doc.getElementById("g2i-next").click(); await sleep(900); }
             }
             const today = doc.getElementById("g2i-today");

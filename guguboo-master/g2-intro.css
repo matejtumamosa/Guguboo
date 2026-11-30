@@ -453,3 +453,5 @@ body.g2-intro-on :is(#v5BottomBar, #v5Header, .v2-tour-resume) { display: none !
   -webkit-text-fill-color: var(--ink, #3a3350) !important; caret-color: var(--ink, #3a3350); transition: background-color 600000s 0s;
 }
 #g2Intro .input input:autofill { box-shadow: 0 0 0 1000px #fff inset !important; -webkit-text-fill-color: var(--ink, #3a3350) !important; } /* samostatne – neznámy selektor by zrušil celé pravidlo */
+/* Master 4.3.4 (Samo 30. 11.): mená povinné – pokojná veta pod prázdnym poľom (Drobné, bez červenej), zarovnaná s popisom poľa. */
+#g2Intro .g2i-name-hint { margin: 6px 4px 0; font-size: 14px; line-height: 20px; color: var(--ink, #3a3350); text-align: left; }

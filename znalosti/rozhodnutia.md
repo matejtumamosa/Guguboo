@@ -3,6 +3,14 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo (Master 4.3.4: povinné mená v úvode, druhé ťuknutie na záložku ju zavrie)
+- **Úvod – mená sú povinné** pred aj po pôrode: tvoje meno vždy; meno bábätka, pred pôrodom stačí „Ešte nemáme vybrané“ (uloží sa „Bábätko“).
+  Kým chýbajú, „Pokračovať“ je neaktívne; po ťuku sa pod prázdnym poľom ukáže pokojná veta („Napíš, ako ťa môžeme oslovovať.“, „Napíš meno
+  bábätka…“) a fokus ide do poľa. Podnadpis „Zmeníš kedykoľvek.“ (predtým „Nepovinné, zmeníš kedykoľvek.“). Prečo (Samo): prázdne mená
+  nemajú pustiť ďalej.
+- **Lišta: druhé ťuknutie na otvorenú záložku** (Bábätko, Mama, Rodina) ju zavrie a vráti Domov – záložky nemajú × ani šípku späť (2.3)
+  a nebolo jasné, ako ponuku schovať.
+
 ## 2026-11-30 – Samo (rýchlejšie testovanie)
 - **Pri malej oprave stačia testy, ktorých sa zmena týka** (`test.html?test=…`, 1–3 min), potom hneď nahrať. **Celá sada** (~190 testov, ~15 min)
   raz za deň a pri väčšej verzii (X.Y). Nahrádza pravidlo zo 16. 11. „pred každým commitom celý zelený“. Prečo (Samo): „chcem, aby to bolo čo

@@ -81,7 +81,7 @@
     <section class="screen" data-screen="names" aria-labelledby="g2i-h-names">
       <div class="head">
         <h1 id="g2i-h-names">Ako ťa môžeme oslovovať?</h1><!-- Master 4.0 (Audit T1): tykanie ako v celom úvode -->
-        <p class="sub">Nepovinné, zmeníš kedykoľvek.</p>
+        <p class="sub">Zmeníš kedykoľvek.</p><!-- Master 4.3.4 (Samo 30. 11.): mená sú povinné (predtým „Nepovinné, …“) -->
       </div>
       <div class="fields">
         <div class="field">
@@ -494,8 +494,26 @@
   });
 
   // ——— Obrazovka 4 ———
-  $("momName").addEventListener("input", e => { S.mom = e.target.value; });
-  $("babyName").addEventListener("input", e => { S.baby = e.target.value; });
+  // Master 4.3.4 (Samo 30. 11.): mená sú povinné pred aj po pôrode – tvoje meno vždy, meno bábätka alebo (pred pôrodom) „Ešte nemáme vybrané“.
+  // Kým chýbajú, Pokračovať je neaktívne; po ťuku sa pri prázdnom poli ukáže, čo chýba (chyba pri poli, nie hlásenie – 1.7).
+  const namesMissing = () => ({ mom: !String(S.mom || "").trim(), baby: !S.noName && !String(S.baby || "").trim() });
+  const namesOk = () => { const m = namesMissing(); return !m.mom && !m.baby; };
+  function nameHint(id, text) {
+    const field = $(id)?.closest(".field");
+    if (!field) return;
+    let hint = field.querySelector(".g2i-name-hint");
+    if (!text) { hint?.remove(); return; }
+    if (!hint) { field.querySelector(".input").insertAdjacentHTML("afterend", "<p class='g2i-name-hint' role='alert'></p>"); hint = field.querySelector(".g2i-name-hint"); }
+    hint.textContent = text;
+  }
+  function namesChanged() {
+    const m = namesMissing();
+    if (!m.mom) nameHint("momName", "");
+    if (!m.baby) nameHint("babyName", "");
+    if (ORDER[S.screen] === "names") renderFooter();
+  }
+  $("momName").addEventListener("input", e => { S.mom = e.target.value; namesChanged(); });
+  $("babyName").addEventListener("input", e => { S.baby = e.target.value; namesChanged(); });
   $("momName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("babyName").disabled ? next() : $("babyName").focus(); } });
   $("babyName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); next(); } });
   $("noName").addEventListener("click", () => {
@@ -504,6 +522,7 @@
     const inp = $("babyName");
     inp.disabled = S.noName;
     inp.value = S.noName ? "Bábätko" : S.baby;
+    namesChanged(); // Master 4.3.4
   });
   function renderNames() {
     const av = $("babyAvatar");
@@ -590,7 +609,7 @@
   function renderFooter() {
     const name = ORDER[S.screen], btn = $("next"), slot = $("slot");
     btn.textContent = { hook: "Začať", stage: "Pokračovať", date: "Pokračovať", names: "Pokračovať", aha: "Otvoriť môj Guguboo" }[name];
-    const blocked = name === "stage" && !S.stage;
+    const blocked = (name === "stage" && !S.stage) || (name === "names" && !namesOk()); // Master 4.3.4: mená povinné
     btn.setAttribute("aria-disabled", String(blocked));
     slot.innerHTML = name === "hook"
       ? "<p class='note'>Bez reklám. Údaje ostávajú len v tvojom telefóne.</p>"
@@ -632,6 +651,14 @@
       // QA N9: slovné vysvetlenie, nie len skok fokusu
       if (!root.querySelector(".g2i-hint")) root.querySelector(".choices").insertAdjacentHTML("afterend", "<p class='note g2i-hint' role='alert'>Vyber, prosím, jednu možnosť.</p>");
       const c = root.querySelector(".choice"); c.focus();
+      return;
+    }
+    if (name === "names" && !namesOk()) {
+      // Master 4.3.4 (Samo 30. 11.): mená nemôžu ostať prázdne – pokojná veta pri poli a fokus do prvého prázdneho poľa.
+      const m = namesMissing();
+      nameHint("momName", m.mom ? "Napíš, ako ťa môžeme oslovovať." : "");
+      nameHint("babyName", m.baby ? (S.stage === "born" ? "Napíš meno bábätka." : "Napíš meno bábätka alebo zaškrtni „Ešte nemáme vybrané“.") : "");
+      $(m.mom ? "momName" : "babyName").focus();
       return;
     }
     if (name === "aha") return finish();
