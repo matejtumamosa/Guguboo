@@ -33,7 +33,7 @@
     "<h2 id='g2RingTitle' tabindex='-1'></h2>",
     "<button type='button' class='v5-icon-button' data-g2-ring-close aria-label='Zavrieť'>" + window.GugubooV5.glyph("close") + "</button></div>",
     "<div id='g2RingBody'></div></section></div>",
-    "<div id='g2RingDim' class='g2-ring-dim' role='button' tabindex='-1' aria-hidden='true' aria-label='Ťukni a šum sa zastaví'><div>Šum hrá<br><span id='g2RingDimT'></span><br><br>Ťukni kamkoľvek a šum sa zastaví</div></div>",
+    "<div id='g2RingDim' class='g2-ring-dim' role='button' tabindex='-1' aria-hidden='true' aria-label='Ťukni a zvuk sa zastaví'><div>Zvuk hrá<br><span id='g2RingDimT'></span><br><br>Ťukni kamkoľvek a zvuk sa zastaví</div></div>", // Master 4.3: „zvuk“ (dážď, more, hnedý šum)
     "<div id='g2RingToast' class='g2-ring-toast' role='status' aria-live='polite' hidden></div>"
   ].join(""));
   const overlay = byId("g2RingOverlay");
@@ -97,19 +97,70 @@
     toast.t = setTimeout(() => { el.hidden = true; }, 3200);
   }
 
-  // ——— Zvuk: hnedý šum a jemný tón (Web Audio, žiadne súbory) ———
+  // ——— Zvuk: dážď, more, hnedý šum a jemný tón (Web Audio, žiadne súbory – funguje aj bez signálu) ———
+  // Master 4.3 (Samo 30. 11.): na výber Dážď · More · Hnedý šum (predtým len hnedý šum). Dážď a vlny mora sú medzi dospelými najpúšťanejšie
+  // zvuky na spanie (Sleep Cycle: „evening rain“, „ocean waves“ navrchu; prieskum Talker Research / Newsweek 11/2024: 38 % dospelých zaspáva
+  // so zvukom). Appka nesľubuje, že zvuk pomáha zaspať (prehľady štúdií 2021–2022: dôkazy slabé) – len „jemný zvuk“.
+  // Výber sa pamätá len kým je appka otvorená (Čas pre teba nič neukladá – Master 2.0).
+  const SOUNDS = [["rain", "Dážď"], ["ocean", "More"], ["brown", "Hnedý šum"]];
+  let soundPick = "rain";
+  const soundCache = {};
   let ac, noise, gain, stopAt, tick;
   function audio() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; }
-  function startNoise(minutes) {
+  // Slučka bez cvaknutia: vygeneruje sa o F vzoriek viac a začiatok sa prelína s koncom (y[i] = x[i]·i/F + x[N+i]·(1 − i/F)).
+  function loopBuffer(a, seconds, gen) {
+    const N = Math.round(a.sampleRate * seconds), F = Math.round(a.sampleRate * .5), x = new Float32Array(N + F);
+    gen(x, a.sampleRate);
+    const buf = a.createBuffer(1, N, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < N; i++) d[i] = i < F ? x[i] * (i / F) + x[N + i] * (1 - i / F) : x[i];
+    // rovnaká hlasitosť všetkých zvukov (RMS ako pôvodný hnedý šum ≈ 0,185), bez prebudenia
+    let sum = 0;
+    for (let i = 0; i < N; i++) sum += d[i] * d[i];
+    const k = .185 / Math.sqrt(sum / N || 1);
+    for (let i = 0; i < N; i++) d[i] = Math.max(-1, Math.min(1, d[i] * k));
+    return buf;
+  }
+  // ružový šum (Paul Kellet, úsporná verzia) – vráti generátor jednej vzorky
+  const pinkGen = () => { let b0 = 0, b1 = 0, b2 = 0; return w => { b0 = .99765 * b0 + w * .099046; b1 = .963 * b1 + w * .2965164; b2 = .57 * b2 + w * 1.0526913; return (b0 + b1 + b2 + w * .1848) * .25; }; };
+  // hnedý šum (pôvodný zvuk): tmavý, hlboký
+  const genBrown = x => { let last = 0; for (let i = 0; i < x.length; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last; } };
+  // dážď: ružový šum (šumenie) + nepravidelné kvapky (krátke tlmené praskanie, ~70 za sekundu)
+  const genRain = (x, sr) => {
+    const pink = pinkGen();
+    let drop = 0, decay = 0;
+    for (let i = 0; i < x.length; i++) {
+      const w = Math.random() * 2 - 1;
+      if (Math.random() < 70 / sr) { drop = .35 + Math.random() * .65; decay = Math.exp(-1 / (sr * (.002 + Math.random() * .006))); }
+      drop *= decay;
+      x[i] = pink(w) * .55 + w * drop * .9;
+    }
+  };
+  // more: vlny s periódou 9 s (pomalé nadvihnutie, dlhší dobeh), v hrebeni viac šumenia; tri vlny s rôznou silou v 27 s slučke
+  const genOcean = (x, sr) => {
+    const P = 9, strength = [1, .78, .9], pink = pinkGen();
+    let brown = 0;
+    for (let i = 0; i < x.length; i++) {
+      const t = i / sr, n = Math.floor(t / P), u = (t % P) / P, w = Math.random() * 2 - 1;
+      const s = (u < .4 ? .5 - .5 * Math.cos(Math.PI * u / .4) : .5 + .5 * Math.cos(Math.PI * (u - .4) / .6)) * strength[n % 3];
+      brown = (brown + .02 * w) / 1.02;
+      x[i] = (.15 + .85 * s) * (brown * 3.2 + pink(w) * .35 * s * s);
+    }
+  };
+  function soundBuffer(a, type) {
+    if (soundCache[type]?.sampleRate === a.sampleRate) return soundCache[type];
+    return (soundCache[type] = type === "rain" ? loopBuffer(a, 8, genRain) : type === "ocean" ? loopBuffer(a, 27, genOcean) : loopBuffer(a, 4, genBrown));
+  }
+  function startNoise(minutes, type) {
     stopNoise();
     let a;
     try { a = audio(); } catch (error) { return toast("Zvuk sa v tomto prehliadači nedá spustiť."); }
-    const len = a.sampleRate * 4, buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < len; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.2; }
-    noise = a.createBufferSource(); noise.buffer = buf; noise.loop = true;
+    const kind = SOUNDS.some(s => s[0] === type) ? type : soundPick;
+    noise = a.createBufferSource(); noise.buffer = soundBuffer(a, kind); noise.loop = true;
     gain = a.createGain(); gain.gain.setValueAtTime(0, a.currentTime); gain.gain.linearRampToValueAtTime(.35, a.currentTime + 6);
-    noise.connect(gain).connect(a.destination); noise.start();
+    // dážď a more bez ostrých výšok a hlbokého hučania (mäkšie), hnedý šum bez zmeny
+    const high = a.createBiquadFilter(); high.type = "lowpass"; high.frequency.value = kind === "rain" ? 7000 : kind === "ocean" ? 2600 : 20000;
+    const low = a.createBiquadFilter(); low.type = "highpass"; low.frequency.value = kind === "rain" ? 250 : 30;
+    noise.connect(low).connect(high).connect(gain).connect(a.destination); noise.start();
     stopAt = Date.now() + minutes * 60000;
     byId("g2RingDim").classList.add("on"); byId("g2RingDim").tabIndex = 0; byId("g2RingDim").removeAttribute("aria-hidden"); // Master 4.0 (Audit F31): fokusovateľné len keď šum hrá
     setTimeout(() => byId("g2RingDim")?.focus({ preventScroll: true }), 60);
@@ -154,6 +205,8 @@
   // Master 4.0 (Audit T36): jedna podoba odkazu „Zdroj: NHS · overené D. M. RRRR ↗“ (slovo „kontrola“ len pre lekára).
   const source = (url, reviewed, label) => url ? "<p class='g2r-src'><a href='" + esc(url) + "' target='_blank' rel='noopener noreferrer'>Zdroj: " + esc(label || "NHS") + (reviewed ? " · overené " + esc(reviewed) : "") + " ↗</a></p>" : "";
   const chips = (attr, list, sel, suffix) => "<div class='g2r-chips' role='group'>" + list.map(m => "<button class='g2r-pill' type='button' " + attr + "='" + m + "' aria-pressed='" + (m === sel) + "'>" + m + suffix + "</button>").join("") + "</div>";
+  // Master 4.3: výber zvuku (Dážď · More · Hnedý šum) – rovnaké pilulky ako dĺžka
+  const soundChips = () => "<div class='g2r-chips' role='group' aria-label='Zvuk'>" + SOUNDS.map(([k, t]) => "<button class='g2r-pill' type='button' data-g2r-snd='" + k + "' aria-pressed='" + (k === soundPick) + "'>" + t + "</button>").join("") + "</div>";
   const mmss = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
   const MP = () => C().mamaPregnancy || {}, MPP = () => C().mamaPostpartum || {};
   const tr = (src, id) => (src.troubles || []).find(t => t.id === id) || { tips: [] };
@@ -171,8 +224,9 @@
   // ——— Hlavné obrazovky ———
   function center() {
     const night = isNight(), born = phase() === "born";
-    if (night) return push("Nočná chvíľka", () => act("nap", "sound", "Šum na zaspávanie", "", true) + act("breath", "wind", "Dýchaj so mnou", "1 minúta") +
-      (born ? act("ask-night", "paperPlane", "Vymeníme sa pri ďalšom zobudení?", "prosba blízkemu") : act("sleep", "bed", "Uložiť sa na spánok", "pohodlne na boku, potom šum")) + // Master 2.7 (audit #30): bez „Kŕč v nohe“
+    // Master 4.3 (Samo 30. 11.): „Šum na zaspávanie“ → „Zvuk na upokojenie“ (Dážď · More · Hnedý šum; podľa Sama ho dospelí použijú skôr na upokojenie ako na spánok).
+    if (night) return push("Nočná chvíľka", () => act("calm", "sound", "Zvuk na upokojenie", "", true) + act("breath", "wind", "Dýchaj so mnou", "1 minúta") +
+      (born ? act("ask-night", "paperPlane", "Vymeníme sa pri ďalšom zobudení?", "prosba blízkemu") : act("sleep", "bed", "Uložiť sa na spánok", "pohodlne na boku, potom zvuk")) + // Master 2.7 (audit #30): bez „Kŕč v nohe“
       act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + act("hard", "moodBubble", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
     const big = born ? ["nap", "bed", "Zdriemni si, kým spí", ""] : ["breath", "wind", "Dýchaj so mnou", "1 minúta"];
     push("Teraz pre teba", () => act(big[0], big[1], big[2], big[3], true) + act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + act("hard", "moodBubble", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
@@ -180,20 +234,21 @@
   // Vstup z Mamy a zo zásuvky: okamžitá pomoc + tri časti kruhu
   function overview() {
     const night = isNight(), born = phase() === "born";
-    const big = night ? ["nap", "sound", "Šum na zaspávanie", ""] : born ? ["nap", "bed", "Zdriemni si, kým spí", ""] : ["breath", "wind", "Dýchaj so mnou", "1 minúta"];
+    const big = night ? ["calm", "sound", "Zvuk na upokojenie", ""] : born ? ["nap", "bed", "Zdriemni si, kým spí", ""] : ["breath", "wind", "Dýchaj so mnou", "1 minúta"];
     push("Čas pre teba", () => act(big[0], big[1], big[2], big[3], true) +
       "<div class='g2r-parts'>" + [["rest", "Oddych", "g2r-p1", "feather"], ["body", "Telo", "g2r-p2", "personTaiChi"], ["sup", "Opora", "g2r-p3", "handshake"]].map(([k, t, c, ic]) => "<button type='button' class='g2r-part " + c + "' data-g2r='sec:" + k + "'>" + V5.icon(ic) + "<span>" + t + "</span></button>").join("") + "</div>", { noContent: true });
   }
   function section(k) {
     const night = isNight(), born = phase() === "born";
-    // Oddych: v tehotenstve cez deň bez zdriemnutia (NHS: popoludní a večer radšej nespi) – šum len v noci a po pôrode.
+    // Oddych: v tehotenstve cez deň bez zdriemnutia (NHS: popoludní a večer radšej nespi) – zdriemnutie len po pôrode cez deň.
+    // Master 4.3 (Samo 30. 11.): Zvuk na upokojenie vždy (deň aj noc, pred aj po pôrode) – nie je to zdriemnutie.
     if (k === "rest") return push("Oddych", () => act("breath", "wind", "Dýchaj so mnou", "1 minúta") +
-      (night || born ? act("nap", born && !night ? "bed" : "sound", born && !night ? "Zdriemni si, kým spí" : "Šum na zaspávanie", "") : "") +
+      (born && !night ? act("nap", "bed", "Zdriemni si, kým spí", "") : "") + act("calm", "sound", "Zvuk na upokojenie", "Dážď, more, hnedý šum") +
       (night ? "" : act("quiet", "hourglass", "Chvíľa ticha", "5–15 minút")), { noContent: true });
     if (k === "sup") return push("Opora", () => act("ask", "paperPlane", "Poprosiť o pomoc", "hotová prosba") + (night ? "" : act("friend", "envelope", "Napísať blízkemu", "krátka správa")) + act("hard", "moodBubble", "Nálada a podpora", "kontakty na pomoc"), { noContent: true });
     const mamaLink = "<button class='g2r-link' type='button' data-g2r='mama'>Viac o tele v Mame " + window.GugubooV5.glyph("chevronRight") + "</button>";
     // Master 2.7 (audit #30, PL): „Kŕč v nohe“ odstránený – postup pri príznaku; téma Kŕče ostáva v Mame (čo je bežné + otázka).
-    if (!born) return push("Telo", () => (night ? "" : act("legs", "couch", "Nohy hore", "10 alebo 20 minút")) + act("sleep", "bed", "Uložiť sa na spánok", "pohodlne na boku" + (night ? ", potom šum" : "")) + mamaLink, { noContent: true });
+    if (!born) return push("Telo", () => (night ? "" : act("legs", "couch", "Nohy hore", "10 alebo 20 minút")) + act("sleep", "bed", "Uložiť sa na spánok", "pohodlne na boku" + (night ? ", potom zvuk" : "")) + mamaLink, { noContent: true });
     push("Telo", () => act("feed", "breastfeed", "Pohodlne pri kŕmení", "") + (night ? "" : act("shower", "shower", "Sprcha len pre mňa", "15 minút len pre seba") + act("pwalk", "walk", "Pokojná prechádzka", "10 alebo 20 minút")) + mamaLink, { noContent: true });
   }
 
@@ -247,8 +302,10 @@
       timer = setInterval(step, 1000);
       return;
     }
-    if (a === "nap") return push(phase() === "born" && !isNight() ? "Zdriemni si, kým spí" : "Šum na zaspávanie", () => chips("data-g2r-nap", [20, 45], 20, " min") /* Master 4.0 (Audit T86) */ +
-      "<button class='g2r-btn' type='button' data-g2r='nap-go'>Spustiť šum</button><p class='g2r-small'>Šum sa pomaly zosilní a na konci sám stíchne.</p>", { noContent: true });
+    // Master 4.3 (Samo 30. 11.): Zdriemni si (po pôrode cez deň, 20 / 45 min) aj Zvuk na upokojenie (10 / 20 / 45 min) – výber Dážď · More ·
+    // Hnedý šum; zvuk sa pomaly zosilní, na konci sám stíchne a obrazovka sa stlmí ako doteraz.
+    if (a === "nap" || a === "calm") return push(a === "nap" ? "Zdriemni si, kým spí" : "Zvuk na upokojenie", () => soundChips() + chips("data-g2r-nap", a === "nap" ? [20, 45] : [10, 20, 45], 20, " min") /* Master 4.0 (Audit T86) */ +
+      "<button class='g2r-btn' type='button' data-g2r='nap-go'>Spustiť zvuk</button><p class='g2r-small'>Zvuk sa pomaly zosilní a na konci sám stíchne.</p>", { noContent: true });
     if (a === "nap-go") { const m = +(body.querySelector("[data-g2r-nap][aria-pressed='true']")?.dataset.g2rNap || 20); close(); return startNoise(m); }
     if (a === "nap-go20") { close(); return startNoise(20); }
     if (a === "quiet") return push("Chvíľa ticha", () => chips("data-g2r-q", [5, 10, 15], 10, " min") + "<div class='g2r-timer' id='g2rTm'>10:00</div><button class='g2r-btn' type='button' data-g2r='timer-go'>Začať</button><p class='g2r-small'>Na konci zaznie jemný tón.</p>", { noContent: true });
@@ -296,7 +353,7 @@
     if (a === "sleep") {
       const ti = tr(MP(), "tiredness");
       return steps("Uložiť sa na spánok", [{ html: esc((ti.info || [])[0] || "") /* Master 4.0 (Audit Z24): bez náhradného pokynu „Uľahni si pohodlne.“ */ }],
-        (isNight() ? "<button class='g2r-btn' type='button' data-g2r='nap-go20'>Spustiť šum na zaspávanie</button><button class='g2r-btn ghost' type='button' data-g2r='close'>Bez šumu</button>" : "<button class='g2r-btn' type='button' data-g2r='close'>Hotovo</button>") +
+        (isNight() ? "<button class='g2r-btn' type='button' data-g2r='nap-go20'>Spustiť zvuk na upokojenie</button><button class='g2r-btn ghost' type='button' data-g2r='close'>Bez zvuku</button>" /* Master 4.3 */ : "<button class='g2r-btn' type='button' data-g2r='close'>Hotovo</button>") +
         source(ti.source, ti.reviewed));
     }
     // —— Telo: po pôrode ——
@@ -352,6 +409,13 @@
       if (area) area.value = list[+rq.dataset.g2rRq] || "";
       return;
     }
+    // Master 4.3: výber zvuku (Dážď · More · Hnedý šum) – zapamätá sa, kým je appka otvorená
+    const snd = t.closest("[data-g2r-snd]");
+    if (snd) {
+      snd.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === snd)));
+      soundPick = snd.dataset.g2rSnd;
+      return;
+    }
     const pick = t.closest("[data-g2r-nap], [data-g2r-q]");
     if (pick) {
       pick.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === pick)));
@@ -361,11 +425,11 @@
     const a = t.closest("[data-g2r]");
     if (a) doAct(a.dataset.g2r);
   });
-  // Stmavnutá obrazovka so šumom: ťuk (alebo Enter/Esc) zastaví
-  byId("g2RingDim").addEventListener("click", () => { stopNoise(false); toast("Šum je zastavený."); });
+  // Stmavnutá obrazovka so zvukom: ťuk (alebo Enter/Esc) zastaví
+  byId("g2RingDim").addEventListener("click", () => { stopNoise(false); toast("Zvuk je zastavený."); });
   window.addEventListener("keydown", event => {
     if (!byId("g2RingDim").classList.contains("on")) return;
-    if (["Escape", "Enter", " "].includes(event.key)) { event.preventDefault(); event.stopImmediatePropagation(); stopNoise(false); toast("Šum je zastavený."); }
+    if (["Escape", "Enter", " "].includes(event.key)) { event.preventDefault(); event.stopImmediatePropagation(); stopNoise(false); toast("Zvuk je zastavený."); }
   }, true);
 
   // ——— Napojenie: kruh na domove (diely, legenda, stred), riadok v Mame, položka v zásuvke ———
@@ -401,5 +465,6 @@
     event.stopImmediatePropagation();
     section(el.dataset.g2RingPart);
   }, true);
-  window.G2Ring = { back, close, center, section, overview, act: doAct, stopNoise, isOpen: () => overlay.classList.contains("open"), screen: () => nav[nav.length - 1]?.title || "" };
+  window.G2Ring = { back, close, center, section, overview, act: doAct, stopNoise, isOpen: () => overlay.classList.contains("open"), screen: () => nav[nav.length - 1]?.title || "",
+    sound: () => soundPick, soundBuffer /* Master 4.3: test.html (zvuky bez prehrávania, cez OfflineAudioContext) */ };
 })();

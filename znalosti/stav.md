@@ -2,9 +2,14 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.2.11)_
+_Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
+
+- **Master 4.3 – Zvuk na upokojenie** (Samo 30. 11., pozri `rozhodnutia.md`): v Čase pre teba „Šum na zaspávanie“ → „Zvuk na upokojenie“
+  s výberom Dážď · More · Hnedý šum (Web Audio, bez súborov) a 10 / 20 / 45 min; v Oddychu vždy, v noci navrchu. Test „Kontrola 4.3“.
+  CACHE `guguboo-m-app-4.3`. **Ostáva:** Samo si zvuky vypočuje v telefóne – ak dážď / more neznejú prirodzene, nahradiť krátkymi nahrávkami
+  s voľnou licenciou; zvuky bábätka (Spánok a zvuky, 2 s slučky) zvážiť rovnako.
 
 - **Master 4.2.11 – opravy po kontrole 4.2.10** (ide von spolu so 4.2.10; pozri `rozhodnutia.md`): **V1 bezpečnosť** – GuguChat rozpozná „sa dusí“,
   „zadúša sa“, „zamodralo“, „je ochabnuté“ (E0), pád, úder do hlavy a prehltnutú batériu / magnet (naliehavá odpoveď s E0, 155 / 112) – len

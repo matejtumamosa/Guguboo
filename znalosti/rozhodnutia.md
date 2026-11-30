@@ -3,6 +3,22 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo (Master 4.3: Zvuk na upokojenie v Čase pre teba)
+- **„Šum na zaspávanie“ → „Zvuk na upokojenie“** s výberom **Dážď · More · Hnedý šum** a dĺžkou 10 / 20 / 45 min (zdriemnutie po pôrode cez deň
+  ostáva „Zdriemni si, kým spí“ s 20 / 45 min a rovnakým výberom zvuku). Samo: dospelí to podľa neho nebudú používať na spánok, skôr na upokojenie;
+  a namiesto šumu skôr dážď, more a podobné zvuky.
+- **Kde:** v noci navrchu Času pre teba (prehľad aj Nočná chvíľka); v Oddychu vždy – deň aj noc, pred aj po pôrode (predtým v tehotenstve cez deň
+  nebol – pravidlo NHS o zdriemnutí sa týka zdriemnutia, nie zvuku). „Uložiť sa na spánok“ v noci: „Spustiť zvuk na upokojenie“ / „Bez zvuku“.
+- **Prečo (dáta, overené 30. 11. 2026):** 38 % dospelých zaspáva so zvukom alebo šumom (Talker Research pre Newsweek, 11/2024, 1 000 ľudí v USA);
+  najpúšťanejšie zvuky v appke Sleep Cycle sú večerný dážď a vlny mora. Vlastné dáta Guguboo nemá (nič nezbiera) – overiť v teste s mamami.
+  Účinok zvuku na spánok je podľa prehľadov štúdií slabo doložený (Riedy a kol. 2021, Capezuti a kol. 2022) – appka preto nič nesľubuje,
+  píše len „Zvuk sa pomaly zosilní a na konci sám stíchne.“
+- **Technicky:** zvuky z Web Audio bez súborov (funguje bez signálu, nič sa nesťahuje) – dážď = ružový šum + nepravidelné kvapky, more = vlny
+  s periódou ~9 s v 27 s slučke, hnedý šum ako doteraz; slučky bez cvaknutia (prelínanie), rovnaká hlasitosť (RMS). Výber sa pamätá len kým je
+  appka otvorená (Čas pre teba nič neukladá – 2.0), predvolený Dážď. Ak by umelé zvuky neboli dosť prirodzené, ďalší krok sú krátke nahrávky
+  s voľnou licenciou (~1 MB na zvuk, offline v telefóne). Zvuky bábätka (Spánok a zvuky) zatiaľ bez zmeny.
+- Testy: sada „Kontrola 4.3“ (Z1 názvy a okno, Z2 zvuky – hlasitosť, bez prebudenia, more s vlnami). CACHE `guguboo-m-app-4.3`.
+
 ## 2026-11-30 – Product Lead (Master 4.2.11: opravy po kontrole 4.2.10)
 - **V1 (vysoké, bezpečnosť) – GuguChat rozpozná ďalšie formulácie núdze.** Len rozpoznanie, odpovede sú tie isté ako doteraz (nový obsah žiadny):
   „(dieťa / bábätko) sa dusí“, „zadúša sa“, „zamodralo“, „je ochabnuté / ochablé“ = E0 ako prvá veta (ako „ťažko dýcha“); pád („spadlo z prebaľovacieho

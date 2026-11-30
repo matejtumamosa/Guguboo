@@ -2707,6 +2707,69 @@
       }
     },
     {
+      // Master 4.3 (Samo 30. 11. 2026): Čas pre teba – „Šum na zaspávanie“ → „Zvuk na upokojenie“ s výberom Dážď · More · Hnedý šum, v Oddychu
+      // deň aj noc; zvuky z Web Audio bez súborov (rovnaká hlasitosť, more s vlnami).
+      name: "Kontrola 4.3",
+      tests: {
+        "Z1 (4.3): Čas pre teba – „Zvuk na upokojenie“ (nie „Šum na zaspávanie“) v noci navrchu, v Oddychu vždy; okno s výberom Dážď · More · Hnedý šum a dĺžkou": async () => {
+          const out = [];
+          for (const kind of ["pred", "po"]) {
+            for (const night of [false, true]) {
+              const app = await bootApp(ringSeed(kind, { night }), { width: 375, height: 667 });
+              try {
+                const { doc, win } = app, R = win.G2Ring, where = kind + (night ? " noc" : " deň");
+                R.forceNight = night;
+                const body = () => doc.getElementById("g2RingBody");
+                for (const [name, step] of [["prehľad", () => R.overview()], ["Oddych", () => R.section("rest")], ["Telo", () => R.section("body")], ["stred", () => R.center()]]) {
+                  step(); await sleep(250);
+                  const text = body()?.textContent || "";
+                  if (/šum na zaspávanie|spustiť šum|potom šum/i.test(text)) out.push(where + " " + name + ": starý názov „" + text.match(/šum na zaspávanie|spustiť šum|potom šum/i)[0] + "“");
+                  if (name === "Oddych" && !body().querySelector("[data-g2r='calm']")) out.push(where + " Oddych: chýba Zvuk na upokojenie");
+                  if (name === "prehľad" && night && body().querySelector(".g2r-act.big")?.dataset.g2r !== "calm") out.push(where + " prehľad: navrchu nie je Zvuk na upokojenie");
+                  R.close(); await sleep(150);
+                }
+                R.act("calm"); await sleep(250);
+                eq(R.screen(), "Zvuk na upokojenie", where + ": nadpis okna");
+                const snd = [...body().querySelectorAll("[data-g2r-snd]")];
+                eq(snd.map(b => b.textContent.trim()), ["Dážď", "More", "Hnedý šum"], where + ": voľby zvuku");
+                eq(snd.filter(b => b.getAttribute("aria-pressed") === "true").length, 1, where + ": jedna vybraná voľba");
+                eq([...body().querySelectorAll("[data-g2r-nap]")].map(b => b.textContent.trim()), ["10 min", "20 min", "45 min"], where + ": dĺžka");
+                snd[1].click(); await sleep(100);
+                eq([R.sound(), snd[1].getAttribute("aria-pressed"), snd[0].getAttribute("aria-pressed")], ["ocean", "true", "false"], where + ": výber More");
+                assert(/Spustiť zvuk/.test(body().textContent), where + ": tlačidlo „Spustiť zvuk“");
+                R.close();
+                R.forceNight = undefined;
+                eq(app.errors, [], where + ": chyby v konzole");
+              } finally { app.remove(); }
+            }
+          }
+          eq(out, [], "Čas pre teba – názvy");
+        },
+        "Z2 (4.3): zvuky Dážď, More, Hnedý šum – rovnaká hlasitosť, bez prebudenia, more s vlnami (OfflineAudioContext, nič nehrá)": async () => {
+          const app = await bootApp(ringSeed("po"), { settle: 200 });
+          try {
+            const win = app.win, ctx = new win.OfflineAudioContext(1, 1, 44100), out = [];
+            for (const [type, sec] of [["rain", 8], ["ocean", 27], ["brown", 4]]) {
+              const buf = win.G2Ring.soundBuffer(ctx, type), d = buf.getChannelData(0);
+              if (Math.abs(buf.length - sec * 44100) > 1) out.push(type + ": dĺžka " + buf.length);
+              let sum = 0, peak = 0, bad = 0;
+              for (let i = 0; i < d.length; i++) { const v = d[i]; if (!Number.isFinite(v)) bad++; sum += v * v; peak = Math.max(peak, Math.abs(v)); }
+              const rms = Math.sqrt(sum / d.length);
+              if (bad || Math.abs(rms - .185) > .03 || peak > 1) out.push(type + ": RMS " + rms.toFixed(3) + ", špička " + peak.toFixed(2) + (bad ? ", neplatné vzorky " + bad : ""));
+              if (type === "ocean") {
+                const win1 = [];
+                for (let s = 0; s < 27; s++) { let q = 0; for (let i = s * 44100; i < (s + 1) * 44100; i++) q += d[i] * d[i]; win1.push(Math.sqrt(q / 44100)); }
+                const ratio = Math.max(...win1) / Math.min(...win1);
+                if (ratio < 2) out.push("ocean: vlny takmer nepočuť (pomer hlasitosti " + ratio.toFixed(1) + ")");
+              }
+            }
+            eq(out, [], "zvuky");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        }
+      }
+    },
+    {
       // Master 4.2.11 (Product Lead 30. 11. 2026): opravy po nezávislej kontrole 4.2.10 – V1 núdza v GuguChate (len rozpoznanie existujúcich
       // odpovedí E0 / naliehavá odpoveď), S1–S4 a S7 smerovanie GuguChatu, S5 delenie viet, S6 karta v Pláne od 37. t., S8 Aktivity v noci,
       // N1, N2 odkaz a krok späť v Mojej pôrodnici, N4 drobnosti (fajka v GuguChate, „plačlivá“, zalomenie v Pláne).
