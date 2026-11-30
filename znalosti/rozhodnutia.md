@@ -3,6 +3,13 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo (Master 4.3.2: obrázok bábätka v úvode po pôrode, Kartička narodenia v hľadaní)
+- **Úvod po pôrode – náhľad pri dátume narodenia** („10 dní · narodené … · prvý mesiac“) ukazuje bábätko v zavinovačke (`swaddleSvg`) ako koniec
+  úvodu; predtým plod zo 40. týždňa („bábätko v brušku“ – Samo: „nerozumiem tej ikone“).
+- **Kartička narodenia** (len po pôrode): v hľadaní / Všetko otvorí rovno kartičku (ikona `cards`, „Oznám narodenie blízkym“); predtým viedla
+  do Našich momentov, kde bola len hotová kartička. Kde sa ukazuje: domov „Dnes stačí jedno“ prvých 60 dní, kým nie je hotová; Plán → Rodina;
+  GuguChat („kartička“); hotová v Našich momentoch („Ukázať kartičku narodenia“). Pred pôrodom je namiesto nej „Oznámiť tehotenstvo“.
+
 ## 2026-11-30 – Samo (Master 4.3.1: odkaz „od úvodu“ v rámčeku, automatické vyplnenie, týždeň a vek)
 - **`app.html?ukazka=uvod`** = appka od úvodu bez údajov, nič sa neuloží (na skúšanie a ukážky). Na počítači sa otvorí v rámčeku telefónu
   (`frame.html` prenesie parameter `ukazka` – aj `pred` a `po`). Predtým `test.html?nahlad=uvod` bol bez rámčeka.

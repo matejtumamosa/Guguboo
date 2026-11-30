@@ -404,7 +404,8 @@
       const a = ageParts(S.birth), p = babyPeriod(S.birth);
       title = a.n === 0 && a.unit === "dní" ? "Narodilo sa dnes" : a.text;
       text = "narodené " + fmt(S.birth) + (p ? " · " + p.title.toLowerCase() : "");
-      key = "age"; art = Fig.babySvg(40);
+      // Master 4.3.2 (Samo 30. 11.): po narodení bábätko v zavinovačke ako na konci úvodu (predtým plod zo 40. týždňa – „bábätko v brušku“).
+      key = "age"; art = Fig.swaddleSvg ? Fig.swaddleSvg() : Fig.babySvg(40);
       live = "Vek bábätka: " + a.text;
     } else {
       const due = dueDate(), info = weekInfo(weekFromDue(due));

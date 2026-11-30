@@ -237,6 +237,7 @@
   }
   #g2Intro .preview .pic svg { width: 46px; height: 46px; }
   #g2Intro .preview .pic svg.g2-baby-fig { width: 62px; height: 62px; }
+  #g2Intro .preview .pic svg.g2-swaddle-fig { width: 34px; height: 52px; } /* Master 4.3.2: bábätko v zavinovačke (92 × 140) v krúžku 58 px */
   #g2Intro .preview .pic.pop { animation: g2i-pop 420ms ease; }
   @keyframes g2i-pop { 0% { transform: scale(.82); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
   #g2Intro .preview b { display: block; font-size: 18px; font-weight: 750; line-height: 1.25; }

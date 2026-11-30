@@ -2979,7 +2979,7 @@
       g2Item("urgent", "Kontakty na pomoc", expecting ? "Pôrodnica, záchranka a blízki" : "Pediater, pohotovosť a blízki" /* Master 4.0 (Audit F13) */, "contacts", "Rodina", "data-v5-urgent", "pomoc pohotovost zachranka krvacanie bolest boli lekarska sluzba 155 112 linka"),
       g2Item("mamaHub", "Mama", "Tvoje telo, pitie a nálada", "mama", "Mama", "data-v5-feature='mama'", "mama ja moje telo pitie nalada"),
       g2Item("profile", "Nastavenia a profil", "Údaje o tebe a bábätku", "profile", "Rodina", "data-v5-feature='profiles'", "nastavenia profil udaje meno termin datum porodu narodenie zmenit nocny rezim"),
-      expecting ? g2Item("announce", "Oznámiť tehotenstvo", "Kartička v Našich momentoch", "memory", "Rodina", "data-v5-feature='memories'", "oznamit oznamenie tehotenstvo karticka povedat rodine") : g2Item("announce", "Kartička narodenia", "V Našich momentoch", "memory", "Rodina", "data-v5-feature='memories'", "karticka narodenie oznamit oznamenie")
+      expecting ? g2Item("announce", "Oznámiť tehotenstvo", "Kartička v Našich momentoch", "memory", "Rodina", "data-v5-feature='memories'", "oznamit oznamenie tehotenstvo karticka povedat rodine") : g2Item("announce", "Kartička narodenia", "Oznám narodenie blízkym", "cards", "Rodina", "data-v5-feature='cards'", "karticka narodenie oznamit oznamenie") /* Master 4.3.2: rovno kartička (predtým Naše momenty – kým kartička nebola hotová, nebola tam) */
     ].filter(Boolean);
     // Krátke návrhy podľa obdobia – len odkazy na existujúce položky.
     const week = expecting ? Number(window.GugubooPregnancyAvatar?.current?.().week || 0) : 0;
