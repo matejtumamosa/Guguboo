@@ -3,6 +3,12 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-11-30 – Samo (appka pripravená na prvé testerky)
+- **Master 4.3 je pripravená na prvé testerky** – uzavretý test s 5–8 mamami, nie verejné spustenie. Ďalšie kroky, zber dát a harmonogram:
+  `znalosti/dalsie-kroky.md` (pre Sama aj Mateja).
+- Odporúčaný zber dát pre prvý test (Product Lead): rozhovory a dotazník + „testovacia správa“, ktorú testerka pošle sama – appka naďalej
+  nič neposiela na server (2.6). Automatické anonymné počty až pri 50+ testerkách a po samostatnom rozhodnutí.
+
 ## 2026-11-30 – Samo (Master 4.3: Zvuk na upokojenie v Čase pre teba)
 - **„Šum na zaspávanie“ → „Zvuk na upokojenie“** s výberom **Dážď · More · Hnedý šum** a dĺžkou 10 / 20 / 45 min (zdriemnutie po pôrode cez deň
   ostáva „Zdriemni si, kým spí“ s 20 / 45 min a rovnakým výberom zvuku). Samo: dospelí to podľa neho nebudú používať na spánok, skôr na upokojenie;

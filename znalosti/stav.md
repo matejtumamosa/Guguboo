@@ -6,6 +6,9 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
 
+- **Ďalej: test s prvými testerkami** (Samo 30. 11.: Master 4.3 je pripravená) – kroky, zber dát a harmonogram v `znalosti/dalsie-kroky.md`.
+  Najbližšie: iPhone (Samo), prístup pre testerky (náhľad alebo guguboo.com), nábor, inštrukcie, „testovacia správa“ v appke.
+
 - **Master 4.3 – Zvuk na upokojenie** (Samo 30. 11., pozri `rozhodnutia.md`): v Čase pre teba „Šum na zaspávanie“ → „Zvuk na upokojenie“
   s výberom Dážď · More · Hnedý šum (Web Audio, bez súborov) a 10 / 20 / 45 min; v Oddychu vždy, v noci navrchu. Test „Kontrola 4.3“.
   CACHE `guguboo-m-app-4.3`. **Ostáva:** Samo si zvuky vypočuje v telefóne – ak dážď / more neznejú prirodzene, nahradiť krátkymi nahrávkami
