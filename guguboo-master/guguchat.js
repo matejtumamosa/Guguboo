@@ -32,12 +32,14 @@
   };
 
   // Jednoduché lokálne meranie hodnoty (GUGUBOO moment): odporúčanie → otvorené → hotové.
-  const STAT_EVENTS = new Set(["journey_open", "journey_done", "journey_remind", "chat_ask", "chat_gap", "chat_proactive", "feedback_sent", "birth_recorded"]);
+  // Master 4.6.1 (kontrola súkromia S1): bez „birth_recorded“ (prezrádza pôrod) a pri otázke v GuguChate bez úrovne (urgent / support = núdza, nálada).
+  const STAT_EVENTS = new Set(["journey_open", "journey_done", "journey_remind", "chat_ask", "chat_gap", "chat_proactive", "feedback_sent"]);
+  const statData = (type, data) => type !== "chat_ask" ? data : (["urgent", "support"].includes(data.level) ? {} : { item: data.item || "" });
   function track(type, data = {}) {
     state.v2.log.push({ type, at: new Date().toISOString(), ...data });
     if (state.v2.log.length > 300) state.v2.log.splice(0, state.v2.log.length - 300);
     // Master 4.6: anonymný počet do Umami (len so súhlasom; G2Stats pustí len krátke identifikátory, nikdy text otázky)
-    if (STAT_EVENTS.has(type)) window.G2Stats?.event?.(type, data);
+    if (STAT_EVENTS.has(type)) window.G2Stats?.event?.(type, statData(type, data));
   }
 
   function save() {
@@ -335,7 +337,7 @@
       "<button class='v5-primary' type='submit' data-v2-feedback-send>Odoslať</button>",
       "<button class='v2-feedback-file' type='button' data-v2-feedback-file hidden>Uložiť ako súbor</button>",
       "</form>",
-      "<p class='v2-birth-note'>Spolu so správou pošleme verziu appky, typ telefónu, posledné obrazovky a číslo tvojho pozývacieho kódu – nie tvoje meno ani zápisy.</p>"
+      "<p class='v2-birth-note'>Spolu so správou pošleme verziu appky, typ telefónu, posledné obrazovky, poslednú chybu appky a číslo tvojho pozývacieho kódu – podľa neho vieme, od koho správa je. Tvoje zápisy nie.</p>" // Master 4.6.1 (kontrola súkromia V1): správa nie je anonymná – číslo kódu sa páruje s prihláškou
     ].join("");
   }
 
@@ -882,7 +884,7 @@
 
     // 4. Po pôrode – rýchle záznamy.
     if (withBaby && has(t, ["kojen", "dojc", "kŕm", "krm", "flas", "mliek"])) return { text: "Kŕmenie zapíšeš dvoma ťuknutiami – čas beží, aj keď zatvoríš obrazovku.", actions: [{ label: "Zapísať kŕmenie", kind: "app", value: "data-g2q-open='feed'" }] }; // Master 4.0 (Audit T45): okno kruhu, nie starý formulár
-    if (withBaby && has(t, ["plienk", "prebal"])) return { text: "Plienku zapíšeš jedným ťuknutím.", actions: [{ label: "Zapísať plienku", kind: "app", value: "data-g2q-open='diaper'" }] }; // Master 4.0 (Audit T31, T45)
+    if (withBaby && has(t, ["plienk", "prebal"])) return { text: "Plienku zapíšeš na pár ťuknutí." /* Master 4.6.1 (kontrola webu): ťuk na diel kruhu nič neuloží hneď – otvorí okno */, actions: [{ label: "Zapísať plienku", kind: "app", value: "data-g2q-open='diaper'" }] }; // Master 4.0 (Audit T31, T45)
     if (withBaby && has(t, ["spank", "spi", "zaspav", "spat"])) return { text: "Spánok môžeš spustiť časovačom. Šum a uspávanky sú v Spánku a zvukoch.", actions: [{ label: "Spánok", kind: "app", value: "data-g2q-open='sleep'" }, { label: "Spánok a zvuky", kind: "feature", value: "sounds" }] };
 
     // 5. Emocionálne veci.

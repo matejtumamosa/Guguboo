@@ -96,10 +96,14 @@
     }
     return root;
   }
+  // Master 4.6.1 (kontrola webu V1): na iPhone má appka na ploche vlastné úložisko – kód zadaný v Safari by v nej nebol.
+  const iosBrowser = () => (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) &&
+    !navigator.standalone && !window.matchMedia?.("(display-mode: standalone)").matches;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const TEXT = {
     code: ["Guguboo je zatiaľ v testovaní", "Zadaj pozývací kód, ktorý ti poslal tím Guguboo."],
-    "pin-set": ["Nastav si PIN", "4 číslice. Appka sa nimi bude otvárať – tvoje údaje sú tak v bezpečí, aj keď niekto vezme telefón."],
+    // Master 4.6.1 (kontrola webu): PIN appku zamyká, údaje zatiaľ nešifruje – bez „v bezpečí“; PIN sa nedá obnoviť (vopred, nie až pri zabudnutí).
+    "pin-set": ["Nastav si PIN", "4 číslice. Appka sa nimi bude otvárať. Vyber si také, ktoré si zapamätáš – PIN sa nedá obnoviť."],
     "pin-confirm": ["Zopakuj PIN", "Ešte raz tie isté 4 číslice."],
     "pin-enter": ["Zadaj PIN", ""],
     "pin-old": ["Zadaj doterajší PIN", "Potom si nastavíš nový."]
@@ -111,7 +115,9 @@
       "<div class='g2-gate-logo' aria-hidden='true'>" + (window.GugubooV5?.icon ? window.GugubooV5.icon("lock") : "") + "</div>" +
       "<h1 id='g2GateTitle' tabindex='-1'>" + esc(title) + "</h1>" + (sub ? "<p class='g2-gate-sub'>" + esc(sub) + "</p>" : "") +
       (isCode
-        ? "<form class='g2-gate-code' data-g2gate-form><label for='g2GateCode'>Pozývací kód</label><input id='g2GateCode' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='14' placeholder='napr. K7MP-3QXA'><button class='g2-gate-btn' type='submit'>Pokračovať</button></form>"
+        ? (iosBrowser() ? "<p class='g2-gate-tip'>Na iPhone si Guguboo najprv pridaj na plochu: Zdieľať (štvorček so šípkou, v novšom Safari pod ⋯) → Pridať na plochu. Kód zadaj až v appke otvorenej z plochy.</p>" : "") +
+          "<form class='g2-gate-code' data-g2gate-form><label for='g2GateCode'>Pozývací kód</label><input id='g2GateCode' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='14' placeholder='napr. K7MP-3QXA'><button class='g2-gate-btn' type='submit'>Pokračovať</button></form>" +
+          "<p class='g2-gate-note'>Kód dostaneš e-mailom po prihlásení na testovanie.</p>"
         : "<div class='g2-gate-dots' aria-hidden='true'>" + [0, 1, 2, 3].map(i => "<span class='" + (i < entry.length ? "on" : "") + "'></span>").join("") + "</div>" +
           "<p class='g2-gate-sr' aria-live='polite'>" + entry.length + " zo 4</p>" +
           "<div class='g2-gate-keys'>" + ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].map(k => k === "" ? "<span></span>" :
@@ -149,7 +155,7 @@
     busy = true;
     const num = await codeNum(code).catch(() => -1);
     busy = false;
-    if (num < 0) return render("Tento kód nepoznáme. Skontroluj ho, prosím.");
+    if (num < 0) return render("Tento kód nepoznáme. Skontroluj ho, prosím. Ak nepomôže, odpíš na e-mail, v ktorom ti prišiel.") /* Master 4.6.1 (kontrola webu S5) */;
     store.set(KEY_BETA, JSON.stringify(Object.assign({ ok: true, at: new Date().toISOString() }, num ? { n: num } : {})));
     decide();
   }

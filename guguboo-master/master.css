@@ -1622,5 +1622,8 @@ body.v5-active button[aria-disabled='true'][disabled] { opacity: .55; cursor: no
 .g2-gate-key.del svg { width: 22px; height: 22px; }
 .g2-gate-key:active { background: var(--v5-brand-soft, #efe9ff); }
 .g2-gate-msg { min-height: 20px; margin: 6px 0 0; font: var(--t-small, 400 14px/20px Montserrat, sans-serif); color: var(--t-ink, #3a3350); }
+/* Master 4.6.1: upozornenie pre iPhone v Safari (najprv na plochu) a odkiaľ je kód – Drobné. */
+.g2-gate-tip { margin: 0; padding: 10px 12px; border-radius: 14px; background: var(--v5-brand-soft, #efeafd); font: var(--t-small, 400 14px/20px Montserrat, sans-serif); color: var(--t-ink, #3a3350); text-align: left; }
+.g2-gate-note { margin: 0; font: var(--t-small, 400 14px/20px Montserrat, sans-serif); color: var(--t-muted, #5d5768); }
 .g2-gate-link { min-height: 44px; border: 0; background: none; color: var(--t-brand, #5f4fb1); font: var(--t-link, 600 15px/20px Montserrat, sans-serif); cursor: pointer; }
 @media (max-height: 620px) { .g2-gate-keys { grid-template-columns: repeat(3, 60px); gap: 10px 18px; } .g2-gate-key { width: 60px; height: 60px; } }

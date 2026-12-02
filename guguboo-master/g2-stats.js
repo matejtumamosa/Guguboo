@@ -67,7 +67,9 @@
   const fileOf = src => String(src || "").split("?")[0].split("#")[0].split("/").pop() || "";
   function onError(message, src, line, kind) {
     const where = fileOf(src) + (line ? ":" + line : "");
-    lastError = (String(message || "").slice(0, 160) + (where ? " · " + where : "")).trim();
+    // Master 4.6.1 (kontrola súkromia N5): text v úvodzovkách (mohol by byť z toho, čo niekto napísal) sa vynechá.
+    const clean = String(message || "").replace(/(["'„“‚‘`]).*?(["'“”‘’`])/g, "…").slice(0, 160);
+    lastError = (clean + (where ? " · " + where : "")).trim();
     event("chyba_js", { typ: kind || "Error", miesto: where || "-" });
   }
   window.addEventListener("error", e => { if (e?.message) onError(e.message, e.filename, e.lineno, e.error?.name); });
@@ -119,8 +121,9 @@
   // ——— Súhlas ———
   const QUESTION = {
     title: "Pomôžeš nám zlepšiť Guguboo?",
-    text: "Počas testovania by sme radi videli, ktoré časti appky sa používajú – len anonymné počty, napríklad „otvorený Plán“. " +
-      "Nikdy nič, čo zapíšeš alebo napíšeš, ani mená či dátumy. Bez cookies, cez službu Umami s údajmi v EÚ. Zmeníš to v Rodine → Záloha a appka.",
+    // Master 4.6.1 (kontrola súkromia S1): „počty bez mena“ (Umami spracúva IP prechodne), región EÚ zatiaľ neoverený – bez „v EÚ“.
+    text: "Počas testovania by sme radi videli, ktoré časti appky sa používajú – len počty bez mena, napríklad „otvorený Plán“. " +
+      "Nikdy nič, čo zapíšeš alebo napíšeš, ani mená či dátumy. Bez cookies, cez službu Umami. Zmeníš to v Rodine → Záloha a appka.",
     ok: "Áno, súhlasím", cancel: "Nie, ďakujem"
   };
   async function ask() {

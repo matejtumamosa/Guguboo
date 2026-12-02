@@ -58,7 +58,7 @@
       "<section class='g2r-info'><h3>Pridať na plochu</h3>",
       standalone() ? "<p>Appku už máš na ploche.</p>" /* Master 4.0 (Audit T114) */
         : installPrompt ? act("install", "sparkle", "Pridať Guguboo na plochu", "otvorí sa ako bežná aplikácia")
-        : isIos() ? "<p>V Safari ťukni na <strong>Zdieľať</strong> (štvorček so šípkou) a vyber <strong>Pridať na plochu</strong>.</p>"
+        : isIos() ? "<p>V Safari ťukni na <strong>Zdieľať</strong> (štvorček so šípkou, v novšom Safari pod ⋯) a vyber <strong>Pridať na plochu</strong>.</p>" /* Master 4.6.1: iOS 26 */
         : "<p>V prehliadači otvor ponuku <strong>⋮</strong> a vyber <strong>Inštalovať aplikáciu</strong> alebo <strong>Pridať na plochu</strong>.</p>",
       "</section>",
       "<section class='g2r-info'><h3>Záloha</h3><p class='g2r-small'>Záloha je súbor so všetkými údajmi z appky, aj s fotkami a nahrávkami. Hodí sa pri novom telefóne. Ulož si ho na bezpečné miesto a nikomu ho neposielaj.</p>", // Master 4.0 (Audit T57)

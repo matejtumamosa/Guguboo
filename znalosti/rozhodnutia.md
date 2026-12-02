@@ -3,6 +3,22 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-02 – Product Lead (Master 4.6.1: opravy v appke po kontrole nového webu – súkromie a texty)
+- **Daj nám vedieť:** pod formulárom „…a číslo tvojho pozývacieho kódu – podľa neho vieme, od koho správa je. Tvoje zápisy nie.“ (predtým „nie tvoje
+  meno“ – zavádzalo, číslo kódu sa páruje s prihláškou; kontrola súkromia V1). **Súhlas v prihláške testeriek (Matej) treba doplniť** o pridelenie
+  čísla kódu a spojenie spätnej väzby s prihláškou (nová verzia súhlasu `ano-v2-…`).
+- **Počty (Umami):** nejde `birth_recorded` (prezrádza pôrod) ani úroveň otázky v GuguChate (urgent / support = núdza, nálada). Otázka na súhlas:
+  „len počty bez mena“ (nie „anonymné“ – Umami spracúva IP adresu prechodne) a bez „v EÚ“, kým Matej neoverí región a zmluvu o spracúvaní (DPA) –
+  vo verejných dokumentoch Umami sú subdodávatelia aj v USA.
+- **Posledná chyba** v správe je bez textu v úvodzovkách (mohol by byť z toho, čo niekto napísal).
+- **Pozývací kód:** pod poľom „Kód dostaneš e-mailom po prihlásení na testovanie.“, pri zlom kóde „…Ak nepomôže, odpíš na e-mail, v ktorom ti
+  prišiel.“; na iPhone v Safari (nie z plochy) upozornenie, aby si appku najprv pridali na plochu – appka na ploche má na iPhone vlastné úložisko
+  (WebKit), kód a zápisy zo Safari by v nej neboli.
+- **PIN:** „Vyber si také, ktoré si zapamätáš – PIN sa nedá obnoviť.“ (predtým „tvoje údaje sú tak v bezpečí“ – PIN appku zamyká, údaje zatiaľ
+  nešifruje). Návod Pridať na plochu: v novšom Safari (iOS 26) je Zdieľať pod ⋯. GuguChat: „Plienku zapíšeš na pár ťuknutí.“
+- Testy: sada „Kontrola 4.6.1“ (G1–G3). CACHE ostáva `guguboo-m-app-4.6`.
+
+
 ## 2026-12-02 – Samo (za Mateja) (Master 4.6: spätná väzba cez Netlify Forms, anonymné počty cez Umami so súhlasom)
 - **„Daj nám vedieť“ odošle správu priamo z appky cez Netlify Forms** (formulár `guguboo-feedback` – skrytý v `app.html`, appka posiela cez fetch
   na „/“). Predtým sa ukladal súbor, ktorý mala testerka poslať sama. Netlify Forms namiesto Tally / Google Form: bez ďalšej služby, odpovede sú

@@ -2715,6 +2715,64 @@
       }
     },
     {
+      // Master 4.6.1 (kontrola nového webu – súkromie, obsah, UX): správa Daj nám vedieť nie je anonymná (číslo kódu), počty bez citlivých
+      // udalostí, otázka na súhlas bez „anonymné“ a „v EÚ“ (región neoverený), PIN len zamyká (nie „v bezpečí“), pri kóde odkiaľ ho mám.
+      name: "Kontrola 4.6.1",
+      tests: {
+        "G1 (4.6.1): Daj nám vedieť – veta, že podľa čísla kódu vieme, od koho správa je; otázka na súhlas „počty bez mena“, bez „v EÚ“": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app;
+            win.GugubooV2.openFeedback(); await sleep(400);
+            const note = doc.querySelector("#v2FeedbackBody .v2-birth-note")?.textContent || "";
+            assert(/od koho správa je/.test(note) && /poslednú chybu appky/.test(note), "pod formulárom chýba, že podľa kódu vieme, od koho je správa");
+            assert(!/nie tvoje meno/.test(note), "pod formulárom ostalo „nie tvoje meno“");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+          const src = await (await fetch("g2-stats.js?t=" + Date.now(), { cache: "no-store" })).text();
+          assert(/počty bez mena/.test(src) && !/anonymné počty, napríklad/.test(src), "otázka na súhlas ešte hovorí „anonymné počty“");
+          assert(!/s údajmi v EÚ/.test(src), "otázka na súhlas sľubuje údaje v EÚ (neoverené)");
+        },
+        "G2 (4.6.1): do počtov nejde zapísaný pôrod ani úroveň otázky v GuguChate (núdza, nálada); text chyby bez obsahu v úvodzovkách": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { win } = app, S = win.G2Stats, real = win.fetch.bind(win);
+            win.fetch = async (url, opts = {}) => (opts.method !== "POST" ? real(url, opts) : { ok: true, status: 200 });
+            win.__g2StatsTest = true;
+            win.GUGUBOO_ANALYTICS = { umami: "test-0000-web", host: "https://umami.test.invalid" };
+            S.set(true); S.test.reset();
+            win.GugubooV2.track("birth_recorded");
+            win.GugubooV2.track("chat_ask", { level: "urgent", item: "safety.e0" });
+            win.GugubooV2.track("chat_ask", { level: "support", item: "mood" });
+            win.GugubooV2.track("chat_ask", { level: "info", item: "bag" });
+            const sent = S.test.sent().filter(p => p.name);
+            eq(sent.map(p => p.name), ["chat_ask", "chat_ask", "chat_ask"], "udalosti (bez birth_recorded)");
+            eq(sent.map(p => JSON.stringify(p.data)), ["{}", "{}", "{\"item\":\"bag\"}"], "údaje otázky – bez úrovne, pri núdzi a nálade nič");
+            win.dispatchEvent(new win.ErrorEvent("error", { message: "Nedá sa spracovať „Moja tajná poznámka“", filename: "https://x.test/guguboo-master/v5-mobile.js?v=1", lineno: 12 }));
+            const last = S.lastError();
+            assert(!/tajná/.test(last) && /v5-mobile\.js:12/.test(last), "posledná chyba obsahuje text z úvodzoviek alebo nemá miesto: " + last);
+          } finally { app.remove(); }
+        },
+        "G3 (4.6.1): pozývací kód – pod poľom, odkiaľ kód je; zlý kód – kam napísať; PIN bez „v bezpečí“ a s vetou, že sa nedá obnoviť": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, T = win.G2Pin.test;
+            T.addCode("SKUS-TEST"); T.run();
+            eq(T.state(), "code", "obrazovka kódu");
+            assert(/e-mailom po prihlásení/.test(doc.querySelector(".g2-gate-note")?.textContent || ""), "pri kóde chýba, odkiaľ ho mám");
+            await T.submitCode("ZLY0-KOD0"); await sleep(100);
+            assert(/odpíš na e-mail/.test(doc.querySelector(".g2-gate-msg")?.textContent || ""), "pri zlom kóde chýba, kam napísať");
+            await T.submitCode("skus-test"); await sleep(100);
+            eq(T.state(), "pin-set", "nastavenie PIN-u");
+            const sub = doc.querySelector(".g2-gate-sub")?.textContent || "";
+            assert(!/v bezpečí/.test(sub) && /nedá obnoviť/.test(sub), "text pri nastavení PIN-u: " + sub);
+          } finally { app.remove(); }
+          const pin = await (await fetch("g2-pin.js?t=" + Date.now(), { cache: "no-store" })).text();
+          assert(/g2-gate-tip/.test(pin) && /najprv pridaj na plochu/.test(pin), "chýba upozornenie pre iPhone v Safari (najprv na plochu)");
+        }
+      }
+    },
+    {
       // Master 4.6 (Samo 2. 12., za Mateja): „Daj nám vedieť“ cez Netlify Forms (s verziou, telefónom, obrazovkami a číslom kódu – nie s menom
       // ani zápismi) a anonymné počty cez Umami len s ID webu a so súhlasom. V teste ide všetko do náhradného fetch – nič sa neodošle.
       name: "Kontrola 4.6",
