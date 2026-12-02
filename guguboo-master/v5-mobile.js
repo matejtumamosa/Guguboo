@@ -1875,6 +1875,61 @@
     clearTimeout(g2qToastTimer);
     g2qToastTimer = setTimeout(() => { el.classList.remove("on"); g2qUndo = null; }, snap ? 6000 : 3000);
   }
+  // ——— Master 4.4 (call 1. 12.): krátke oznámenie s tlačidlom – nová verzia, pripomienka zálohy ———
+  function g2Notice(text, actionLabel, onAction, ms = 12000) {
+    let el = byId("g2Notice");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "g2Notice";
+      el.className = "g2q-toast g2-notice";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.innerHTML = "<span>" + escapeHtml(text) + "</span><span class='g2-notice-btns'>" + (actionLabel ? "<button type='button' data-g2-notice-act>" + escapeHtml(actionLabel) + "</button>" : "") +
+      "<button type='button' class='g2-notice-x' data-g2-notice-close aria-label='Zavrieť'>" + glyph("close") + "</button></span>";
+    el.onclick = event => {
+      if (event.target.closest("[data-g2-notice-act]")) { el.classList.remove("on"); onAction?.(); }
+      else if (event.target.closest("[data-g2-notice-close]")) el.classList.remove("on");
+    };
+    el.classList.add("on");
+    clearTimeout(g2Notice.timer);
+    if (ms) g2Notice.timer = setTimeout(() => el.classList.remove("on"), ms);
+  }
+  // „Je nová verzia – obnoviť“: appka na ploche môže byť otvorená dlho. Pri návrate do appky (najviac raz za 30 min) sa pozrie,
+  // či app.html na webe nemá inú verziu, a ponúkne obnovenie. Nič sa neposiela – len sa stiahne app.html (bez cache).
+  let g2UpdateCheckedAt = 0, g2UpdateOffered = false;
+  async function g2CheckUpdate(force) {
+    if (g2UpdateOffered || (!force && document.visibilityState !== "visible") || navigator.onLine === false) return null;
+    if (!force && Date.now() - g2UpdateCheckedAt < 30 * 60000) return null;
+    g2UpdateCheckedAt = Date.now();
+    try {
+      const response = await fetch("app.html?update-check=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) return null; // napr. testovacia adresa za prihlásením Netlify
+      const remote = /GUGUBOO_V2_VERSION\s*=\s*"([^"]+)"/.exec(await response.text())?.[1] || null;
+      if (remote && window.GUGUBOO_V2_VERSION && remote !== window.GUGUBOO_V2_VERSION) {
+        g2UpdateOffered = true;
+        g2Notice("Je nová verzia Guguboo.", "Obnoviť", () => window.location.reload(), 0);
+      }
+      return remote;
+    } catch (_) { return null; /* bez siete – nič */ }
+  }
+  document.addEventListener("visibilitychange", () => { g2CheckUpdate(); });
+  setTimeout(() => { g2CheckUpdate(); }, 8000);
+  // Pripomienka zálohy raz týždenne (údaje sú len v telefóne): prvá až po týždni používania, potom najviac raz za týždeň, kým si
+  // používateľ zálohu neuloží. Ťuk otvorí Zálohu a appku. V ukážke (app.html?ukazka=…) nie.
+  function g2BackupNudge(now = Date.now()) {
+    if (/[?&]ukazka=/.test(location.search) || !state.onboarded || !state.v5) return false;
+    const week = 7 * 86400000;
+    if (!state.v5.firstUseAt) { state.v5.firstUseAt = new Date(now).toISOString(); persist(); }
+    const last = Date.parse(state.v5.lastBackupAt || state.v5.firstUseAt), nudged = Date.parse(state.v5.backupNudgeAt || "") || 0;
+    if (now - last < week || now - nudged < week) return false;
+    state.v5.backupNudgeAt = new Date(now).toISOString();
+    persist();
+    g2Notice("Ulož si zálohu – údaje sú len v tomto telefóne.", "Uložiť", () => window.G2Backup?.open?.(), 15000);
+    return true;
+  }
+  setTimeout(() => { g2BackupNudge(); }, 4000);
   // keep = okno ostane otvorené a prekreslí sa (miniappky: pitie, pohyby, Čo beriem, otázky)
   function g2qDone(text, snap, keep) {
     if (typeof save === "function") save(); else persist();
@@ -2968,7 +3023,9 @@
       expecting ? null : g2Feature("checklists", "Rodina", "zoznam zoznamy checklist choroba lekar cestovanie"),
       g2Feature("travel", "Rodina", "cestovanie cesta vylet dovolenka auto lietadlo"),
       // Master 2.6: údaje len v telefóne, záloha, pridanie na plochu (g2-backup.js)
-      g2Item("backup", "Záloha a appka" /* Master 4.0 (Audit T56): jeden názov */, "Záloha, na plochu", "download", "Rodina", "data-g2b-open", "zaloha zalohovat obnovit ulozit udaje data telefon plocha instalovat nainstalovat stiahnut aplikacia appka vymazat novy telefon")
+      g2Item("backup", "Záloha a appka" /* Master 4.0 (Audit T56): jeden názov */, "Záloha, na plochu", "download", "Rodina", "data-g2b-open", "zaloha zalohovat obnovit ulozit udaje data telefon plocha instalovat nainstalovat stiahnut aplikacia appka vymazat novy telefon"),
+      // Master 4.4 (Samo 2. 12.): spätná väzba v appke (Rodina a Všetko), nie v zásuvke hľadania / GuguChatu
+      g2Item("feedback", "Daj nám vedieť", "Spätná väzba k testovacej verzii", "envelope", "Rodina", "data-v2-feedback", "spatna vazba daj nam vediet napisat nam chyba problem nazor feedback pripomienka nahlasit")
     ].filter(Boolean);
     // Len pre hľadanie (nie sú samostatné dlaždice): pomoc, profil, kartičky.
     const extra = [
@@ -3299,7 +3356,7 @@
     if (!action) return complete;
     return "<button class='v5-primary' type='button' data-v5-org-action='" + task[0] + "'>" + escapeHtml(action.label) + "</button>" +
       (action.done ? "" : complete) +
-      (action.invite ? "<button class='v5-secondary' type='button' data-v5-org-invite>Pozvať partnera</button>" : "");
+      (action.invite ? "<button class='v5-secondary' type='button' disabled aria-disabled='true' title='Pripravujeme'>Pozvať partnera · pripravujeme</button>" /* Master 4.4 (Matej): počas testu neaktívne */ : "");
   }
 
   // Obrazovka Cviky v kruhu Pohoda (Telo) – len overený obsah NHS z content/mama-*.js, so zdrojom.
@@ -3806,7 +3863,7 @@
       "<label>Názov<input id='v5CalendarTitle' type='text' maxlength='80' placeholder='Napr. pediater'></label>",
       "<label>Dátum a čas<input id='v5CalendarDate' type='datetime-local' value='", calendarInputValue(), "'></label>",
       "<label>Pripomenúť<select id='v5CalendarAlert'><option value='at-time'>V čase udalosti</option><option value='30-min'>30 minút vopred</option><option value='1-day'>Deň vopred</option></select></label>",
-      "<label class='v5-calendar-share'><input id='v5CalendarSharePartner' type='checkbox'><span>", icon("family"), "</span><span><strong>Zdieľať s partnerom</strong><small>pošleš ju cez správu</small></span></label>",
+      "<label class='v5-calendar-share is-off' aria-disabled='true'><input id='v5CalendarSharePartner' type='checkbox' disabled><span>", icon("family"), "</span><span><strong>Zdieľať s partnerom</strong><small>pripravujeme</small></span></label>", // Master 4.4 (Matej, call 1. 12.): počas testu neaktívne
       "<button class='v5-primary' type='button' data-v5-calendar-save>Uložiť udalosť</button></div>"
     ].join("");
     const overlay = byId("v5OOverlay");
@@ -4543,7 +4600,7 @@
       "<label>Čo robiť doma<textarea id='v5DoctorHome' maxlength='600' placeholder='Každá na nový riadok'></textarea></label>",
       "<label>Čo treba kúpiť<textarea id='v5DoctorShopping' maxlength='300' placeholder='Každá na nový riadok'></textarea></label>", // Master 4.0 (Audit T101)
       "<label>Ďalšia kontrola – nepovinné<input id='v5DoctorNext' type='datetime-local'></label>",
-      "<label class='v5-calendar-share'><input id='v5DoctorSharePartner' type='checkbox'><span>" + icon("family") + "</span><span><strong>Zdieľať s partnerom</strong></span></label>",
+      "<label class='v5-calendar-share is-off' aria-disabled='true'><input id='v5DoctorSharePartner' type='checkbox' disabled><span>" + icon("family") + "</span><span><strong>Zdieľať s partnerom</strong><small>pripravujeme</small></span></label>", // Master 4.4 (Matej): počas testu neaktívne
       "<button class='v5-primary' type='button' data-v5-doctor-save>Uložiť návštevu</button></div>"
     ].join("");
     const overlay = byId("v5OOverlay");
@@ -7857,7 +7914,8 @@
       if (prep === "hospital") { state.v5.prenatalSection = "hospital"; prenatalFromLink = from; lastPrenatalShown = ""; /* Master 4.2.11: navrchu */ persist(); renderPrenatal(); }
     },
     MASTER,
-    nbWrap: root => g2NbWrap(root) /* Master 4.2.2 (QA S7): test.html */
+    nbWrap: root => g2NbWrap(root) /* Master 4.2.2 (QA S7): test.html */,
+    notice: g2Notice, checkUpdate: g2CheckUpdate, backupNudge: g2BackupNudge /* Master 4.4: test.html */
   };
   // ——— Master 4.2.2 (QA S7): jednopísmenové predložky a spojky (a, i, o, u, v, z, s, k) nezostanú na konci riadku ———
   // Systémovo pri každom vykreslení: slovo za nimi sa „prilepí“ do <g2-nb> (white-space: nowrap). Text (textContent) sa nemení –

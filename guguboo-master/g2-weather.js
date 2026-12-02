@@ -1,6 +1,6 @@
 /*
  * GUGUBOO MASTER 2.4 – Počasie a oblečenie (Samo 15. 11. 2026).
- * Počasie automaticky zo služby Open-Meteo (mesto alebo približná poloha ~1 km, poloha sa neukladá) –
+ * Počasie automaticky zo služby Open-Meteo (mesto alebo približná poloha ~10 km – od Master 4.4, predtým ~1 km; poloha sa neukladá) –
  * posúdenie docs/master/POCASIE_SUKROMIE.md. Rady LEN z overených zdrojov – docs/master/POCASIE_OBSAH.md
  * (riadky [OVERIŤ] sa nezobrazujú). Hranice chladno/teplo (pocitová teplota pod 10 °C / nad 24 °C) sú
  * produktové rozhodnutie Sama, nie odporúčanie zdroja – v appke to tak aj píšeme.
@@ -111,7 +111,7 @@
     const city = state.v5.weatherCity || "";
     const locate = "<form class='g2w-city' data-g2w-form><label for='g2wCity'>Mesto</label><div><input id='g2wCity' type='text' autocomplete='address-level2' placeholder='napr. Žilina' value='" + esc(city) + "'><button class='g2r-pill' type='submit'>Zistiť</button></div></form>" +
       "<button class='g2r-link' type='button' data-g2w='geo'>Použiť moju polohu (približne)</button>";
-    const info = state.v5.weatherInfoSeen ? "" : "<p class='g2r-small'>Počasie zistíme zo služby Open-Meteo (Švajčiarsko). Pošleme jej len mesto, ktoré zadáš – alebo približnú polohu (asi na 1 km), ak ju povolíš. Nič o tebe ani o bábätku neposielame a polohu si neukladáme.</p>";
+    const info = state.v5.weatherInfoSeen ? "" : "<p class='g2r-small'>Počasie zistíme zo služby Open-Meteo (Švajčiarsko). Pošleme jej len mesto, ktoré zadáš – alebo približnú polohu (asi na 10 km), ak ju povolíš. Nič o tebe ani o bábätku neposielame a polohu si neukladáme.</p>";
     if (!wx) {
       body.innerHTML = "<p class='g2r-lead'>Zisti počasie a ukážem ti, čo k nemu uvádzajú zdroje o obliekaní bábätka.</p>" /* Master 4.0 (Audit Z14): mäkko */ + locate + info +
         (busy ? "<p class='g2r-small' role='status'>Zisťujem počasie…</p>" : "") + (error ? "<p class='g2r-small' role='status'>" + esc(error) + "</p>" : "");
@@ -161,7 +161,7 @@
       state.v5.weatherCity = hit.name;
       state.v5.weatherInfoSeen = true;
       V5.persist();
-      await load(hit.latitude.toFixed(2), hit.longitude.toFixed(2), hit.name);
+      await load(hit.latitude.toFixed(1), hit.longitude.toFixed(1), hit.name); // Master 4.4 (call 1. 12.): 1 desatinné miesto (~10 km)
     } catch (e) {
       error = e.message === "city" ? "Toto mesto sa nenašlo. Skús iný názov." : "Počasie sa teraz nepodarilo zistiť. Skús to o chvíľu.";
     }
@@ -174,7 +174,7 @@
       try {
         state.v5.weatherInfoSeen = true; V5.persist();
         // zaokrúhlené na ~1 km, nikam sa neukladá
-        await load(pos.coords.latitude.toFixed(2), pos.coords.longitude.toFixed(2), "tvoja poloha");
+        await load(pos.coords.latitude.toFixed(1), pos.coords.longitude.toFixed(1), "tvoja poloha"); // Master 4.4 (call 1. 12.): 1 desatinné miesto (~10 km)
       } catch (e) { error = "Počasie sa teraz nepodarilo zistiť. Skús to o chvíľu."; }
       busy = false; render();
     }, () => { busy = false; error = "Polohu sa nepodarilo zistiť. Napíš radšej mesto."; render(); }, { maximumAge: 6e5, timeout: 10000, enableHighAccuracy: false });

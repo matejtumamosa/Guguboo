@@ -6,6 +6,9 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
 
+- **Master 4.4 (kroky z callu):** Daj nám vedieť v Rodine (nie v zásuvke), verzia + prevádzkovateľ v Zálohe a appke, beta veta v úvode,
+  Zdieľať s partnerom neaktívne, poloha ~10 km, pripomienka zálohy raz týždenne, „Je nová verzia – obnoviť“, CSP v režime hlásenia.
+
 - **Beta checklist (call 1. 12.):** stav bodov v `znalosti/beta-checklist-stav.md` (zápis vychádzal zo starej vetvy `main`; veľa bodov je v Master hotových).
 
 - **Master 4.3.7 (iPhone):** lišta nad pásikom iPhonu (viewport-fit=cover), ostrá hlavička (sklo pod textom – overiť na iPhone), Úrady – skupina

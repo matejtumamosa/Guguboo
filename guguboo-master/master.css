@@ -1580,3 +1580,11 @@ body.v5-active #v5Header::before { content: ""; position: absolute; inset: 0; z-
 body.v5-active :is(input[type="date"], input[type="time"], input[type="datetime-local"]) { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; box-sizing: border-box; }
 body.v5-active :is(input[type="date"], input[type="time"], input[type="datetime-local"])::-webkit-date-and-time-value { text-align: left; }
 body.v5-active .v2-bc-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* ——— Master 4.4 (call 1. 12.) ——— */
+/* Oznámenie s tlačidlom (nová verzia, pripomienka zálohy) – vzhľad ako „Uložené · Vrátiť“, navyše × na zavretie. */
+.g2-notice .g2-notice-btns { display: flex; align-items: center; gap: 4px; flex: none; }
+.g2-notice .g2-notice-x { min-width: 44px; padding: 0; display: grid; place-items: center; background: transparent; color: #fff; }
+.g2-notice .g2-notice-x svg { width: 18px; height: 18px; }
+/* Zdieľať s partnerom a Pozvať partnera počas testu neaktívne (rozhodol Matej) – viditeľné, ale tlmené, s popisom „pripravujeme“. */
+body.v5-active .v5-calendar-share.is-off { opacity: .55; cursor: not-allowed; }
+body.v5-active button[aria-disabled='true'][disabled] { opacity: .55; cursor: not-allowed; }

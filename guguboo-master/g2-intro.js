@@ -612,7 +612,7 @@
     const blocked = (name === "stage" && !S.stage) || (name === "names" && !namesOk()); // Master 4.3.4: mená povinné
     btn.setAttribute("aria-disabled", String(blocked));
     slot.innerHTML = name === "hook"
-      ? "<p class='note'>Bez reklám. Údaje ostávajú len v tvojom telefóne.</p>"
+      ? "<p class='note'>Testovacia verzia · bez reklám. Údaje sú len v tvojom telefóne – občas si ulož zálohu.</p>" /* Master 4.4 (call 1. 12.): beta upozornenie v úvode */
       : "<button class='link muted' id='g2i-back'>Späť</button>";
     const bar = $("progress"), step = { stage: 1, date: 2, names: 3 }[name];
     bar.classList.toggle("off", !step);

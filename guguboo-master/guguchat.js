@@ -258,6 +258,9 @@
   }
 
   function betaFooterHtml() {
+    // Master 4.4 (Samo 2. 12.): spätná väzba a verzia nie sú v zásuvke hľadania (pôsobila ako súčasť GuguChatu) – sú v Rodine („Daj nám vedieť“)
+    // a v okne Záloha a appka (verzia a dátum).
+    if (V5.MASTER) return "";
     return "<aside class='v2-beta-note'><span><strong>Beta verzia " + (window.GUGUBOO_V2_VERSION || "") + "</strong> · údaje sú uložené len v tomto telefóne</span><span class='v2-beta-actions'><button type='button' data-v2-feedback>Dať spätnú väzbu</button>" + (V5.MASTER ? "" : "<button type='button' data-v2-tour-restart>Ukázať prehliadku</button><button type='button' data-v2-reset>Začať odznova</button>") + "</span></aside>";
   }
 
@@ -1104,7 +1107,7 @@
   });
 
   window.GugubooChat = { render, ask, answer, open: openChat, closeFeedback /* Master 4.0 (Audit F4): systém okien */ };
-  window.GugubooV2 = { homeJourneyHtml, homeTodayHtml, planHtml, heroWeek, betaFooterHtml, openItem, track, pregnancyWeek, babySize, ask, openChat, answer };
+  window.GugubooV2 = { homeJourneyHtml, homeTodayHtml, planHtml, heroWeek, betaFooterHtml, openItem, track, pregnancyWeek, babySize, ask, openChat, answer, openFeedback /* Master 4.4: Záloha a appka */ };
   refreshHome();
   loadContent().then(() => {
     refreshHome();

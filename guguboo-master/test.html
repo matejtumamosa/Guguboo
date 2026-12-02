@@ -2715,6 +2715,70 @@
       }
     },
     {
+      // Master 4.4 (call 1. 12. + Samo 2. 12.): spätná väzba v appke (nie v zásuvke hľadania), verzia a prevádzkovateľ v Zálohe a appke,
+      // beta veta v úvode, Zdieľať s partnerom neaktívne, poloha pre počasie ~10 km, pripomienka zálohy raz týždenne, nová verzia – obnoviť.
+      name: "Kontrola 4.4",
+      tests: {
+        "B1 (4.4): „Daj nám vedieť“ je v Rodine a vo Všetko (nie dole v zásuvke hľadania); otvorí spätnú väzbu. Záloha a appka: verzia s dátumom, prevádzkovateľ, Daj nám vedieť": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            V5.openDrawer(); await sleep(400);
+            const drawer = doc.getElementById("v5Drawer");
+            assert(!drawer?.querySelector(".v2-beta-note"), "v zásuvke je ešte beta pätička so spätnou väzbou");
+            assert(drawer?.querySelector("[data-v2-feedback]"), "vo Všetko chýba Daj nám vedieť");
+            V5.closeDrawer(); await sleep(300);
+            doc.querySelector("[data-v2-tab='family']")?.click(); await sleep(500);
+            const row = [...doc.querySelectorAll("#v5FamilyHub [data-v2-feedback]")].find(isVisible);
+            assert(row && /Daj nám vedieť/.test(row.textContent), "v Rodine chýba Daj nám vedieť");
+            row.click(); await sleep(400);
+            assert(doc.querySelector("#v2FeedbackOverlay.open, #v2FeedbackOverlay[aria-hidden='false']"), "Daj nám vedieť neotvorilo spätnú väzbu");
+            doc.querySelector("[data-v2-feedback-close]")?.click(); await sleep(300);
+            win.G2Backup.open(); await sleep(400);
+            const text = doc.querySelector(".g2b-body")?.textContent || "";
+            assert(text.includes(win.GUGUBOO_V2_VERSION), "v Zálohe a appke chýba verzia");
+            assert(/Prevádzkovateľ: Tumamosa s\.r\.o\./.test(text), "v Zálohe a appke chýba prevádzkovateľ");
+            assert(/\d{1,2}\. \d{1,2}\. 20\d\d/.test(text), "v Zálohe a appke chýba dátum verzie");
+            assert(/Zálohu ešte nemáš uloženú|Posledná záloha/.test(text), "chýba riadok o poslednej zálohe");
+            doc.querySelector(".g2b-body [data-g2b='feedback']")?.click(); await sleep(400);
+            assert(doc.querySelector("#v2FeedbackOverlay.open, #v2FeedbackOverlay[aria-hidden='false']"), "Daj nám vedieť v Zálohe a appke neotvorilo spätnú väzbu");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "B2 (4.4): úvod s vetou o testovacej verzii; Zdieľať s partnerom a Pozvať partnera neaktívne; počasie s polohou na 1 desatinné miesto": async () => {
+          const app = await bootApp(seed("uvod"));
+          try {
+            const note = await waitFor(() => [...app.doc.querySelectorAll("#g2Intro .note")].find(isVisible));
+            assert(/Testovacia verzia/.test(note?.textContent || ""), "v úvode chýba veta o testovacej verzii");
+          } finally { app.remove(); }
+          const src = await (await fetch("v5-mobile.js?t=" + Date.now(), { cache: "no-store" })).text();
+          assert(/id='v5CalendarSharePartner' type='checkbox' disabled/.test(src), "Kalendár: Zdieľať s partnerom nie je neaktívne");
+          assert(/id='v5DoctorSharePartner' type='checkbox' disabled/.test(src), "Lekár: Zdieľať s partnerom nie je neaktívne");
+          assert(!/data-v5-org-invite>Pozvať partnera/.test(src), "Pozvať partnera je ešte aktívne");
+          const wx = await (await fetch("g2-weather.js?t=" + Date.now(), { cache: "no-store" })).text();
+          assert(!/toFixed\(2\)/.test(wx) && /toFixed\(1\)/.test(wx), "počasie neposiela polohu zaokrúhlenú na 1 desatinné miesto");
+        },
+        "B3 (4.4): pripomienka zálohy – po týždni bez zálohy raz, potom najskôr o týždeň; po uložení zálohy nie; kontrola novej verzie nájde aktuálnu verziu": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, st = win.eval("state"), day = 86400000, now = Date.now();
+            st.v5.firstUseAt = new Date(now - 8 * day).toISOString(); delete st.v5.lastBackupAt; delete st.v5.backupNudgeAt;
+            eq(V5.backupNudge(now), true, "po 8 dňoch bez zálohy");
+            assert(doc.querySelector("#g2Notice.on"), "pripomienka zálohy sa neukázala");
+            eq(V5.backupNudge(now + day), false, "deň po pripomienke znova");
+            eq(V5.backupNudge(now + 8 * day), true, "o týždeň znova");
+            st.v5.lastBackupAt = new Date(now + 8 * day).toISOString();
+            eq(V5.backupNudge(now + 14 * day), false, "6 dní po uložení zálohy ešte nie");
+            eq(V5.backupNudge(now + 16 * day), true, "8 dní po uložení zálohy áno");
+            const remote = await V5.checkUpdate(true);
+            eq(remote, win.GUGUBOO_V2_VERSION, "kontrola novej verzie – app.html má tú istú verziu");
+            assert(!/nová verzia/i.test(doc.getElementById("g2Notice")?.textContent || "") || !doc.querySelector("#g2Notice.on"), "pri rovnakej verzii sa ponúka obnovenie");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        }
+      }
+    },
+    {
       // Master 4.3 (Samo 30. 11. 2026): Čas pre teba – „Šum na zaspávanie“ → „Zvuk na upokojenie“ s výberom Dážď · More · Hnedý šum, v Oddychu
       // deň aj noc; zvuky z Web Audio bez súborov (rovnaká hlasitosť, more s vlnami).
       name: "Kontrola 4.3",
@@ -3468,7 +3532,7 @@
           }
           eq(out, [], "tlačidlá Aktivít");
         },
-        "N9 (QA 4.2.8): úvod – „Bez reklám. Údaje ostávajú len v tvojom telefóne.“ bez osamoteného slova na poslednom riadku (320, 375, 390 px)": async () => {
+        "N9 (QA 4.2.8, text 4.4): úvod – veta o testovacej verzii a súkromí bez osamoteného slova na poslednom riadku (320, 375, 390 px)": async () => {
           for (const w of [320, 375, 390]) {
             const app = await bootApp(seed("uvod"), { width: w, height: 700 });
             try {

@@ -62,6 +62,13 @@
       "<section class='g2r-info'><h3>Záloha</h3><p class='g2r-small'>Záloha je súbor so všetkými údajmi z appky, aj s fotkami a nahrávkami. Hodí sa pri novom telefóne. Ulož si ho na bezpečné miesto a nikomu ho neposielaj.</p>", // Master 4.0 (Audit T57)
       act("save", "download", "Uložiť zálohu", "zisťujem veľkosť…"), // Master 4.0 (Audit V9): zámok len pri Súkromnom denníku
       "<label class='g2r-act g2q-file'><i>" + icon("upload") + "</i><span>Obnoviť zo zálohy<small>prepíše údaje v tomto telefóne</small></span><input id='g2bRestore' type='file' accept='application/json,.json'></label>",
+      // Master 4.4: kedy bola posledná záloha (pripomienka raz týždenne – v5-mobile.js)
+      "<p class='g2r-small'>" + (typeof state !== "undefined" && state.v5?.lastBackupAt ? "Posledná záloha: " + esc(fmtDate(state.v5.lastBackupAt)) : "Zálohu ešte nemáš uloženú.") + "</p>",
+      "</section>",
+      // Master 4.4 (call 1. 12. + Samo 2. 12.): testovacia verzia, verzia s dátumom (na spárovanie hlásení), prevádzkovateľ a spätná väzba.
+      "<section class='g2r-info'><h3>Testovacia verzia</h3><p class='g2r-small'>Guguboo " + esc(window.GUGUBOO_V2_VERSION || "") +
+        (window.GUGUBOO_BUILD ? " · " + esc(fmtDate(window.GUGUBOO_BUILD + "T12:00:00")) : "") + ". Prevádzkovateľ: Tumamosa s.r.o.</p>",
+      act("feedback", "envelope", "Daj nám vedieť", "spätná väzba k testovacej verzii"),
       "</section>",
       "<button class='g2r-link' type='button' data-g2b='wipe'>Vymazať všetky údaje z tohto telefónu</button>"
     ].join("");
@@ -121,13 +128,22 @@
     const file = new File([payload], name, { type: "application/json" });
     const done = lastMissing.length ? " Niektoré fotky (" + lastMissing.length + ") sa nepodarilo pridať." : "";
     try {
-      if (isMobile() && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: "Záloha Guguboo" }); return V5.announce("Záloha je pripravená (" + sizeLabel(file.size) + ")." + done); }
+      if (isMobile() && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: "Záloha Guguboo" }); markSaved(); return V5.announce("Záloha je pripravená (" + sizeLabel(file.size) + ")." + done); }
     } catch (error) { if (error?.name === "AbortError") return; }
     const url = URL.createObjectURL(file);
     const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
+    markSaved();
     V5.announce("Záloha sa stiahla do telefónu (" + sizeLabel(file.size) + ")." + done);
   }
+  // Master 4.4 (call 1. 12.): dátum poslednej zálohy – pre riadok v tomto okne a pripomienku raz týždenne (v5-mobile.js).
+  function markSaved() {
+    if (typeof state === "undefined") return;
+    state.v5.lastBackupAt = new Date().toISOString();
+    V5.persist();
+    if (overlay().classList.contains("open")) render();
+  }
+  const fmtDate = iso => { const d = new Date(iso); return Number.isFinite(d.getTime()) ? d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() : ""; };
   function restore(file) {
     const reader = new FileReader();
     reader.onload = async () => {
@@ -167,6 +183,7 @@
     if (a === "close") return close();
     if (a === "save") return save();
     if (a === "wipe") return wipe();
+    if (a === "feedback") { close(); return window.GugubooV2?.openFeedback?.(); } // Master 4.4
     if (a === "install" && installPrompt) { installPrompt.prompt(); installPrompt.userChoice.finally(() => { installPrompt = null; render(); }); }
   });
   // Master 4.1: po „Zrušiť“ sa dá ten istý súbor vybrať znova (pole sa vyprázdni).

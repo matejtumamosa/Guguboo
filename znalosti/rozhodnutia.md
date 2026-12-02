@@ -3,6 +3,21 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-02 – Samo / Matej (Master 4.4: kroky z callu 1. 12. – appka pripravená na betu z guguboo.com)
+- **Spätná väzba nie je v zásuvke hľadania** (Samo: „nemá byť v GuguChate“) – „Daj nám vedieť“ je v Rodine a vo Všetko (skupina Rodina) a v okne
+  Záloha a appka. Formulár ostáva zatiaľ v telefóne (3 otázky, uloží sa súbor) – po odkaze od Mateja sa napojí na Tally / Google Form.
+- **Záloha a appka – Testovacia verzia:** verzia s dátumom zostavenia (`GUGUBOO_BUILD`) a „Prevádzkovateľ: Tumamosa s.r.o.“ (call 1. 12.).
+  Kontaktný e-mail zatiaľ nie – pravidlo projektu: žiadne e-maily v kóde verejného repa (čaká na rozhodnutie Sama).
+- **Beta veta v úvode:** „Testovacia verzia · bez reklám. Údaje sú len v tvojom telefóne – občas si ulož zálohu.“ (text môže Matej upraviť).
+- **Zdieľať s partnerom** (Kalendár, návšteva lekára) a **Pozvať partnera** (Plán) počas testu neaktívne s popisom „pripravujeme“ (rozhodol Matej).
+- **Počasie:** poloha zaokrúhlená na 1 desatinné miesto (~10 km, predtým ~1 km).
+- **Pripomienka zálohy raz týždenne:** prvá po týždni používania, potom najviac raz za týždeň, kým si používateľ zálohu neuloží; ťuk otvorí Zálohu
+  a appku. V Zálohe a appke riadok „Posledná záloha: D. M. RRRR“.
+- **„Je nová verzia Guguboo · Obnoviť“:** pri návrate do appky (najviac raz za 30 min) appka porovná verziu s app.html na webe.
+- **Bezpečnostné hlavičky (CSP)** pre `/guguboo-master/*` v `_headers` zatiaľ len v režime hlásenia (Report-Only) – po overení v konzole na
+  Netlify sa zapnú naostro. Von smie len Open-Meteo.
+- Testy: sada „Kontrola 4.4“ (B1–B3). CACHE `guguboo-m-app-4.4`.
+
 ## 2026-11-30 – Samo / Matej (Master 4.3.7: opravy z iPhonu)
 - **Spodná lišta nad systémovým pásikom iPhonu:** `viewport-fit=cover` v `app.html` – bez neho iPhone hlásil bezpečné okraje 0 a lišta bola pod
   pásikom „domov“ (ťuk na Bábätko / Mamu chytilo gesto systému). Lišta a okná už s `env(safe-area-inset-bottom)` počítali.

@@ -25,10 +25,10 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 | Zásady ochrany súkromia v appke | **ČAKÁ NA MATEJA** | V appke zatiaľ obrazovka so zásadami nie je (na webe je náhľad `sukromie.html`). Text od Mateja vložíme do appky. |
 | Ako sa testerky dostanú k appke („ako appka, nie odkaz na plochu“) – @Samuel | **ROZHODNUTÉ** | Bez obchodov – inštalácia z guguboo.com (časť „Ako sa appka dostane k ľuďom“). Otvorené: adresa bety bez prihlásenia alebo s kódom. |
 | Externé toky dát | **HOTOVÉ** (zoznam) | Zoznam toho, čo dnes Master posiela von, je nižšie. Je krátky a nič z neho nejde k nám. |
-| Spätná väzba v appke – @Samuel | **ČIASTOČNE** | V GuguChate je „Dať spätnú väzbu“: krátky dotazník, uloží sa ako súbor, nič sa neposiela. Chýba tlačidlo „Daj nám vedieť“ v menu s odkazom na formulár a výzva po 3 a 14 dňoch. Treba odkaz na formulár od Mateja. |
+| Spätná väzba v appke – @Samuel | **ČIASTOČNE (4.4)** | „Daj nám vedieť“ je v Rodine, vo Všetko a v Zálohe a appke (už nie v zásuvke hľadania). Zatiaľ formulár v telefóne (3 otázky, uloží sa súbor) – po odkaze od Mateja sa napojí na Tally / Google Form. Chýba výzva po 3 a 14 dňoch. |
 | Analytika a heatmapa – @Samuel | **NA ROZHODNUTIE** | Odporúčanie je nižšie v časti „Analytika“. |
 | Upozornenie „nenahrádza lekára“ | **HOTOVÉ** | „Guguboo informuje, neradí – pri otázkach o zdraví ti najlepšie pomôže tvoj lekár.“ (`g2-safety.js`), všade pri zdravotných témach so zdrojom. |
-| Beta upozornenie v úvode appky – @Samuel | **UROBÍ SAMO / CLAUDE** | Dnes je len v GuguChate („Beta verzia … údaje sú uložené len v tomto telefóne“). Pribudne jedna veta v úvode. Text môže Matej upraviť. |
+| Beta upozornenie v úvode appky – @Samuel | **HOTOVÉ (4.4)** | „Testovacia verzia · bez reklám. Údaje sú len v tvojom telefóne – občas si ulož zálohu.“ Matej môže text upraviť. |
 | Beta upozornenie na landing page | **ČAKÁ NA MATEJA** | |
 | Konzultácia s právnikom | **ČAKÁ NA MATEJA** | |
 
@@ -46,13 +46,13 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 |---|---|---|
 | Obnova zo zálohy (import) | **HOTOVÉ** | Rodina → Záloha a appka: „Stiahnuť zálohu“ aj „Obnoviť zo zálohy“. Pred prepísaním sa appka opýta, kontroluje verziu súboru a obnoví aj fotky (od Master 2.6 a 2.9). |
 | Fotky mimo localStorage – @Samuel | **HOTOVÉ** | Od Master 2.9 sú fotky a nahrávky v pamäti telefónu (IndexedDB), nikam do cloudu nejdú a záloha ich obsahuje. Zmenšovanie fotiek pred uložením zatiaľ nie je, dá sa doplniť. |
-| Ochrana pred stratou dát | **HOTOVÉ** (okrem pripomienky) | `navigator.storage.persist()` a návod „Pridať na plochu“ (aj pre iPhone) sú v Zálohe a appke. **Chýba pripomienka zálohy raz týždenne**, doplníme. |
+| Ochrana pred stratou dát | **HOTOVÉ (4.4)** | `navigator.storage.persist()`, návod „Pridať na plochu“ (aj iPhone) a od 4.4 pripomienka zálohy raz týždenne + „Posledná záloha“ v Zálohe a appke. |
 | Google Fonts lokálne | **HOTOVÉ** | Od Master 2.9 je písmo Montserrat priamo v appke. Google sa pri otvorení nevolá. |
-| Poloha – zaokrúhliť – @Samuel | **UROBÍ SAMO / CLAUDE** | Nominatim sa nepoužíva. Počasie zisťuje polohu len po ťuknutí a dnes ju zaokrúhľuje na 2 desatinné miesta (asi 1 km). Zmeníme na 1 desatinné miesto (asi 10 km). |
-| „Zdieľať s partnerom“ – @Samuel | **UROBÍ SAMO / CLAUDE** | Rozhodol Matej: počas testu neaktívne („pripravujeme“). V Master pritom funguje bez servera (zdieľanie cez telefón). |
+| Poloha – zaokrúhliť – @Samuel | **HOTOVÉ (4.4)** | Nominatim sa nepoužíva. Počasie zisťuje polohu len po ťuknutí, zaokrúhlenú na 1 desatinné miesto (~10 km). |
+| „Zdieľať s partnerom“ – @Samuel | **HOTOVÉ (4.4)** | Počas testu neaktívne s popisom „pripravujeme“ (Kalendár, návšteva lekára, Pozvať partnera v Pláne) – rozhodol Matej. |
 | Tykanie – @Samuel | **HOTOVÉ** | Celá Master appka tyká, kontroluje to automatický test. Vykanie bolo v starej verzii. |
 | Zásady a upozornenia v appke | **ČAKÁ NA MATEJA** | Vložíme hneď, ako budú texty. |
-| Verzia appky v nastaveniach | **ČIASTOČNE** | Verzia je v GuguChate („Beta verzia Master 4.3.7“). Doplníme ju aj do Rodina → Záloha a appka s dátumom. |
+| Verzia appky v nastaveniach | **HOTOVÉ (4.4)** | Rodina → Záloha a appka → Testovacia verzia: „Guguboo Master 4.4 · 2. 12. 2026. Prevádzkovateľ: Tumamosa s.r.o.“ |
 | Overenie e-mailom a PIN pri každom otvorení – @Samuel | **NA ROZHODNUTIE** | Overenie e-mailom potrebuje server a ukladanie e-mailov. To mení zásadu „nič neposielame“ a GDPR (pozri prvý odsek zápisu). PIN sa dá urobiť len v telefóne, ako PIN v Mojom súkromnom denníku. Zabudnutý PIN však bez servera znamená stratu údajov. **Návrh:** v uzavretej bete bez e-mailu, PIN voliteľný. Prístup k bete chráni heslo na Netlify. |
 
 ## Dôležité, ale nie blokujúce
@@ -60,7 +60,7 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 | Bod | Stav | Poznámka |
 |---|---|---|
 | Netlify – logy a Netlify Analytics | **UROBÍ SAMO** | Treba pozrieť v účte Netlify. |
-| Bezpečnostné hlavičky (CSP) | **UROBÍ SAMO / CLAUDE** | Google Fonts už netreba povoliť. Povolené budú vlastná doména a Open-Meteo. |
+| Bezpečnostné hlavičky (CSP) | **ČIASTOČNE (4.4)** | V `_headers` pre appku Master zatiaľ v režime hlásenia (nič neblokuje). Po kontrole konzoly na Netlify sa zapnú naostro. |
 | Vymazanie všetkých dát jedným tlačidlom | **HOTOVÉ** | Záloha a appka → „Vymazať všetky údaje z tohto telefónu“, s potvrdením. Zmaže aj fotky, nahrávky a Môj súkromný denník. |
 | Hlásenie chýb bez osobných údajov | **UROBÍ SAMO / CLAUDE** | Spojíme to s tlačidlom „Daj nám vedieť“ (verzia, zariadenie, obrazovka, bez údajov). |
 | Test na zariadeniach | **ČIASTOČNE** | Prvé snímky z iPhonu (30. 11.) sú opravené v 4.3.7: lišta nad systémovým pásikom, ostrá hlavička. Ostáva Android Chrome, Samsung Internet a scenár so zálohou. |
@@ -106,7 +106,7 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 5. Kanál pre testerky a nábor.
 6. Právnik – najneskôr pred 2. vlnou (FB skupiny).
 
-### Krok 3 – Samo / Claude: appka (nečaká na Mateja)
+### Krok 3 – Samo / Claude: appka – HOTOVÉ v Master 4.4 (okrem bodu 8)
 1. Beta veta v úvode: „Toto je testovacia verzia. Údaje sú len v tvojom telefóne – občas si ulož zálohu.“ (Matej môže upraviť.)
 2. „Zdieľať s partnerom“ a „Pozvať partnera“ neaktívne s popisom „pripravujeme“ (rozhodol Matej).
 3. Poloha pre počasie zaokrúhlená na 1 desatinné miesto.
@@ -114,7 +114,7 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 5. Pripomienka zálohy raz týždenne.
 6. Hláška „Je nová verzia – obnoviť“.
 7. Bezpečnostné hlavičky (CSP).
-8. Pripraviť súhlas a meranie – zapne sa až po schválení Matejom.
+8. Pripraviť súhlas a meranie – čaká na rozhodnutie (Umami alebo Plausible), zapne sa až po schválení Matejom.
 
 ### Krok 4 – Samo / Claude: po podkladoch od Mateja
 1. Zásady súkromia ako obrazovka v appke.
