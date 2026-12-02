@@ -15,13 +15,15 @@ keď sa spustí guguboo.com (PR #8).
 
 Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **ČAKÁ NA MATEJA** · **NA ROZHODNUTIE**
 
+**Plán krok po kroku je na konci** (časť „Plán krok po kroku“). Appka pôjde **bez Google Play a App Store** – inštalácia z guguboo.com.
+
 ## Compliance a GDPR
 
 | Bod | Stav | Poznámka |
 |---|---|---|
 | Prevádzkovateľ a kontakt | **ČAKÁ NA MATEJA** | Na calle: Tumamosa s.r.o. Kontaktný e-mail sa doplní do zásad (do verejného repa ho nepíšeme). |
 | Zásady ochrany súkromia v appke | **ČAKÁ NA MATEJA** | V appke zatiaľ obrazovka so zásadami nie je (na webe je náhľad `sukromie.html`). Text od Mateja vložíme do appky. |
-| Ako sa testerky dostanú k appke („ako appka, nie odkaz na plochu“) – @Samuel | **NA ROZHODNUTIE** | Možnosti sú nižšie v časti „Appka ako aplikácia z obchodu“. |
+| Ako sa testerky dostanú k appke („ako appka, nie odkaz na plochu“) – @Samuel | **ROZHODNUTÉ** | Bez obchodov – inštalácia z guguboo.com (časť „Ako sa appka dostane k ľuďom“). Otvorené: adresa bety bez prihlásenia alebo s kódom. |
 | Externé toky dát | **HOTOVÉ** (zoznam) | Zoznam toho, čo dnes Master posiela von, je nižšie. Je krátky a nič z neho nejde k nám. |
 | Spätná väzba v appke – @Samuel | **ČIASTOČNE** | V GuguChate je „Dať spätnú väzbu“: krátky dotazník, uloží sa ako súbor, nič sa neposiela. Chýba tlačidlo „Daj nám vedieť“ v menu s odkazom na formulár a výzva po 3 a 14 dňoch. Treba odkaz na formulár od Mateja. |
 | Analytika a heatmapa – @Samuel | **NA ROZHODNUTIE** | Odporúčanie je nižšie v časti „Analytika“. |
@@ -47,7 +49,7 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 | Ochrana pred stratou dát | **HOTOVÉ** (okrem pripomienky) | `navigator.storage.persist()` a návod „Pridať na plochu“ (aj pre iPhone) sú v Zálohe a appke. **Chýba pripomienka zálohy raz týždenne**, doplníme. |
 | Google Fonts lokálne | **HOTOVÉ** | Od Master 2.9 je písmo Montserrat priamo v appke. Google sa pri otvorení nevolá. |
 | Poloha – zaokrúhliť – @Samuel | **UROBÍ SAMO / CLAUDE** | Nominatim sa nepoužíva. Počasie zisťuje polohu len po ťuknutí a dnes ju zaokrúhľuje na 2 desatinné miesta (asi 1 km). Zmeníme na 1 desatinné miesto (asi 10 km). |
-| „Zdieľať s partnerom“ – @Samuel | **NA ROZHODNUTIE** | V Master **funguje bez servera**: pošle sa cez zdieľanie v telefóne (správa a udalosť do kalendára), nič nejde cez nás. Zápis to opisuje podľa starej verzie. Nechať, alebo počas testu skryť? |
+| „Zdieľať s partnerom“ – @Samuel | **UROBÍ SAMO / CLAUDE** | Rozhodol Matej: počas testu neaktívne („pripravujeme“). V Master pritom funguje bez servera (zdieľanie cez telefón). |
 | Tykanie – @Samuel | **HOTOVÉ** | Celá Master appka tyká, kontroluje to automatický test. Vykanie bolo v starej verzii. |
 | Zásady a upozornenia v appke | **ČAKÁ NA MATEJA** | Vložíme hneď, ako budú texty. |
 | Verzia appky v nastaveniach | **ČIASTOČNE** | Verzia je v GuguChate („Beta verzia Master 4.3.7“). Doplníme ju aj do Rodina → Záloha a appka s dátumom. |
@@ -78,23 +80,60 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 - **Ak analytiku, tak Umami alebo Plausible** bez cookies, len počty (otvorila časť X, uložila zápis) a so súhlasom v appke. Aj vtedy treba upraviť zásady a mať súhlas Mateja. Aj „otvorila Kontrakcie“ prezrádza tehotenstvo.
 - **Pre prvú vlnu odporúčame bez analytiky.** Namiesto nej rozhovory so zdieľaním obrazovky (tie ukážu viac ako heatmapa), dotazník a „testovaciu správu“, ktorú si testerka sama pozrie a pošle. Navrhli sme ju v `znalosti/dalsie-kroky.md`.
 
-## Appka ako aplikácia z obchodu (odpoveď na @Samuel)
+## Ako sa appka dostane k ľuďom (Samo, 2. 12.)
 
-- **Dnes:** Guguboo sa dá pridať na plochu. Na Androide Chrome ponúkne „Inštalovať“ a appka sa otvára bez prehliadača ako bežná aplikácia. Na iPhone sa pridáva cez Safari → Zdieľať → Pridať na plochu.
-- **Android – Google Play, interné testovanie:** tá istá appka zabalená ako „Trusted Web Activity“ (napr. cez PWABuilder). Kód sa nemení, treba vývojársky účet Google Play a súbor na overenie domény na Netlify. Je to rýchle, testerky si ju stiahnu z Google Play.
-- **iPhone – TestFlight:** appka zabalená cez Capacitor, potrebný je účet Apple Developer a Mac s Xcode. Pre testerky mimo tímu robí Apple kontrolu a appky, ktoré sú len „web v obale“, môže zamietnuť.
-- **Návrh:** prvá vlna cez „Pridať na plochu“ (návod v appke už je), prípadne Android cez Google Play interné testovanie. iPhone cez TestFlight až neskôr, ak bude treba.
+- **Bez Google Play a App Store.** Appka sa bude inštalovať z **guguboo.com**.
+- **Android aj iPhone – inštalácia z webu:** na guguboo.com bude tlačidlo „Nainštalovať Guguboo“. Na Androide stačí jedno ťuknutie, na iPhone stránka ukáže 2 kroky (Zdieľať → Pridať na plochu). Po inštalácii je to plnohodnotná appka: vlastná ikona, celá obrazovka, funguje aj bez internetu, údaje sú v telefóne.
+- **Web (Netlify alebo iný hosting)** je potrebný len na prvú inštaláciu a na nové verzie.
+- **Android neskôr voliteľne aj súbor APK** na stiahnutie z guguboo.com, úplne nezávislý od webu (telefón raz upozorní na „neznámy zdroj“).
+- **iPhone** bez App Store inú možnosť nemá – len „Pridať na plochu“.
+- **Okno Netlify pri otváraní** sa ukazuje len na testovacej adrese, ktorá je za prihlásením Netlify. Na guguboo.com nebude.
 
-## Čo urobíme hneď (Samo / Claude)
+## Plán krok po kroku (zápis z callu + debata 2. 12.)
 
-1. Beta veta v úvode appky. Návrh textu: „Toto je testovacia verzia. Údaje sú len v tvojom telefóne – občas si ulož zálohu.“ Matej ho môže upraviť.
-2. Poloha pre počasie zaokrúhlená na 1 desatinné miesto.
-3. Verzia a dátum v Rodina → Záloha a appka.
-4. Pripomienka zálohy raz týždenne.
-5. Bezpečnostné hlavičky (CSP).
+### Krok 1 – Rozhodnúť (Matej + Samo)
+1. **Adresa bety:** guguboo.com bez prihlásenia s neverejným odkazom len pre testerky (odporúčanie), alebo prístupový kód v appke.
+2. **Meranie používania:** áno/nie. Ak áno, Umami alebo Plausible (server v EÚ, bez cookies, so súhlasom). Heatmapa nie.
+3. **Formulár spätnej väzby:** Tally (odporúčanie) alebo Google Form.
+4. **E-mail a PIN pri otvorení:** v bete bez e-mailu (potreboval by server), PIN nanajvýš voliteľný.
+5. **Počet testeriek a dátum 1. vlny.**
 
-## Čo potrebujeme od Mateja
+### Krok 2 – Matej: texty a právo
+1. Zásady ochrany súkromia v ľudskej reči (appka aj web): Netlify, Open-Meteo, meranie a formulár, práva a kontakt.
+2. Text súhlasu s meraním (ak bude meranie) a beta oznam na web.
+3. Formulár spätnej väzby → poslať odkaz.
+4. Účet na meranie (ak bude).
+5. Kanál pre testerky a nábor.
+6. Právnik – najneskôr pred 2. vlnou (FB skupiny).
 
-- Text zásad, upozornení a beta oznamu.
-- Odkaz na formulár spätnej väzby (Tally alebo Google Form).
-- Rozhodnutia: analytika (áno/nie), „Zdieľať s partnerom“ (nechať/skryť), e-mail a PIN, Google Play / TestFlight.
+### Krok 3 – Samo / Claude: appka (nečaká na Mateja)
+1. Beta veta v úvode: „Toto je testovacia verzia. Údaje sú len v tvojom telefóne – občas si ulož zálohu.“ (Matej môže upraviť.)
+2. „Zdieľať s partnerom“ a „Pozvať partnera“ neaktívne s popisom „pripravujeme“ (rozhodol Matej).
+3. Poloha pre počasie zaokrúhlená na 1 desatinné miesto.
+4. Verzia a dátum v Rodina → Záloha a appka.
+5. Pripomienka zálohy raz týždenne.
+6. Hláška „Je nová verzia – obnoviť“.
+7. Bezpečnostné hlavičky (CSP).
+8. Pripraviť súhlas a meranie – zapne sa až po schválení Matejom.
+
+### Krok 4 – Samo / Claude: po podkladoch od Mateja
+1. Zásady súkromia ako obrazovka v appke.
+2. „Daj nám vedieť“ v menu (formulár s verziou a obrazovkou) a hlásenie chýb bez osobných údajov.
+3. Výzva na dotazník po 3 a 14 dňoch.
+4. Zapnúť meranie so súhlasom.
+
+### Krok 5 – Web guguboo.com
+1. Stránka s inštaláciou (Android tlačidlo, iPhone návod s obrázkami) – Claude.
+2. Zásady a beta oznam na webe – texty Matej.
+3. Zlúčiť PR #8 (Master nahradí starú appku na guguboo.com) – Samo, až keď sú zásady hotové.
+
+### Krok 6 – Overenie pred spustením
+1. Test na zariadeniach: iPhone (Safari aj appka na ploche), Android Chrome, Samsung Internet. Scenár: úvod, fotka, záloha, vymazanie, obnova.
+2. Celá sada testov a nezávislá kontrola appky.
+3. Netlify: aké logy sa ukladajú – Samo pošle Matejovi do zásad.
+
+### Krok 7 – 1. vlna (5–8 testeriek)
+Inštalácia z guguboo.com, rozhovory so zdieľaním obrazovky (Samo aspoň na dvoch), dotazníky, triedenie hlásení (Matej).
+
+### Neskôr
+2. vlna (FB skupiny, po právnikovi), prípadne APK pre Android, rozhodnutie o účtoch a synchronizácii (zdieľanie s partnerom).
