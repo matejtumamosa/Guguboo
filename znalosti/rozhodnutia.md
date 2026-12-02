@@ -3,6 +3,10 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-02 – Samo (testovanie: kto a ako dlho)
+- **Testujú pozvané klientky (budúce mamy a mamy s bábätkom), nie partneri.** Každá dostane od nás vlastný pozývací kód. **Test trvá cca 14 dní.**
+  Web podľa toho upravený: „Hľadáme budúce mamy a mamy s bábätkom…“, „Približne 14 dní…“, otázka o partnerovi preč, „Pre pozvané testerky“.
+
 ## 2026-12-02 – Samo (Web guguboo.com – verzia 4: vzhľad ako dnešný guguboo.com)
 - **Samo k návrhu 3.1:** „vôbec nevyzerá tak, ako je aktuálne www.guguboo.com“. Web 4 preto preberá **vzhľad, rozloženie a sekcie dnešného
   guguboo.com** (`index.html` a `v4-landing.css` z vetvy `main`): pätkové nadpisy Fraunces, text DM Sans, pruh navrchu, telefón v čiernom rámiku so
