@@ -6,6 +6,8 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
 
+- **Beta checklist (call 1. 12.):** stav bodov v `znalosti/beta-checklist-stav.md` (zápis vychádzal zo starej vetvy `main`; veľa bodov je v Master hotových).
+
 - **Master 4.3.7 (iPhone):** lišta nad pásikom iPhonu (viewport-fit=cover), ostrá hlavička (sklo pod textom – overiť na iPhone), Úrady – skupina
   Vybavené, dátumové polia v Kartičke narodenia, Hotovo v okne otázky.
 
