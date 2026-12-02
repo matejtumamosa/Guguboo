@@ -3122,13 +3122,16 @@
     }
   </style>
   <link rel="stylesheet" href="v4-upgrade.css">
-  <script>window.GUGUBOO_V2_VERSION = "Master 4.5"; window.GUGUBOO_BUILD = "2026-12-02"; /* Master 4.4: dátum zostavenia – v Zálohe a appke */</script>
+  <script>window.GUGUBOO_V2_VERSION = "Master 4.6"; window.GUGUBOO_BUILD = "2026-12-02"; /* Master 4.4: dátum zostavenia – v Zálohe a appke */
+    /* Master 4.6: anonymné počty cez Umami Cloud (EÚ, bez cookies, len so súhlasom – g2-stats.js). Kým je „umami“ prázdne, nič sa neposiela.
+       ID webu (nie je tajné) pošle Matej po založení účtu; host podľa Umami Cloud (docs.umami.is → Sending stats). */
+    window.GUGUBOO_ANALYTICS = { umami: "", host: "https://gateway.umami.is" };</script>
   <link rel="stylesheet" href="v5-mobile.css?v=m4.2.8">
   <link rel="stylesheet" href="private-space.css?v=1">
   <link rel="stylesheet" href="teeth.css?v=1">
   <link rel="stylesheet" href="activities.css?v=m4.2.10">
   <link rel="stylesheet" href="v2.css?v=m3.2">
-  <link rel="stylesheet" href="master.css?v=m4.5">
+  <link rel="stylesheet" href="master.css?v=m4.6">
   <link rel="stylesheet" href="g2-icons.css?v=m1.4">
   <link rel="stylesheet" href="g2-type.css?v=m4.2.8">
   <link rel="stylesheet" href="g2-intro.css?v=m4.3.4">
@@ -10037,8 +10040,9 @@ Otázky:
   <script src="journey-engine.js?v=m4.3.1"></script>
   <script src="baby-figure.js?v=m4.2"></script>
   <script src="g2-safety.js?v=m4.0.1"></script>
-  <script src="v5-mobile.js?v=m4.4"></script>
-  <script src="guguchat.js?v=m4.4"></script>
+  <script src="g2-stats.js?v=m4.6"></script><!-- Master 4.6: anonymné počty so súhlasom, stopa obrazoviek pre spätnú väzbu -->
+  <script src="v5-mobile.js?v=m4.6"></script>
+  <script src="guguchat.js?v=m4.6"></script>
   <script src="v2-birth.js?v=m4.0"></script>
   <script src="v2-tour.js?v=m4.0"></script>
   <script src="v2-announce.js?v=m4.0"></script>
@@ -10051,12 +10055,12 @@ Otázky:
   <script src="activities-data.js?v=m4.0.1"></script>
   <script src="teeth.js?v=m4.0.1"></script>
   <script src="activities.js?v=m4.0.2"></script>
-  <script src="g2-windows.js?v=m4.2.8"></script>
+  <script src="g2-windows.js?v=m4.6"></script>
   <script src="g2-intro.js?v=m4.5"></script>
   <script src="g2-ring.js?v=m4.3"></script>
   <script src="g2-weather.js?v=m4.4"></script>
-  <script src="g2-backup.js?v=m4.5"></script>
-  <script src="g2-pin.js?v=m4.5"></script><!-- Master 4.5: pozývací kód a PIN -->
+  <script src="g2-backup.js?v=m4.6"></script>
+  <script src="g2-pin.js?v=m4.6"></script><!-- Master 4.5: pozývací kód a PIN -->
   <script>
     // V2 (Samuel 10. 11. 2026): úvodné kroky sa na telefóne nikdy neposúvajú – keď sa obsah kroku nezmestí,
     // jemne sa zmenší (najviac o 20 %). Posúvať sa dá len v samotnej appke.
@@ -10214,5 +10218,11 @@ Otázky:
       setTimeout(measure, 300);
     })();
   </script>
+  <!-- Master 4.6: formulár pre Netlify Forms – Netlify ho nájde pri nasadení (zapnuté Form detection). Appka posiela „Daj nám vedieť“
+       cez fetch (guguchat.js) s rovnakými poľami. Nezobrazuje sa. -->
+  <form name="guguboo-feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="bot-field"><input name="typ"><textarea name="sprava"></textarea><input name="pomohlo"><input name="ina_appka">
+    <input name="verzia"><input name="zariadenie"><input name="obrazovka"><input name="chyba"><input name="kod">
+  </form>
 </body>
 </html>

@@ -25,8 +25,8 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 | Zásady ochrany súkromia v appke | **ČAKÁ NA MATEJA** | V appke zatiaľ obrazovka so zásadami nie je (na webe je náhľad `sukromie.html`). Text od Mateja vložíme do appky. |
 | Ako sa testerky dostanú k appke („ako appka, nie odkaz na plochu“) – @Samuel | **ROZHODNUTÉ** | Bez obchodov – inštalácia z guguboo.com (časť „Ako sa appka dostane k ľuďom“). Otvorené: adresa bety bez prihlásenia alebo s kódom. |
 | Externé toky dát | **HOTOVÉ** (zoznam) | Zoznam toho, čo dnes Master posiela von, je nižšie. Je krátky a nič z neho nejde k nám. |
-| Spätná väzba v appke – @Samuel | **ČIASTOČNE (4.4)** | „Daj nám vedieť“ je v Rodine, vo Všetko a v Zálohe a appke (už nie v zásuvke hľadania). Zatiaľ formulár v telefóne (3 otázky, uloží sa súbor) – po odkaze od Mateja sa napojí na Tally / Google Form. Chýba výzva po 3 a 14 dňoch. |
-| Analytika a heatmapa – @Samuel | **NA ROZHODNUTIE** | Odporúčanie je nižšie v časti „Analytika“. |
+| Spätná väzba v appke – @Samuel | **HOTOVÉ (4.6)** | „Daj nám vedieť“ (Rodina, Všetko, Záloha a appka) odošle správu cez **Netlify Forms** (formulár `guguboo-feedback`): typ (Chyba · Text · Nápad · Iné), text, 2 krátke otázky + verzia, telefón, posledné obrazovky, posledná chyba appky a **číslo pozývacieho kódu** (nie meno ani zápisy). Pod poľom veta „Nepíš sem zdravotné údaje…“. Bez siete ponúkne uloženie ako súbor. **Matej: zapnúť Form detection na Netlify.** Chýba výzva po 3 a 14 dňoch. |
+| Analytika a heatmapa – @Samuel | **PRIPRAVENÉ (4.6)** | Rozhodnuté 2. 12. (Samo za Mateja): **Umami Cloud** (plán Hobby, dáta v EÚ, bez cookies), len so súhlasom. Zapne sa doplnením ID webu od Mateja (`GUGUBOO_ANALYTICS` v `app.html`). Heatmapa nie. |
 | Upozornenie „nenahrádza lekára“ | **HOTOVÉ** | „Guguboo informuje, neradí – pri otázkach o zdraví ti najlepšie pomôže tvoj lekár.“ (`g2-safety.js`), všade pri zdravotných témach so zdrojom. |
 | Beta upozornenie v úvode appky – @Samuel | **HOTOVÉ (4.4)** | „Testovacia verzia · bez reklám. Údaje sú len v tvojom telefóne – občas si ulož zálohu.“ Matej môže text upraviť. |
 | Beta upozornenie na landing page | **ČAKÁ NA MATEJA** | |
@@ -35,10 +35,12 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 ### Čo Master dnes posiela mimo telefónu (externé toky)
 
 - **Netlify (hosting):** stiahnutie súborov appky pri otvorení. Netlify vidí IP adresu (ako každý web).
-- **Open-Meteo (počasie, Švajčiarsko):** len keď si používateľ počasie zapne. Pošle sa mesto, ktoré napíše, alebo poloha zaokrúhlená na približne 1 km. Poloha sa neukladá.
+- **Open-Meteo (počasie, Švajčiarsko):** len keď si používateľ počasie zapne. Pošle sa mesto, ktoré napíše, alebo poloha zaokrúhlená na približne 10 km (od 4.4). Poloha sa neukladá.
 - **Odkazy na zdroje** (NHS, slovensko.sk, socpoist.sk…): otvoria sa len po ťuknutí.
 - **Zdieľanie cez telefón** (správa, udalosť do kalendára): posiela sám používateľ cez svoju aplikáciu (WhatsApp, SMS…), nie my.
-- **Nič iné:** písmo je priamo v appke (žiadny Google Fonts), nie je tu analytika, server ani účty. **Nominatim (OpenStreetMap) Master nepoužíva**, bol len v starej verzii.
+- **Netlify Forms (od 4.6):** len keď človek sám odošle „Daj nám vedieť“ – text správy, verzia, typ telefónu, posledné obrazovky, posledná chyba appky a číslo pozývacieho kódu.
+- **Umami Cloud (od 4.6, EÚ):** len so súhlasom a až po doplnení ID webu – ktorá obrazovka sa otvorila, druh zápisu z kruhu (napr. plienka), identifikátor odpovede GuguChatu. Nikdy text, mená, dátumy, hodnoty ani číslo kódu. Bez cookies.
+- **Nič iné:** písmo je priamo v appke (žiadny Google Fonts), nie je tu server ani účty. **Nominatim (OpenStreetMap) Master nepoužíva**, bol len v starej verzii.
 
 ## Technické úlohy – blokujúce pred betou
 
@@ -62,7 +64,7 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 | Netlify – logy a Netlify Analytics | **UROBÍ SAMO** | Treba pozrieť v účte Netlify. |
 | Bezpečnostné hlavičky (CSP) | **ČIASTOČNE (4.4)** | V `_headers` pre appku Master zatiaľ v režime hlásenia (nič neblokuje). Po kontrole konzoly na Netlify sa zapnú naostro. |
 | Vymazanie všetkých dát jedným tlačidlom | **HOTOVÉ** | Záloha a appka → „Vymazať všetky údaje z tohto telefónu“, s potvrdením. Zmaže aj fotky, nahrávky a Môj súkromný denník. |
-| Hlásenie chýb bez osobných údajov | **UROBÍ SAMO / CLAUDE** | Spojíme to s tlačidlom „Daj nám vedieť“ (verzia, zariadenie, obrazovka, bez údajov). |
+| Hlásenie chýb bez osobných údajov | **HOTOVÉ (4.6)** | So správou „Daj nám vedieť“ ide verzia, telefón, posledné obrazovky a posledná chyba appky (text chyby a súbor:riadok) – bez údajov z appky. |
 | Test na zariadeniach | **ČIASTOČNE** | Prvé snímky z iPhonu (30. 11.) sú opravené v 4.3.7: lišta nad systémovým pásikom, ostrá hlavička. Ostáva Android Chrome, Samsung Internet a scenár so zálohou. |
 | Release postup | **ČIASTOČNE** | Každú verziu kontrolujú automatické testy (`test.html`, ~190 testov) a po väčšej verzii aj nezávislá kontrola. Samostatná adresa pre betu sa rozhodne so spustením. |
 
@@ -70,7 +72,7 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 
 | Bod | Stav | Poznámka |
 |---|---|---|
-| „Daj nám vedieť“ v menu s formulárom | **ČAKÁ NA MATEJA** (odkaz) | Prepojenie (verzia, zariadenie, obrazovka) dorobíme, keď bude formulár. Odporúčanie: Tally (EÚ) skôr ako Google Form. |
+| „Daj nám vedieť“ v menu s formulárom | **HOTOVÉ (4.6)** | Netlify Forms namiesto Tally / Google Form (bez ďalšej služby, odpovede sú v Netlify pri webe). Matej zapne Form detection a upozornenia e-mailom. |
 | Výzva na dotazník po 3 a 14 dňoch | **UROBÍ SAMO / CLAUDE** | Dátum prvého spustenia sa uloží len v telefóne. |
 | Kanál pre testerov, triedenie, videohovory | **ČAKÁ NA MATEJA** | |
 
@@ -79,6 +81,7 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 - **Heatmapu neodporúčame.** Nástroje na heatmapy (Hotjar, Microsoft Clarity) nahrávajú obrazovku a používajú cookies. V appke o tehotenstve a bábätku by zaznamenali citlivé údaje. Je to proti zásade z prvého odseku zápisu.
 - **Ak analytiku, tak Umami alebo Plausible** bez cookies, len počty (otvorila časť X, uložila zápis) a so súhlasom v appke. Aj vtedy treba upraviť zásady a mať súhlas Mateja. Aj „otvorila Kontrakcie“ prezrádza tehotenstvo.
 - **Pre prvú vlnu odporúčame bez analytiky.** Namiesto nej rozhovory so zdieľaním obrazovky (tie ukážu viac ako heatmapa), dotazník a „testovaciu správu“, ktorú si testerka sama pozrie a pošle. Navrhli sme ju v `znalosti/dalsie-kroky.md`.
+- **Rozhodnutie 2. 12. (Samo za Mateja):** Umami Cloud so súhlasom – pripravené v Master 4.6, zapne sa ID webu od Mateja.
 
 ## Ako sa appka dostane k ľuďom (Samo, 2. 12.)
 
@@ -93,9 +96,9 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 
 ### Krok 1 – Rozhodnúť (Matej + Samo)
 1. **Adresa bety:** guguboo.com bez prihlásenia s neverejným odkazom len pre testerky (odporúčanie), alebo prístupový kód v appke.
-2. **Meranie používania:** áno/nie. Ak áno, Umami alebo Plausible (server v EÚ, bez cookies, so súhlasom). Heatmapa nie.
-3. **Formulár spätnej väzby:** Tally (odporúčanie) alebo Google Form.
-4. **E-mail a PIN pri otvorení:** v bete bez e-mailu (potreboval by server), PIN nanajvýš voliteľný.
+2. **Meranie používania:** ROZHODNUTÉ 2. 12. – Umami Cloud (EÚ, bez cookies, so súhlasom). Heatmapa nie.
+3. **Formulár spätnej väzby:** ROZHODNUTÉ 2. 12. – Netlify Forms priamo z appky (Master 4.6).
+4. **E-mail a PIN pri otvorení:** ROZHODNUTÉ 2. 12. – pozývací kód namiesto e-mailu, povinný PIN (Master 4.5).
 5. **Počet testeriek a dátum 1. vlny.**
 
 ### Krok 2 – Matej: texty a právo
@@ -114,13 +117,13 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 5. Pripomienka zálohy raz týždenne.
 6. Hláška „Je nová verzia – obnoviť“.
 7. Bezpečnostné hlavičky (CSP).
-8. Pripraviť súhlas a meranie – čaká na rozhodnutie (Umami alebo Plausible), zapne sa až po schválení Matejom.
+8. Súhlas a meranie – **HOTOVÉ v Master 4.6** (Umami, zapne sa ID webu od Mateja).
 
 ### Krok 4 – Samo / Claude: po podkladoch od Mateja
 1. Zásady súkromia ako obrazovka v appke.
-2. „Daj nám vedieť“ v menu (formulár s verziou a obrazovkou) a hlásenie chýb bez osobných údajov.
+2. „Daj nám vedieť“ (formulár s verziou a obrazovkou) a hlásenie chýb bez osobných údajov – **HOTOVÉ v Master 4.6** (Netlify Forms).
 3. Výzva na dotazník po 3 a 14 dňoch.
-4. Zapnúť meranie so súhlasom.
+4. Zapnúť meranie so súhlasom – stačí doplniť ID webu Umami do `app.html` (`GUGUBOO_ANALYTICS.umami`).
 
 ### Krok 5 – Web guguboo.com
 1. Stránka s inštaláciou (Android tlačidlo, iPhone návod s obrázkami) – Claude.

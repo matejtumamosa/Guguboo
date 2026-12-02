@@ -17,6 +17,7 @@
   Cache-Control: no-cache
 
 # Master 4.4 (call 1. 12.): bezpečnostné hlavičky pre appku Master – najprv len hlásenie (Report-Only), nič neblokuje.
-# Po overení v konzole na Netlify sa zmení na Content-Security-Policy. Von smie len Open-Meteo (počasie).
+# Po overení v konzole na Netlify sa zmení na Content-Security-Policy. Von smie len Open-Meteo (počasie) a od Master 4.6 Umami
+# (anonymné počty so súhlasom). Spätná väzba ide na vlastnú doménu (Netlify Forms, „self“).
 /guguboo-master/*
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://gateway.umami.is https://cloud.umami.is; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'

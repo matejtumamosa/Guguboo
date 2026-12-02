@@ -62,8 +62,10 @@ Náhľad (vetva `v2`, Netlify, za prihlásením):
 
 ## Údaje a úložisko
 
-- Master (od 2.6) ukladá údaje natrvalo len v telefóne (`localStorage`), nič neposiela na server.
+- Master (od 2.6) ukladá údaje natrvalo len v telefóne (`localStorage`), zápisy nikdy neposiela na server.
   Záloha = súbor JSON, ktorý si používateľ uloží sám (`g2-backup.js`).
+- Von ide len (Master 4.6): spätná väzba, ktorú človek sám odošle („Daj nám vedieť“ → Netlify Forms), a so súhlasom anonymné počty
+  (Umami, `g2-stats.js` – len identifikátory obrazoviek a druhy zápisov, nikdy text, mená, dátumy ani hodnoty). Nový tok dát len po dohode.
 - Master používa **len kľúče `guguboo-m-*`** (`guguboo-m-state`, `guguboo-m-private-space`…), aby sa
   nebil s V1/V2 na tej istej doméne. Nový kľúč vždy s touto predponou (záloha berie všetko s ňou).
 - Service worker a manifest majú rozsah len `guguboo-master/`, nikdy koreň domény.

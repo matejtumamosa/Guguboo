@@ -2715,6 +2715,154 @@
       }
     },
     {
+      // Master 4.6 (Samo 2. 12., za Mateja): „Daj nám vedieť“ cez Netlify Forms (s verziou, telefónom, obrazovkami a číslom kódu – nie s menom
+      // ani zápismi) a anonymné počty cez Umami len s ID webu a so súhlasom. V teste ide všetko do náhradného fetch – nič sa neodošle.
+      name: "Kontrola 4.6",
+      tests: {
+        "F1 (4.6): Daj nám vedieť – prázdne neodošle; odošle sa na Netlify Forms (formulár guguboo-feedback v app.html) s verziou, telefónom, obrazovkami a číslom kódu, bez mien": async () => {
+          const app = await bootApp(seed("po", { keys: { "guguboo-m-beta": JSON.stringify({ ok: true, n: 7 }) } }), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, calls = [], real = win.fetch.bind(win);
+            win.fetch = async (url, opts = {}) => { if (opts.method !== "POST") return real(url, opts); calls.push({ url: String(url), opts }); return { ok: true, status: 200, text: async () => "" }; };
+            eq(win.G2Pin.codeNumber(), 7, "číslo pozývacieho kódu sa nečíta z guguboo-m-beta");
+            win.GugubooV5.openPlan(); await sleep(400); win.GugubooV5.closePlan(); await sleep(300);
+            win.GugubooV2.openFeedback(); await sleep(400);
+            const form = doc.getElementById("v2FeedbackForm");
+            eq(doc.getElementById("v2FeedbackTitle")?.textContent, "Daj nám vedieť", "nadpis okna = názov funkcie");
+            assert(/zdravotné údaje/.test(form.textContent), "chýba veta, aby sem nepísali zdravotné údaje");
+            const types = [...form.querySelectorAll("input[name='typ']")].map(i => i.closest("label").getBoundingClientRect().top);
+            eq(types.length, 4, "voľby O čo ide?");
+            assert(Math.max(...types) - Math.min(...types) < 2, "voľby O čo ide? nie sú na 375 px v jednom riadku");
+            form.querySelector("[data-v2-feedback-send]").click(); await sleep(150);
+            eq(calls.length, 0, "prázdna správa sa odoslala");
+            assert(isVisible(doc.getElementById("v2FeedbackError")), "pri prázdnej správe chýba veta");
+            form.querySelector("input[name='typ'][value='Chyba']").click();
+            form.querySelector("input[name='pomohlo'][value='Trochu']").click();
+            doc.getElementById("v2FeedbackText").value = "Neotvorí sa mi Plán";
+            form.querySelector("[data-v2-feedback-send]").click();
+            await waitFor(() => calls.length && doc.getElementById("v2FeedbackTitle")?.textContent === "Ďakujeme!");
+            eq(calls.length, 1, "počet odoslaní");
+            const c = calls[0], body = new URLSearchParams(c.opts.body || "");
+            eq([c.url, c.opts.method, (c.opts.headers || {})["Content-Type"]], ["/", "POST", "application/x-www-form-urlencoded"], "Netlify Forms: POST na / ako formulár");
+            eq([body.get("form-name"), body.get("typ"), body.get("sprava"), body.get("pomohlo"), body.get("kod")], ["guguboo-feedback", "Chyba", "Neotvorí sa mi Plán", "Trochu", "7"], "polia správy");
+            assert((body.get("verzia") || "").includes(win.GUGUBOO_V2_VERSION), "chýba verzia");
+            assert(/ · /.test(body.get("zariadenie") || "") && /\d+×\d+/.test(body.get("zariadenie") || ""), "chýba telefón a rozmer obrazovky");
+            assert(/Plán/.test(body.get("obrazovka") || ""), "chýbajú posledné obrazovky (Plán)");
+            assert(!/Tamarka|Testerka/.test(c.opts.body), "v správe je meno");
+            // skrytý formulár pre Netlify: musí mať všetky polia, ktoré appka posiela (inak ich Netlify zahodí)
+            const html = await (await fetch("app.html?t=" + Date.now(), { cache: "no-store" })).text();
+            const tpl = new DOMParser().parseFromString(html, "text/html").querySelector("form[name='guguboo-feedback']");
+            assert(tpl && tpl.hasAttribute("data-netlify") && tpl.getAttribute("netlify-honeypot") === "bot-field", "v app.html chýba formulár pre Netlify Forms");
+            const names = new Set([...tpl.querySelectorAll("[name]")].map(el => el.getAttribute("name")));
+            eq([...body.keys()].filter(k => k !== "form-name" && !names.has(k)), [], "polia, ktoré formulár pre Netlify nepozná");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "F2 (4.6): Daj nám vedieť – keď sa správa neodošle (bez siete), ostane napísaná, tlačidlo Skúsiť znova a Uložiť ako súbor": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app;
+            const real = win.fetch.bind(win);
+            win.fetch = async (url, opts = {}) => { if (opts.method !== "POST") return real(url, opts); throw new TypeError("Failed to fetch"); };
+            win.GugubooV2.openFeedback(); await sleep(400);
+            const form = doc.getElementById("v2FeedbackForm");
+            doc.getElementById("v2FeedbackText").value = "Skúška bez siete";
+            form.querySelector("[data-v2-feedback-send]").click();
+            await waitFor(() => isVisible(doc.getElementById("v2FeedbackError")));
+            assert(/nepodarilo odoslať/.test(doc.getElementById("v2FeedbackError").textContent), "chýba veta, že sa správa neodoslala");
+            eq(doc.getElementById("v2FeedbackText").value, "Skúška bez siete", "napísaná správa sa stratila");
+            eq(form.querySelector("[data-v2-feedback-send]").textContent, "Skúsiť znova", "tlačidlo po chybe");
+            const file = form.querySelector("[data-v2-feedback-file]");
+            assert(isVisible(file), "chýba Uložiť ako súbor");
+            file.click(); await sleep(300);
+            assert(/Súbor sa stiahol/.test(doc.getElementById("v2FeedbackBody").textContent), "po uložení súboru chýba poďakovanie");
+            eq(app.errors.filter(e => !/Failed to fetch/.test(e)), [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "S1 (4.6): anonymné počty – bez ID webu ani bez súhlasu nič; súhlas cez otázku v Zálohe a appke; posiela sa len obrazovka, druh zápisu a identifikátor odpovede (nie text ani mená); vypnutie zastaví": async () => {
+          const app = await bootApp(ringSeed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, S = win.G2Stats, V5 = win.GugubooV5, calls = [], real = win.fetch.bind(win);
+            win.fetch = async (url, opts = {}) => { if (opts.method !== "POST") return real(url, opts); calls.push({ url: String(url), body: opts.body || "" }); return { ok: true, status: 200 }; };
+            win.__g2StatsTest = true;
+            S.test.reset();
+            eq(S.configured(), false, "bez ID webu je meranie zapnuté");
+            V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);
+            eq(calls.length, 0, "bez ID webu sa niečo poslalo");
+            win.G2Backup.open(); await sleep(300);
+            assert(!doc.querySelector(".g2b-body [data-g2b='stats']"), "bez ID webu je v Zálohe a appke prepínač počtov");
+            win.G2Backup.close(); await sleep(250);
+            win.GUGUBOO_ANALYTICS = { umami: "test-0000-web", host: "https://umami.test.invalid" };
+            eq([S.configured(), S.consent()], [true, undefined], "s ID webu, bez rozhodnutia");
+            V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);
+            eq(calls.length, 0, "bez súhlasu sa niečo poslalo");
+            win.G2Backup.open(); await sleep(300);
+            const toggle = doc.querySelector(".g2b-body [data-g2b='stats']");
+            assert(toggle && /vypnuté/.test(toggle.textContent), "v Zálohe a appke chýba prepínač Anonymné počty: vypnuté");
+            toggle.click();
+            const ask = await waitFor(() => doc.querySelector("#g2Ask.open"));
+            assert(ask, "otázka na súhlas sa neotvorila");
+            assert(/Nikdy nič, čo zapíšeš/.test(doc.getElementById("g2AskText")?.textContent || ""), "v otázke chýba, čo sa neposiela");
+            doc.querySelector("#g2Ask [data-g2-ask-ok]").click(); await sleep(300);
+            eq(S.consent(), true, "súhlas sa neuložil");
+            assert(/zapnuté/.test(doc.querySelector(".g2b-body [data-g2b='stats']")?.textContent || ""), "prepínač po súhlase neukazuje zapnuté");
+            win.G2Backup.close(); await sleep(300);
+            V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);
+            tapSeg(app, "diaper"); await sleep(250);
+            doc.querySelector("#g2QuickOverlay [data-g2q='diaper-save']").click(); await sleep(250);
+            win.GugubooV2.ask("Mám otázku XYZQ o kúpaní Tamarky"); await sleep(300);
+            const sent = S.test.sent();
+            assert(sent.some(p => p.url === "/okno/g2PlanOverlay" && p.title === "Plán"), "otvorený Plán sa nezapočítal");
+            assert(sent.some(p => p.url === "/okno/g2QuickOverlay/diaper"), "okno Plienky sa nezapočítalo");
+            assert(sent.some(p => p.name === "zapis" && p.data?.druh === "diaper"), "zápis z kruhu sa nezapočítal (len druh)");
+            assert(sent.some(p => p.name === "chat_ask"), "otázka v GuguChate sa nezapočítala");
+            eq([calls.length, calls.filter(c => c.url === "https://umami.test.invalid/api/send").length], [sent.length, sent.length], "počty idú inam ako na Umami /api/send");
+            const all = calls.map(c => c.body).join("\n");
+            assert(!/XYZQ|Tamark|Testerka|kúpaní/.test(all), "v počtoch je text otázky alebo meno");
+            assert(calls.every(c => { const b = JSON.parse(c.body); return b.type === "event" && b.payload.website === "test-0000-web" && !("id" in b.payload); }), "tvar údajov pre Umami");
+            assert(!/"kod"|"n":7|pozýv/.test(all), "v počtoch je číslo pozývacieho kódu");
+            win.G2Backup.open(); await sleep(300);
+            doc.querySelector(".g2b-body [data-g2b='stats']").click(); await sleep(250);
+            eq(S.consent(), false, "vypnutie sa neuložilo");
+            const n = calls.length;
+            win.G2Backup.close(); await sleep(250);
+            V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);
+            eq(calls.length, n, "po vypnutí sa ešte niečo poslalo");
+            assert(win.localStorage.getItem("guguboo-m-consent"), "súhlas nie je uložený pod kľúčom guguboo-m-*");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "S2 (4.6): otázka na súhlas – nie v prvej polhodine používania ani pri otvorenom okne; potom raz (Nie = už sa nepýta). Umami je v CSP": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, S = win.G2Stats, st = win.eval("state");
+            const real = win.fetch.bind(win);
+            win.fetch = async (url, opts = {}) => (opts.method !== "POST" ? real(url, opts) : { ok: true, status: 200 });
+            win.__g2StatsTest = true;
+            win.GUGUBOO_ANALYTICS = { umami: "test-0000-web", host: "https://umami.test.invalid" };
+            win.localStorage.removeItem("guguboo-m-consent");
+            const asking = () => /zlepšiť Guguboo/.test(doc.getElementById("g2AskTitle")?.textContent || "") && isVisible(doc.getElementById("g2AskTitle"));
+            st.v5.firstUseAt = new Date(Date.now() - 10 * 60000).toISOString();
+            S.test.maybeAsk(); await sleep(200);
+            assert(!asking(), "pýta sa v prvej polhodine");
+            st.v5.firstUseAt = new Date(Date.now() - 3 * 3600000).toISOString();
+            win.GugubooV5.openPlan(); await sleep(300);
+            eq(S.test.busy(), true, "pri otvorenom Pláne by sa pýtal");
+            win.GugubooV5.closePlan(); await sleep(300);
+            S.test.maybeAsk(); await sleep(300);
+            assert(asking(), "po polhodine na domove sa nepýta");
+            doc.querySelector("#g2Ask .g2-confirm-actions [data-g2-ask-cancel]").click(); await sleep(250);
+            eq(S.consent(), false, "Nie, ďakujem sa neuložilo");
+            S.test.reset(); S.test.maybeAsk(); await sleep(200);
+            assert(!asking(), "po Nie sa pýta znova");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+          const headers = await (await fetch("../_headers?t=" + Date.now(), { cache: "no-store" })).text();
+          assert(/connect-src[^;]*https:\/\/gateway\.umami\.is/.test(headers), "v CSP chýba Umami (gateway.umami.is)");
+        }
+      }
+    },
+    {
       // Master 4.5 (Samo 2. 12.): pozývací kód (len pozvané testerky, bez e-mailu a servera) a PIN pri otvorení (v telefóne).
       // Skutočné kódy v teste nie sú (repo je verejné) – test pridá vlastný skúšobný kód len do tejto spustenej appky.
       name: "Kontrola 4.5",

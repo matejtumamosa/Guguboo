@@ -55,13 +55,14 @@
   }
   const normCode = code => String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   async function codeHash(code) { return hex(await pbkdf2(normCode(code), enc.encode(CODE_SALT))); }
-  async function codeOk(code) {
+  // Master 4.6: číslo kódu (1–30 = poradie v zozname u Sama a Mateja; 0 = skúšobný kód testov; -1 = neznámy) – pošle sa len so spätnou väzbou.
+  async function codeNum(code) {
     const n = normCode(code);
-    if (n.length < 6) return false;
-    if (testCodes.has(n)) return true;
-    const h = await codeHash(n);
-    return CODE_HASHES.includes(h);
+    if (n.length < 6) return -1;
+    if (testCodes.has(n)) return 0;
+    return CODE_HASHES.indexOf(await codeHash(n)) + 1 || -1;
   }
+  const codeNumber = () => { try { return JSON.parse(store.get(KEY_BETA) || "null")?.n || ""; } catch (_) { return ""; } };
   async function pinSave(pin) {
     const salt = crypto.getRandomValues(new Uint8Array(16));
     store.set(KEY_PIN, JSON.stringify({ v: 1, it: ITER, salt: b64(salt), hash: b64(await pbkdf2(pin, salt)) }));
@@ -146,10 +147,10 @@
     if (busy) return;
     const code = byId("g2GateCode")?.value || "";
     busy = true;
-    const ok = await codeOk(code).catch(() => false);
+    const num = await codeNum(code).catch(() => -1);
     busy = false;
-    if (!ok) return render("Tento kód nepoznáme. Skontroluj ho, prosím.");
-    store.set(KEY_BETA, JSON.stringify({ ok: true, at: new Date().toISOString() }));
+    if (num < 0) return render("Tento kód nepoznáme. Skontroluj ho, prosím.");
+    store.set(KEY_BETA, JSON.stringify(Object.assign({ ok: true, at: new Date().toISOString() }, num ? { n: num } : {})));
     decide();
   }
   async function digit(k) {
@@ -216,7 +217,7 @@
     afterIntro: () => { if (!skip() && !hasPin()) show("pin-set"); },
     change: () => { if (!skip() && hasPin()) show("pin-old"); },
     lock: () => { if (!skip() && hasPin()) show("pin-enter"); },
-    hasPin, betaOk, codeHash, KEY_BETA, KEY_PIN,
+    hasPin, betaOk, codeHash, codeNumber, KEY_BETA, KEY_PIN,
     // len pre test.html (window.__g2NoGate): skúšobný kód a spustenie krokov bez obídenia
     test: { addCode: code => testCodes.add(normCode(code)), run: () => { window.__g2NoGate = false; decide(); }, state: () => mode, digit, submitCode: async code => { byId("g2GateCode").value = code; await onSubmit({ target: byId("g2Gate").querySelector("[data-g2gate-form]"), preventDefault() {} }); } }
   };

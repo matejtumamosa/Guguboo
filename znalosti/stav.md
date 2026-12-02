@@ -2,9 +2,13 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
+_Naposledy aktualizované: 2. 12. 2026 (Claude – Master 4.6)_
 
 ## Verzia
+
+- **Master 4.6:** „Daj nám vedieť“ odošle správu cez Netlify Forms (verzia, telefón, obrazovky, posledná chyba, číslo kódu – nie meno ani zápisy);
+  anonymné počty cez Umami so súhlasom – pripravené, zapne sa ID webu od Mateja (`GUGUBOO_ANALYTICS` v `app.html`). Matej: Form detection na Netlify,
+  účet Umami (EU, Hobby), zásady súkromia. Potom overiť jednou skúšobnou správou.
 
 - **Master 4.5:** pozývací kód (30 kódov, súbor u Sama – nie v repe) a povinný PIN pri otvorení; ďalej šifrovanie údajov PIN-om.
 

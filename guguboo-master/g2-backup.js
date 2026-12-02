@@ -71,6 +71,10 @@
       "<section class='g2r-info'><h3>Testovacia verzia</h3><p class='g2r-small'>Guguboo " + esc(window.GUGUBOO_V2_VERSION || "") +
         (window.GUGUBOO_BUILD ? " · " + esc(fmtDate(window.GUGUBOO_BUILD + "T12:00:00")) : "") + ". Prevádzkovateľ: Tumamosa s.r.o.</p>",
       act("feedback", "envelope", "Daj nám vedieť", "spätná väzba k testovacej verzii"),
+      // Master 4.6: anonymné počty (Umami) – len keď je vyplnené ID webu; vypnúť ide jedným ťuknutím, zapnúť po otázke so súhlasom.
+      window.G2Stats?.configured?.() ? (window.G2Stats.consent() === true
+        ? act("stats", "lightbulb", "Anonymné počty: zapnuté", "ťukni a vypneš")
+        : act("stats", "lightbulb", "Anonymné počty: vypnuté", "ťukni a zapneš – len ktoré časti appky sa používajú")) : "",
       window.G2Pin?.hasPin?.() ? act("pin", "lock", "Zmeniť PIN", "appka sa ním otvára") : "", // Master 4.5
       "</section>",
       "<button class='g2r-link' type='button' data-g2b='wipe'>Vymazať všetky údaje z tohto telefónu</button>"
@@ -143,6 +147,7 @@
   function markSaved() {
     if (typeof state === "undefined") return;
     state.v5.lastBackupAt = new Date().toISOString();
+    window.G2Stats?.event?.("zaloha"); // Master 4.6: anonymný počet (so súhlasom)
     V5.persist();
     if (overlay().classList.contains("open")) render();
   }
@@ -188,6 +193,7 @@
     if (a === "wipe") return wipe();
     if (a === "feedback") { close(); return window.GugubooV2?.openFeedback?.(); } // Master 4.4
     if (a === "pin") { close(); return window.G2Pin?.change?.(); } // Master 4.5
+    if (a === "stats") return window.G2Stats?.toggle?.().then(() => render()); // Master 4.6
     if (a === "install" && installPrompt) { installPrompt.prompt(); installPrompt.userChoice.finally(() => { installPrompt = null; render(); }); }
   });
   // Master 4.1: po „Zrušiť“ sa dá ten istý súbor vybrať znova (pole sa vyprázdni).

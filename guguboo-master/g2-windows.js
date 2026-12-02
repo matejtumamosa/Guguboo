@@ -155,6 +155,7 @@
     const opener = lastActivator && !el.contains(lastActivator) ? lastActivator : document.activeElement;
     opened.set(layer.id, { order: ++order, opener, sig: signature(opener), returnTo: takeReturn(layer.id) });
     lastOpened = { id: layer.id, at: now() };
+    window.G2Stats?.screen?.("layer", layer.id, el); // Master 4.6: anonymné počty (so súhlasom) a stopa obrazoviek pre spätnú väzbu
     layout();
     // Fokus do okna (s opakovaním, kým okno nedobehne animáciou a nie je viditeľné).
     let tries = 0;
@@ -452,6 +453,7 @@
       const from = lastView;
       lastView = view;
       onViewChange(from, view);
+      window.G2Stats?.screen?.("view", view); // Master 4.6
     }
   }
   function afterInteraction() {

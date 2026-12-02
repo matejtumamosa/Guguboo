@@ -32,9 +32,12 @@
   };
 
   // Jednoduché lokálne meranie hodnoty (GUGUBOO moment): odporúčanie → otvorené → hotové.
+  const STAT_EVENTS = new Set(["journey_open", "journey_done", "journey_remind", "chat_ask", "chat_gap", "chat_proactive", "feedback_sent", "birth_recorded"]);
   function track(type, data = {}) {
     state.v2.log.push({ type, at: new Date().toISOString(), ...data });
     if (state.v2.log.length > 300) state.v2.log.splice(0, state.v2.log.length - 300);
+    // Master 4.6: anonymný počet do Umami (len so súhlasom; G2Stats pustí len krátke identifikátory, nikdy text otázky)
+    if (STAT_EVENTS.has(type)) window.G2Stats?.event?.(type, data);
   }
 
   function save() {
@@ -265,8 +268,7 @@
   }
 
   // ——— Spätná väzba z bety (brief body 38–40) ———
-  // Bez servera: testerka odpovie na 3 otázky a stiahne si súbor, ktorý pošle tímu.
-  // Súbor obsahuje len anonymné súčty udalostí a otázky bez odpovede – žiadne profilové údaje.
+  // Master 4.6: súčty sa už so spätnou väzbou neposielajú (posiela sa len to, čo je napísané pod formulárom) – metrics() ostáva pre test.html.
   function metrics() {
     const log = state.v2.log || [];
     const count = type => log.filter(entry => entry.type === type).length;
@@ -285,17 +287,55 @@
     };
   }
 
+  // ——— Daj nám vedieť (Master 4.6, call 1. 12.: „Hlásenie chýb bez osobných údajov… predvyplní verziu, zariadenie a obrazovku“) ———
+  // Správa ide cez Netlify Forms (skrytý formulár „guguboo-feedback“ v app.html) – s verziou, typom telefónu, poslednými obrazovkami,
+  // poslednou chybou appky a číslom pozývacieho kódu (Matej si ho spáruje s testerkou), nie s menom ani zápismi.
+  // Bez siete (alebo keď Netlify formulár nepozná) ponúkne uloženie ako súbor s tým istým obsahom.
+  const FEEDBACK_FORM = "guguboo-feedback";
+  let feedbackBusy = false;
+  function deviceInfo() {
+    const ua = navigator.userAgent || "";
+    const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const ver = re => ((ua.match(re) || []).slice(1).filter(Boolean).join(".") || "?");
+    const device = ios ? (/iPhone|iPod/.test(ua) ? "iPhone" : "iPad") : /Android/.test(ua) ? (/Mobile/.test(ua) ? "telefón Android" : "tablet Android") : "počítač";
+    const os = ios ? "iOS " + ver(/OS (\d+)[_.](\d+)/) : /Android/.test(ua) ? "Android " + ver(/Android (\d+(?:\.\d+)?)/)
+      : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "iný systém";
+    const browser = /SamsungBrowser/.test(ua) ? "Samsung Internet" : /Edg(A|iOS)?\//.test(ua) ? "Edge" : /Firefox|FxiOS/.test(ua) ? "Firefox"
+      : /CriOS|Chrome/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "iný prehliadač";
+    const home = window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone ? "na ploche" : "v prehliadači";
+    return [device, os, browser, home, innerWidth + "×" + innerHeight].join(" · ");
+  }
+  function feedbackFields(form) {
+    const data = new FormData(form);
+    return {
+      typ: data.get("typ") || "",
+      sprava: String(data.get("sprava") || "").trim().slice(0, 2000),
+      pomohlo: data.get("pomohlo") || "",
+      ina_appka: data.get("ina_appka") || "",
+      verzia: (window.GUGUBOO_V2_VERSION || "") + (window.GUGUBOO_BUILD ? " · " + window.GUGUBOO_BUILD : ""),
+      zariadenie: deviceInfo(),
+      obrazovka: (window.G2Stats?.trail?.() || []).join(" › "),
+      chyba: window.G2Stats?.lastError?.() || "",
+      kod: /[?&]ukazka=/.test(location.search) ? "ukážka" : String(window.G2Pin?.codeNumber?.() || "")
+    };
+  }
+
   function feedbackHtml() {
-    const option = (name, value, label) => "<label class='v2-feedback-option'><input type='radio' name='" + name + "' value='" + value + "'><span>" + label + "</span></label>";
+    const option = (name, value) => "<label class='v2-feedback-option'><input type='radio' name='" + name + "' value='" + value + "'><span>" + value + "</span></label>";
+    const group = (legend, name, values) => "<fieldset><legend>" + legend + "</legend><div class='v2-feedback-options'>" + values.map(value => option(name, value)).join("") + "</div></fieldset>";
     return [
-      "<header class='v2-birth-head'><span class='v2-birth-heart' aria-hidden='true'>✦</span><h2 id='v2FeedbackTitle'>Ako sa ti páči Guguboo?</h2><p>Tri krátke otázky nám pomôžu spraviť ho lepším.</p></header>",
-      "<form class='v5-form-card v2-birth-form' id='v2FeedbackForm'>",
-      "<fieldset><legend>Pomohlo ti dnes Guguboo?</legend><div class='v2-feedback-options'>", option("helped", "yes", "Áno"), option("helped", "bit", "Trochu"), option("helped", "no", "Nie"), "</div></fieldset>",
-      "<fieldset><legend>Potrebuješ popri Guguboo ešte inú appku?</legend><div class='v2-feedback-options'>", option("second_app", "yes", "Áno"), option("second_app", "maybe", "Možno"), option("second_app", "no", "Nie"), "</div></fieldset>", // Master 4.0.2: rovnaké poradie odpovedí ako v 1. otázke
-      "<label>Čo ti chýbalo alebo ťa potešilo? – nepovinné<textarea id='v2FeedbackText' rows='3' placeholder='Napíš pár slov…'></textarea></label>",
-      "<button class='v5-primary' type='submit'>Stiahnuť spätnú väzbu</button>",
+      "<header class='v2-birth-head'><span class='v2-feedback-icon' aria-hidden='true'>" + window.GugubooV5.icon("envelope") + "</span><h2 id='v2FeedbackTitle' tabindex='-1'>Daj nám vedieť</h2><p>Čo nefunguje, čo ťa potešilo alebo čo ti chýba – pomôže každá veta.</p></header>",
+      "<form class='v5-form-card v2-birth-form' id='v2FeedbackForm' novalidate>",
+      group("O čo ide?", "typ", ["Chyba", "Text", "Nápad", "Iné"]),
+      "<label>Napíš nám<textarea id='v2FeedbackText' name='sprava' rows='4' maxlength='2000' placeholder='Napíš pár slov…' aria-describedby='v2FeedbackHealth'></textarea></label>",
+      "<p class='v2-feedback-small' id='v2FeedbackHealth'>Nepíš sem, prosím, zdravotné údaje o sebe ani o bábätku.</p>",
+      group("Pomohlo ti dnes Guguboo?", "pomohlo", ["Áno", "Trochu", "Nie"]),
+      group("Potrebuješ popri Guguboo ešte inú appku?", "ina_appka", ["Áno", "Možno", "Nie"]), // Master 4.0.2: rovnaké poradie odpovedí ako v 1. otázke
+      "<p class='v2-feedback-error' id='v2FeedbackError' role='alert' hidden></p>",
+      "<button class='v5-primary' type='submit' data-v2-feedback-send>Odoslať</button>",
+      "<button class='v2-feedback-file' type='button' data-v2-feedback-file hidden>Uložiť ako súbor</button>",
       "</form>",
-      "<p class='v2-birth-note'>Stiahne sa malý súbor – pošli ho, prosím, tímu Guguboo. Neobsahuje tvoje meno ani dátumy.</p>"
+      "<p class='v2-birth-note'>Spolu so správou pošleme verziu appky, typ telefónu, posledné obrazovky a číslo tvojho pozývacieho kódu – nie tvoje meno ani zápisy.</p>"
     ].join("");
   }
 
@@ -305,6 +345,7 @@
       document.body.insertAdjacentHTML("beforeend", "<div id='v2FeedbackOverlay' class='v2-birth-overlay' aria-hidden='true'><section class='v2-birth-sheet' role='dialog' aria-modal='true' aria-labelledby='v2FeedbackTitle'><button class='v5-icon-button v2-birth-close' type='button' data-v2-feedback-close aria-label='Zavrieť'>" + window.GugubooV5.glyph("close") + "</button><div id='v2FeedbackBody'></div></section></div>");
       overlay = byId("v2FeedbackOverlay");
     }
+    feedbackBusy = false;
     byId("v2FeedbackBody").innerHTML = feedbackHtml();
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
@@ -319,24 +360,60 @@
     document.body.style.overflow = "";
   }
 
+  function feedbackThanks(text) {
+    byId("v2FeedbackBody").innerHTML = "<header class='v2-birth-head'><span class='v2-feedback-icon' aria-hidden='true'>" + window.GugubooV5.icon("check") + "</span><h2 id='v2FeedbackTitle' tabindex='-1'>Ďakujeme!</h2><p>" + text + "</p></header><div class='v2-birth-actions'><button class='v5-secondary' type='button' data-v2-feedback-close>Zavrieť</button></div>";
+    byId("v2FeedbackTitle")?.focus({ preventScroll: true });
+  }
+
+  async function sendFeedback(form) {
+    if (feedbackBusy) return;
+    const fields = feedbackFields(form);
+    const error = byId("v2FeedbackError");
+    const button = form.querySelector("[data-v2-feedback-send]");
+    if (!fields.sprava && !fields.typ && !fields.pomohlo && !fields.ina_appka) {
+      error.textContent = "Napíš pár slov alebo vyber odpoveď.";
+      error.hidden = false;
+      byId("v2FeedbackText")?.focus();
+      return;
+    }
+    error.hidden = true;
+    feedbackBusy = true;
+    button.disabled = true;
+    button.textContent = "Odosielam…";
+    let ok = false;
+    try {
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 15000);
+      const body = new URLSearchParams(Object.assign({ "form-name": FEEDBACK_FORM, "bot-field": "" }, fields)).toString();
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body, signal: stop.signal });
+      clearTimeout(timer);
+      ok = res.ok;
+    } catch (_) { ok = false; }
+    feedbackBusy = false;
+    if (!form.isConnected) return; // okno medzitým zavreté
+    if (ok) {
+      track("feedback_sent");
+      return feedbackThanks("Správa prišla tímu Guguboo. Ďakujeme, že nám pomáhaš.");
+    }
+    button.disabled = false;
+    button.textContent = "Skúsiť znova";
+    error.textContent = "Správu sa teraz nepodarilo odoslať. Skontroluj pripojenie a skús to znova, alebo ju ulož ako súbor a pošli tímu Guguboo.";
+    error.hidden = false;
+    form.querySelector("[data-v2-feedback-file]").hidden = false;
+  }
+
   function downloadFeedback(form) {
-    const data = new FormData(form);
-    const payload = {
-      app: "guguboo-m-beta", created: new Date().toISOString().slice(0, 10),
-      answers: { helped: data.get("helped") || null, second_pregnancy_app: data.get("second_app") || null, note: byId("v2FeedbackText").value.trim() || null },
-      metrics: metrics(),
-      // Master: doslovné otázky sa neposielajú (môžu obsahovať citlivé údaje) – len ich počet.
-      unanswered_questions_count: (state.v2.gaps || []).length
-    };
+    const created = new Date().toISOString().slice(0, 10);
+    const payload = Object.assign({ app: "guguboo-m-beta", created }, feedbackFields(form));
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = "guguboo-beta-spatna-vazba-" + payload.created + ".json";
+    link.download = "guguboo-spatna-vazba-" + created + ".json";
     document.body.appendChild(link);
     link.click();
     setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 500);
     track("feedback_sent");
-    byId("v2FeedbackBody").innerHTML = "<header class='v2-birth-head'><span class='v2-birth-heart' aria-hidden='true'>❤️</span><h2 id='v2FeedbackTitle'>Ďakujeme!</h2><p>Súbor sa stiahol. Pošli ho, prosím, tímu Guguboo.</p></header><div class='v2-birth-actions'><button class='v5-secondary' type='button' data-v2-feedback-close>Zavrieť</button></div>";
+    feedbackThanks("Súbor sa stiahol. Pošli ho, prosím, tímu Guguboo.");
   }
 
   // ——— GuguChat: zámery ———
@@ -1087,6 +1164,7 @@
     }
     if (event.target.closest("[data-v2-feedback]")) return openFeedback();
     if (event.target.closest("[data-v2-feedback-close]") || event.target.id === "v2FeedbackOverlay") return closeFeedback();
+    if (event.target.closest("[data-v2-feedback-file]")) return downloadFeedback(event.target.closest("form")); // Master 4.6: súbor, keď sa správa neodošle
     if (event.target.closest("[data-v2-reset]")) {
       // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm(). (V Master sa tlačidlo nezobrazuje – len V2 beta.)
       window.G2Confirm?.ask({ title: "Začať odznova?", text: "Všetky údaje v tomto telefóne sa vymažú.", ok: "Začať odznova", danger: true }).then(ok => { /* Master 4.0.1 (Kontrola N14): Master ukladá natrvalo, nie beta */
@@ -1099,7 +1177,7 @@
   });
 
   document.addEventListener("submit", event => {
-    if (event.target.id === "v2FeedbackForm") { event.preventDefault(); return downloadFeedback(event.target); }
+    if (event.target.id === "v2FeedbackForm") { event.preventDefault(); return sendFeedback(event.target); } // Master 4.6: Netlify Forms
     if (event.target.id !== "v2ChatForm") return;
     event.preventDefault();
     const input = byId("v2ChatInput");

@@ -3,6 +3,29 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-02 – Samo (za Mateja) (Master 4.6: spätná väzba cez Netlify Forms, anonymné počty cez Umami so súhlasom)
+- **„Daj nám vedieť“ odošle správu priamo z appky cez Netlify Forms** (formulár `guguboo-feedback` – skrytý v `app.html`, appka posiela cez fetch
+  na „/“). Predtým sa ukladal súbor, ktorý mala testerka poslať sama. Netlify Forms namiesto Tally / Google Form: bez ďalšej služby, odpovede sú
+  pri webe na Netlify. Matej zapne v Netlify **Form detection** a upozornenia e-mailom.
+- **Čo ide so správou:** typ (Chyba · Text · Nápad · Iné), text, „Pomohlo ti dnes Guguboo?“, „Potrebuješ popri Guguboo ešte inú appku?“ (všetko
+  nepovinné, aspoň jedno), verzia s dátumom, typ telefónu (napr. „iPhone · iOS 18.1 · Safari · na ploche · 390×844“), posledné 4 obrazovky
+  (pevné názvy z appky), posledná chyba appky (text a súbor:riadok) a **číslo pozývacieho kódu** (1–30; Matej si ho spáruje s testerkou).
+  Nikdy meno, zápisy ani obdobie / týždeň. Pod poľom: „Nepíš sem, prosím, zdravotné údaje o sebe ani o bábätku.“ (call 1. 12.)
+  Bez siete správa ostane napísaná – „Skúsiť znova“ alebo „Uložiť ako súbor“.
+- **Pozývací kód si pamätá svoje číslo** (poradie v zozname kódov u Sama – overené, že odtlačky v `g2-pin.js` majú rovnaké poradie).
+- **Anonymné počty – Umami Cloud** (plán Hobby, dáta v EÚ, bez cookies), **len so súhlasom** a až keď je v `app.html` vyplnené ID webu
+  (`GUGUBOO_ANALYTICS.umami`, pošle Matej). Kým je prázdne, nič sa neposiela a nič sa nepýta. Posielajú sa len: otvorená obrazovka / okno
+  (identifikátor z kódu + pevný názov funkcie), druh zápisu z kruhu („zapis“, napr. `diaper`), identifikátor úlohy alebo odpovede GuguChatu,
+  uloženie zálohy, odoslaná spätná väzba a typ chyby appky (súbor:riadok). **Nikdy** text, mená, dátumy, hodnoty zápisov, týždeň ani číslo kódu.
+  Priamo cez `POST https://gateway.umami.is/api/send` (bez skriptu Umami – posielame len to, čo sami zvolíme). Ukážka, testy a localhost nič.
+- **Otázka na súhlas** (vlastné okno, nie systémové): „Pomôžeš nám zlepšiť Guguboo?“ – nie v prvej polhodine používania (úvod, PIN, prehliadka),
+  ale pri ďalšom otvorení appky na domove bez otvoreného okna; raz. „Nie, ďakujem“ (aj ×) = nepýta sa znova. Zmeniť: Rodina → Záloha a appka →
+  „Anonymné počty: zapnuté / vypnuté“ (vypnutie jedným ťuknutím, zapnutie po otázke). Súhlas je v `guguboo-m-consent`.
+- CSP (Report-Only) povoľuje `gateway.umami.is` a `cloud.umami.is`. Testy: sada „Kontrola 4.6“ (F1, F2, S1, S2). CACHE `guguboo-m-app-4.6`.
+- **Ostáva (Matej):** účet Umami (EU, Hobby) → ID webu; Form detection na Netlify; zásady súkromia (Netlify Forms, Umami, kód a PIN). Po prvom
+  nasadení s Form detection overiť jednou skúšobnou správou, že prišla.
+
+
 ## 2026-12-02 – Samo (Master 4.5: pozývací kód a PIN)
 - **Pozývací kód namiesto overenia e-mailom** (call 1. 12.: „overenie e-mailom pri registrácii + PIN“). Cieľ (Samo): do appky sa dostane len
   ~30 pozvaných testeriek, nie náhodný človek, ktorý ju nájde. Kód sa zadá raz pri prvom spustení (pred úvodom). V appke sú len odtlačky kódov

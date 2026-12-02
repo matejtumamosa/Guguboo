@@ -1932,6 +1932,7 @@
   setTimeout(() => { g2BackupNudge(); }, 4000);
   // keep = okno ostane otvorené a prekreslí sa (miniappky: pitie, pohyby, Čo beriem, otázky)
   function g2qDone(text, snap, keep) {
+    window.G2Stats?.event?.("zapis", { druh: g2qCur || "" }); // Master 4.6: anonymný počet zápisov z kruhu (len druh, nie hodnota)
     if (typeof save === "function") save(); else persist();
     if (keep) g2qGo(keep); else g2qClose(); // Master 4.0 (Audit F9): návrat na predošlú obrazovku okna sa nepridá do cesty späť
     renderTimers(); renderHome();
@@ -7895,6 +7896,7 @@
     addDoctorQuestion, doctorQuestions, openAskQuestion, closeAskQuestion /* Master 4.0 (Audit F4) */, openDoctorQuestions,
     // Master 4.0 (Audit F5): jeden výpočet veku bábätka (aj pre Zúbky a test.html)
     babyAge, ageData,
+    ringSheet: () => g2qCur, /* Master 4.6: G2Stats – ktoré okno kruhu je otvorené */
     renderHome, renderBottomBar, renderDrawer, persist, announce, icon, glyph /* Master 3.9 */, escapeHtml, features,
     iconNames: () => Object.keys(iconPaths), searchApps, /* Master 3.0: test.html, GuguChat */ findPlace, sentences: g2Sentences, /* Master 4.2.11 (QA 4.2.10 S7, S5): GuguChat, test.html */ rerenderMoments: () => renderFirst100(), rerenderPeriod: () => (currentView() === "v5Period" ? renderPeriod() : renderMama()), daySummaryData, calendarItems,
     // Master: položka Plánu otvorí detail jednej veci v novej appke (nie starú obrazovku V1 „Pred narodením“).

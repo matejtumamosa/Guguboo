@@ -1234,6 +1234,18 @@ body.v5-audio-active:has(#home.view.active) .main { padding-bottom: 0 !important
 :is(html, #g2n#g2n) body #v2FeedbackOverlay :is(.v2-birth-head p, .v2-birth-note) { font: var(--t-small) !important; color: var(--t-muted) !important; }
 :is(html, #g2n#g2n) body #v2FeedbackOverlay :is(legend, label, .v2-feedback-option span) { font: var(--t-text) !important; color: var(--t-ink) !important; text-transform: none !important; letter-spacing: 0 !important; }
 :is(html, #g2n#g2n) body #v2FeedbackOverlay textarea { font: var(--t-input, 500 16px/24px Montserrat, sans-serif) !important; }
+/* Master 4.6: Daj nám vedieť – ikona v štvorčeku farby Rodiny (funkcia patrí Rodine), poznámka pod poľom a chyba Drobné, „Uložiť ako súbor“ = Odkaz. */
+:is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-icon { display: inline-grid; place-items: center; justify-self: center; width: 44px; height: 44px; border-radius: 14px; background: var(--g2-rod-bg, #e5f3ee); color: var(--g2-rod, #24715f); }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-icon svg { width: 24px; height: 24px; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay fieldset { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay legend { padding: 0; margin-bottom: 8px; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-small { margin: -6px 0 4px; font: var(--t-small) !important; color: var(--t-muted) !important; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-error { margin: 0; font: var(--t-small) !important; color: var(--t-ink) !important; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-file { justify-self: center; min-height: 44px; padding: 8px 12px; background: none !important; border: 0; font: var(--t-link) !important; color: var(--t-brand) !important; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-file[hidden], :is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-error[hidden] { display: none !important; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay [data-v2-feedback-send]:disabled { opacity: .7; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-options { gap: 6px; }
+:is(html, #g2n#g2n) body #v2FeedbackOverlay .v2-feedback-option span { padding: 8px 12px; } /* 4 voľby „O čo ide?“ v jednom riadku od 360 px */
 /* Master 4.0.1 (Kontrola F53): zdroj vždy na vlastnom riadku pod tlačidlom „Zapísať ako otázku…“ (nelomí sa vedľa neho). */
 :is(html, #g2n#g2n) body :is(.g2-askq + .v2-source, .v2-mama-trouble > .v2-source) { display: block !important; margin-top: 8px !important; }
 /* Master 4.0.1 (Kontrola F47): Tvoj týždeň bez 5 px vodorovného presahu (pás týždňov má záporný okraj väčší ako odsadenie okna). */
