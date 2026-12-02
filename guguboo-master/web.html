@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Guguboo – sprievodca tehotenstvom a prvým rokom bábätka</title>
-  <meta name="description" content="Tehotenstvo týždeň po týždni, rýchle záznamy kŕmenia a spánku, spomienky aj úrady a príspevky na Slovensku. Po slovensky, bez reklám a bez registrácie.">
+  <title>Guguboo&nbsp;– pokojný sprievodca tehotenstvom a&nbsp;prvým rokom s&nbsp;bábätkom</title>
+  <meta name="description" content="Slovenská appka pre tehotenstvo a prvý rok s bábätkom: Tvoj týždeň, rýchle záznamy kŕmenia a spánku, Plán, úrady aj spomienky. Po slovensky, bez reklám, zápisy len v tvojom telefóne.">
   <!-- Náhľad: neindexovať, kým Samo nepovolí zverejnenie -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -12,865 +12,252 @@
   <meta name="theme-color" content="#fbf8f7">
   <!-- Písmo z vlastného servera (žiadne Google Fonts – súkromie) -->
   <link rel="stylesheet" href="fonts/montserrat.css">
+  <link rel="stylesheet" href="web.css?v=w3.1">
   <!--
-    GUGUBOO – úvodná stránka guguboo.com, verzia 2 (UI dizajn, 16. 11. 2026, poverenie Product Lead).
-    Texty: docs/master/WEB_TEXTY.md (rozšírené, fakty nezmenené), súkromie: docs/master/WEB_SUKROMIE.md.
-    Pravidlá: sľubujeme len to, čo appka Master naozaj vie. Bez cien a balíkov („Počas testovania zadarmo“ – Samo 16. 11.),
-    bez AI, účtov, synchronizácie, komunity a diagnóz. Ukážky appky sú kreslené v HTML/CSS/SVG.
-    Ikony = cesty z iconPaths vo v5-mobile.js (Phosphor, 256×256); navyše len „check“ (Phosphor, rovnaký štýl).
-    Formulár testeriek cez Netlify Forms (data-netlify) – štruktúra, názvy polí, text súhlasu a validácia sú zachované.
-    Content & Safety (16. 11. 2026): texty a ukážkové údaje overené proti appke Master a content/*.js – zoznam zmien
-    v guguboo-v2/docs/master/WEB_KONTROLA.md. Sumy: content/life-admin-sk.js + socpoist.sk (overené 16. 11. 2026).
+    GUGUBOO – úvodná stránka guguboo.com, verzia 3.1 (Master 4.6.1, 2. 12. 2026 – Samo: „nový web podľa aktuálnej appky,
+    zapoj agentov“). Návrh 3 posúdili UI dizajnér, UX architekt, UX copywriter, kontrola obsahu a kontrola súkromia – nálezy sú
+    zapracované (znalosti/rozhodnutia.md, „Web guguboo.com – návrh 3“).
+    - Vzhľad podľa appky (web.css). Ukážky = skutočné snímky appky Master 4.6 v ukážke s vymyslenými údajmi (web-img/*.jpg).
+    - Ikony = cesty z iconPaths vo v5-mobile.js, názvy funkcií presne ako v appke.
+    - Sľubujeme len to, čo appka naozaj vie. Bez cien („Počas testovania zadarmo“), bez AI, účtov a synchronizácie.
+    - Formulár testeriek cez Netlify Forms – polia, text súhlasu (Matej) a kontrola bez zmeny.
+    - Pozvaná testerka ide na stránku Ako začať (zacat.html) – nie rovno do appky (na iPhone najprv na plochu, potom kód).
   -->
-  <style>
-    :root {
-      --bg: #fbf8f7; --surface: #fff; --soft: #f4f0ff; --ink: #29243a; --muted: #5d5768; --line: rgba(117, 96, 181, .14);
-      --brand: #6a4fc4; --brand-dark: #5f4fb1; --brand-deep: #4a3d99; --lilac: #8171ce;
-      --pink: #f07f98; --pink-text: #a24766; --peach: #f6c89f;
-      --baby-bg: #eaf4fb; --baby: #2f6a8f; --mama-bg: #fdecf1; --mama: #a24766; --fam-bg: #e5f3ee; --fam: #24715f; --me-bg: #fff7dc; --me: #7d5a10;
-      --card-grad: linear-gradient(145deg, #f6f0ff, #fff1ec);
-      --r: 24px; --r-sm: 16px;
-      --shadow: 0 18px 44px rgba(72, 55, 120, .10);
-      --shadow-sm: 0 8px 22px rgba(72, 55, 120, .08);
-      --font: Montserrat, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 500 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-    img { max-width: 100%; }
-    a { color: var(--brand-dark); }
-    h1, h2, h3 { color: var(--ink); }
-    .wrap { width: min(100% - 32px, 1120px); margin: 0 auto; }
-    .ic { width: 24px; height: 24px; fill: currentColor; flex: none; }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    :focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 3px; border-radius: 12px; }
-
-    /* ---------- hlavička ---------- */
-    .top { position: sticky; top: 0; z-index: 20; background: rgba(251, 248, 247, .86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
-    .top.scrolled { border-bottom-color: var(--line); }
-    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
-    .top .logo img { display: block; height: 34px; width: auto; }
-    .top nav { display: flex; gap: 4px; }
-    .top nav a { padding: 10px 14px; border-radius: 999px; color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; }
-    .top nav a:hover { background: var(--soft); }
-    .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--brand-dark); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 8px 18px rgba(95, 79, 177, .25); }
-
-    /* ---------- tlačidlá ---------- */
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 18px; border: 0; font: 700 17px/1 var(--font); text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .2s ease; }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-main { background: linear-gradient(135deg, #6a58c6, #5f4fb1); color: #fff; box-shadow: 0 12px 26px rgba(95, 79, 177, .30); }
-    .btn-ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line), var(--shadow-sm); }
-
-    /* ---------- spoločné ---------- */
-    section { padding: 72px 0; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--brand-dark); }
-    h2 { margin: 0 0 16px; font-size: clamp(28px, 4vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; }
-    .intro { margin: 0 0 36px; max-width: 40em; font-size: 18px; color: var(--muted); }
-    .grad { background: linear-gradient(100deg, #5f4fb1 10%, #a24766 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .center { text-align: center; } .center .intro { margin-inline: auto; }
-    .tint { background: linear-gradient(180deg, #f6f1ff 0%, #fff6f2 100%); }
-
-    /* ---------- hero ---------- */
-    .hero { position: relative; padding: 28px 0 64px; overflow: hidden; }
-    .hero::before { content: ""; position: absolute; inset: -20% -30% auto auto; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 127, 152, .16), transparent 62%); pointer-events: none; }
-    .hero::after { content: ""; position: absolute; inset: auto auto -30% -20%; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(129, 113, 206, .16), transparent 62%); pointer-events: none; }
-    .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
-    .hero h1 { margin: 0 0 18px; font-size: clamp(36px, 5.6vw, 62px); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; }
-    .hero .lead { margin: 0 0 28px; max-width: 32em; font-size: 19px; color: var(--muted); }
-    .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-    .facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 700; color: var(--muted); }
-    .facts li { display: inline-flex; align-items: center; gap: 6px; }
-    .facts .ic { width: 18px; height: 18px; color: var(--fam); }
-
-    /* ---------- telefón (ukážka appky) ---------- */
-    .stage { position: relative; display: grid; place-items: center; padding: 10px 0 20px; }
-    .phone { position: relative; width: 290px; padding: 11px; border-radius: 46px; background: #2b2540; box-shadow: 0 40px 80px rgba(41, 36, 58, .25), inset 0 0 0 2px #463d63; }
-    .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 92px; height: 24px; border-radius: 14px; background: #2b2540; transform: translateX(-50%); z-index: 3; }
-    .screen { position: relative; overflow: hidden; border-radius: 36px; background: var(--bg); padding: 44px 12px 0; display: flex; flex-direction: column; gap: 10px; min-height: 560px; font-size: 12px; line-height: 1.3; }
-    /* Master 3.0: živá ukážka appky v telefóne – appka má 390 × 844, zmenší sa na šírku obrazovky telefónu */
-    .screen.screen-live { padding: 0; display: block; min-height: 0; aspect-ratio: 390 / 844; }
-    .phone:has(.screen-live)::before { display: none; }
-    .screen-live iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: scale(var(--live-s, .687)); pointer-events: none; background: var(--bg); }
-    .sbar { position: absolute; top: 14px; left: 26px; right: 26px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; }
-    .sbar i { display: inline-block; width: 22px; height: 10px; border-radius: 3px; border: 1.5px solid var(--ink); position: relative; }
-    .sbar i::after { content: ""; position: absolute; inset: 1.5px 5px 1.5px 1.5px; border-radius: 1px; background: var(--ink); }
-    .m-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
-    .m-head img { height: 20px; width: auto; display: block; }
-    .m-round { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--brand); box-shadow: var(--shadow-sm); }
-    .m-round .ic { width: 16px; height: 16px; }
-    .m-hero { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 22px; background: linear-gradient(145deg, #f4f0ff, #fff4f0); box-shadow: inset 0 0 0 1px var(--line); }
-    .badge { display: grid; place-items: center; width: 52px; height: 56px; border-radius: 16px 16px 16px 6px; background: linear-gradient(145deg, #f3eeff, #fff1ea); box-shadow: 0 6px 14px rgba(97, 77, 153, .14), inset 0 0 0 2px #fff; color: var(--brand-dark); text-align: center; }
-    .badge b { display: block; font-size: 22px; line-height: 1; font-weight: 800; }
-    .badge span { display: block; font-size: 7.5px; font-weight: 800; letter-spacing: .08em; }
-    .m-hero p { margin: 0; flex: 1; min-width: 0; }
-    .m-hero small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-dark); }
-    .m-hero strong { display: block; font-size: 13px; font-weight: 800; }
-    .m-hero em { font-style: normal; font-size: 11px; color: var(--muted); font-weight: 600; }
-    .fruit { width: 46px; height: 46px; flex: none; border-radius: 50%; background: #fff9f5 url("pregnancy-oval-fruits-v1.png") no-repeat 64.3% 16.7% / 800% 400%; box-shadow: 0 6px 14px rgba(72, 55, 100, .14), inset 0 0 0 2px #fff; }
-    .m-card { padding: 10px 10px 8px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
-    .m-card > small { display: block; padding: 0 4px; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-dark); }
-    .m-today { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
-    .m-today .sq { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(123, 97, 200, .12); color: var(--brand); }
-    .m-today .sq .ic { width: 16px; height: 16px; }
-    .m-today small { display: block; font-size: 9.5px; color: var(--muted); font-weight: 700; }
-    .m-today b { font-size: 12px; font-weight: 800; }
-    .m-tabs { margin: auto -12px 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px 18px; background: #fff; border-top: 1px solid var(--line); }
-    .m-tabs span { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 700; color: var(--muted); }
-    .m-tabs span.on { color: var(--brand-dark); font-weight: 800; }
-    .m-tabs .ic { width: 20px; height: 20px; }
-
-    /* kruh (SVG) */
-    .ring { display: block; width: 100%; height: auto; font-family: var(--font); }
-    .ring .lbl { font-size: 15px; font-weight: 800; letter-spacing: .03em; }
-    .ring .c1 { fill: #7a2848; } .ring .c2 { fill: #6a3a10; } .ring .c3 { fill: #263a80; }
-    .ring .ct { fill: var(--ink); font-weight: 800; text-anchor: middle; }
-    .ring .pulse { transform-origin: 150px 150px; animation: pulse 3.2s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: .0; transform: scale(.92); } 50% { opacity: .55; transform: scale(1.08); } }
-
-    /* plávajúce kartičky */
-    .float { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); font-size: 14px; line-height: 1.25; font-weight: 700; animation: bob 6s ease-in-out infinite; }
-    .float .sq { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; flex: none; }
-    .float .sq .ic { width: 18px; height: 18px; }
-    .float small { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-    .f1 { top: 90px; left: 0; } .f2 { bottom: 36px; right: 0; animation-delay: -3s; }
-    @media (min-width: 801px) {
-      .phone { width: 320px; } .screen { min-height: 610px; font-size: 12.5px; }
-      .hero .stage { justify-items: end; padding-right: 24px; }
-      .hero .f1 { top: 150px; left: 0; } .hero .f2 { top: auto; bottom: 150px; left: 24px; right: auto; }
-    }
-    @media (max-width: 800px) { .f2 { bottom: 190px; right: -6px; } .f1 { left: -6px; top: 70px; } }
-    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-
-    /* ---------- pás dôvery ---------- */
-    .trust { padding: 0 0 8px; }
-    .trust ul { list-style: none; margin: 0; padding: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; border-radius: var(--r); background: #fff; box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); }
-    .trust li { display: flex; align-items: center; gap: 12px; padding: 6px 8px; font-size: 15px; line-height: 1.3; font-weight: 700; }
-    .trust li small { display: block; font-weight: 600; color: var(--muted); font-size: 13.5px; }
-    .tile { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; background: rgba(123, 97, 200, .12); color: var(--brand); }
-    .t-baby { background: var(--baby-bg); color: var(--baby); } .t-mama { background: var(--mama-bg); color: var(--mama); } .t-fam { background: var(--fam-bg); color: var(--fam); } .t-me { background: var(--me-bg); color: var(--me); }
-
-    /* ---------- 3 kroky ---------- */
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
-    .step { position: relative; padding: 24px; border-radius: var(--r); background: #fff; box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); }
-    .step .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-dark); color: #fff; font-weight: 800; font-size: 15px; }
-    .step h3 { margin: 14px 0 6px; font-size: 21px; line-height: 1.2; font-weight: 800; }
-    .step p { margin: 0; color: var(--muted); font-size: 16px; }
-    .viz { margin-top: 18px; padding: 14px; border-radius: 18px; background: var(--card-grad); min-height: 128px; display: grid; align-content: center; gap: 8px; font-size: 14px; }
-    .chipline { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--line); }
-    .chip .ic { width: 16px; height: 16px; }
-    .chip.on { background: var(--brand-dark); color: #fff; box-shadow: none; }
-    .toast { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #2f2a45; color: #fff; font-weight: 700; font-size: 14px; }
-    .toast u { text-decoration: none; color: #d9cff3; font-weight: 800; }
-    .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: #fff; font-weight: 700; }
-    .row time { min-width: 42px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .row .ic { width: 18px; height: 18px; }
-    .polas { display: flex; justify-content: center; padding: 6px 0; }
-    .pola { width: 92px; padding: 6px 6px 10px; border-radius: 10px; background: #fff; box-shadow: var(--shadow-sm); text-align: center; font-size: 11.5px; font-weight: 800; }
-    .pola + .pola { margin-left: -14px; }
-    .pola:nth-child(1) { transform: rotate(-7deg); } .pola:nth-child(2) { transform: rotate(3deg) translateY(-6px); z-index: 1; } .pola:nth-child(3) { transform: rotate(8deg); }
-    .pola .ph { height: 74px; margin-bottom: 6px; border-radius: 6px; display: grid; place-items: center; }
-    .pola .ph .ic { width: 30px; height: 30px; }
-
-    /* ---------- cesta obdobiami ---------- */
-    .journey { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-top: 36px; }
-    .journey::before { content: ""; position: absolute; top: 52px; left: 6%; right: 6%; height: 4px; border-radius: 4px; background: repeating-linear-gradient(90deg, #cfc4f2 0 12px, transparent 12px 22px); }
-    .stop { position: relative; padding: 52px 20px 22px; border-radius: var(--r); background: #fff; box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); }
-    .stop .dot { position: absolute; top: -18px; left: 20px; width: 64px; height: 64px; border-radius: 22px; display: grid; place-items: center; box-shadow: 0 10px 22px rgba(72, 55, 120, .14), inset 0 0 0 3px #fff; }
-    .stop .dot .ic { width: 28px; height: 28px; }
-    .stop .when { font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-    .stop h3 { margin: 4px 0 8px; font-size: 20px; line-height: 1.2; font-weight: 800; }
-    .stop ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
-    .stop li { display: flex; gap: 8px; align-items: flex-start; }
-    .stop li .ic { width: 18px; height: 18px; margin-top: 3px; color: var(--brand); }
-    .goal { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 18px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-sm); font-weight: 800; }
-    .goal .ic { color: var(--pink-text); }
-    .scope { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
-
-    /* ---------- funkcie (striedavé bloky) ---------- */
-    .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 40px 0; }
-    .feat.flip .feat-art { order: -1; }
-    .feat h3 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
-    .feat p { margin: 0 0 14px; color: var(--muted); font-size: 17px; }
-    .ticks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
-    .ticks li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 16px; }
-    .ticks li .ic { width: 20px; height: 20px; margin-top: 2px; padding: 3px; border-radius: 50%; background: var(--fam-bg); color: var(--fam); box-sizing: content-box; }
-    .feat-art { position: relative; display: grid; place-items: center; padding: 28px; border-radius: 32px; background: var(--card-grad); box-shadow: inset 0 0 0 1px var(--line); min-height: 340px; }
-    .area { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 6px 12px 6px 6px; border-radius: 999px; font-size: 14px; font-weight: 800; }
-    .area .ic { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #fff; box-sizing: content-box; }
-    .a-baby { background: var(--baby-bg); color: var(--baby); } .a-mama { background: var(--mama-bg); color: var(--mama); } .a-fam { background: var(--fam-bg); color: var(--fam); } .a-home { background: var(--soft); color: var(--brand-dark); }
-    .src { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
-
-    /* okná appky v ukážkach */
-    .win { width: min(100%, 360px); padding: 18px; border-radius: 26px; background: #fff; box-shadow: var(--shadow); }
-    .win-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .win-h b { font-size: 17px; font-weight: 800; flex: 1; }
-    .win-h .x { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--brand-dark); font-weight: 800; }
-    .week-art { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 16px; border-radius: 20px; background: linear-gradient(145deg, #f4f0ff, #fff4f0); }
-    .week-art .badge { width: 70px; height: 76px; border-radius: 20px 20px 20px 8px; }
-    .week-art .badge b { font-size: 30px; } .week-art .badge span { font-size: 9.5px; }
-    .big-fruit { width: 120px; height: 120px; margin: 4px auto 0; border-radius: 50%; background: #fff9f5 url("pregnancy-oval-fruits-v1.png") no-repeat 64.3% 16.7% / 800% 400%; box-shadow: 0 16px 30px rgba(72, 55, 100, .16), inset 0 0 0 4px #fff; }
-    .embryo { display: block; width: 120px; height: 120px; margin: 0 auto; }
-    .size { margin-top: 14px; text-align: center; font-size: 15px; font-weight: 700; }
-    .size b { display: block; font-size: 22px; font-weight: 800; }
-    .seg { display: inline-flex; padding: 4px; margin-bottom: 18px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
-    .seg button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 700 15px/1 var(--font); cursor: pointer; }
-    .seg button[aria-pressed="true"] { background: var(--brand-dark); color: #fff; }
-    .ring-wrap { position: relative; width: min(100%, 340px); }
-    .ring-wrap .float { font-size: 13.5px; }
-    .r1 { top: -6px; right: -18px; } .r2 { bottom: 4px; left: -18px; animation-delay: -2s; }
-    .grp { display: grid; gap: 8px; }
-    .grp + .grp { margin-top: 12px; }
-    .grp-h { display: flex; align-items: center; justify-content: space-between; margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--fam); }
-    .grp-closed { min-height: 40px; padding: 0 12px; border-radius: 14px; background: var(--fam-bg); }
-    .grp-closed::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-    .t-item { padding: 10px 12px; border-radius: 14px; background: var(--bg); font-size: 14px; line-height: 1.35; box-shadow: inset 0 0 0 1px var(--line); }
-    .t-item b { display: block; font-weight: 800; }
-    .t-item span { color: var(--muted); font-weight: 600; font-size: 13.5px; }
-    .win .src { margin-top: 12px; }
-    .me-card { background: linear-gradient(145deg, #fdecf1, #fff4f0); }
-    .me-now { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 16px; background: var(--brand-dark); color: #fff; font-weight: 800; font-size: 16px; }
-    .me-now .ic { width: 22px; height: 22px; }
-    .me-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .me-btns span { display: grid; justify-items: center; gap: 6px; padding: 12px 4px; border-radius: 16px; background: #fff; font-size: 14px; font-weight: 800; box-shadow: inset 0 0 0 1px var(--line); }
-    .me-btns .ic { width: 24px; height: 24px; color: var(--mama); }
-    .info { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--mama-bg); font-size: 14.5px; line-height: 1.45; }
-    .info b { display: block; color: var(--mama); }
-    .ask-doc { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 800; color: var(--brand-dark); box-shadow: inset 0 0 0 1px var(--line); }
-    .ask-doc .ic { width: 16px; height: 16px; }
-    .share { margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--fam-bg); font-size: 14px; }
-    .share b { display: block; color: var(--fam); }
-    .stack { display: grid; gap: 14px; width: min(100%, 360px); }
-
-    /* ---------- bento ---------- */
-    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-    .b { padding: 22px; border-radius: var(--r); background: #fff; box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 10px; }
-    .b h3 { margin: 4px 0 0; font-size: 19px; line-height: 1.25; font-weight: 800; }
-    .b p { margin: 0; color: var(--muted); font-size: 15.5px; }
-    .b-2 { grid-column: span 2; } .b-3 { grid-column: span 3; } .b-4 { grid-column: span 4; }
-    .chat { display: grid; gap: 8px; margin-top: auto; padding: 14px; border-radius: 18px; background: var(--soft); font-size: 14.5px; }
-    .bub { max-width: 85%; padding: 9px 13px; border-radius: 16px; font-weight: 600; line-height: 1.35; }
-    .bub.me { justify-self: end; background: var(--brand-dark); color: #fff; border-bottom-right-radius: 6px; }
-    .bub.gg { background: #fff; border-bottom-left-radius: 6px; }
-    .bub.gg .chip { margin-top: 8px; background: var(--soft); color: var(--brand-dark); }
-    .wx { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 18px; background: linear-gradient(145deg, #eaf4fb, #f4f0ff); }
-    .wx .ic { width: 40px; height: 40px; color: var(--baby); }
-    .wx b { display: block; font-size: 22px; font-weight: 800; }
-    .wx small { font-size: 13.5px; font-weight: 600; color: var(--muted); }
-    .qs { margin-top: auto; display: grid; gap: 8px; }
-    .qs .chipline { margin-bottom: 4px; }
-    .q { padding: 10px 12px; border-radius: 12px; background: var(--bg); font-size: 14.5px; font-weight: 600; }
-    .mini-list { margin: auto 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; font-weight: 700; }
-    .mini-list li { display: flex; align-items: center; gap: 10px; }
-    .mini-list .ic { width: 20px; height: 20px; color: var(--brand); }
-
-    /* ---------- pre koho ---------- */
-    .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .who article { padding: 26px; border-radius: var(--r); }
-    .who .tile { width: 52px; height: 52px; border-radius: 16px; background: #fff; }
-    .who h3 { margin: 16px 0 6px; font-size: 20px; font-weight: 800; }
-    .who p { margin: 0; color: var(--ink); opacity: .88; font-size: 16px; }
-
-    /* ---------- súkromie (tmavý blok) ---------- */
-    .dark { background: radial-gradient(circle at 85% 10%, rgba(240, 127, 152, .22), transparent 40%), radial-gradient(circle at 10% 90%, rgba(129, 113, 206, .35), transparent 45%), #2b2540; color: #f4f0ff; border-radius: 36px; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-    .dark h2 { color: #fff; }
-    .dark .eyebrow { color: #d9cff3; }
-    .dark p { color: #e6e0f5; margin: 0 0 12px; font-size: 17px; }
-    .dark ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .dark li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 18px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10); font-size: 15.5px; color: #e6e0f5; }
-    .dark li b { display: block; color: #fff; font-size: 16.5px; }
-    .dark li .tile { background: rgba(255, 255, 255, .14); color: #fff; }
-    .lockart { display: grid; place-items: center; width: 132px; height: 132px; margin-bottom: 22px; border-radius: 40px; background: linear-gradient(145deg, #8171ce, #f07f98); box-shadow: 0 20px 40px rgba(0, 0, 0, .25); color: #fff; }
-    .lockart .ic { width: 64px; height: 64px; }
-    .honest { margin-top: 18px; display: flex; gap: 16px; align-items: flex-start; padding: 22px; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
-    .honest p { margin: 0; color: var(--muted); font-size: 15.5px; }
-    .honest b { color: var(--ink); display: block; font-size: 17px; margin-bottom: 2px; }
-
-    /* ---------- inštalácia ---------- */
-    .install { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .install article { padding: 24px; border-radius: var(--r); background: #fff; box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line); }
-    .install h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 19px; font-weight: 800; }
-    .install ol { margin: 0; padding: 0; list-style: none; counter-reset: i; display: grid; gap: 10px; }
-    .install li { counter-increment: i; display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 16px; }
-    .install li::before { content: counter(i); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--soft); color: var(--brand-dark); font-weight: 800; font-size: 14px; }
-    .fine { margin: 16px 0 0; font-size: 14.5px; color: var(--muted); }
-
-    /* ---------- formulár ---------- */
-    .test { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
-    .test-side { position: sticky; top: 90px; }
-    .test-side .ticks li { font-size: 16px; }
-    form { display: grid; gap: 20px; padding: 28px; border-radius: 28px; background: #fff; box-shadow: var(--shadow), inset 0 0 0 1px var(--line); }
-    .field label, .field legend { display: block; margin-bottom: 8px; font-weight: 700; }
-    .field small { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
-    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-    input[type=text], input[type=email], input[type=number] { width: 100%; min-height: 52px; padding: 0 16px; border-radius: 16px; border: 1.5px solid #ddd5ee; background: var(--bg); color: var(--ink); font: 600 17px/1 var(--font); }
-    input[type=text]:focus, input[type=email]:focus { border-color: var(--brand-dark); background: #fff; }
-    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
-    .choices label { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin: 0; padding: 0 16px; border-radius: 999px; background: var(--soft); font-weight: 600; cursor: pointer; box-shadow: inset 0 0 0 1.5px transparent; }
-    .choices label:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--brand-dark); background: #ece6fb; }
-    .choices input { width: 20px; height: 20px; margin: 0; accent-color: #5f4fb1; }
-    .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; font-weight: 500 !important; color: var(--muted); }
-    .consent input { flex: 0 0 22px; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #5f4fb1; }
-    label:focus-within { outline: none; }
-    .choices label:focus-within, .consent:focus-within { outline: 3px solid var(--brand-deep); outline-offset: 2px; }
-    .err { margin: 8px 0 0; font-size: 14.5px; font-weight: 700; color: #8a2f4e; }
-    .err:empty { display: none; }
-    .hp { position: absolute; left: -9999px; }
-    form .btn { width: 100%; }
-
-    /* ---------- záver a pätička ---------- */
-    .final { text-align: center; padding: 56px 24px; border-radius: 36px; background: linear-gradient(135deg, #f1ebff, #ffeef0 60%, #fff3e6); box-shadow: inset 0 0 0 1px var(--line); }
-    .final .ctas { justify-content: center; }
-    .final img { height: 44px; width: auto; margin-bottom: 12px; }
-    footer { padding: 40px 0 52px; margin-top: 56px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
-    footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
-    footer nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 8px 0 0; }
-    footer nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-weight: 700; }
-    footer nav a:first-child { padding-left: 0; }
-    footer p { margin: 0 0 10px; }
-
-    /* ---------- odhaľovanie pri posúvaní (len s JS) ---------- */
-    .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-    .js .rv.in { opacity: 1; transform: none; }
-
-    /* ---------- responzivita ---------- */
-    @media (max-width: 980px) {
-      .trust ul { grid-template-columns: 1fr 1fr; }
-      .journey { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-      .journey::before { display: none; }
-      .bento { grid-template-columns: repeat(2, 1fr); }
-      .b-2, .b-3, .b-4 { grid-column: span 1; }
-      .dark { grid-template-columns: 1fr; padding: 40px 28px; }
-    }
-    @media (max-width: 800px) {
-      .top nav { display: none; }
-      .hero { padding: 12px 0 40px; }
-      .hero .wrap { grid-template-columns: 1fr; gap: 26px; }
-      .hero .ctas .btn { flex: 1 1 100%; }
-      section { padding: 52px 0; }
-      .steps, .who, .install, .test { grid-template-columns: 1fr; }
-      .feat { grid-template-columns: 1fr; gap: 24px; padding: 28px 0; }
-      .feat.flip .feat-art { order: 0; }
-      .feat-art { padding: 22px 16px; min-height: 0; }
-      .test-side { position: static; }
-      footer .wrap { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      body { font-size: 16.5px; }
-      .wrap { width: min(100% - 28px, 1120px); }
-      .top .logo img { height: 30px; }
-      .pill { padding: 0 14px; font-size: 14.5px; }
-      .hero .lead { font-size: 17.5px; }
-      .eyebrow { font-size: 12px; letter-spacing: .06em; }
-      .intro { font-size: 17px; }
-      .trust ul { grid-template-columns: 1fr; padding: 10px; }
-      .journey { grid-template-columns: 1fr; }
-      .bento { grid-template-columns: 1fr; }
-      .phone { width: 262px; }
-      .screen { min-height: 520px; }
-      .f1 { left: -4px; top: 40px; } .hero .f2 { display: none; }
-      .float { padding: 8px 12px; font-size: 13.5px; }
-      .float .sq { width: 30px; height: 30px; }
-      .r1 { right: -6px; top: -14px; } .r2 { left: -6px; bottom: -6px; }
-      form { padding: 20px 16px; }
-      .final { padding: 40px 18px; border-radius: 28px; }
-      .dark { padding: 32px 18px; border-radius: 28px; }
-      .stop { padding: 52px 18px 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js .rv { opacity: 1; transform: none; }
-    }
-  </style>
 </head>
 <body>
-  <!-- Ikony: cesty z iconPaths (guguboo-master/v5-mobile.js) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-home" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H48V120l80-80,80,80Z"/></symbol>
-    <symbol id="i-search" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
-    <symbol id="i-baby" viewBox="0 0 256 256"><path d="M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.460,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z"/></symbol>
-    <symbol id="i-mama" viewBox="0 0 256 256"><path d="M245.830,121.63a15.53,15.53,0,0,0-9.52-7.33,73.51,73.51,0,0,0-22.17-2.22c4-19.85,1-35.55-2.06-44.86a16.15,16.15,0,0,0-18.79-10.88,85.53,85.53,0,0,0-28.55,12.12,94.58,94.58,0,0,0-27.11-33.25,16.05,16.05,0,0,0-19.26,0A94.480,94.480,0,0,0,91.26,68.46,85.53,85.53,0,0,0,62.71,56.34,16.15,16.15,0,0,0,43.92,67.22c-3,9.31-6,25-2.06,44.86a73.51,73.51,0,0,0-22.17,2.22,15.53,15.53,0,0,0-9.52,7.33,16,16,0,0,0-1.6,12.27c3.39,12.57,13.8,36.48,45.33,55.32S113.130,208,128.05,208s42.67,0,74-18.78c31.53-18.84,41.94-42.75,45.33-55.32A16,16,0,0,0,245.83,121.63ZM59.14,72.14a.2.2,0,0,1,.23-.15A70.43,70.43,0,0,1,85.18,83.66,118.65,118.65,0,0,0,80,119.17c0,18.74,3.77,34,9.11,46.28A123.59,123.59,0,0,1,69.57,140C51.55,108.62,55.3,84,59.14,72.14Zm3,103.35C35.47,159.57,26.82,140.05,24,129.7a59.82,59.82,0,0,1,22.5-1.17,129.08,129.08,0,0,0,9.15,19.41,142.28,142.28,0,0,0,34,39.56A114.92,114.92,0,0,1,62.1,175.49ZM128,190.4c-9.330-6.94-32-28.23-32-71.23C96,76.7,118.38,55.24,128,48c9.62,7.26,32,28.72,32,71.19C160,162.17,137.33,183.46,128,190.4ZM170.82,83.66A70.43,70.43,0,0,1,196.63,72a.2.2,0,0,1,.23.15C200.7,84,204.45,108.62,186.43,140a123.32,123.32,0,0,1-19.54,25.48c5.34-12.26,9.11-27.540,9.11-46.28A118.65,118.65,0,0,0,170.82,83.66ZM232,129.72c-2.77,10.25-11.4,29.81-38.09,45.77a114.92,114.92,0,0,1-27.55,12,142.28,142.28,0,0,0,34-39.56,129.08,129.08,0,0,0,9.15-19.41A59.69,59.690,0,0,1,232,129.71Z"/></symbol>
-    <symbol id="i-family" viewBox="0 0 256 256"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></symbol>
-    <symbol id="i-feeding" viewBox="0 0 256 256"><path d="M104,64V48a24,24,0,0,1,48,0V64H136V48a8,8,0,0,0-16,0V64Z"/><path d="M80,64h96a8,8,0,0,1,8,8V92H72V72A8,8,0,0,1,80,64Z"/><path fill-rule="evenodd" d="M72,92H184V200a32,32,0,0,1-32,32H104a32,32,0,0,1-32-32ZM88,92V200a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V92Z"/><path d="M80,128h36a8,8,0,0,1,0,16H80ZM80,164h36a8,8,0,0,1,0,16H80Z"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
-    <symbol id="i-diaper" viewBox="0 0 256 256"><path fill-rule="evenodd" d="M40,48H216a8,8,0,0,1,8,8v56c-36,4-56,36-56,84a16,16,0,0,1-16,16H104a16,16,0,0,1-16-16c0-48-20-80-56-84V56A8,8,0,0,1,40,48ZM48,64H208V80H48ZM48,96H208v3c-36,9-56,43-56,93v4H104v-4c0-50-20-84-56-93Z"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></symbol>
-    <symbol id="i-admin" viewBox="0 0 256 256"><path d="M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z"/></symbol>
-    <symbol id="i-memory" viewBox="0 0 256 256"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 256 256"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></symbol>
-    <symbol id="i-weather" viewBox="0 0 256 256"><path d="M164,72a76.2,76.2,0,0,0-20.26,2.73,55.63,55.63,0,0,0-9.41-11.54l9.51-13.57a8,8,0,1,0-13.11-9.18L121.22,54A55.9,55.9,0,0,0,96,48c-.58,0-1.16,0-1.74,0L91.37,31.71a8,8,0,1,0-15.75,2.77L78.5,50.82A56.1,56.1,0,0,0,55.23,65.67L41.61,56.14a8,8,0,1,0-9.17,13.11L46,78.77A55.55,55.55,0,0,0,40,104c0,.57,0,1.15,0,1.72L23.71,108.6a8,8,0,0,0,1.38,15.88,8.24,8.24,0,0,0,1.39-.12l16.32-2.88a55.74,55.74,0,0,0,5.86,12.42A52,52,0,0,0,84,224h80a76,76,0,0,0,0-152ZM56,104a40,40,0,0,1,72.54-23.24,76.26,76.26,0,0,0-35.62,40,52.14,52.14,0,0,0-31,4.17A40,40,0,0,1,56,104ZM164,208H84a36,36,0,1,1,4.78-71.690c-.37,2.37-.63,4.79-.77,7.23a8,8,0,0,0,16,.92,58.91,58.91,0,0,1,1.88-11.81c0-.16.09-.32.12-.48A60.06,60.06,0,1,1,164,208Z"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.050A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol>
-    <symbol id="i-question" viewBox="0 0 256 256"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.780,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol>
-    <symbol id="i-checklist" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 256 256"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z"/></symbol>
-    <symbol id="i-cards" viewBox="0 0 256 256"><path d="M184,72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V88A16,16,0,0,0,184,72Zm0,128H40V88H184V200ZM232,56V176a8,8,0,0,1-16,0V56H64a8,8,0,0,1,0-16H216A16,16,0,0,1,232,56Z"/></symbol>
-    <symbol id="i-pen" viewBox="0 0 256 256"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol>
-    <symbol id="i-growth" viewBox="0 0 256 256"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></symbol>
-    <symbol id="i-exercise" viewBox="0 0 256 256"><path d="M128,80A32,32,0,1,0,96,48,32,32,0,0,0,128,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,128,32Zm96,72a8,8,0,0,1-8,8H136v26.72l51.15,21.93A8,8,0,0,1,192,168v48a8,8,0,0,1-16,0V173.28l-46.45-19.91L53.35,222a8,8,0,1,1-10.7-11.9L120,140.44V112H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,104Z"/></symbol>
-    <symbol id="i-user" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
-    <symbol id="i-wave" viewBox="0 0 256 256"><path d="M239.24,131.4c-22,46.8-41.4,68.6-61.2,68.6-25.1,0-40.73-33.32-57.28-68.6C107.7,103.56,92.9,72,78,72c-16.4,0-36.31,37.21-46.72,59.4a8,8,0,0,1-14.48-6.8C38.71,77.8,58.16,56,78,56c25.1,0,40.73,33.32,57.28,68.6C148.3,152.44,163.1,184,178,184c16.4,0,36.31-37.21,46.72-59.4a8,8,0,0,1,14.48,6.8Z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
-    <!-- prechody kruhu (rovnaké odtiene ako kruh v appke, zosvetlené kvôli kontrastu popisov) -->
-    <linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde3eb"/><stop offset="1" stop-color="#f4b6c8"/></linearGradient>
-    <linearGradient id="g-peach" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#feead6"/><stop offset="1" stop-color="#f6c49a"/></linearGradient>
-    <linearGradient id="g-blue" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e3e9fc"/><stop offset="1" stop-color="#b6c6f2"/></linearGradient>
-    <linearGradient id="g-mid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3effd"/><stop offset="1" stop-color="#d9cff3"/></linearGradient>
-    <path id="arc-a" d="M156.98 50.24 A100 100 0 0 1 239.88 193.84"/>
-    <path id="arc-b" d="M67.10 205.92 A100 100 0 0 0 232.90 205.92"/>
-    <path id="arc-c" d="M60.12 193.84 A100 100 0 0 1 143.02 50.24"/>
-    <g id="ring-segs">
-      <path d="M159.07 20.31 A130 130 0 0 1 266.84 206.99 L212.92 180.69 A70 70 0 0 0 154.89 80.17 Z" fill="url(#g-pink)"/>
-      <path d="M257.77 222.70 A130 130 0 0 1 42.23 222.70 L91.97 189.14 A70 70 0 0 0 208.03 189.14 Z" fill="url(#g-peach)"/>
-      <path d="M33.16 206.99 A130 130 0 0 1 140.93 20.31 L145.11 80.17 A70 70 0 0 0 87.08 180.69 Z" fill="url(#g-blue)"/>
-    </g>
+    <defs>
+      <symbol id="i-baby" viewBox="0 0 256 256"><path d='M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.46,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z'/></symbol>
+      <symbol id="i-swaddle" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M62,84C62,22 194,22 194,84V160C194,206 164,236 128,236C92,236 62,206 62,160Z'/><circle cx='128' cy='86' r='34'/><path d='M64,140C112,146 160,172 184,212'/></g></symbol>
+      <symbol id="i-blocks" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M50,136H104A16,16 0 0 1 120,152V206A16,16 0 0 1 104,222H50A16,16 0 0 1 34,206V152A16,16 0 0 1 50,136ZM152,136H206A16,16 0 0 1 222,152V206A16,16 0 0 1 206,222H152A16,16 0 0 1 136,206V152A16,16 0 0 1 152,136ZM101,34H155A16,16 0 0 1 171,50V104A16,16 0 0 1 155,120H101A16,16 0 0 1 85,104V50A16,16 0 0 1 101,34Z'/></g></symbol>
+      <symbol id="i-book" viewBox="0 0 256 256"><path d='M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z'/></symbol>
+      <symbol id="i-coffee" viewBox="0 0 256 256"><path d='M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z'/></symbol>
+      <symbol id="i-moodBubble" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M60,44H196A28,28,0,0,1,224,72V156A28,28,0,0,1,196,184H120L72,220V184H60A28,28,0,0,1,32,156V72A28,28,0,0,1,60,44Z'/><path d='M128,150C102,134 90,122 92,106C94,92 112,86 128,102C144,86 162,92 164,106C166,122 154,134 128,150Z'/></g></symbol>
+      <symbol id="i-birthPrep" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M48,60V216M208,60V216'/><path d='M48,104Q128,52 208,104'/><path d='M48,176H208'/><path d='M88,85V176M128,78V176M168,85V176'/></g><circle cx='48' cy='44' r='16'/><circle cx='208' cy='44' r='16'/></symbol>
+      <symbol id="i-listChecks" viewBox="0 0 256 256"><path d='M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z'/></symbol>
+      <symbol id="i-administration" viewBox="0 0 256 256"><path d='M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z'/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 256 256"><path d='M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z'/></symbol>
+      <symbol id="i-memory" viewBox="0 0 256 256"><path d='M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z'/></symbol>
+      <symbol id="i-chat" viewBox="0 0 256 256"><path d='M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z'/></symbol>
+      <symbol id="i-envelope" viewBox="0 0 256 256"><path d='M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z'/></symbol>
+      <symbol id="i-lock" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><rect x='44' y='108' width='168' height='112' rx='16'/><path d='M92,108V76a36,36,0,0,1,72,0v32'/><path d='M128,150v28'/></g></symbol>
+      <symbol id="i-download" viewBox="0 0 256 256"><path d='M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z'/></symbol>
+      <symbol id="i-breastfeed" viewBox="0 0 256 256"><path d='M76,56a28,28,0,1,0,56,0a28,28,0,1,0,-56,0ZM92,56a12,12,0,1,1,24,0a12,12,0,1,1,-24,0Z'/><path d='M56,224V144A48,48,0,0,1,104,96A8,8,0,0,1,104,112A32,32,0,0,0,72,144V224A8,8,0,0,1,56,224Z'/><path d='M100.04,178A60,60,0,0,0,208.38,168.52A8,8,0,0,0,193.35,163.05A44,44,0,0,1,113.89,170A8,8,0,0,0,100.04,178Z'/><path d='M132,160a24,24,0,1,0,48,0a24,24,0,1,0,-48,0ZM146,160a10,10,0,1,1,20,0a10,10,0,1,1,-20,0Z'/></symbol>
+      <symbol id="i-sleepZ" viewBox="0 0 256 256"><path d='M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z'/></symbol>
+      <symbol id="i-diaperFront" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M44,72H212V112C212,164 180,196 152,200H104C76,196 44,164 44,112Z'/><path d='M44,100H212'/><path d='M44,82H28V118H44M212,82H228V118H212'/><path d='M104,200C104,170 92,150 72,140M152,200C152,170 164,150 184,140'/></g></symbol>
+      <symbol id="i-bellyKick" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='96' cy='40' r='24'/><path d='M100,76C108,100 112,112 124,118C176,128 196,172 168,196C156,206 136,206 120,200V236'/><path d='M84,76C68,112 68,172 84,200V236'/><path d='M204,132L228,120M212,164H238M204,196L228,208'/></g></symbol>
+      <symbol id="i-glassWater" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M64,40H192L172,208A16,16,0,0,1,156,224H100A16,16,0,0,1,84,208Z'/><path d='M76,104C100,92 116,116 140,104S172,96 180,104'/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 256 256"><path d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 256 256"><path d='M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z'/></symbol>
+      <symbol id="i-mama" viewBox="0 0 256 256"><path d='M245.83,121.63a15.53,15.53,0,0,0-9.52-7.33,73.51,73.51,0,0,0-22.17-2.22c4-19.85,1-35.55-2.06-44.86a16.15,16.15,0,0,0-18.79-10.88,85.53,85.53,0,0,0-28.55,12.12,94.58,94.58,0,0,0-27.11-33.25,16.05,16.05,0,0,0-19.26,0A94.48,94.48,0,0,0,91.26,68.46,85.53,85.53,0,0,0,62.71,56.34,16.15,16.15,0,0,0,43.92,67.22c-3,9.31-6,25-2.06,44.86a73.51,73.51,0,0,0-22.17,2.22,15.53,15.53,0,0,0-9.52,7.33,16,16,0,0,0-1.6,12.27c3.39,12.57,13.8,36.48,45.33,55.32S113.13,208,128.05,208s42.67,0,74-18.78c31.53-18.84,41.94-42.75,45.33-55.32A16,16,0,0,0,245.83,121.63ZM59.14,72.14a.2.2,0,0,1,.23-.15A70.43,70.43,0,0,1,85.18,83.66,118.65,118.65,0,0,0,80,119.17c0,18.74,3.77,34,9.11,46.28A123.59,123.59,0,0,1,69.57,140C51.55,108.62,55.3,84,59.14,72.14Zm3,103.35C35.47,159.57,26.82,140.05,24,129.7a59.82,59.82,0,0,1,22.5-1.17,129.08,129.08,0,0,0,9.15,19.41,142.28,142.28,0,0,0,34,39.56A114.92,114.92,0,0,1,62.1,175.49ZM128,190.4c-9.33-6.94-32-28.23-32-71.23C96,76.7,118.38,55.24,128,48c9.62,7.26,32,28.72,32,71.19C160,162.17,137.33,183.46,128,190.4ZM170.82,83.66A70.43,70.43,0,0,1,196.63,72a.2.2,0,0,1,.23.15C200.7,84,204.45,108.62,186.43,140a123.32,123.32,0,0,1-19.54,25.48c5.34-12.26,9.11-27.54,9.11-46.28A118.65,118.65,0,0,0,170.82,83.66ZM232,129.72c-2.77,10.25-11.4,29.81-38.09,45.77a114.92,114.92,0,0,1-27.55,12,142.28,142.28,0,0,0,34-39.56,129.08,129.08,0,0,0,9.15-19.41A59.69,59.69,0,0,1,232,129.71Z'/></symbol>
+      <symbol id="i-sound" viewBox="0 0 256 256"><path d='M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z'/></symbol>
+      <symbol id="i-search" viewBox="0 0 256 256"><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></symbol>
+      <symbol id="i-home" viewBox="0 0 256 256"><path d='M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H48V120l80-80,80,80Z'/></symbol>
+      <symbol id="i-family" viewBox="0 0 256 256"><path d='M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z'/></symbol>
+      <symbol id="i-clock" viewBox="0 0 256 256"><path d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z'/></symbol>
+      <symbol id="i-chevronRight" viewBox="0 0 256 256"><path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' d='M96,48L176,128L96,208'/></symbol>
+      <symbol id="i-moon" viewBox="0 0 256 256"><path d='M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z'/></symbol>
+      <symbol id="i-pen" viewBox="0 0 256 256"><path d='M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z'/></symbol>
+      <symbol id="i-lightbulb" viewBox="0 0 256 256"><path d='M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z'/></symbol>
+      <symbol id="i-upload" viewBox="0 0 256 256"><path d='M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z'/></symbol>
+      <symbol id="i-dotsThree" viewBox="0 0 256 256"><path d='M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z'/></symbol>
+      <symbol id="i-weather" viewBox="0 0 256 256"><path d='M164,72a76.2,76.2,0,0,0-20.26,2.73,55.63,55.63,0,0,0-9.41-11.54l9.51-13.57a8,8,0,1,0-13.11-9.18L121.22,54A55.9,55.9,0,0,0,96,48c-.58,0-1.16,0-1.74,0L91.37,31.71a8,8,0,1,0-15.75,2.77L78.5,50.82A56.1,56.1,0,0,0,55.23,65.67L41.61,56.14a8,8,0,1,0-9.17,13.11L46,78.77A55.55,55.55,0,0,0,40,104c0,.57,0,1.15,0,1.72L23.71,108.6a8,8,0,0,0,1.38,15.88,8.24,8.24,0,0,0,1.39-.12l16.32-2.88a55.74,55.74,0,0,0,5.86,12.42A52,52,0,0,0,84,224h80a76,76,0,0,0,0-152ZM56,104a40,40,0,0,1,72.54-23.24,76.26,76.26,0,0,0-35.62,40,52.14,52.14,0,0,0-31,4.17A40,40,0,0,1,56,104ZM164,208H84a36,36,0,1,1,4.78-71.69c-.37,2.37-.63,4.79-.77,7.23a8,8,0,0,0,16,.92,58.91,58.91,0,0,1,1.88-11.81c0-.16.09-.32.12-.48A60.06,60.06,0,1,1,164,208Z'/></symbol>
+    </defs>
   </svg>
 
-  <header class="top" id="top">
+  <header id="top">
     <div class="wrap">
-      <a class="logo" href="#obsah" aria-label="Guguboo – na začiatok stránky"><img src="guguboo-logo-3d-pastel-v2.png" alt="Guguboo" width="94" height="34"></a>
-      <nav aria-label="Na stránke">
-        <a href="#ako">Ako to funguje</a>
-        <a href="#funkcie">Čo appka vie</a>
-        <a href="#sukromie">Súkromie</a>
-        <a href="#testovanie">Testovanie</a>
+      <a class="logo" href="#" aria-label="Guguboo – na začiatok stránky"><img src="web-img/guguboo-logo-336.png" alt="Guguboo" width="112" height="41"></a>
+      <nav class="nav" aria-label="Hlavná ponuka">
+        <a href="#co-najdes">Čo nájdeš</a><a href="#test">Ako prebieha test</a><a href="#sukromie">Súkromie</a><a href="#otazky">Otázky</a>
       </nav>
-      <a class="pill" href="app.html">Otvoriť appku</a>
+      <a class="top-code" href="zacat.html">Mám kód</a>
+      <a class="btn btn-main" id="topCta" href="#test">Chcem testovať</a>
     </div>
   </header>
 
-  <main id="obsah">
-    <!-- ================= HERO ================= -->
+  <main>
+    <!-- ================= ÚVOD ================= -->
     <section class="hero" aria-labelledby="h1">
       <div class="wrap">
-        <div class="rv">
-          <p class="eyebrow"><svg class="ic" style="width:18px;height:18px" aria-hidden="true"><use href="#i-sparkle"/></svg>Po slovensky · tehotenstvo a prvý rok</p>
-          <h1 id="h1">Pokojný sprievodca <span class="grad">od bruška po prvé narodeniny</span></h1>
-          <p class="lead">Guguboo ti pomôže v tehotenstve aj v prvom roku bábätka – v bežnom dni, pri spomienkach aj pri úradoch. Pár ťuknutiami, bez tlaku a bez hodnotenia.</p>
-          <div class="ctas">
-            <a class="btn btn-main" href="app.html">Otvoriť appku</a>
-            <a class="btn btn-ghost" href="#testovanie">Chcem testovať</a>
+        <div>
+          <p class="pill"><span class="dot" aria-hidden="true"></span>Testovacia verzia · uzavretý test</p>
+          <h1 id="h1">Každý týždeň jeden pokojný krok.</h1>
+          <p class="lead">Guguboo je slovenská appka pre&nbsp;tehotenstvo a&nbsp;prvý rok s&nbsp;bábätkom. Vývoj bábätka, rýchle záznamy, praktické veci, úrady aj spomienky&nbsp;– na&nbsp;jednom mieste.</p>
+          <p class="lead">Teraz hľadáme budúce mamy, mamy aj ich partnerov, ktorí ju vyskúšajú ako prví.</p>
+          <div class="ctas" id="heroCtas">
+            <a class="btn btn-main" href="#test">Chcem testovať</a>
+            <a class="link" href="zacat.html">Už máš pozývací kód? Ako začať <svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></a>
           </div>
-          <ul class="facts" aria-label="V skratke">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Počas testovania zadarmo</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Bez reklám</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Bez registrácie</li>
-          </ul>
+          <p class="hero-note">Po&nbsp;slovensky · Bez&nbsp;reklám · Bez&nbsp;účtu · Zápisy len v&nbsp;tvojom telefóne</p>
         </div>
-
-        <div class="stage rv" role="img" aria-label="Ukážka domova appky Guguboo: odznak 14. týždňa s kiwi, kruh rýchlych záznamov Bruško, Pre bábätko a Prvý pohyb so stredom Náš deň – Prehľad.">
-          <div class="phone" aria-hidden="true">
-            <!-- Master 3.0: skutočná appka v ukážkovom režime (app.html?ukazka=pred – vymyslené údaje, nič sa neukladá) namiesto kreslenej napodobeniny -->            <div class="screen screen-live"><iframe src="app.html?ukazka=pred" title="Ukážka appky Guguboo" loading="lazy" tabindex="-1"></iframe></div>
-          </div>
-          <div class="float f1" aria-hidden="true"><span class="sq t-fam"><svg class="ic"><use href="#i-lock"/></svg></span><span>Záznamy len v telefóne<small>bez účtu a registrácie</small></span></div>
-          <div class="float f2" aria-hidden="true"><span class="sq t-mama"><svg class="ic"><use href="#i-memory"/></svg></span><span>Fotka bruška<small>uložená v Našich momentoch</small></span></div>
+        <div class="phones">
+          <figure><div class="phone"><img src="web-img/domov-pred.jpg" width="640" height="1385" alt="Domov v tehotenstve: 14. týždeň, asi ako kiwi, skratky Čo je bežné, Tvoje telo, Kalendár, kruh s Pohybmi, Pitným režimom, Čo beriem a Otázkami pre lekára." loading="eager"></div><figcaption>Pred pôrodom</figcaption></figure>
+          <figure><div class="phone"><img src="web-img/domov-po.jpg" width="640" height="1385" alt="Domov po pôrode: meno bábätka a vek, skratky Starostlivosť, Aktivity, Knižka, kruh Kŕmenie, Spánok, Plienky a riadok Dnes stačí jedno." loading="eager"></div><figcaption>Po&nbsp;pôrode</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <!-- ================= PÁS DÔVERY ================= -->
-    <div class="trust">
+    <!-- ================= OBDOBIA ================= -->
+    <section aria-labelledby="h-obdobia">
       <div class="wrap">
-        <ul class="rv">
-          <li><span class="tile t-me"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span>Bez reklám<small>počas testovania zadarmo</small></span></li>
-          <li><span class="tile t-fam"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span>Údaje u teba<small>len v telefóne, záloha do súboru</small></span></li>
-          <li><span class="tile t-baby"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span>Overené zdroje<small>so zdrojom a dátumom</small></span></li>
-          <li><span class="tile t-mama"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Na ploche telefónu<small>Android aj iPhone</small></span></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- ================= AKO TO FUNGUJE ================= -->
-    <section id="ako" aria-labelledby="h-ako">
-      <div class="wrap">
-        <div class="center rv">
-          <p class="eyebrow">Jednoduchý deň</p>
-          <h2 id="h-ako">Zapíš. Pozri sa. <span class="grad">Uchovaj.</span></h2>
-          <p class="intro">Žiadne dlhé formuláre. Čo sa práve stalo, zapíšeš pár ťuknutiami, deň uvidíš v pokojnom prehľade a pekné chvíle si odložíš na neskôr.</p>
-        </div>
-        <div class="steps">
-          <article class="step rv">
-            <span class="num" aria-hidden="true">1</span>
-            <h3>Zapíš ťuknutím</h3>
-            <p>Ťukneš na diel kruhu, otvorí sa malé okno a uložíš. Keď sa pomýliš, hneď po uložení to jedným ťuknutím vrátiš.</p>
-            <div class="viz" aria-hidden="true">
-              <div class="chipline"><span class="chip on"><svg class="ic"><use href="#i-feeding"/></svg>Kŕmenie</span><span class="chip"><svg class="ic"><use href="#i-moon"/></svg>Spánok</span><span class="chip"><svg class="ic"><use href="#i-diaper"/></svg>Plienky</span></div>
-              <div class="toast"><span>Uložené</span><u>Vrátiť</u></div>
-            </div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Pre&nbsp;celú cestu</p>
+        <h2 id="h-obdobia" class="rv">Pred pôrodom aj po&nbsp;ňom</h2>
+        <p class="intro">Guguboo sa mení s&nbsp;tebou&nbsp;– na&nbsp;domove je vždy to, čo sa práve hodí.</p>
+        <div class="two">
+          <article class="card">
+            <h3><span class="sq mama"><svg class="ic" aria-hidden="true"><use href="#i-bellyKick"/></svg></span>Keď čakáš bábätko</h3>
+            <ul class="list">
+              <li><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span><span><b>Tvoj týždeň</b><small>Aké veľké je bábätko a&nbsp;čo sa práve vyvíja.</small></span></li>
+              <li><span class="sq"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><span><b>Rýchle záznamy</b><small>Pohyby, Pitný režim, Čo beriem a&nbsp;Otázky pre&nbsp;lekára; od&nbsp;36.&nbsp;týždňa Kontrakcie. Diely si môžeš upraviť.</small></span></li>
+              <li><span class="sq mama"><svg class="ic" aria-hidden="true"><use href="#i-birthPrep"/></svg></span><span><b>Príprava na&nbsp;pôrod</b><small>Čo zbaliť do&nbsp;pôrodnice a&nbsp;čo pripraviť doma: Taška do&nbsp;pôrodnice, Doma, Doklady.</small></span></li>
+              <li><span class="sq rod"><svg class="ic" aria-hidden="true"><use href="#i-administration"/></svg></span><span><b>Plán · Úrady a&nbsp;doklady</b><small>Tehotenské, Materské, pôrodnica&nbsp;– krok po&nbsp;kroku.</small></span></li>
+            </ul>
           </article>
-          <article class="step rv">
-            <span class="num" aria-hidden="true">2</span>
-            <h3>Pozri si Náš deň</h3>
-            <p>Stred kruhu otvorí dnešné zápisy na jednom mieste. Po pôrode prehľad pošleš cez telefón partnerovi alebo babke – len časy a činnosti.</p>
-            <div class="viz" aria-hidden="true">
-              <div class="row"><time>9:10</time><svg class="ic" style="color:#2f6a8f"><use href="#i-diaper"/></svg>Plienka · Cikalo</div>
-              <div class="row"><time>9:02</time><svg class="ic" style="color:#7d5a10"><use href="#i-moon"/></svg>Spánok · 47 min</div>
-              <div class="row"><time>7:55</time><svg class="ic" style="color:#a24766"><use href="#i-feeding"/></svg>Kŕmenie · 15 min</div>
-            </div>
-          </article>
-          <article class="step rv">
-            <span class="num" aria-hidden="true">3</span>
-            <h3>Uchovaj moment</h3>
-            <p>Fotka bruška, prvé razy a kartičky v Našich momentoch – spomienky, ktoré by inak zapadli v galérii.</p>
-            <div class="viz" aria-hidden="true">
-              <div class="polas">
-                <div class="pola"><div class="ph" style="background:linear-gradient(145deg,#fdecf1,#f6c89f)"><svg class="ic" style="color:#a24766"><use href="#i-camera"/></svg></div>Bruško</div>
-                <div class="pola"><div class="ph" style="background:linear-gradient(145deg,#f4f0ff,#d9cff3)"><svg class="ic" style="color:#5f4fb1"><use href="#i-sparkle"/></svg></div>Prvé razy</div>
-                <div class="pola"><div class="ph" style="background:linear-gradient(145deg,#e5f3ee,#eaf4fb)"><svg class="ic" style="color:#24715f"><use href="#i-cards"/></svg></div>Kartička</div>
-              </div>
-            </div>
+          <article class="card">
+            <h3><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span>Keď je bábätko na&nbsp;svete</h3>
+            <ul class="list">
+              <li><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-breastfeed"/></svg></span><span><b>Kŕmenie, Spánok, Plienky</b><small>Zápis z&nbsp;domova na&nbsp;pár ťuknutí, kŕmenie a&nbsp;spánok aj s&nbsp;časom.</small></span></li>
+              <li><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span><span><b>Tvoj mesiac</b><small>Čo v&nbsp;tomto veku robí veľa bábätiek&nbsp;– každé má vlastné tempo.</small></span></li>
+              <li><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-swaddle"/></svg></span><span><b>Starostlivosť, Zdravotná knižka, Aktivity</b><small>Plač a&nbsp;teplota, prehliadky a&nbsp;očkovanie, nápady na&nbsp;hru podľa veku.</small></span></li>
+              <li><span class="sq rod"><svg class="ic" aria-hidden="true"><use href="#i-memory"/></svg></span><span><b>Naše momenty</b><small>Prvé razy, časová os, albumy a&nbsp;Kartička narodenia.</small></span></li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= CESTA OBDOBIAMI ================= -->
-    <section class="tint" aria-labelledby="h-cesta">
+    <!-- ================= TAKTO VYZERÁ APPKA ================= -->
+    <section id="co-najdes" aria-labelledby="h-co">
       <div class="wrap">
-        <div class="rv">
-          <p class="eyebrow">Mení sa s tebou</p>
-          <h2 id="h-cesta">Od bruška po <span class="grad">prvé narodeniny</span></h2>
-          <p class="intro">Jedna appka od tehotenstva po prvý rok. Keď v appke ťukneš na „Bábätko je na svete?“, nič neprenášaš – domov sa prispôsobí tomu, čo práve potrebuješ.</p>
-        </div>
-        <div class="journey">
-          <article class="stop rv">
-            <span class="dot" style="background:var(--mama-bg);color:var(--mama)" aria-hidden="true"><svg class="ic"><use href="#i-mama"/></svg></span>
-            <span class="when">Tehotenstvo</span>
-            <h3>Týždeň po týždni</h3>
-            <ul>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Veľkosť bábätka orientačne ovocím</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>V kruhu Bruško, Pre bábätko a Prvý pohyb (potom Pohyby)</li>
-            </ul>
-          </article>
-          <article class="stop rv">
-            <span class="dot" style="background:var(--me-bg);color:var(--me)" aria-hidden="true"><svg class="ic"><use href="#i-clock"/></svg></span>
-            <span class="when">Od 36. týždňa</span>
-            <h3>Pokojne pred pôrodom</h3>
-            <ul>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>V kruhu Pohyby, Kontrakcie a Bruško</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Otázky pre lekára na jednom mieste</li>
-            </ul>
-          </article>
-          <article class="stop rv">
-            <span class="dot" style="background:var(--baby-bg);color:var(--baby)" aria-hidden="true"><svg class="ic"><use href="#i-baby"/></svg></span>
-            <span class="when">Prvé týždne</span>
-            <h3>Kŕmenie, spánok, plienky</h3>
-            <ul>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Zápis pár ťuknutiami, aj v noci</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Telo po pôrode – čo je bežné</li>
-            </ul>
-          </article>
-          <article class="stop rv">
-            <span class="dot" style="background:var(--fam-bg);color:var(--fam)" aria-hidden="true"><svg class="ic"><use href="#i-family"/></svg></span>
-            <span class="when">Do 1. roka</span>
-            <h3>Rodina a spomienky</h3>
-            <ul>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Úrady a príspevky so zdrojom a dátumom kontroly</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Prvé razy a Naše momenty</li>
-            </ul>
-          </article>
-        </div>
-        <p class="goal rv"><svg class="ic" aria-hidden="true"><use href="#i-memory"/></svg>Cieľ: 1. narodeniny</p>
-        <p class="scope">Guguboo dnes pokrýva tehotenstvo a prvý rok bábätka. Obdobie po prvom roku dopracujeme neskôr.</p>
-      </div>
-    </section>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Takto vyzerá appka</p>
+        <h2 id="h-co" class="rv">Pokojne, jednoducho, po&nbsp;slovensky</h2>
 
-    <!-- ================= FUNKCIE ================= -->
-    <section id="funkcie" aria-labelledby="h-fun">
-      <div class="wrap">
-        <div class="center rv">
-          <p class="eyebrow">Čo appka vie</p>
-          <h2 id="h-fun">Čo ti Guguboo <span class="grad">uľahčí</span></h2>
-          <p class="intro">Praktické aj osobné spolu – rozdelené tak, ako v appke: Bábätko, Mama a Rodina.</p>
-        </div>
-
-        <!-- 1 Týždeň po týždni -->
-        <div class="feat rv">
-          <div>
-            <span class="area a-baby"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg>Bábätko</span>
-            <h3>Tehotenstvo týždeň po týždni</h3>
-            <p>Ako rastie bábätko a čo sa deje s tvojím telom. Veľkosť ukážeme orientačne okrúhlym ovocím, podrobnosti s jemnou ilustráciou nájdeš v Tvojom týždni.</p>
-            <p>Po pôrode na to nadviaže Tvoj mesiac – len overené vety so zdrojom.</p>
-            <ul class="ticks">
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Krátko na prvý pohľad, viac pod „Viac“</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pri texte odkaz na zdroj (NHS)</li>
+        <div class="feat">
+          <div class="txt">
+            <span class="area"><span class="sq"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span>Domov</span>
+            <h3>Zápis priamo z&nbsp;domova</h3>
+            <p>V&nbsp;kruhu na&nbsp;domove sú tvoje Rýchle záznamy. Ťuk nič neuloží hneď&nbsp;– otvorí malé okno s&nbsp;veľkými tlačidlami a&nbsp;uložené hneď vrátiš. Kým bábätko spí alebo sa kŕmi, v&nbsp;strede kruhu beží čas.</p>
+            <ul class="mini">
+              <li><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-breastfeed"/></svg></span>Kŕmenie</li>
+              <li><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-sleepZ"/></svg></span>Spánok</li>
+              <li><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-diaperFront"/></svg></span>Plienky</li>
             </ul>
           </div>
-          <div class="feat-art" role="img" aria-label="Ukážka okna Tvoj týždeň: 14. týždeň, bábätko má približne 8,5 centimetra, ako kiwi. Zdroj NHS.">
-            <div class="win" aria-hidden="true">
-              <div class="win-h"><b>Tvoj týždeň</b><span class="x">×</span></div>
-              <div class="week-art">
-                <div class="badge"><div><b>14</b><span>TÝŽDEŇ</span></div></div>
-                <div><strong style="font-size:17px">2. trimester</strong><br><span style="color:var(--muted);font-weight:600;font-size:14px">Ako rastie bábätko a čo sa deje s tvojím telom.</span></div>
-              </div>
-              <div class="big-fruit" style="margin-top:18px"></div>
-              <p class="size"><b>približne 8,5 cm</b>ako kiwi</p>
-              <span class="src"><svg class="ic" style="width:16px;height:16px"><use href="#i-book"/></svg>Zdroj: NHS (zhrnuté)</span>
-            </div>
-          </div>
+          <figure class="window rv"><img src="web-img/okno-krmenie.jpg" width="640" height="731" alt="Okno Kŕmenie: koľko kŕmení bolo dnes, kedy naposledy, ľavý a pravý prsník a fľaša." loading="lazy"></figure>
         </div>
 
-        <!-- 2 Kruh -->
-        <div class="feat flip rv">
-          <div>
-            <span class="area a-home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Domov</span>
-            <h3>Kruh rýchlych záznamov so živým stredom</h3>
-            <p>Najčastejšie veci zapíšeš priamo z domova. Keď niečo beží – napríklad spánok –, stred kruhu ukazuje čas a jedným ťuknutím to ukončíš. Inak stred otvorí Náš deň (večer a v noci Naša noc) – prehľad dnešných zápisov.</p>
-            <p>Pri dieloch vidíš, kedy bol posledný záznam. Bez počítadiel a bez výčitiek – po 24 hodinách údaj z kruhu zmizne.</p>
-            <ul class="ticks">
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Ťuk nikdy neuloží hneď – najprv malé okno</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Po uložení „Uložené · Vrátiť“</li>
-              <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Od 36. týždňa sú v kruhu Pohyby, Kontrakcie a Bruško</li>
+        <div class="feat flip">
+          <div class="txt">
+            <span class="area"><span class="sq baby"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span>Bábätko</span>
+            <h3>Týždeň po&nbsp;týždni, mesiac po&nbsp;mesiaci</h3>
+            <p>Tvoj týždeň ukáže, aké veľké je bábätko a&nbsp;čo sa práve vyvíja. Po&nbsp;pôrode ťa sprevádza Tvoj mesiac. Texty o&nbsp;vývoji sú z&nbsp;verejných zdravotníckych zdrojov (napríklad NHS a&nbsp;CDC), pri&nbsp;každom je zdroj a&nbsp;dátum overenia. Ilustrácia a&nbsp;prirovnania k&nbsp;ovociu sú orientačné.</p>
+          </div>
+          <div class="phone rv" style="margin-inline:auto"><img src="web-img/tvoj-tyzden.jpg" width="640" height="1385" alt="Tvoj týždeň: 14. týždeň, ilustrácia bábätka, veľké asi ako kiwi, približne 8,5 cm a Čo sa práve vyvíja." loading="lazy"></div>
+        </div>
+
+        <div class="feat">
+          <div class="txt">
+            <span class="area"><span class="sq rod"><svg class="ic" aria-hidden="true"><use href="#i-listChecks"/></svg></span>Rodina</span>
+            <h3>Dnes stačí jedno</h3>
+            <p>Na&nbsp;domove je len jedna vec, ktorá je na&nbsp;rade&nbsp;– napríklad Tehotenské alebo Prídavok na&nbsp;dieťa. Celý Plán je v&nbsp;jednom okne: Doma, Pôrodnica, Doklady aj Rodina. Úrady a&nbsp;doklady ti ukážu, čo, kedy a&nbsp;kde vybaviť&nbsp;– s&nbsp;orientačnými sumami a&nbsp;dátumom overenia. O&nbsp;nároku vždy rozhoduje úrad.</p>
+            <ul class="mini">
+              <li><span class="sq rod"><svg class="ic" aria-hidden="true"><use href="#i-listChecks"/></svg></span>Plán</li>
+              <li><span class="sq rod"><svg class="ic" aria-hidden="true"><use href="#i-administration"/></svg></span>Úrady a&nbsp;doklady</li>
+              <li><span class="sq rod"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span>Kalendár</li>
             </ul>
           </div>
-          <div class="feat-art">
-            <div class="seg" role="group" aria-label="Ukážka kruhu">
-              <button type="button" data-ring="po" aria-pressed="true">Po pôrode</button>
-              <button type="button" data-ring="pred" aria-pressed="false">Tehotenstvo</button>
-            </div>
-            <div class="ring-wrap">
-              <svg class="ring" id="demo-ring" viewBox="0 0 300 300" role="img" aria-labelledby="demo-ring-t">
-                <title id="demo-ring-t">Kruh po pôrode: Kŕmenie, Spánok, Plienky. V strede: Spí 47:12, Zobudilo sa.</title>
-                <use href="#ring-segs"/>
-                <text class="lbl c1"><textPath href="#arc-a" startOffset="50%" text-anchor="middle" dominant-baseline="middle" data-l="1">Kŕmenie</textPath></text>
-                <text class="lbl c2"><textPath href="#arc-b" startOffset="50%" text-anchor="middle" dominant-baseline="middle" data-l="2">Spánok</textPath></text>
-                <text class="lbl c3"><textPath href="#arc-c" startOffset="50%" text-anchor="middle" dominant-baseline="middle" data-l="3">Plienky</textPath></text>
-                <circle class="pulse" cx="150" cy="150" r="64" fill="#d9cff3"/>
-                <circle cx="150" cy="150" r="60" fill="url(#g-mid)"/>
-                <text class="ct" x="150" y="134" font-size="15" data-c="1">Spí</text>
-                <text class="ct" x="150" y="160" font-size="26" data-c="2">47:12</text>
-                <rect x="104" y="170" width="92" height="24" rx="12" fill="#5f4fb1" data-c="bg"/>
-                <text class="ct" x="150" y="186.5" font-size="11.5" fill="#fff" style="fill:#fff" data-c="3">Zobudilo sa</text>
-              </svg>
-              <div class="float r1" aria-hidden="true" data-f="1"><span class="sq t-mama"><svg class="ic"><use href="#i-clock"/></svg></span><span><b data-f-t>Kŕmenie</b><small data-f-s>pred 2 h · ľavý</small></span></div>
-              <div class="float r2" aria-hidden="true"><span class="sq" style="background:#2f2a45;color:#fff"><svg class="ic"><use href="#i-check"/></svg></span><span>Uložené<small>Vrátiť</small></span></div>
-            </div>
-          </div>
+          <div class="phone rv" style="margin-inline:auto"><img src="web-img/plan.jpg" width="640" height="1385" alt="Plán: Teraz – Tehotenské, ako na to a Ulož kontakt na gynekológa; Príprava podľa oblastí – Doma, Pôrodnica, Doklady." loading="lazy"></div>
         </div>
 
-        <!-- 3 Mama -->
-        <div class="feat rv">
-          <div>
-            <span class="area a-mama"><svg class="ic" aria-hidden="true"><use href="#i-mama"/></svg>Mama</span>
-            <h3>Čas pre teba</h3>
-            <p>Navrchu v Mame je malá chvíľa len pre teba. Jedným ťuknutím hneď niečo, čo môže pomôcť – napríklad Dýchaj so mnou –, bez otázok. Potom tri časti: Oddych, Telo a Opora. Nič sa neukladá, nič sa nehodnotí – žiadne body ani odmeny.</p>
-            <p>V časti Telo po pôrode nájdeš, čo je bežné, so zdrojom a s pokojnou vetou, kedy sa ozvať lekárovi. Nič nediagnostikuje ani neradí liečbu. Otázku si jedným ťuknutím zapíšeš do Otázok pre lekára.</p>
+        <div class="feat flip">
+          <div class="txt">
+            <span class="area"><span class="sq mama"><svg class="ic" aria-hidden="true"><use href="#i-mama"/></svg></span>Mama</span>
+            <h3>Aj čas pre&nbsp;teba</h3>
+            <p>Čas pre&nbsp;teba ponúka krátke chvíle&nbsp;– Oddych, Telo a&nbsp;Opora&nbsp;– bez&nbsp;počítania a&nbsp;hodnotenia, aj Zvuk na&nbsp;upokojenie (dážď, more alebo hnedý šum). V&nbsp;Mame je aj Pitný režim a&nbsp;Nálada a&nbsp;podpora, po&nbsp;pôrode Nálada a&nbsp;spánok.</p>
+            <ul class="mini">
+              <li><span class="sq mama"><svg class="ic" aria-hidden="true"><use href="#i-coffee"/></svg></span>Čas pre&nbsp;teba</li>
+              <li><span class="sq mama"><svg class="ic" aria-hidden="true"><use href="#i-moodBubble"/></svg></span>Nálada a&nbsp;podpora</li>
+              <li><span class="sq mama"><svg class="ic" aria-hidden="true"><use href="#i-glassWater"/></svg></span>Pitný režim</li>
+            </ul>
           </div>
-          <div class="feat-art" role="img" aria-label="Ukážka Čas pre teba s časťami Oddych, Telo a Opora a karta Telo po pôrode.">
-            <div class="stack" aria-hidden="true">
-              <!-- UI 16. 11. (Product Lead): v appke je Čas pre teba karta navrchu Mamy s tromi tlačidlami, nie kruh -->
-              <div class="win me-card">
-                <div class="win-h"><span class="tile t-mama" style="width:38px;height:38px;border-radius:12px"><svg class="ic" style="width:20px;height:20px"><use href="#i-mama"/></svg></span><b>Čas pre teba</b></div>
-                <span class="me-now"><svg class="ic"><use href="#i-wave"/></svg>Dýchaj so mnou</span>
-                <div class="me-btns">
-                  <span><svg class="ic"><use href="#i-moon"/></svg>Oddych</span>
-                  <span><svg class="ic"><use href="#i-exercise"/></svg>Telo</span>
-                  <span><svg class="ic"><use href="#i-memory"/></svg>Opora</span>
-                </div>
-              </div>
-              <div class="win">
-                <div class="win-h"><b>Telo po pôrode</b></div>
-                <div class="info"><b>Čo je bežné</b>Krátko a pokojne, so zdrojom (NHS). Každé telo sa zotavuje inak.</div>
-                <span class="ask-doc"><svg class="ic"><use href="#i-pen"/></svg>Zapísať ako otázku pre lekára</span>
-              </div>
-            </div>
-          </div>
+          <div class="phone rv" style="margin-inline:auto"><img src="web-img/mama.jpg" width="640" height="1385" alt="Mama: Čas pre teba s voľbami Oddych, Telo, Opora, Pitný režim, Nálada a podpora, Tvoje telo, Čo je bežné, Jedlo a pohyb a Príprava na pôrod." loading="lazy"></div>
         </div>
 
-        <!-- 4 Úrady -->
-        <div class="feat flip rv">
-          <div>
-            <span class="area a-fam"><svg class="ic" aria-hidden="true"><use href="#i-family"/></svg>Rodina</span>
-            <h3>Úrady a príspevky na Slovensku</h3>
-            <p>Prehľad toho, čo sa ťa práve týka: čo vybaviť a čo sa vybaví samo. Pri položke nájdeš, kedy a kde, orientačnú sumu a odkaz na oficiálnu stránku s dátumom kontroly. Úlohy s termínom sa ukážu aj v Pláne.</p>
-            <p>Maximálne sumy tehotenského a materského sú doplnené aj podľa pravidiel Sociálnej poisťovne na rok 2027.</p>
-            <p>Sumy a úradné údaje pravidelne overujeme na oficiálnych stránkach; pri každej sume v appke je dátum overenia.</p><!-- Master 4.1 (Samo) -->
-            <p class="fine" style="margin-top:0">Sumy sú orientačné – presnú výšku určí úrad v rozhodnutí a záväzné je vždy znenie na oficiálnej stránke. Guguboo nenahrádza právne poradenstvo.</p>
+        <div class="feat">
+          <div class="txt">
+            <span class="area"><span class="sq rod"><svg class="ic" aria-hidden="true"><use href="#i-memory"/></svg></span>Rodina</span>
+            <h3>Malé chvíle, ktoré si odložíš</h3>
+            <p>V&nbsp;Našich momentoch zapíšeš prvý úsmev či prvú prechádzku jedným ťuknutím. K&nbsp;tomu časová os, albumy a&nbsp;Kartička narodenia, ktorú pošleš blízkym.</p>
           </div>
-          <div class="feat-art" role="img" aria-label="Ukážka okna Úrady a doklady: na vybavenie tehotenské a materské s orientačnou maximálnou sumou pre rok 2027, neskôr rodný list a príspevok pri narodení dieťaťa. Zdroj Sociálna poisťovňa, sumy overené 16. 11. 2026.">
-            <div class="win" aria-hidden="true">
-              <div class="win-h"><span class="tile t-fam" style="width:38px;height:38px;border-radius:12px"><svg class="ic" style="width:20px;height:20px"><use href="#i-admin"/></svg></span><b>Úrady a doklady</b><span class="x">×</span></div>
-              <!-- UI 16. 11. (Product Lead): skupiny ako v appke, nie časová os (tá je až Fáza 2); texty položiek nezmenené -->
-              <div class="grp">
-                <p class="grp-h">Na vybavenie</p>
-                <div class="t-item"><b>Tehotenské</b><span>Sociálna poisťovňa · orientačne najviac 479,40 € mesačne (30-dňový mesiac), ak nárok vznikne v roku 2027</span></div>
-                <div class="t-item"><b>Materské</b><span>Sociálna poisťovňa · orientačne najviac 2 396,80 € mesačne (30-dňový mesiac), ak nárok vznikne v roku 2027</span></div>
-              </div>
-              <div class="grp">
-                <p class="grp-h grp-closed">Toto sa vybaví samo</p>
-              </div>
-              <div class="grp">
-                <p class="grp-h">Neskôr</p>
-                <div class="t-item"><b>Rodný list</b><span>Matričný úrad · vybaví sa samo</span></div>
-                <div class="t-item"><b>Príspevok pri narodení dieťaťa</b><span>ÚPSVaR / MPSVR SR · vybaví sa samo</span></div>
-              </div>
-              <span class="src"><svg class="ic" style="width:16px;height:16px"><use href="#i-book"/></svg>Zdroj: Sociálna poisťovňa (socpoist.sk) · sumy overené 16. 11. 2026</span>
-            </div>
-          </div>
+          <div class="phone rv" style="margin-inline:auto"><img src="web-img/prve-razy.jpg" width="640" height="1385" alt="Prvé razy: dlaždice Prvý deň doma, Prvýkrát so starými rodičmi, Prvá prechádzka, Prvý úsmev, Prvý smiech a ďalšie." loading="lazy"></div>
         </div>
 
-        <!-- 5 Momenty a kalendár -->
-        <div class="feat rv">
-          <div>
-            <span class="area a-fam"><svg class="ic" aria-hidden="true"><use href="#i-family"/></svg>Rodina</span>
-            <h3>Naše momenty a kalendár</h3>
-            <p>Fotka bruška, prvé razy a kartičky – spomienky na jednom mieste, v tvojom telefóne.</p>
-            <p>Do Kalendára si zapíšeš termíny. Udalosť pošleš partnerovi cez telefón ako správu – a ak to telefón dovolí, aj so súborom, ktorý si uloží do svojho kalendára.</p>
-          </div>
-          <div class="feat-art" role="img" aria-label="Ukážka: Naše momenty s fotkou bruška a prvými razmi, a udalosť z Kalendára poslaná partnerovi správou.">
-            <div class="stack" aria-hidden="true">
-              <div class="win">
-                <div class="win-h"><b>Naše momenty</b></div>
-                <div class="polas">
-                  <div class="pola"><div class="ph" style="background:linear-gradient(145deg,#fdecf1,#f6c89f)"><svg class="ic" style="color:#a24766"><use href="#i-camera"/></svg></div>20. týždeň</div>
-                  <div class="pola"><div class="ph" style="background:linear-gradient(145deg,#f4f0ff,#d9cff3)"><svg class="ic" style="color:#5f4fb1"><use href="#i-sparkle"/></svg></div>Prvý úsmev</div>
-                  <div class="pola"><div class="ph" style="background:linear-gradient(145deg,#e5f3ee,#eaf4fb)"><svg class="ic" style="color:#24715f"><use href="#i-cards"/></svg></div>Kartička</div>
-                </div>
-              </div>
-              <div class="win">
-                <div class="win-h"><span class="tile t-fam" style="width:38px;height:38px;border-radius:12px"><svg class="ic" style="width:20px;height:20px"><use href="#i-calendar"/></svg></span><b>Kalendár</b></div>
-                <div class="row" style="background:var(--bg)"><time>ut 10:00</time>Návšteva u pediatra</div>
-                <div class="share"><b>Poslať partnerovi</b>Správa s termínom, kde to telefón dovolí, aj súbor do kalendára.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bento – ďalšie -->
-        <div class="bento" style="margin-top:28px">
-          <article class="b b-3 rv">
-            <span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
-            <h3>GuguChat – navigátor po appke</h3>
-            <p>Napíš, čo hľadáš, a GuguChat ťa navedie na správne miesto v appke. Odpovedá podľa pevných pravidiel z overeného obsahu appky – nie je to lekár ani umelá inteligencia a nič nediagnostikuje.</p>
-            <div class="chat" aria-hidden="true">
-              <span class="bub me">kde sú fotky?</span>
-              <span class="bub gg">Fotky a spomienky sú v Naše momenty – v časovej osi sa zapisujú samy.<br><span class="chip">Časová os</span></span>
-            </div>
-          </article>
-          <article class="b b-3 rv">
-            <span class="tile t-baby"><svg class="ic" aria-hidden="true"><use href="#i-question"/></svg></span>
-            <h3>Otázky pre lekára</h3>
-            <p>Čo ťa napadne cez deň, zapíšeš si na jedno miesto – aby ti na prehliadke nič neušlo.</p>
-            <div class="qs" aria-hidden="true">
-              <div class="chipline"><span class="chip on">Pre mňa</span><span class="chip">Pre bábätko</span></div>
-              <div class="q">Na čo sa opýtať pri ďalšej kontrole</div>
-            </div>
-          </article>
-          <article class="b b-2 rv">
-            <span class="tile t-baby"><svg class="ic" aria-hidden="true"><use href="#i-weather"/></svg></span>
-            <h3>Počasie a oblečenie</h3>
-            <p>Podľa mesta alebo približnej polohy ukáže, ako obliecť bábätko a čo zobrať – rady z verejných zdrojov (NHS, AAP, WHO…) s odkazom. Mesto alebo polohu pošleme len službe Open-Meteo, polohu si neukladáme.</p>
-            <div class="wx" aria-hidden="true"><svg class="ic"><use href="#i-weather"/></svg><div><b>8 °C</b><small>pocitovo 6 °C</small></div></div>
-          </article>
-          <article class="b b-2 rv">
-            <span class="tile t-fam"><svg class="ic" aria-hidden="true"><use href="#i-family"/></svg></span>
-            <h3>Pre partnera</h3>
-            <p>Po pôrode mu pošleš prehľad dňa (len časy a činnosti) a kedykoľvek udalosti z kalendára – správou cez telefón, bez účtu. Spoločný účet a synchronizácia zatiaľ nie sú.</p>
-            <ul class="mini-list" aria-hidden="true"><li><svg class="ic"><use href="#i-checklist"/></svg>Poslať prehľad</li><li><svg class="ic"><use href="#i-calendar"/></svg>Poslať partnerovi</li></ul>
-          </article>
-          <article class="b b-2 rv">
-            <span class="tile t-me"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span>
-            <h3>Všetko na jedno ťuknutie</h3>
-            <p>Hľadanie rozumie aj hovorovým slovám a preklepom. Pod ním všetky funkcie v skupinách Bábätko, Mama, Rodina.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PRE KOHO ================= -->
-    <section class="tint" aria-labelledby="h-komu">
-      <div class="wrap">
-        <div class="rv">
-          <p class="eyebrow">Pre koho</p>
-          <h2 id="h-komu">Pre koho je Guguboo</h2>
-        </div>
-        <div class="who">
-          <article class="rv" style="background:var(--mama-bg)"><span class="tile" style="color:var(--mama)"><svg class="ic" aria-hidden="true"><use href="#i-mama"/></svg></span><h3>Keď čakáš bábätko</h3><p>Od prvých týždňov až po pôrod, s pokojným prehľadom toho, čo ťa čaká.</p></article>
-          <article class="rv" style="background:var(--baby-bg)"><span class="tile" style="color:var(--baby)"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span><h3>Keď už máš bábätko do 1 roka</h3><p>Denné záznamy, starostlivosť, aktivity a prvé spomienky na jednom mieste.</p></article>
-          <article class="rv" style="background:var(--fam-bg)"><span class="tile" style="color:var(--fam)"><svg class="ic" aria-hidden="true"><use href="#i-family"/></svg></span><h3>Pre partnera</h3><p>Termíny z kalendára a prehľad dňa si môžete posielať cez telefón, aby ste ich mali obaja.</p></article>
+        <div class="also">
+          <div><span class="sq"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><div><h3>GuguChat</h3><p>Napíš, čo hľadáš, a&nbsp;GuguChat ťa nasmeruje na&nbsp;správne miesto v&nbsp;appke. Odpovedá len z&nbsp;obsahu appky so&nbsp;zdrojom&nbsp;– čo nevie, povie na&nbsp;rovinu. Pri&nbsp;otázkach o&nbsp;zdraví nič neposudzuje a&nbsp;otázku si môžeš zapísať pre&nbsp;lekára.</p></div></div>
+          <div><span class="sq"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><div><h3>Nočný režim</h3><p>Stlmí farby, aby appka pri&nbsp;nočnom kŕmení menej svietila. Zapneš ho ikonou mesiaca hore na&nbsp;domove.</p></div></div>
         </div>
       </div>
     </section>
 
     <!-- ================= SÚKROMIE ================= -->
-    <section id="sukromie" aria-labelledby="h-sukr">
+    <section id="sukromie" class="privacy" aria-labelledby="h-sukr">
       <div class="wrap">
-        <div class="dark rv">
-          <div>
-            <div class="lockart" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></div>
-            <p class="eyebrow">Súkromie</p>
-            <h2 id="h-sukr">Tvoje údaje ostávajú u teba</h2>
-            <p>Všetko, čo si v appke zapíšeš, sa ukladá len v tvojom telefóne – bez účtu a bez posielania na náš server. Jediná výnimka je počasie: keď si ho zistíš, službe Open-Meteo pošleme len mesto alebo približnú polohu, nič o tebe ani o bábätku.</p>
-            <p><a href="sukromie.html" style="color:#fff;font-weight:700">Ochrana súkromia</a></p>
-          </div>
-          <ul>
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Len v telefóne</b>Záznamy, fotky aj otázky ostávajú v tvojom zariadení – von idú, len keď ich pošleš ty.</span></li>
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><span><b>Záloha do súboru</b>Zálohu si uložíš ako súbor a kedykoľvek ju obnovíš. Hodí sa – ak vymažeš údaje prehliadača alebo zmeníš telefón, bez zálohy sa záznamy stratia.</span></li>
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span><b>Bez registrácie</b>Žiadny účet, žiadne heslo. Odpovieš na tri krátke otázky a ideš.</span></li>
-          </ul>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Súkromie a&nbsp;dôvera</p>
+        <h2 id="h-sukr" class="rv">Tvoje údaje ostávajú u&nbsp;teba</h2>
+        <div class="grid4">
+          <article class="card"><span class="sq"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></span><h3>Zápisy len v&nbsp;telefóne</h3><p>Kŕmenie, spánok, poznámky aj fotky sú uložené len v&nbsp;tvojom telefóne. My ich nevidíme a&nbsp;nepotrebuješ účet.</p></article>
+          <article class="card"><span class="sq"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>PIN pri&nbsp;otvorení</h3><p>Appka sa zamkne pri&nbsp;otvorení a&nbsp;po&nbsp;5&nbsp;minútach na&nbsp;pozadí. PIN chráni appku pred zvedavým pohľadom&nbsp;– zápisy v&nbsp;telefóne zatiaľ nie sú zašifrované, Môj súkromný denník áno.</p></article>
+          <article class="card"><span class="sq"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><h3>Záloha je tvoj súbor</h3><p>So&nbsp;všetkými zápismi, aj s&nbsp;fotkami a&nbsp;nahrávkami. Súbor nie je zašifrovaný&nbsp;– ulož ho na&nbsp;bezpečné miesto a&nbsp;nikomu ho neposielaj. Hodí sa pri&nbsp;novom telefóne.</p></article>
+          <article class="card"><span class="sq"><svg class="ic" aria-hidden="true"><use href="#i-envelope"/></svg></span><h3>Von ide len to, čo pošleš alebo dovolíš</h3><p>Správu cez&nbsp;Daj nám vedieť pošleš, len keď chceš&nbsp;– s&nbsp;verziou appky, typom telefónu, poslednými obrazovkami a&nbsp;číslom tvojho kódu, takže vieme, od&nbsp;koho je. So&nbsp;súhlasom aj počty bez&nbsp;mena a&nbsp;bez&nbsp;cookies&nbsp;– ktoré časti appky sa otvárajú. Pri&nbsp;Počasí sa pošle len mesto alebo približná poloha (asi 10&nbsp;km).</p></article>
         </div>
-        <div class="honest rv">
-          <span class="tile t-baby"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
-          <p><b>Informujeme, neradíme</b>Guguboo je sprievodca, nie zdravotnícka aplikácia. Nenahrádza lekára ani pôrodnú asistentku. Pri zdravotných témach ukáže, čo je bežné, so zdrojom – a pokojne pripomenie, kedy sa ozvať lekárovi. Nediagnostikuje a neradí liečbu.</p>
+        <div class="quote">
+          <blockquote>Guguboo informuje, neradí&nbsp;– pri&nbsp;otázkach o&nbsp;zdraví ti najlepšie pomôže tvoj lekár.</blockquote>
+          <p>Informácie o&nbsp;zdraví a&nbsp;vývoji sú z&nbsp;verejných zdravotníckych zdrojov a&nbsp;úradné veci z&nbsp;oficiálnych stránok. Pri&nbsp;každej informácii je zdroj a&nbsp;dátum overenia.</p>
+          <ul class="src" aria-label="Zdroje"><li>Napríklad:</li><li>NHS</li><li>CDC</li><li>WHO</li><li>slovensko.sk</li><li>socpoist.sk</li></ul>
         </div>
+        <a class="link" href="sukromie.html" style="margin-top:12px">Ochrana súkromia <svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></a>
       </div>
     </section>
 
-    <!-- ================= NA PLOCHU ================= -->
-    <section class="tint" id="plocha" aria-labelledby="h-plocha">
-      <div class="wrap">
-        <div class="rv">
-          <p class="eyebrow">Ako appka</p>
-          <h2 id="h-plocha">Maj Guguboo po ruke na ploche</h2>
-          <p class="intro">Guguboo nie je v obchode s aplikáciami. Otvoríš ho v prehliadači a pridáš si ho na plochu ako bežnú appku.</p>
-        </div>
-        <div class="install">
-          <article class="rv"><h3><span class="tile t-fam"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span>Android (Chrome)</h3><ol><li>Otvor Guguboo v Chrome.</li><li>Ťukni na ⋮ vpravo hore.</li><li>Vyber „Pridať na plochu“ alebo „Inštalovať aplikáciu“.</li><li>Potvrď.</li></ol></article>
-          <article class="rv"><h3><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span>iPhone (Safari)</h3><ol><li>Otvor Guguboo v Safari.</li><li>Ťukni na Zdieľať (štvorček so šípkou).</li><li>Vyber „Pridať na plochu“.</li><li>Ťukni na „Pridať“.</li></ol></article>
-        </div>
-        <p class="fine">Rovnaký návod nájdeš aj v appke: Všetko → Appka a záloha.</p>
-      </div>
-    </section>
-
-    <!-- ================= TESTOVANIE ================= -->
-    <section id="testovanie" aria-labelledby="test">
+    <!-- ================= AKO PREBIEHA TEST + PRIHLÁŠKA ================= -->
+    <section id="test" aria-labelledby="h-test">
       <div class="wrap test">
-        <div class="test-side rv">
-          <p class="eyebrow">Testovanie</p>
-          <h2 id="test">Pomôž nám Guguboo vylepšiť</h2>
-          <p class="intro" style="margin-bottom:12px">Hľadáme mamičky a budúce mamičky, ktoré si appku vyskúšajú a povedia nám, čo im pomáha a čo nie. Ozveme sa e-mailom.</p>
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Ako prebieha test</p>
+          <h2 id="h-test" class="rv">Pomôž nám Guguboo vylepšiť</h2>
+          <p class="intro">Hľadáme budúce mamy, mamy aj ich partnerov, ktorí si appku vyskúšajú a&nbsp;povedia nám, čo pomáha a&nbsp;čo nie. Miest je zatiaľ málo&nbsp;– ozveme sa ti <span class="nw">e-mailom</span>.</p>
+          <ol class="how">
+            <li>Prihlásiš sa&nbsp;– prezývka, <span class="nw">e-mail</span> a&nbsp;dve krátke voľby.</li>
+            <li>Keď na&nbsp;teba príde rad, pošleme ti <span class="nw">e-mailom</span> pozývací kód a&nbsp;návod pre&nbsp;tvoj telefón.</li>
+            <li>Približne 2&nbsp;týždne používaš appku bežne, len keď sa ti hodí, a&nbsp;občas nám povieš, čo pomáha&nbsp;– v&nbsp;appke cez&nbsp;Rodina → Daj nám vedieť.</li>
+          </ol>
           <ul class="ticks">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Stačí prezývka a e-mail</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Počas testovania zadarmo</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Súhlas môžeš kedykoľvek odvolať</li>
           </ul>
         </div>
-        <form name="testerky" method="POST" action="dakujeme.html" data-netlify="true" netlify-honeypot="bot-field" novalidate class="rv">
+        <form name="testerky" method="POST" action="dakujeme.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
           <input type="hidden" name="form-name" value="testerky">
           <p class="hp"><label>Toto pole nevypĺňaj <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="field">
             <label for="f-name">Prezývka alebo meno</label>
             <input id="f-name" name="meno" type="text" autocomplete="given-name" required maxlength="60">
-            <small>Stačí, ako ťa máme oslovovať.</small>
+            <small>Napíš, ako ťa môžeme oslovovať.</small>
             <p class="err" id="e-name"></p>
           </div>
           <div class="field">
-            <label for="f-mail">Tvoj e-mail</label>
+            <label for="f-mail">Tvoj <span class="nw">e-mail</span></label>
             <input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="120">
-            <small>Použijeme ho len na kontakt k testovaniu.</small>
+            <small>Použijeme ho len na&nbsp;kontakt k&nbsp;testovaniu.</small>
             <p class="err" id="e-mail"></p>
           </div>
           <fieldset class="field">
             <!-- Security & Privacy: záujem o časť appky, nie stav osoby; bez týždňa a dátumov (minimalizácia, čl. 9 GDPR) -->
             <legend>Ktorú časť Guguboo chceš vyskúšať?</legend>
             <div class="choices">
-              <label><input type="radio" name="cast" value="cakanie-na-babatko" required> Obdobie čakania na bábätko</label>
-              <label><input type="radio" name="cast" value="prvy-rok"> Prvý rok s bábätkom</label>
+              <label><input type="radio" name="cast" value="cakanie-na-babatko" required> Obdobie čakania na&nbsp;bábätko</label>
+              <label><input type="radio" name="cast" value="prvy-rok"> Prvý rok s&nbsp;bábätkom</label>
               <label><input type="radio" name="cast" value="pozeram"> Zatiaľ sa len pozerám</label>
             </div>
             <p class="err" id="e-stage"></p>
@@ -884,28 +271,64 @@
             <p class="err" id="e-phone"></p>
           </fieldset>
           <div class="field">
-            <!-- hodnota = verzia textu súhlasu (dôkaz, čo osoba odsúhlasila – čl. 7 ods. 1 GDPR) -->
+            <!-- hodnota = verzia textu súhlasu (dôkaz, čo osoba odsúhlasila – čl. 7 ods. 1 GDPR); text súhlasu je od Mateja – nemeniť bez neho -->
             <label class="consent"><input id="f-consent" name="suhlas" type="checkbox" value="ano-v1-2026-11" required>
-              <span id="consent-text">Súhlasím, aby TUMAMOSA s.r.o. (Guguboo) spracúvala moju prezývku, e-mail, typ telefónu a to, ktorú časť appky chcem vyskúšať, na účel pozvania do testovania a komunikácie počas neho – najdlhšie 12 mesiacov. Viem, že z tejto voľby môže vyplývať, že som tehotná alebo mám malé bábätko. Mám aspoň 16 rokov. Súhlas môžem kedykoľvek odvolať e-mailom na <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>. Viac v <a href="sukromie.html">Ochrane súkromia</a>.</span></label>
+              <span id="consent-text">Súhlasím, aby TUMAMOSA s.r.o. (Guguboo) spracúvala moju prezývku, <span class="nw">e-mail</span>, typ telefónu a&nbsp;to, ktorú časť appky chcem vyskúšať, na&nbsp;účel pozvania do&nbsp;testovania a&nbsp;komunikácie počas neho&nbsp;– najdlhšie 12&nbsp;mesiacov. Viem, že z&nbsp;tejto voľby môže vyplývať, že som tehotná alebo mám malé bábätko. Mám aspoň 16&nbsp;rokov. Súhlas môžem kedykoľvek odvolať <span class="nw">e-mailom</span> na&nbsp;<a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>. Viac v&nbsp;<a href="sukromie.html">Ochrane súkromia</a>.</span></label>
             <p class="err" id="e-consent"></p>
           </div>
-          <button class="btn btn-main" type="submit">Prihlásiť sa na testovanie</button>
-          <p class="fine" style="margin:0">Údaje použijeme len na pozvanie do testovania a po skončení ich zmažeme. Nikomu ich nepredávame.</p>
+          <button class="btn btn-main" type="submit">Prihlásiť sa na&nbsp;testovanie</button>
+          <p class="fine" style="margin:0">Údaje použijeme len na&nbsp;testovanie&nbsp;– pozvánku, kód a&nbsp;správy počas testu. Po&nbsp;jeho skončení, najneskôr do&nbsp;12&nbsp;mesiacov, ich zmažeme. Nikomu ich nepredávame.</p>
           <p class="err" id="e-send" role="status"></p>
         </form>
       </div>
     </section>
 
-    <!-- ================= ZÁVER ================= -->
-    <section aria-labelledby="h-final" style="padding-top:0">
+    <!-- ================= OTÁZKY ================= -->
+    <section id="otazky" aria-labelledby="h-otazky">
       <div class="wrap">
-        <div class="final rv">
-          <img src="guguboo-logo-3d-pastel-v2.png" alt="" width="121" height="44">
-          <h2 id="h-final">Pomoc pre bežný deň. <span class="grad">Spomienky na celý život.</span></h2>
-          <p class="intro">Otvor Guguboo v prehliadači a pridaj si ho na plochu. Bez registrácie – stačí pár ťuknutí.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Časté otázky</p>
+        <h2 id="h-otazky" class="rv">Otázky</h2>
+        <div class="faq">
+          <details><summary>Ako dlho test trvá a&nbsp;čo budem robiť?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Približne 2&nbsp;týždne. Appku používaš bežne, len keď sa ti hodí, a&nbsp;občas nám povieš, čo pomáha a&nbsp;čo nie. Ak budeš chcieť, porozprávame sa aj krátko cez&nbsp;videohovor&nbsp;– nie je to povinné.</p></details>
+          <details><summary>Kedy mi príde kód?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Miest je zatiaľ málo. Keď na&nbsp;teba príde rad, pošleme ti kód <span class="nw">e-mailom</span> spolu s&nbsp;návodom. Ak <span class="nw">e-mail</span> nevidíš, pozri aj priečinok Spam alebo Promo akcie.</p></details>
+          <details><summary>Funguje to na&nbsp;iPhone aj na&nbsp;Androide?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Áno, cez&nbsp;prehliadač&nbsp;– na&nbsp;iPhone v&nbsp;Safari, na&nbsp;Androide v&nbsp;Chrome alebo Samsung Internet. Po&nbsp;pridaní na&nbsp;plochu sa otvára ako bežná aplikácia, bez&nbsp;App Store a&nbsp;Google Play. Návod je na&nbsp;stránke <a href="zacat.html">Ako začať</a>.</p></details>
+          <details><summary>Môže sa pridať aj partner?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Áno, vo&nbsp;vlastnom telefóne a&nbsp;s&nbsp;vlastným pozývacím kódom. Zápisy sa medzi telefónmi zatiaľ neprenášajú.</p></details>
+          <details><summary>Čo od&nbsp;teba uvidíme?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Tvoje zápisy nie&nbsp;– sú len v&nbsp;telefóne. Uvidíme prihlášku z&nbsp;tohto formulára a&nbsp;správy, ktoré pošleš cez&nbsp;Daj nám vedieť (s&nbsp;verziou appky, typom telefónu, poslednými obrazovkami, poslednou chybou appky a&nbsp;číslom tvojho kódu). Ak v&nbsp;appke súhlasíš, aj počty bez&nbsp;mena&nbsp;– ktoré časti appky sa otvárajú. Prihlášky a&nbsp;správy ukladá Netlify, počty služba Umami.</p></details>
+          <details><summary>Čo ak zabudnem PIN?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>PIN je len v&nbsp;tvojom telefóne, preto sa nedá obnoviť. V&nbsp;appke ťukni na&nbsp;Nepamätám si PIN&nbsp;– údaje v&nbsp;telefóne sa vymažú a&nbsp;vrátiš ich zo&nbsp;zálohy. Preto sa oplatí občas si ju uložiť.</p></details>
+          <details><summary>Môžem Guguboo preniesť na&nbsp;iný telefón?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Áno, cez&nbsp;zálohu. V&nbsp;starom telefóne zvoľ Rodina → Záloha a&nbsp;appka → Uložiť zálohu. V&nbsp;novom si Guguboo pridaj na&nbsp;plochu, zadaj ten istý pozývací kód a&nbsp;v&nbsp;Rodine → Záloha a&nbsp;appka zvoľ Obnoviť zo&nbsp;zálohy.</p></details>
+          <details><summary>Funguje Guguboo aj bez&nbsp;internetu?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Po&nbsp;prvom otvorení s&nbsp;internetom sa appka otvorí a&nbsp;zapisuje aj bez&nbsp;signálu. Internet treba na&nbsp;Počasie a&nbsp;oblečenie, odkazy na&nbsp;zdroje a&nbsp;odoslanie správy cez&nbsp;Daj nám vedieť.</p></details>
+          <details><summary>Je Guguboo zadarmo?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Počas testovania áno. O&nbsp;ďalších krokoch ti dáme vedieť vopred.</p></details>
+          <details><summary>Niečo mi nefunguje&nbsp;– komu napíšem?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary><p>Napíš nám priamo z&nbsp;appky: Rodina → Daj nám vedieť. Ak sa do&nbsp;appky nedostaneš (napríklad kód nefunguje), odpíš na&nbsp;<span class="nw">e-mail</span>, v&nbsp;ktorom ti prišiel kód.</p></details>
+          <details><summary>Čo všetko v&nbsp;appke nájdem?<svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></summary>
+            <div>
+              <p><b>Bábätko</b>&nbsp;– pred pôrodom:</p>
+              <ul class="tags baby"><li>Tvoj týždeň</li><li>Tehotenská knižka</li><li>Pohyby bábätka</li><li>Otázky pre&nbsp;lekára</li><li>Môj hlas pre&nbsp;bábätko</li></ul>
+              <p>po&nbsp;pôrode:</p>
+              <ul class="tags baby"><li>Denné záznamy</li><li>Starostlivosť</li><li>Zdravotná knižka</li><li>Tvoj mesiac</li><li>Spánok a&nbsp;zvuky</li><li>Zúbky</li><li>Aktivity</li><li>Počasie a&nbsp;oblečenie</li></ul>
+              <p><b>Mama</b>&nbsp;– vždy:</p>
+              <ul class="tags mama"><li>Čas pre&nbsp;teba</li><li>Pitný režim</li><li>Môj súkromný denník</li></ul>
+              <p>pred pôrodom:</p>
+              <ul class="tags mama"><li>Nálada a&nbsp;podpora</li><li>Tvoje telo</li><li>Čo je bežné</li><li>Jedlo a&nbsp;pohyb</li><li>Príprava na&nbsp;pôrod</li></ul>
+              <p>po&nbsp;pôrode:</p>
+              <ul class="tags mama"><li>Nálada a&nbsp;spánok</li><li>Telo po&nbsp;pôrode</li><li>Kontrola po&nbsp;pôrode</li><li>Menštruačný kalendár</li></ul>
+              <p><b>Rodina</b>:</p>
+              <ul class="tags rod"><li>Plán</li><li>Úrady a&nbsp;doklady</li><li>Kalendár</li><li>Nákup</li><li>Úlohy v&nbsp;rodine</li><li>Dôležité kontakty</li><li>Naše momenty</li><li>Cestovanie</li><li>Praktické zoznamy (po&nbsp;pôrode)</li><li>Záloha a&nbsp;appka</li><li>Daj nám vedieť</li></ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ZÁVER ================= -->
+    <section aria-labelledby="h-final">
+      <div class="wrap">
+        <div class="final">
+          <img src="web-img/guguboo-logo-336.png" alt="" width="121" height="44">
+          <h2 id="h-final">Pomoc pre&nbsp;bežný deň aj miesto pre&nbsp;spomienky.</h2>
+          <p class="intro" style="margin-top:0">Uzavretý test práve beží a&nbsp;miest je zatiaľ málo. Prihlás sa&nbsp;– ozveme sa ti <span class="nw">e-mailom</span>.</p>
           <div class="ctas">
-            <a class="btn btn-main" href="app.html">Otvoriť appku</a>
-            <a class="btn btn-ghost" href="#testovanie">Chcem testovať</a>
+            <a class="btn btn-main" href="#test">Chcem testovať</a>
+            <a class="link" href="zacat.html">Už máš pozývací kód? Ako začať <svg class="ic" aria-hidden="true"><use href="#i-chevronRight"/></svg></a>
           </div>
         </div>
       </div>
@@ -915,19 +338,20 @@
   <footer>
     <div class="wrap">
       <div>
-        <strong style="color:var(--ink)">Guguboo – sprievodca tehotenstvom a prvým rokom bábätka</strong>
-        <nav aria-label="Pätička"><a href="app.html">Otvoriť appku</a><a href="sukromie.html">Ochrana súkromia</a><a href="sukromie.html#kontakt">Kontakt</a><a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a></nav>
-        <p>© 2026 Guguboo</p>
+        <strong style="color:var(--ink)">Guguboo&nbsp;– pokojný sprievodca tehotenstvom a&nbsp;prvým rokom s&nbsp;bábätkom</strong>
+        <nav aria-label="Pätička"><a href="zacat.html">Ako začať</a><a href="sukromie.html">Ochrana súkromia</a><a href="sukromie.html#kontakt">Kontakt</a></nav>
+        <p>Prevádzkovateľ: Tumamosa s.r.o. · © 2026 Guguboo</p>
       </div>
       <div>
-        <p>Guguboo je sprievodca, nie zdravotnícka aplikácia. Pri otázkach o zdraví sa obráť na svojho lekára alebo pôrodnú asistentku.</p>
-        <p>Informácie o úradoch a príspevkoch uvádzame so zdrojom a dátumom overenia; záväzné je vždy znenie na oficiálnej stránke.</p>
+        <p>Guguboo je sprievodca, nie zdravotnícka aplikácia. Pri&nbsp;otázkach o&nbsp;zdraví sa obráť na&nbsp;svojho lekára alebo pôrodnú asistentku.</p>
+        <p>Informácie o&nbsp;úradoch a&nbsp;príspevkoch uvádzame so&nbsp;zdrojom a&nbsp;dátumom overenia; záväzné je vždy znenie na&nbsp;oficiálnej stránke.</p>
+        <p>Ukážky appky sú s&nbsp;vymyslenými údajmi.</p>
       </div>
     </div>
   </footer>
 
   <script>
-    // Kontrola formulára pokojnými vetami (bez výkričníkov); odoslanie bežným POST na Netlify Forms.
+    // Kontrola formulára pokojnými vetami (bez výkričníkov); odoslanie bežným POST na Netlify Forms. (Bez zmeny z verzie 2.)
     (function () {
       const form = document.querySelector("form[name=testerky]");
       if (!form) return;
@@ -946,43 +370,24 @@
       });
     })();
 
-    // Vzhľad stránky: odhaľovanie pri posúvaní, tieň hlavičky, prepínač ukážky kruhu.
+    // Vzhľad: linka pod hlavičkou, tlačidlo v hlavičke len keď úvodné nie je vidno, jemné objavenie (nie pri prefers-reduced-motion).
     (function () {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const top = document.getElementById("top");
       const onScroll = () => top.classList.toggle("scrolled", window.scrollY > 8);
       window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-      if (!reduce && "IntersectionObserver" in window) {
-        document.documentElement.classList.add("js");
-        const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-        document.querySelectorAll(".rv").forEach(el => io.observe(el));
-      }
-
-      // Ukážka kruhu: po pôrode / tehotenstvo (texty presne ako v appke)
-      const ring = document.getElementById("demo-ring");
-      const modes = {
-        // Content & Safety 16. 11.: texty podľa g2qSegments/g2qCenter vo v5-mobile.js (čas mm:ss, stred „Náš deň · Prehľad“, „naposledy“ pri Bruško = týždeň fotky)
-        po:   { l: ["Kŕmenie", "Spánok", "Plienky"], c: ["Spí", "47:12", "Zobudilo sa"], f: ["Kŕmenie", "pred 2 h · ľavý"],
-                t: "Kruh po pôrode: Kŕmenie, Spánok, Plienky. V strede: Spí 47:12, Zobudilo sa." },
-        pred: { l: ["Bruško", "Pre bábätko", "Prvý pohyb"], c: ["", "Náš deň", "Prehľad"], f: ["Bruško", "14. t. ✓"],
-                t: "Kruh v tehotenstve: Bruško, Pre bábätko, Prvý pohyb. V strede: Náš deň – prehľad dnešných zápisov. Od 36. týždňa sú v kruhu Pohyby, Kontrakcie a Bruško." }
-      };
-      document.querySelectorAll("[data-ring]").forEach(btn => btn.addEventListener("click", () => {
-        const m = modes[btn.dataset.ring];
-        document.querySelectorAll("[data-ring]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-        m.l.forEach((t, i) => { ring.querySelector('[data-l="' + (i + 1) + '"]').textContent = t; });
-        m.c.forEach((t, i) => { ring.querySelector('[data-c="' + (i + 1) + '"]').textContent = t; });
-        const big = ring.querySelector('[data-c="2"]');
-        big.setAttribute("font-size", btn.dataset.ring === "po" ? "26" : "20");
-        big.setAttribute("y", btn.dataset.ring === "po" ? "160" : "152");
-        document.querySelector("[data-f-t]").textContent = m.f[0];
-        document.querySelector("[data-f-s]").textContent = m.f[1];
-        document.getElementById("demo-ring-t").textContent = m.t;
-      }));
+      if (!("IntersectionObserver" in window)) return;
+      const cta = document.getElementById("topCta"), heroCtas = document.getElementById("heroCtas"), formEl = document.querySelector("form[name=testerky]");
+      const seen = new Set();
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+        cta.classList.toggle("away", seen.size > 0);
+      });
+      io.observe(heroCtas); io.observe(formEl);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.documentElement.classList.add("js");
+      const rv = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { rootMargin: "0px 0px 15% 0px" });
+      document.querySelectorAll(".rv").forEach(el => rv.observe(el));
     })();
-    // Master 3.0: živá ukážka appky – zmenšenie 390 px appky na šírku obrazovky telefónu
-    (function () { const fit = () => document.querySelectorAll(".screen-live").forEach(s => s.style.setProperty("--live-s", String(s.clientWidth / 390))); addEventListener("resize", fit); addEventListener("load", fit); fit(); })();
   </script>
 </body>
 </html>

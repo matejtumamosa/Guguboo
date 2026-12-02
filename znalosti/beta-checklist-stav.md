@@ -140,3 +140,20 @@ Inštalácia z guguboo.com, rozhovory so zdieľaním obrazovky (Samo aspoň na d
 
 ### Neskôr
 2. vlna (FB skupiny, po právnikovi), prípadne APK pre Android, rozhodnutie o účtoch a synchronizácii (zdieľanie s partnerom).
+
+## Ochrana súkromia (`sukromie.html`) – čo doplniť podľa Master 4.6 (kontrola súkromia 2. 12., texty píše Matej)
+
+Súhlas v prihláške odkazuje na túto stránku, preto má byť aktuálna skôr, než pošleme prvé kódy. Konečné posúdenie patrí právnikovi.
+1. Dátum účinnosti a verzia – odstrániť „[DOPLNIŤ DÁTUM]“.
+2. **Prihláška testeriek:** číslo pozývacieho kódu priradené k prihláške a účel „spojiť spätnú väzbu z appky s prihláškou“; Netlify Forms ukladá
+   aj IP adresu a prehliadač; kópie v e-mailových upozorneniach Netlify; mazanie po teste; po odvolaní súhlasu zmazať aj spojenie kódu s osobou.
+   **Súhlas v prihláške doplniť o to isté a zmeniť hodnotu `ano-v1-2026-11` na novú verziu.**
+3. **Pozývací kód a PIN:** sú len v telefóne ako odtlačok, nie sú v zálohe; zabudnutý PIN = obnova zo zálohy; zápisy zatiaľ nešifrované
+   (Môj súkromný denník áno).
+4. **Daj nám vedieť:** čo sa posiela (typ, text, 2 odpovede, verzia, zariadenie, posledné 4 obrazovky, posledná chyba, číslo kódu), Netlify a ich
+   kontrola spamu (Akismet), právny základ, doba uchovania, súbor namiesto odoslania bez siete.
+5. **Počty používania (Umami):** len so súhlasom (zmena v Rodina → Záloha a appka), čo sa posiela, IP prechodne, z obrazoviek sa dá odvodiť
+   obdobie; **región (EÚ?), zmluva o spracúvaní (DPA) a subdodávatelia v USA – overiť pri zakladaní účtu**.
+6. Časť o appke: „nikam ich neposielame“ nahradiť výnimkami (Daj nám vedieť, Umami, Počasie, kontrola novej verzie z guguboo.com).
+7. Počasie: „asi 1 km“ → „asi 10 km“; mesto si appka pamätá v telefóne.
+8. Prenos mimo EÚ (Akismet, Umami, Google pri Pomoci v okolí), serverové záznamy Netlify, bezpečnosť (PIN, šifrovaný denník, nešifrovaná záloha).

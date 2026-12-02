@@ -3,6 +3,31 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-02 – Samo / Product Lead (Web guguboo.com – návrh 3.1 podľa aktuálnej appky, posúdený piatimi agentmi)
+- **Samo:** nový web „podľa aktuálnej appky – grafická, textová, vzhľadová aj informatívna časť“ a „zapoj agentov zodpovedných za všetko“.
+  Návrh 3 posúdili UI dizajnér, UX architekt, UX copywriter, kontrola obsahu a kontrola súkromia; ich nálezy sú zapracované (3.1). Zatiaľ náhľad
+  (`guguboo-master/web.html`, `zacat.html`, `dakujeme.html`, `web.css`, `web-img/`), `noindex`. Na guguboo.com až po schválení Samom.
+- **Štruktúra:** úvod (jedno tlačidlo „Chcem testovať“ + odkaz „Už máš pozývací kód? Ako začať“, dva telefóny Pred / Po pôrode) → Pred pôrodom aj po ňom
+  → Takto vyzerá appka (5 ukážok: Zápis z domova, Týždeň po týždni, Dnes stačí jedno, Čas pre teba, Naše momenty; „A tiež“ GuguChat a Nočný režim)
+  → Súkromie a dôvera (4 karty + „Guguboo informuje, neradí…“) → Ako prebieha test + prihláška → Otázky → záver. Zoznam všetkých funkcií je len
+  v otázke „Čo všetko v appke nájdem?“ (31 štítkov pôsobilo ako zahltenie – proti „Dnes stačí jedno“).
+- **„Mám pozývací kód“ vedie na stránku Ako začať, nie do appky.** Na iPhone má appka na ploche vlastné úložisko (WebKit) – kód a zápisy zo Safari
+  by v nej neboli. Postup: otvoriť Guguboo → pridať na plochu (iOS 26: Zdieľať pod ⋯) → otvoriť z ikony → kód → úvod → PIN; záložky iPhone /
+  Android (aj Samsung Internet), na počítači veta „otvor v telefóne“, „Niečo nejde? Odpíš na e-mail s kódom“. Názvy položiek v ponukách treba overiť
+  na telefónoch.
+- **Vzhľad ako appka:** Montserrat 400 / 600, farby a štvorčeky ikon podľa oblasti, tlačidlá ako v appke (bez fialovej žiary), bez farebného
+  prechodu v nadpisoch, logo 38 kB (predtým 810 kB), predložky a čísla prilepené ako `g2NbWrap`, okraj polí ≥ 3 : 1. Snímky sú skutočné obrazovky
+  appky v ukážke s vymyslenými údajmi.
+- **Texty o súkromí podľa skutočnosti (4.6.1):** „Zápisy len v tvojom telefóne“ (nie „údaje“), spätná väzba príde s číslom kódu („vieme, od koho
+  je“), „počty bez mena a bez cookies“, PIN appku zamyká, zápisy zatiaľ nešifruje (Môj súkromný denník áno), záloha je nešifrovaný súbor, sumy
+  „orientačné, o nároku rozhoduje úrad“, zdroje „napríklad“, bez „pravidelne overujeme“.
+- **Ďakujeme** po prihláške: bez „Otvoriť appku“ (bez kódu sa do appky nedá) – „Keď na teba príde rad, pošleme ti kód a návod.“
+- **Na rozhodnutie / overenie:** (1) testujú aj partneri s vlastným kódom? (web to tak píše), (2) „približne 2 týždne“ a nepovinný videohovor –
+  podľa plánu v `dalsie-kroky.md`, potvrdí Matej, (3) názov firmy jednotne (TUMAMOSA s.r.o. / Tumamosa s.r.o.), (4) Matej: súhlas v prihláške
+  doplniť o číslo kódu a spájanie spätnej väzby (verzia v2) a `sukromie.html` podľa 4.6 (zoznam v `beta-checklist-stav.md`), (5) pri presune
+  do koreňa domény odkazy na `/guguboo-master/app.html` a CSP aj pre `/`.
+
+
 ## 2026-12-02 – Product Lead (Master 4.6.1: opravy v appke po kontrole nového webu – súkromie a texty)
 - **Daj nám vedieť:** pod formulárom „…a číslo tvojho pozývacieho kódu – podľa neho vieme, od koho správa je. Tvoje zápisy nie.“ (predtým „nie tvoje
   meno“ – zavádzalo, číslo kódu sa páruje s prihláškou; kontrola súkromia V1). **Súhlas v prihláške testeriek (Matej) treba doplniť** o pridelenie
