@@ -3,6 +3,18 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-02 – Samo (Web guguboo.com – verzia 4: vzhľad ako dnešný guguboo.com)
+- **Samo k návrhu 3.1:** „vôbec nevyzerá tak, ako je aktuálne www.guguboo.com“. Web 4 preto preberá **vzhľad, rozloženie a sekcie dnešného
+  guguboo.com** (`index.html` a `v4-landing.css` z vetvy `main`): pätkové nadpisy Fraunces, text DM Sans, pruh navrchu, telefón v čiernom rámiku so
+  žiarou, karty s prechodom, tmavá fialová sekcia, „Zaznamenať. Pochopiť. Uchovať.“, záver „Pomoc pre dnešok. Spomienky na celý život.“
+- **Obsah je podľa aktuálnej appky a nálezov piatich agentov (3.1):** tykanie; v telefóne skutočné snímky appky; nová sekcia „Nahliadni do
+  aplikácie“ (5 obrazoviek); ikony z appky namiesto emoji; **bez Premium, cien, AI a zdieľania s partnerom** (appka ich nemá – namiesto cenníka
+  „Ako prebieha test“ + prihláška, namiesto „Jedna rodina“ súkromie, namiesto ciest Úrady a doklady); „Mám pozývací kód“ → Ako začať.
+- **Písma Fraunces a DM Sans z vlastného servera** (`fonts/web-fonts.css`, OFL) – Samo povolil stiahnuť ich z Google Fonts, aby web nič
+  neposielal Googlu (dnešný guguboo.com ich načítava z Google Fonts).
+- Otvorené body ostávajú ako pri 3.1 (partneri, 2 týždne, názov firmy, súhlas a `sukromie.html` – Matej).
+
+
 ## 2026-12-02 – Samo / Product Lead (Web guguboo.com – návrh 3.1 podľa aktuálnej appky, posúdený piatimi agentmi)
 - **Samo:** nový web „podľa aktuálnej appky – grafická, textová, vzhľadová aj informatívna časť“ a „zapoj agentov zodpovedných za všetko“.
   Návrh 3 posúdili UI dizajnér, UX architekt, UX copywriter, kontrola obsahu a kontrola súkromia; ich nálezy sú zapracované (3.1). Zatiaľ náhľad

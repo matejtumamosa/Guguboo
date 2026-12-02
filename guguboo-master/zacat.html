@@ -8,11 +8,11 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#fbf8f7">
-  <link rel="stylesheet" href="fonts/montserrat.css">
-  <link rel="stylesheet" href="web.css?v=w3.1">
+  <meta name="theme-color" content="#fff9f7">
+  <link rel="stylesheet" href="fonts/web-fonts.css?v=w4">
+  <link rel="stylesheet" href="web.css?v=w4">
   <!--
-    GUGUBOO – Ako začať (web 3.1, 2. 12. 2026). Sem vedie „Mám pozývací kód“ z webu a odkaz v e-maile s kódom.
+    GUGUBOO – Ako začať (web 4, 2. 12. 2026), vzhľad ako guguboo.com. Sem vedie „Mám pozývací kód“ z webu a odkaz v e-maile s kódom.
     Prečo samostatná stránka (UX architekt, kontrola obsahu): na iPhone má appka na ploche vlastné úložisko (WebKit) – kód aj zápisy zo Safari
     by v nej neboli. Preto najprv otvoriť appku, pridať ju na plochu a až v appke z plochy zadať kód. Názvy položiek v ponukách
     (iOS 26: Zdieľať pod ⋯; Samsung Internet) treba overiť na telefónoch.
@@ -64,23 +64,25 @@
       <symbol id="i-upload" viewBox="0 0 256 256"><path d='M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z'/></symbol>
       <symbol id="i-dotsThree" viewBox="0 0 256 256"><path d='M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z'/></symbol>
       <symbol id="i-weather" viewBox="0 0 256 256"><path d='M164,72a76.2,76.2,0,0,0-20.26,2.73,55.63,55.63,0,0,0-9.41-11.54l9.51-13.57a8,8,0,1,0-13.11-9.18L121.22,54A55.9,55.9,0,0,0,96,48c-.58,0-1.16,0-1.74,0L91.37,31.71a8,8,0,1,0-15.75,2.77L78.5,50.82A56.1,56.1,0,0,0,55.23,65.67L41.61,56.14a8,8,0,1,0-9.17,13.11L46,78.77A55.55,55.55,0,0,0,40,104c0,.57,0,1.15,0,1.72L23.71,108.6a8,8,0,0,0,1.38,15.88,8.24,8.24,0,0,0,1.39-.12l16.32-2.88a55.74,55.74,0,0,0,5.86,12.42A52,52,0,0,0,84,224h80a76,76,0,0,0,0-152ZM56,104a40,40,0,0,1,72.54-23.24,76.26,76.26,0,0,0-35.62,40,52.14,52.14,0,0,0-31,4.17A40,40,0,0,1,56,104ZM164,208H84a36,36,0,1,1,4.78-71.69c-.37,2.37-.63,4.79-.77,7.23a8,8,0,0,0,16,.92,58.91,58.91,0,0,1,1.88-11.81c0-.16.09-.32.12-.48A60.06,60.06,0,1,1,164,208Z'/></symbol>
+      <symbol id="i-stethoscope" viewBox="0 0 256 256"><path d='M220,160a12,12,0,1,1-12-12A12,12,0,0,1,220,160Zm-4.55,39.29A48.08,48.08,0,0,1,168,240H144a48.05,48.05,0,0,1-48-48V151.49A64,64,0,0,1,40,88V40a8,8,0,0,1,8-8H72a8,8,0,0,1,0,16H56V88a48,48,0,0,0,48.64,48c26.11-.34,47.36-22.25,47.36-48.83V48H136a8,8,0,0,1,0-16h24a8,8,0,0,1,8,8V87.17c0,32.84-24.53,60.29-56,64.31V192a32,32,0,0,0,32,32h24a32.06,32.06,0,0,0,31.22-25,40,40,0,1,1,16.23.27ZM232,160a24,24,0,1,0-24,24A24,24,0,0,0,232,160Z'/></symbol>
     </defs>
   </svg>
+  <div class="preview-bar">Testovacia verzia Guguboo · uzavretý test s&nbsp;pozvanými</div>
 
-  <header id="top">
-    <div class="wrap">
-      <a class="logo" href="web.html" aria-label="Guguboo – úvodná stránka"><img src="web-img/guguboo-logo-336.png" alt="Guguboo" width="112" height="41"></a>
-      <nav class="nav" aria-label="Hlavná ponuka"><a href="web.html#co-najdes">Čo nájdeš</a><a href="web.html#test">Ako prebieha test</a><a href="web.html#otazky">Otázky</a></nav>
-      <a class="btn btn-main" href="web.html#test" style="margin-left:auto">Chcem testovať</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="logo-link" href="web.html" aria-label="Guguboo – úvodná stránka"><img src="web-img/guguboo-logo-336.png" alt="Guguboo" width="166" height="60"></a>
+      <nav aria-label="Hlavná navigácia"><a href="web.html#funkcie">Hlavné funkcie</a><a href="web.html#ukazka">Ukážka</a><a href="web.html#test">Testovanie</a><a href="web.html#otazky">Otázky</a></nav>
+      <a class="button primary nav-cta" href="web.html#test">Chcem testovať</a>
     </div>
   </header>
 
   <main>
-    <section class="page-head" aria-labelledby="h1">
+    <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Pre&nbsp;pozvané testerky a&nbsp;testerov</p>
-        <h1 id="h1">Ako začať s&nbsp;Guguboo</h1>
-        <p class="intro">Potrebuješ telefón a&nbsp;pozývací kód z&nbsp;<span class="nw">e-mailu</span>. Celé to zaberie pár minút.</p>
+        <span class="eyebrow">Pre&nbsp;pozvané testerky a&nbsp;testerov</span>
+        <h1>Ako začať<br>s&nbsp;Guguboo.</h1>
+        <p class="lead">Potrebuješ telefón a&nbsp;pozývací kód z&nbsp;<span class="nw">e-mailu</span>. Celé to zaberie pár minút.</p>
         <p class="desk"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Guguboo je appka pre&nbsp;telefón. Otvor túto stránku v&nbsp;telefóne&nbsp;– odkaz nájdeš aj v&nbsp;<span class="nw">e-maile</span> s&nbsp;kódom.</span></p>
         <div class="tabs" role="tablist" aria-label="Tvoj telefón">
           <button type="button" role="tab" id="tab-ios" aria-controls="p-ios" aria-selected="true">iPhone</button>
@@ -89,63 +91,39 @@
       </div>
     </section>
 
-    <section style="padding-top:8px" aria-label="Postup">
-      <div class="wrap start">
-        <div>
-          <div class="panel" id="p-ios" role="tabpanel" aria-labelledby="tab-ios">
-            <ol class="steps">
-              <li><h3>Otvor Guguboo v&nbsp;Safari</h3>
-                <p>Ťukni na&nbsp;tlačidlo nižšie. Ak sa odkaz z&nbsp;<span class="nw">e-mailu</span> otvoril v&nbsp;Gmaile, Facebooku alebo inej appke, ťukni na&nbsp;⋯ a&nbsp;vyber Otvoriť v&nbsp;Safari.</p>
-                <a class="btn btn-main" href="app.html">Otvoriť Guguboo</a></li>
-              <li><h3>Pridaj si Guguboo na&nbsp;plochu</h3>
-                <p>Uvidíš obrazovku s&nbsp;poľom na&nbsp;kód&nbsp;– ešte nič nezadávaj. Ťukni na&nbsp;Zdieľať <svg class="os-ic" aria-label="ikona Zdieľať"><use href="#i-upload"/></svg> (v&nbsp;novšom Safari ho nájdeš pod&nbsp;⋯), vyber Pridať na&nbsp;plochu a&nbsp;potvrď Pridať. Ak vidíš voľbu otvárať ako webovú appku, nechaj ju zapnutú.</p></li>
-              <li><h3>Otvor Guguboo z&nbsp;ikony na&nbsp;ploche</h3>
-                <p>Zatvor Safari a&nbsp;ťukni na&nbsp;ikonu Guguboo na&nbsp;ploche. Odteraz otváraj Guguboo len odtiaľ.</p></li>
-            </ol>
+    <section class="section" style="padding-top:28px">
+      <div class="wrap start-grid">
+        <div class="steps">
+          <div class="panel steps" id="p-ios" role="tabpanel" aria-labelledby="tab-ios">
+            <article><span>1</span><div><h3>Otvor Guguboo v&nbsp;Safari</h3><p>Ťukni na&nbsp;tlačidlo nižšie. Ak sa odkaz z&nbsp;<span class="nw">e-mailu</span> otvoril v&nbsp;Gmaile, Facebooku alebo inej appke, ťukni na&nbsp;⋯ a&nbsp;vyber Otvoriť v&nbsp;Safari.</p><a class="button primary" href="app.html">Otvoriť Guguboo</a></div></article>
+            <article><span>2</span><div><h3>Pridaj si Guguboo na&nbsp;plochu</h3><p>Uvidíš obrazovku s&nbsp;poľom na&nbsp;kód&nbsp;– ešte nič nezadávaj. Ťukni na&nbsp;Zdieľať <svg class="os-ic" aria-label="ikona Zdieľať"><use href="#i-upload"/></svg> (v&nbsp;novšom Safari ho nájdeš pod&nbsp;⋯), vyber Pridať na&nbsp;plochu a&nbsp;potvrď Pridať. Ak vidíš voľbu otvárať ako webovú appku, nechaj ju zapnutú.</p></div></article>
+            <article><span>3</span><div><h3>Otvor Guguboo z&nbsp;ikony na&nbsp;ploche</h3><p>Zatvor Safari a&nbsp;ťukni na&nbsp;ikonu Guguboo na&nbsp;ploche. Odteraz otváraj Guguboo len odtiaľ.</p></div></article>
           </div>
-          <div class="panel" id="p-and" role="tabpanel" aria-labelledby="tab-and" hidden>
-            <ol class="steps">
-              <li><h3>Otvor Guguboo v&nbsp;Chrome alebo Samsung Internet</h3>
-                <p>Ťukni na&nbsp;tlačidlo nižšie. Ak sa odkaz otvoril v&nbsp;inej appke (Gmail, Facebook), vyber v&nbsp;jej ponuke Otvoriť v&nbsp;prehliadači.</p>
-                <a class="btn btn-main" href="app.html">Otvoriť Guguboo</a></li>
-              <li><h3>Pridaj si Guguboo na&nbsp;plochu</h3>
-                <p>Chrome: ponuka ⋮ → Pridať na&nbsp;plochu alebo Inštalovať aplikáciu. Samsung Internet: ponuka ≡ → Pridať stránku do&nbsp;→ Domovská obrazovka. Názvy sa podľa telefónu môžu trochu líšiť.</p></li>
-              <li><h3>Otvor Guguboo z&nbsp;ikony na&nbsp;ploche</h3>
-                <p>Ťukni na&nbsp;ikonu Guguboo na&nbsp;ploche. Otvorí sa ako bežná aplikácia.</p></li>
-            </ol>
+          <div class="panel steps" id="p-and" role="tabpanel" aria-labelledby="tab-and" hidden>
+            <article><span>1</span><div><h3>Otvor Guguboo v&nbsp;Chrome alebo Samsung Internet</h3><p>Ťukni na&nbsp;tlačidlo nižšie. Ak sa odkaz otvoril v&nbsp;inej appke (Gmail, Facebook), vyber v&nbsp;jej ponuke Otvoriť v&nbsp;prehliadači.</p><a class="button primary" href="app.html">Otvoriť Guguboo</a></div></article>
+            <article><span>2</span><div><h3>Pridaj si Guguboo na&nbsp;plochu</h3><p>Chrome: ponuka ⋮ → Pridať na&nbsp;plochu alebo Inštalovať aplikáciu. Samsung Internet: ponuka ≡ → Pridať stránku do&nbsp;→ Domovská obrazovka. Názvy sa podľa telefónu môžu trochu líšiť.</p></div></article>
+            <article><span>3</span><div><h3>Otvor Guguboo z&nbsp;ikony na&nbsp;ploche</h3><p>Ťukni na&nbsp;ikonu Guguboo na&nbsp;ploche. Otvorí sa ako bežná aplikácia.</p></div></article>
           </div>
-          <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Kód zadávaj až v&nbsp;appke, ktorú otvoríš z&nbsp;ikony na&nbsp;ploche. Na&nbsp;iPhone appka na&nbsp;ploche nevidí, čo zadáš v&nbsp;Safari.</span></p>
-
-          <ol class="steps" start="4" style="counter-reset: s 3; margin-top: 12px">
-            <li><h3>Zadaj pozývací kód</h3>
-              <p>Stačí raz. Na&nbsp;veľkých a&nbsp;malých písmenách ani na&nbsp;pomlčke nezáleží. Kód je osobný&nbsp;– nedávaj ho, prosím, ďalej.</p></li>
-            <li><h3>Prejdi úvod a&nbsp;nastav si PIN</h3>
-              <p>Tri krátke otázky (obdobie, termín alebo narodenie, mená) a&nbsp;potom PIN zo&nbsp;4&nbsp;číslic, ktorým sa appka otvára. Vyber si taký, ktorý si zapamätáš&nbsp;– PIN sa nedá obnoviť a&nbsp;údaje by sa potom dali vrátiť len zo&nbsp;zálohy.</p></li>
-            <li><h3>Občas si ulož zálohu</h3>
-              <p>Rodina → Záloha a&nbsp;appka → Uložiť zálohu. Súbor nie je zašifrovaný&nbsp;– ulož ho na&nbsp;bezpečné miesto. Keď si zálohu týždeň neuložíš, appka ti ju pripomenie.</p></li>
-            <li><h3>Daj nám vedieť, čo pomáha</h3>
-              <p>Čo nefunguje, čo ťa potešilo, čo chýba: Rodina → Daj nám vedieť. Na&nbsp;tvojich postrehoch nám veľmi záleží.</p></li>
-          </ol>
-
+          <p class="tip"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Kód zadávaj až v&nbsp;appke, ktorú otvoríš z&nbsp;ikony na&nbsp;ploche. Na&nbsp;iPhone appka na&nbsp;ploche nevidí, čo zadáš v&nbsp;Safari.</span></p>
+          <article><span>4</span><div><h3>Zadaj pozývací kód</h3><p>Stačí raz. Na&nbsp;veľkých a&nbsp;malých písmenách ani na&nbsp;pomlčke nezáleží. Kód je osobný&nbsp;– nedávaj ho, prosím, ďalej.</p></div></article>
+          <article><span>5</span><div><h3>Prejdi úvod a&nbsp;nastav si PIN</h3><p>Tri krátke otázky (obdobie, termín alebo narodenie, mená) a&nbsp;potom PIN zo&nbsp;4&nbsp;číslic, ktorým sa appka otvára. Vyber si taký, ktorý si zapamätáš&nbsp;– PIN sa nedá obnoviť a&nbsp;údaje by sa potom dali vrátiť len zo&nbsp;zálohy.</p></div></article>
+          <article><span>6</span><div><h3>Občas si ulož zálohu</h3><p>Rodina → Záloha a&nbsp;appka → Uložiť zálohu. Súbor nie je zašifrovaný&nbsp;– ulož ho na&nbsp;bezpečné miesto. Keď si zálohu týždeň neuložíš, appka ti ju pripomenie.</p></div></article>
+          <article><span>7</span><div><h3>Daj nám vedieť, čo pomáha</h3><p>Čo nefunguje, čo ťa potešilo, čo chýba: Rodina → Daj nám vedieť. Na&nbsp;tvojich postrehoch nám veľmi záleží.</p></div></article>
           <div class="help">
             <h3>Niečo nejde?</h3>
             <p>Kód nefunguje alebo nevidíš Pridať na&nbsp;plochu? Odpíš na&nbsp;<span class="nw">e-mail</span>, v&nbsp;ktorom ti prišiel kód&nbsp;– pomôžeme ti.</p>
           </div>
         </div>
-        <figure><div class="window"><img src="web-img/kod.jpg" width="640" height="829" style="aspect-ratio:640/829" alt="Obrazovka Guguboo je zatiaľ v testovaní s poľom Pozývací kód a upozornením, aby si appku na iPhone najprv pridala na plochu." loading="lazy"></div><figcaption>Takto vyzerá obrazovka s&nbsp;kódom. V&nbsp;Safari na&nbsp;iPhone appka najprv pripomenie pridanie na&nbsp;plochu.</figcaption></figure>
+        <figure>
+          <div class="travel-visual"><img src="web-img/kod.jpg" width="640" height="829" alt="Obrazovka Guguboo je zatiaľ v testovaní s poľom Pozývací kód a upozornením, aby si appku na iPhone najprv pridala na plochu." loading="lazy"></div>
+          <figcaption>Takto vyzerá obrazovka s&nbsp;kódom. V&nbsp;Safari na&nbsp;iPhone appka najprv pripomenie pridanie na&nbsp;plochu.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <div>
-        <strong style="color:var(--ink)">Guguboo&nbsp;– pokojný sprievodca tehotenstvom a&nbsp;prvým rokom s&nbsp;bábätkom</strong>
-        <nav aria-label="Pätička"><a href="web.html">Úvod</a><a href="sukromie.html">Ochrana súkromia</a><a href="sukromie.html#kontakt">Kontakt</a></nav>
-        <p>Prevádzkovateľ: Tumamosa s.r.o. · © 2026 Guguboo</p>
-      </div>
-      <div><p>Guguboo je sprievodca, nie zdravotnícka aplikácia. Pri&nbsp;otázkach o&nbsp;zdraví sa obráť na&nbsp;svojho lekára alebo pôrodnú asistentku.</p></div>
-    </div>
+    <div class="wrap footer-wrap"><img src="web-img/guguboo-logo-336.png" alt="Guguboo" width="110" height="44"><span>Testovacia verzia · 2026 · Prevádzkovateľ: Tumamosa s.r.o.</span><a href="web.html">Úvod</a><a href="sukromie.html">Ochrana súkromia</a></div>
   </footer>
 
   <script>
@@ -158,9 +136,6 @@
         t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const next = tabs[(tabs.indexOf(t) + 1) % tabs.length]; pick(next.id); next.focus(); } });
       });
       pick(document.documentElement.dataset.dev === "android" ? "tab-and" : "tab-ios");
-      const top = document.getElementById("top");
-      const onScroll = () => top.classList.toggle("scrolled", window.scrollY > 8);
-      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
     })();
   </script>
 </body>
