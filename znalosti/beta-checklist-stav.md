@@ -53,7 +53,7 @@ Značky stavu: **HOTOVÉ** · **ČIASTOČNE** · **UROBÍ SAMO / CLAUDE** · **�
 | Tykanie – @Samuel | **HOTOVÉ** | Celá Master appka tyká, kontroluje to automatický test. Vykanie bolo v starej verzii. |
 | Zásady a upozornenia v appke | **ČAKÁ NA MATEJA** | Vložíme hneď, ako budú texty. |
 | Verzia appky v nastaveniach | **HOTOVÉ (4.4)** | Rodina → Záloha a appka → Testovacia verzia: „Guguboo Master 4.4 · 2. 12. 2026. Prevádzkovateľ: Tumamosa s.r.o.“ |
-| Overenie e-mailom a PIN pri každom otvorení – @Samuel | **NA ROZHODNUTIE** | Overenie e-mailom potrebuje server a ukladanie e-mailov. To mení zásadu „nič neposielame“ a GDPR (pozri prvý odsek zápisu). PIN sa dá urobiť len v telefóne, ako PIN v Mojom súkromnom denníku. Zabudnutý PIN však bez servera znamená stratu údajov. **Návrh:** v uzavretej bete bez e-mailu, PIN voliteľný. Prístup k bete chráni heslo na Netlify. |
+| Overenie e-mailom a PIN pri každom otvorení – @Samuel | **HOTOVÉ (4.5) – inak** | Namiesto e-mailu **pozývací kód** (30 kódov, zadá sa raz; len pozvané testerky), bez zbierania e-mailov a bez servera. **PIN** (4 číslice) povinný, appka sa zamyká pri otvorení a po 5 min na pozadí. Zabudnutý PIN = obnova zo zálohy. **Matej: potvrdiť, že e-mail z appky vypúšťame.** |
 
 ## Dôležité, ale nie blokujúce
 

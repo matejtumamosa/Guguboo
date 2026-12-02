@@ -26,6 +26,8 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- Master 4.3.7 (iPhone): viewport-fit=cover – bez neho iPhone hlási bezpečné okraje 0 a spodná lišta bola pod systémovým pásikom (gesto domov) -->
+  <script>/* Master 4.5: kým sa nenačíta g2-pin.js, appka sa bez pozývacieho kódu / PIN-u nezobrazí (ani na okamih) */ try { if (!/[?&]ukazka=/.test(location.search) && !window.__g2NoGate && (!localStorage.getItem("guguboo-m-beta") || localStorage.getItem("guguboo-m-pin"))) document.documentElement.classList.add("g2-locked"); } catch (e) {}</script>
+  <style>html.g2-locked body > :not(#g2Gate) { visibility: hidden !important; }</style>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="guguboo-logo-3d-pastel-v2.png">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -3120,13 +3122,13 @@
     }
   </style>
   <link rel="stylesheet" href="v4-upgrade.css">
-  <script>window.GUGUBOO_V2_VERSION = "Master 4.4"; window.GUGUBOO_BUILD = "2026-12-02"; /* Master 4.4: dátum zostavenia – v Zálohe a appke */</script>
+  <script>window.GUGUBOO_V2_VERSION = "Master 4.5"; window.GUGUBOO_BUILD = "2026-12-02"; /* Master 4.4: dátum zostavenia – v Zálohe a appke */</script>
   <link rel="stylesheet" href="v5-mobile.css?v=m4.2.8">
   <link rel="stylesheet" href="private-space.css?v=1">
   <link rel="stylesheet" href="teeth.css?v=1">
   <link rel="stylesheet" href="activities.css?v=m4.2.10">
   <link rel="stylesheet" href="v2.css?v=m3.2">
-  <link rel="stylesheet" href="master.css?v=m4.4">
+  <link rel="stylesheet" href="master.css?v=m4.5">
   <link rel="stylesheet" href="g2-icons.css?v=m1.4">
   <link rel="stylesheet" href="g2-type.css?v=m4.2.8">
   <link rel="stylesheet" href="g2-intro.css?v=m4.3.4">
@@ -10050,10 +10052,11 @@ Otázky:
   <script src="teeth.js?v=m4.0.1"></script>
   <script src="activities.js?v=m4.0.2"></script>
   <script src="g2-windows.js?v=m4.2.8"></script>
-  <script src="g2-intro.js?v=m4.4"></script>
+  <script src="g2-intro.js?v=m4.5"></script>
   <script src="g2-ring.js?v=m4.3"></script>
   <script src="g2-weather.js?v=m4.4"></script>
-  <script src="g2-backup.js?v=m4.4"></script>
+  <script src="g2-backup.js?v=m4.5"></script>
+  <script src="g2-pin.js?v=m4.5"></script><!-- Master 4.5: pozývací kód a PIN -->
   <script>
     // V2 (Samuel 10. 11. 2026): úvodné kroky sa na telefóne nikdy neposúvajú – keď sa obsah kroku nezmestí,
     // jemne sa zmenší (najviac o 20 %). Posúvať sa dá len v samotnej appke.

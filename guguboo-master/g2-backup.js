@@ -24,7 +24,9 @@
   let installPrompt = null;
   window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installPrompt = event; });
 
-  const keys = () => Object.keys(localStorage).filter(key => key.startsWith(PREFIX) && key !== AUTH);
+  // Master 4.5: pozývací kód a PIN nie sú v zálohe (PIN ostáva len v tomto telefóne).
+  const NOT_IN_BACKUP = [AUTH, PREFIX + "beta", PREFIX + "pin"];
+  const keys = () => Object.keys(localStorage).filter(key => key.startsWith(PREFIX) && !NOT_IN_BACKUP.includes(key));
   const textBytes = () => keys().reduce((sum, key) => sum + (localStorage.getItem(key) || "").length, 0);
   const standalone = () => window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
   const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -69,6 +71,7 @@
       "<section class='g2r-info'><h3>Testovacia verzia</h3><p class='g2r-small'>Guguboo " + esc(window.GUGUBOO_V2_VERSION || "") +
         (window.GUGUBOO_BUILD ? " · " + esc(fmtDate(window.GUGUBOO_BUILD + "T12:00:00")) : "") + ". Prevádzkovateľ: Tumamosa s.r.o.</p>",
       act("feedback", "envelope", "Daj nám vedieť", "spätná väzba k testovacej verzii"),
+      window.G2Pin?.hasPin?.() ? act("pin", "lock", "Zmeniť PIN", "appka sa ním otvára") : "", // Master 4.5
       "</section>",
       "<button class='g2r-link' type='button' data-g2b='wipe'>Vymazať všetky údaje z tohto telefónu</button>"
     ].join("");
@@ -169,7 +172,7 @@
     if (!ok) return;
     // Najprv databáza fotiek (async), potom kľúče a hneď obnovenie stránky – aby appka medzitým nič neuložila späť.
     try { await M()?.clearAll(); } catch (_) { /* nič */ }
-    keys().concat([AUTH]).forEach(key => localStorage.removeItem(key));
+    keys().concat([AUTH, PREFIX + "pin"]).forEach(key => localStorage.removeItem(key)); // Master 4.5: aj PIN (pozývací kód ostáva)
     try { Object.keys(sessionStorage).filter(key => key.startsWith(PREFIX)).forEach(key => sessionStorage.removeItem(key)); } catch (_) { /* nič */ }
     window.location.reload();
   }
@@ -184,6 +187,7 @@
     if (a === "save") return save();
     if (a === "wipe") return wipe();
     if (a === "feedback") { close(); return window.GugubooV2?.openFeedback?.(); } // Master 4.4
+    if (a === "pin") { close(); return window.G2Pin?.change?.(); } // Master 4.5
     if (a === "install" && installPrompt) { installPrompt.prompt(); installPrompt.userChoice.finally(() => { installPrompt = null; render(); }); }
   });
   // Master 4.1: po „Zrušiť“ sa dá ten istý súbor vybrať znova (pole sa vyprázdni).

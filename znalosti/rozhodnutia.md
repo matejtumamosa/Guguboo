@@ -3,6 +3,18 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-02 – Samo (Master 4.5: pozývací kód a PIN)
+- **Pozývací kód namiesto overenia e-mailom** (call 1. 12.: „overenie e-mailom pri registrácii + PIN“). Cieľ (Samo): do appky sa dostane len
+  ~30 pozvaných testeriek, nie náhodný človek, ktorý ju nájde. Kód sa zadá raz pri prvom spustení (pred úvodom). V appke sú len odtlačky kódov
+  (PBKDF2-SHA256, 150 000 opakovaní) – samotné kódy má tím mimo repa (30 kódov, súbor u Sama). Bez e-mailov a bez servera (nič sa neposiela).
+  Kontrola je v telefóne: náhodného návštevníka zastaví, technicky zdatného človeka nie (na to by bol potrebný server). Matej má potvrdiť,
+  že e-mail z appky vypúšťame.
+- **PIN (4 číslice), povinný** – nastaví sa po úvode (existujúci používatelia pri prvom otvorení 4.5). Appka sa zamkne pri otvorení a po 5 minútach
+  na pozadí. V telefóne je len odtlačok PIN-u (PBKDF2 s náhodnou soľou). Po 5 zlých pokusoch 30 s pauza. „Nepamätám si PIN“ = vymazať údaje
+  a vrátiť ich zo zálohy (PIN sa nedá obnoviť). PIN a kód nie sú v zálohe. Zmeniť PIN: Rodina → Záloha a appka. Údaje zatiaľ nie sú šifrované
+  (PIN zamyká appku) – šifrovanie je ďalší krok.
+- Ukážka (`app.html?ukazka=…`) a testy sú bez kódu aj PIN-u. Testy: sada „Kontrola 4.5“ (P1, P2). CACHE `guguboo-m-app-4.5`.
+
 ## 2026-12-02 – Samo / Matej (Master 4.4: kroky z callu 1. 12. – appka pripravená na betu z guguboo.com)
 - **Spätná väzba nie je v zásuvke hľadania** (Samo: „nemá byť v GuguChate“) – „Daj nám vedieť“ je v Rodine a vo Všetko (skupina Rodina) a v okne
   Záloha a appka. Formulár ostáva zatiaľ v telefóne (3 otázky, uloží sa súbor) – po odkaze od Mateja sa napojí na Tally / Google Form.

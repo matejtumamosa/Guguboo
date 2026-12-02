@@ -6,6 +6,8 @@ _Naposledy aktualizované: 30. 11. 2026 (Claude – Master 4.3)_
 
 ## Verzia
 
+- **Master 4.5:** pozývací kód (30 kódov, súbor u Sama – nie v repe) a povinný PIN pri otvorení; ďalej šifrovanie údajov PIN-om.
+
 - **Master 4.4 (kroky z callu):** Daj nám vedieť v Rodine (nie v zásuvke), verzia + prevádzkovateľ v Zálohe a appke, beta veta v úvode,
   Zdieľať s partnerom neaktívne, poloha ~10 km, pripomienka zálohy raz týždenne, „Je nová verzia – obnoviť“, CSP v režime hlásenia.
 

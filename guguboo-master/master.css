@@ -1588,3 +1588,27 @@ body.v5-active .v2-bc-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1
 /* Zdieľať s partnerom a Pozvať partnera počas testu neaktívne (rozhodol Matej) – viditeľné, ale tlmené, s popisom „pripravujeme“. */
 body.v5-active .v5-calendar-share.is-off { opacity: .55; cursor: not-allowed; }
 body.v5-active button[aria-disabled='true'][disabled] { opacity: .55; cursor: not-allowed; }
+/* ——— Master 4.5: pozývací kód a PIN (g2-pin.js) – celá obrazovka, pokojná, 3 úrovne textu (Hlavné, Bežné, Drobné) ——— */
+.g2-gate { position: fixed; inset: 0; z-index: 1000; display: none; place-items: center; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); background: var(--v5-bg, #fbf8f7); overflow-y: auto; }
+.g2-gate.on { display: grid; }
+.g2-gate-card { width: min(100%, 360px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.g2-gate-logo { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--v5-brand-soft, #efe9ff); color: var(--v5-brand-dark, #5f4fb1); }
+.g2-gate-logo svg { width: 28px; height: 28px; }
+.g2-gate h1 { margin: 8px 0 0; font: var(--t-main, 600 18px/24px Montserrat, sans-serif); color: var(--t-ink, #3a3350); outline: none; }
+.g2-gate-sub { margin: 0; font: var(--t-text, 400 15px/22px Montserrat, sans-serif); color: var(--t-muted, #5d5768); text-wrap: balance; }
+.g2-gate-code { width: 100%; display: grid; gap: 8px; margin-top: 10px; text-align: left; }
+.g2-gate-code label { font: var(--t-small, 400 14px/20px Montserrat, sans-serif); color: var(--t-muted, #5d5768); }
+.g2-gate-code input { width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border-radius: 16px; border: 1.5px solid var(--v5-line, rgba(117, 96, 181, .2)); background: var(--v5-surface, #fff); color: var(--t-ink, #3a3350); font: var(--t-input, 400 16px/24px Montserrat, sans-serif); letter-spacing: .02em; text-transform: uppercase; }
+.g2-gate-btn { min-height: 52px; border: 0; border-radius: 16px; background: var(--v5-brand-dark, #5f4fb1); color: #fff; font: var(--t-link, 600 15px/20px Montserrat, sans-serif); cursor: pointer; }
+.g2-gate-dots { display: flex; gap: 16px; margin: 18px 0 4px; }
+.g2-gate-dots span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--v5-brand-dark, #5f4fb1); box-sizing: border-box; }
+.g2-gate-dots span.on { background: var(--v5-brand-dark, #5f4fb1); }
+.g2-gate-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.g2-gate-keys { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px 22px; margin-top: 10px; }
+.g2-gate-key { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--v5-line, rgba(117, 96, 181, .16)); background: var(--v5-surface, #fff); color: var(--t-ink, #3a3350); font: var(--t-main, 600 18px/24px Montserrat, sans-serif); cursor: pointer; display: grid; place-items: center; }
+.g2-gate-key.del { border-color: transparent; background: transparent; }
+.g2-gate-key.del svg { width: 22px; height: 22px; }
+.g2-gate-key:active { background: var(--v5-brand-soft, #efe9ff); }
+.g2-gate-msg { min-height: 20px; margin: 6px 0 0; font: var(--t-small, 400 14px/20px Montserrat, sans-serif); color: var(--t-ink, #3a3350); }
+.g2-gate-link { min-height: 44px; border: 0; background: none; color: var(--t-brand, #5f4fb1); font: var(--t-link, 600 15px/20px Montserrat, sans-serif); cursor: pointer; }
+@media (max-height: 620px) { .g2-gate-keys { grid-template-columns: repeat(3, 60px); gap: 10px 18px; } .g2-gate-key { width: 60px; height: 60px; } }

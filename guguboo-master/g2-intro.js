@@ -725,6 +725,7 @@
     clearInterval(heroT);
     if (typeof switchView === "function") switchView("home");
     try { V5.renderHome?.(); V5.renderBottomBar?.(); V5.renderDrawer?.(); } catch (error) { /* domov sa vykreslí pri prepnutí */ }
+    window.G2Pin?.afterIntro?.(); // Master 4.5: po úvode si nastaví PIN
   }
   $("next").addEventListener("click", next);
   $("slot").addEventListener("click", e => { if (e.target.closest("#g2i-back")) back(); });
