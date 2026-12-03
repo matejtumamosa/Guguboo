@@ -66,6 +66,8 @@ Náhľad (vetva `v2`, Netlify, za prihlásením):
   Záloha = súbor JSON, ktorý si používateľ uloží sám (`g2-backup.js`).
 - Von ide len (Master 4.6): spätná väzba, ktorú človek sám odošle („Daj nám vedieť“ → Netlify Forms), a so súhlasom anonymné počty
   (Umami, `g2-stats.js` – len identifikátory obrazoviek a druhy zápisov, nikdy text, mená, dátumy ani hodnoty). Nový tok dát len po dohode.
+- Prihláška na testovanie (od Master 4.6.5): web → Netlify Forms → `netlify/functions/` (schválenie tímom, e-mail s pozývacím kódom cez Brevo).
+  Tajomstvo kódov a kľúče sú len v nastaveniach Netlify, nikdy v repe. Návod: `znalosti/testovanie-prihlasky.md`.
 - Master používa **len kľúče `guguboo-m-*`** (`guguboo-m-state`, `guguboo-m-private-space`…), aby sa
   nebil s V1/V2 na tej istej doméne. Nový kľúč vždy s touto predponou (záloha berie všetko s ňou).
 - Service worker a manifest majú rozsah len `guguboo-master/`, nikdy koreň domény.

@@ -2,10 +2,12 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 2. 12. 2026 (Claude – Master 4.6.1, web 3.1)_
+_Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na testovanie)_
 
 ## Verzia
 
+- **Master 4.6.5 – prihlásenie na testovanie (3. 12.):** formulár na webe (meno, e-mail, Podmienky testovania), tímu príde „Schváliť“,
+  testerke potom e-mail s pozývacím kódom (kódy 33–232, `netlify/functions/`, Brevo). **Treba nastaviť Netlify a Brevo** – `znalosti/testovanie-prihlasky.md`.
 - **Ochrana súkromia (`sukromie.html`) – verzia 2 (3. 12., issue #15):** podľa Master 4.6.3 – prihláška s číslom kódu, Daj nám vedieť,
   Umami so súhlasom, pozývací kód a PIN, počasie ~10 km, Pomoc v okolí (Google Mapy), bezpečnosť. Ostáva: dátum, Umami región/DPA (#13), súhlas v prihláške (#14).
 - **Web guguboo.com:** nový návrh Samo zamietol (3. 12.) – vrátený pôvodný náhľad `guguboo-master/web.html` (verzia 2 zo 16. 11.).

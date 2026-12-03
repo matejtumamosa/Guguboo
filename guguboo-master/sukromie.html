@@ -6,7 +6,7 @@
   <title>Ochrana súkromia · Guguboo</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="icon-192.png">
-  <!-- Verzia 2 (3. 12. 2026, issue #15): podľa Master 4.6.3 – Daj nám vedieť (Netlify Forms), Umami so súhlasom, pozývací kód a PIN.
+  <!-- Verzia 2 (3. 12. 2026, issue #15): podľa Master 4.6.5 (prihláška: meno, e-mail, podmienky testovania, kód e-mailom po schválení) – Daj nám vedieť (Netlify Forms), Umami so súhlasom, pozývací kód a PIN.
        Pôvodný text: docs/master/WEB_SUKROMIE.md (15. 11. 2026). Pred zverejnením: doplniť [DOPLNIŤ] (dátum, Umami – issue #13) a dať pozrieť právnikovi (#20). -->
   <style>
     :root { --bg: #fbf8f7; --ink: #29243a; --muted: #5d5670; --line: #e9e3f2; }
@@ -27,9 +27,9 @@
 </head>
 <body>
   <main>
-    <header><a href="web.html"><img src="guguboo-logo-3d-pastel-v2.png" alt="Guguboo – späť na úvod"></a><a href="app.html">Otvoriť appku</a></header>
+    <header><a href="web.html"><img src="guguboo-logo-3d-pastel-v2.png" alt="Guguboo – späť na úvod"></a><a href="podmienky.html">Podmienky testovania</a></header>
     <h1>Ochrana súkromia</h1>
-    <p class="meta">Účinné od: <span class="todo">[DOPLNIŤ DÁTUM ZVEREJNENIA]</span> · Verzia 2 (appka Guguboo Master 4.6)</p>
+    <p class="meta">Účinné od: <span class="todo">[DOPLNIŤ DÁTUM ZVEREJNENIA]</span> · Verzia 2 (appka Guguboo Master 4.6.5)</p>
     <p>Guguboo je sprievodca tehotenstvom a prvým rokom s bábätkom. Tvoje súkromie je pre nás dôležité – preto appka ukladá tvoje zápisy len v tvojom telefóne a my ich nevidíme. Von ide len to, čo je opísané nižšie.</p>
 
     <h2 id="kontakt">Kto sme</h2>
@@ -37,16 +37,17 @@
     Kontakt pre otázky o súkromí: <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>.</p>
 
     <h2 id="prihlaska">1. Prihláška na testovanie (formulár na úvodnej stránke)</h2>
-    <p><strong>Aké údaje:</strong> prezývka alebo meno, e-mail, typ telefónu (Android/iPhone) a to, ktorú časť appky chceš vyskúšať. Táto voľba môže prezradiť, že si tehotná alebo máš malé bábätko – preto ju spracúvame len s tvojím výslovným súhlasom. Netlify pri odoslaní formulára uloží aj tvoju IP adresu a údaj o prehliadači.</p>
-    <p><strong>Pozývací kód:</strong> keď ťa pozveme, pošleme ti pozývací kód do appky. Pri tvojej prihláške si poznačíme <strong>číslo</strong> tohto kódu (napr. „kód 12“). Vďaka tomu vieme spojiť správu, ktorú pošleš cez „Daj nám vedieť“, s tvojou prihláškou a odpovedať ti.</p>
-    <p><strong>Prečo:</strong> aby sme ťa mohli pozvať do testovania, písať ti počas neho a spojiť tvoju spätnú väzbu s prihláškou.</p>
-    <p><strong>Na akom základe:</strong> tvoj súhlas (čl. 6 ods. 1 písm. a) a čl. 9 ods. 2 písm. a) GDPR). Súhlas môžeš kedykoľvek odvolať e-mailom; to, čo sme spravili predtým, ostáva v poriadku.</p>
-    <p><strong>Ako dlho:</strong> do konca testovania, najdlhšie 12 mesiacov od prihlásenia. Potom prihlášku zmažeme z Netlify aj z e-mailovej schránky. Po odvolaní súhlasu zmažeme bez zbytočného odkladu prihlášku aj poznámku, ktorý kód patrí tebe.</p>
+    <p><strong>Aké údaje:</strong> meno alebo prezývka, e-mail, verzia <a href="podmienky.html">Podmienok testovania</a>, ktoré si prijala, a čas odoslania. Netlify pri odoslaní formulára uloží aj tvoju IP adresu a údaj o prehliadači. Nepýtame sa, či si tehotná alebo máš bábätko – to si vyberáš až v appke a zostáva len v tvojom telefóne.</p>
+    <p><strong>Pozývací kód:</strong> keď prihlášku schválime, automaticky ti e-mailom pošleme pozývací kód a odkaz na appku. Zapíšeme si, ktoré <strong>číslo</strong> kódu (napr. „kód 34“) si dostala a kedy. Vďaka tomu vieme spojiť správu, ktorú pošleš cez „Daj nám vedieť“, s tvojou prihláškou a odpovedať ti.</p>
+    <p><strong>Prečo:</strong> aby sme ti poslali pozývací kód, písali ti počas testovania a spojili tvoju spätnú väzbu s prihláškou.</p>
+    <p><strong>Na akom základe:</strong> plnenie dohody o testovaní podľa Podmienok testovania, ktoré si pri prihlásení prijala (čl. 6 ods. 1 písm. b) GDPR). Bez mena a e-mailu ti kód poslať nevieme.</p>
+    <p><strong>Ako dlho:</strong> do konca testovania, najdlhšie 12 mesiacov od prihlásenia. Potom prihlášku aj záznam o pridelenom kóde zmažeme z Netlify a z e-mailovej schránky. Ak z testovania odídeš skôr (stačí nám napísať), zmažeme ich bez zbytočného odkladu.</p>
     <p><strong>Kto ich ešte vidí:</strong></p>
     <ul>
-      <li><strong>Netlify, Inc.</strong> (USA) – hosťuje stránku a uchováva odoslané formuláre ako náš sprostredkovateľ.</li>
+      <li><strong>Netlify, Inc.</strong> (USA) – hosťuje stránku a ako náš sprostredkovateľ uchováva odoslané formuláre a záznam o pridelených kódoch.</li>
       <li><strong>Automattic, Inc. – Akismet</strong> (USA) – na pokyn Netlify kontroluje, či odoslanie nie je spam.</li>
-      <li><strong>Google</strong> (Gmail) – e-mailová schránka, do ktorej nám Netlify posiela kópiu každej prihlášky a z ktorej ti posielame pozvánky a odpovedáme.</li>
+      <li><strong>Brevo (Sendinblue SAS, Francúzsko)</strong> – odošle ti e-mail s pozývacím kódom a nám upozornenie na novú prihlášku. Bez sledovania otvorení a kliknutí.</li>
+      <li><strong>Google</strong> (Gmail) – e-mailová schránka, do ktorej nám chodia upozornenia na prihlášky a z ktorej ti odpovedáme.</li>
     </ul>
     <p>Údaje nepredávame ani nepoužívame na reklamu.</p>
 
@@ -68,7 +69,7 @@
     <p><strong>Prečo:</strong> aby sme opravili chyby, zlepšili appku a mohli ti odpovedať (číslo kódu nám povie, od koho správa je – pozri časť 1).</p>
     <p><strong>Na akom základe:</strong> náš oprávnený záujem na oprave chýb a zlepšovaní appky počas testovania (čl. 6 ods. 1 písm. f) GDPR). Správu posielaš dobrovoľne.</p>
     <p><strong>Ako dlho:</strong> do konca testovania, najdlhšie 12 mesiacov od odoslania. Potom správy zmažeme z Netlify aj z e-mailovej schránky.</p>
-    <p><strong>Kto ich ešte vidí:</strong> Netlify (uchováva správy), Akismet (kontrola spamu) a Gmail (kópia správy v našej schránke) – ako pri prihláške.</p>
+    <p><strong>Kto ich ešte vidí:</strong> Netlify (uchováva správy), Akismet (kontrola spamu) a Gmail (kópia správy v našej schránke).</p>
     <p><strong>Bez internetu:</strong> appka ponúkne uložiť správu ako súbor do telefónu. Ten nám pošleš sama, ak chceš.</p>
 
     <h2 id="pocty">4. Počty používania (len s tvojím súhlasom)</h2>
@@ -90,7 +91,7 @@
     </ul>
 
     <h2 id="mimo-eu">7. Prenos mimo EÚ</h2>
-    <p>Netlify, Akismet (Automattic) a Google sídlia v USA. Prenos je založený na rámci <strong>EU-U.S. Data Privacy Framework</strong> alebo na štandardných zmluvných doložkách EÚ v zmluvách o spracúvaní. Open-Meteo sídli vo Švajčiarsku (rozhodnutie o primeranosti). Umami: <span class="todo">[DOPLNIŤ po overení – issue #13]</span>.</p>
+    <p>Brevo sídli v EÚ. Netlify, Akismet (Automattic) a Google sídlia v USA. Prenos je založený na rámci <strong>EU-U.S. Data Privacy Framework</strong> alebo na štandardných zmluvných doložkách EÚ v zmluvách o spracúvaní. Open-Meteo sídli vo Švajčiarsku (rozhodnutie o primeranosti). Umami: <span class="todo">[DOPLNIŤ po overení – issue #13]</span>.</p>
 
     <h2 id="cookies">8. Cookies a meranie návštevnosti</h2>
     <p>Web guguboo.com nepoužíva cookies, analytiku ani reklamu. Appka nepoužíva cookies ani reklamu; počty používania posiela len s tvojím súhlasom (časť 4).</p>

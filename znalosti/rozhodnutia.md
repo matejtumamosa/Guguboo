@@ -3,6 +3,16 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-03 – Matej a Samo (prihlásenie na testovanie – Master 4.6.5)
+- **Prihláška na webe:** tlačidlo „Zapojiť sa do testovania“ → len **meno alebo prezývka a e-mail** (bez priezviska, bez otázky na tehotenstvo
+  a typ telefónu – obdobie si človek vyberie až v appke). **Jedno políčko:** „Mám aspoň 16 rokov a súhlasím s Podmienkami testovania“ (`podmienky.html`).
+  VOP netreba (appka je zadarmo). Právny základ prihlášky = plnenie dohody o testovaní (čl. 6 ods. 1 písm. b), nie súhlas. Nahrádza issue #14.
+- **Poloautomatické schvaľovanie:** po prihláške príde tímu e-mail s tlačidlom „Schváliť a poslať kód“. Po potvrdení odíde testerke automaticky
+  e-mail s pozývacím kódom a odkazom na appku (`netlify/functions/`). E-maily cez **Brevo** (EÚ, bez sledovania). Neskôr sa dá prepnúť na plne automatické.
+- **Kódy 33–232** vznikajú z tajomstva v nastaveniach Netlify; v appke sú len odtlačky (ako pri ručných 1–32). Kto dostal ktoré číslo kódu,
+  je v Netlify Blobs (`guguboo-testerky`) – po teste zmazať. Názov v textoch: **pozývací kód** (nie „pinkód“ – PIN je vlastný PIN človeka).
+- Návod na nastavenie: `znalosti/testovanie-prihlasky.md`.
+
 ## 2026-12-03 – Product Lead (Master 4.6.4: dve opravy z kontroly súkromia pri prototype Nastavení)
 - **Ukážka (`?ukazka=`) nič neukladá ani nemaže:** v okne Záloha a appka nie je Uložiť zálohu, Obnoviť zo zálohy ani Vymazať (namiesto nich „V ukážke
   sa nič neukladá ani nemaže.“) a funkcie majú poistku. Predtým by v ukážke pracovali so skutočnými údajmi v telefóne (localStorage, databáza fotiek) –

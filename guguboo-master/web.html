@@ -454,7 +454,7 @@
           <p class="lead">Guguboo ti pomôže v tehotenstve aj v prvom roku bábätka – v bežnom dni, pri spomienkach aj pri úradoch. Pár ťuknutiami, bez tlaku a bez hodnotenia.</p>
           <div class="ctas">
             <a class="btn btn-main" href="app.html">Otvoriť appku</a>
-            <a class="btn btn-ghost" href="#testovanie">Chcem testovať</a>
+            <a class="btn btn-ghost" href="#testovanie">Zapojiť sa do testovania</a>
           </div>
           <ul class="facts" aria-label="V skratke">
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Počas testovania zadarmo</li>
@@ -843,18 +843,18 @@
         <div class="test-side rv">
           <p class="eyebrow">Testovanie</p>
           <h2 id="test">Pomôž nám Guguboo vylepšiť</h2>
-          <p class="intro" style="margin-bottom:12px">Hľadáme mamičky a budúce mamičky, ktoré si appku vyskúšajú a povedia nám, čo im pomáha a čo nie. Ozveme sa e-mailom.</p>
+          <p class="intro" style="margin-bottom:12px">Hľadáme mamičky a budúce mamičky, ktoré si appku vyskúšajú a povedia nám, čo im pomáha a čo nie. Po schválení ti pošleme e-mailom pozývací kód a odkaz na appku.</p>
           <ul class="ticks">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Stačí prezývka a e-mail</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Stačí meno a e-mail</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Počas testovania zadarmo</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Súhlas môžeš kedykoľvek odvolať</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Z testovania môžeš kedykoľvek odísť</li>
           </ul>
         </div>
         <form name="testerky" method="POST" action="dakujeme.html" data-netlify="true" netlify-honeypot="bot-field" novalidate class="rv">
           <input type="hidden" name="form-name" value="testerky">
           <p class="hp"><label>Toto pole nevypĺňaj <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="field">
-            <label for="f-name">Prezývka alebo meno</label>
+            <label for="f-name">Meno alebo prezývka</label>
             <input id="f-name" name="meno" type="text" autocomplete="given-name" required maxlength="60">
             <small>Stačí, ako ťa máme oslovovať.</small>
             <p class="err" id="e-name"></p>
@@ -865,32 +865,15 @@
             <small>Použijeme ho len na kontakt k testovaniu.</small>
             <p class="err" id="e-mail"></p>
           </div>
-          <fieldset class="field">
-            <!-- Security & Privacy: záujem o časť appky, nie stav osoby; bez týždňa a dátumov (minimalizácia, čl. 9 GDPR) -->
-            <legend>Ktorú časť Guguboo chceš vyskúšať?</legend>
-            <div class="choices">
-              <label><input type="radio" name="cast" value="cakanie-na-babatko" required> Obdobie čakania na bábätko</label>
-              <label><input type="radio" name="cast" value="prvy-rok"> Prvý rok s bábätkom</label>
-              <label><input type="radio" name="cast" value="pozeram"> Zatiaľ sa len pozerám</label>
-            </div>
-            <p class="err" id="e-stage"></p>
-          </fieldset>
-          <fieldset class="field">
-            <legend>Aký máš telefón?</legend>
-            <div class="choices">
-              <label><input type="radio" name="telefon" value="android" required> Android</label>
-              <label><input type="radio" name="telefon" value="iphone"> iPhone</label>
-            </div>
-            <p class="err" id="e-phone"></p>
-          </fieldset>
           <div class="field">
-            <!-- hodnota = verzia textu súhlasu (dôkaz, čo osoba odsúhlasila – čl. 7 ods. 1 GDPR) -->
-            <label class="consent"><input id="f-consent" name="suhlas" type="checkbox" value="ano-v1-2026-11" required>
-              <span id="consent-text">Súhlasím, aby TUMAMOSA s.r.o. (Guguboo) spracúvala moju prezývku, e-mail, typ telefónu a to, ktorú časť appky chcem vyskúšať, na účel pozvania do testovania a komunikácie počas neho – najdlhšie 12 mesiacov. Viem, že z tejto voľby môže vyplývať, že som tehotná alebo mám malé bábätko. Mám aspoň 16 rokov. Súhlas môžem kedykoľvek odvolať e-mailom na <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>. Viac v <a href="sukromie.html">Ochrane súkromia</a>.</span></label>
+            <!-- Master 4.6.5 (3. 12., Matej a Samo): jedno políčko – podmienky testovania; hodnota = verzia podmienok (dôkaz, čo človek prijal).
+                 Bez otázky na tehotenstvo (vyberie sa až v appke) – údaje sa spracúvajú na plnenie dohody o testovaní, nie na súhlas. -->
+            <label class="consent"><input id="f-consent" name="podmienky" type="checkbox" value="podmienky-v1-2026-12" required>
+              <span id="consent-text">Mám aspoň 16 rokov a súhlasím s <a href="podmienky.html" target="_blank">Podmienkami testovania</a>.</span></label>
             <p class="err" id="e-consent"></p>
           </div>
-          <button class="btn btn-main" type="submit">Prihlásiť sa na testovanie</button>
-          <p class="fine" style="margin:0">Údaje použijeme len na pozvanie do testovania a po skončení ich zmažeme. Nikomu ich nepredávame.</p>
+          <button class="btn btn-main" type="submit">Zapojiť sa do testovania</button>
+          <p class="fine" style="margin:0">Meno a e-mail použijeme len na to, aby sme ti poslali pozývací kód a písali počas testovania. Po skončení ich zmažeme a nikomu ich nepredávame. Viac v <a href="sukromie.html">Ochrane súkromia</a>.</p>
           <p class="err" id="e-send" role="status"></p>
         </form>
       </div>
@@ -905,7 +888,7 @@
           <p class="intro">Otvor Guguboo v prehliadači a pridaj si ho na plochu. Bez registrácie – stačí pár ťuknutí.</p>
           <div class="ctas">
             <a class="btn btn-main" href="app.html">Otvoriť appku</a>
-            <a class="btn btn-ghost" href="#testovanie">Chcem testovať</a>
+            <a class="btn btn-ghost" href="#testovanie">Zapojiť sa do testovania</a>
           </div>
         </div>
       </div>
@@ -933,15 +916,13 @@
       if (!form) return;
       const say = (id, text) => { document.getElementById(id).textContent = text; };
       form.addEventListener("submit", event => {
-        ["e-name", "e-mail", "e-stage", "e-phone", "e-consent", "e-send"].forEach(id => say(id, ""));
+        ["e-name", "e-mail", "e-consent", "e-send"].forEach(id => say(id, ""));
         let ok = true;
         const name = form.meno.value.trim(), mail = form.email.value.trim();
         if (!name) { say("e-name", "Napíš nám, prosím, meno alebo prezývku."); ok = false; }
         if (!mail) { say("e-mail", "Doplň, prosím, e-mail, aby sme sa ti vedeli ozvať."); ok = false; }
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { say("e-mail", "Tento e-mail nevyzerá celý. Skontroluj, prosím, či je v ňom @ a bodka."); ok = false; }
-        if (!form.querySelector("input[name=cast]:checked")) { say("e-stage", "Vyber, prosím, jednu možnosť."); ok = false; }
-        if (!form.querySelector("input[name=telefon]:checked")) { say("e-phone", "Vyber, prosím, Android alebo iPhone."); ok = false; }
-        if (!form.suhlas.checked) { say("e-consent", "Na odoslanie potrebujeme tvoj súhlas."); ok = false; }
+        if (!form.podmienky.checked) { say("e-consent", "Na prihlásenie treba prijať podmienky testovania."); ok = false; }
         if (!ok) { event.preventDefault(); const bad = form.querySelector(".err:not(:empty)")?.closest(".field"); bad?.querySelector("input")?.focus(); bad?.scrollIntoView({ block: "center" }); }
       });
     })();

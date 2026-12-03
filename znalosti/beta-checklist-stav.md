@@ -144,7 +144,7 @@ Inštalácia z guguboo.com, rozhovory so zdieľaním obrazovky (Samo aspoň na d
 ## Ochrana súkromia (`sukromie.html`) – čo doplniť podľa Master 4.6 (kontrola súkromia 2. 12., texty píše Matej)
 
 **Stav 3. 12. (issue #15):** návrh verzie 2 je v `guguboo-master/sukromie.html` – body 2–8 zapracované. Ostáva: dátum účinnosti pri zverejnení,
-región a DPA Umami (#13), nová verzia súhlasu v prihláške (#14) a posúdenie právnikom (#20).
+región a DPA Umami (#13) a posúdenie právnikom (#20). Súhlas v prihláške (#14) nahradili Podmienky testovania (Master 4.6.5).
 
 Súhlas v prihláške odkazuje na túto stránku, preto má byť aktuálna skôr, než pošleme prvé kódy. Konečné posúdenie patrí právnikovi.
 1. Dátum účinnosti a verzia – odstrániť „[DOPLNIŤ DÁTUM]“.
