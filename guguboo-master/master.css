@@ -1627,3 +1627,6 @@ body.v5-active button[aria-disabled='true'][disabled] { opacity: .55; cursor: no
 .g2-gate-note { margin: 0; font: var(--t-small, 400 14px/20px Montserrat, sans-serif); color: var(--t-muted, #5d5768); }
 .g2-gate-link { min-height: 44px; border: 0; background: none; color: var(--t-brand, #5f4fb1); font: var(--t-link, 600 15px/20px Montserrat, sans-serif); cursor: pointer; }
 @media (max-height: 620px) { .g2-gate-keys { grid-template-columns: repeat(3, 60px); gap: 10px 18px; } .g2-gate-key { width: 60px; height: 60px; } }
+/* Master 4.6.3: chyba kódu hneď pod poľom; prázdna nezaberá miesto */
+.g2-gate-code .g2-gate-msg { margin: 0; text-align: left; }
+.g2-gate-code .g2-gate-msg:empty { display: none; }

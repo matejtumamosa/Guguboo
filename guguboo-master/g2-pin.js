@@ -110,7 +110,7 @@
     "pin-enter": ["Zadaj PIN", ""],
     "pin-old": ["Zadaj doterajší PIN", "Potom si nastavíš nový."]
   };
-  function render(message) {
+  function render(message, typed) {
     const root = el(), [title, sub] = TEXT[mode];
     const isCode = mode === "code";
     root.innerHTML = "<div class='g2-gate-card'>" +
@@ -118,16 +118,19 @@
       "<h1 id='g2GateTitle' tabindex='-1'>" + esc(title) + "</h1>" + (sub ? "<p class='g2-gate-sub'>" + esc(sub) + "</p>" : "") +
       (isCode
         ? (iosBrowser() ? "<p class='g2-gate-tip'>Na iPhone si Guguboo najprv pridaj na plochu: Zdieľať (štvorček so šípkou, v novšom Safari pod ⋯) → Pridať na plochu. Kód zadaj až v appke otvorenej z plochy.</p>" : "") +
-          "<form class='g2-gate-code' data-g2gate-form><label for='g2GateCode'>Pozývací kód</label><input id='g2GateCode' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='14' placeholder='napr. K7MP-3QXA'><button class='g2-gate-btn' type='submit'>Pokračovať</button></form>" +
-          "<p class='g2-gate-note'>Kód dostaneš e-mailom po prihlásení na testovanie.</p>"
+          "<form class='g2-gate-code' data-g2gate-form><label for='g2GateCode'>Pozývací kód</label><input id='g2GateCode' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='14' placeholder='napr. K7MP-3QXA' value='" + esc(typed || "") + "'>" +
+          /* Master 4.6.3: chyba hneď pod poľom (inak ju na telefóne zakryje klávesnica) */ "<p class='g2-gate-msg' role='alert'>" + esc(message || "") + "</p><button class='g2-gate-btn' type='submit'>Pokračovať</button></form>" +
+          "<p class='g2-gate-note'>Kód dostaneš e-mailom po prihlásení na testovanie.</p><p class='g2-gate-note'>" + esc(window.GUGUBOO_V2_VERSION || "") + "</p>"
         : "<div class='g2-gate-dots' aria-hidden='true'>" + [0, 1, 2, 3].map(i => "<span class='" + (i < entry.length ? "on" : "") + "'></span>").join("") + "</div>" +
           "<p class='g2-gate-sr' aria-live='polite'>" + entry.length + " zo 4</p>" +
           "<div class='g2-gate-keys'>" + ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"].map(k => k === "" ? "<span></span>" :
             "<button type='button' class='g2-gate-key" + (k === "del" ? " del" : "") + "' data-g2gate-key='" + k + "' aria-label='" + (k === "del" ? "Zmazať" : k) + "'>" + (k === "del" ? (window.GugubooV5?.glyph ? window.GugubooV5.glyph("chevronLeft") : "‹") : k) + "</button>").join("") + "</div>") +
-      "<p class='g2-gate-msg' role='alert'>" + esc(message || "") + "</p>" +
+      (isCode ? "" : "<p class='g2-gate-msg' role='alert'>" + esc(message || "") + "</p>") +
       (mode === "pin-enter" ? "<button type='button' class='g2-gate-link' data-g2gate-forgot>Nepamätám si PIN</button>" : "") +
       (mode === "pin-old" ? "<button type='button' class='g2-gate-link' data-g2gate-cancel>Zrušiť</button>" : "") +
       "</div>";
+    // Master 4.6.3: pri chybe kódu bez fokusu na pole – klávesnica sa zavrie a hlásenie je vidno
+    if (isCode && message) { document.activeElement?.blur?.(); return; }
     setTimeout(() => (isCode ? byId("g2GateCode") : byId("g2GateTitle"))?.focus({ preventScroll: true }), 40);
   }
   function show(next, message) {
@@ -157,7 +160,7 @@
     busy = true;
     const num = await codeNum(code).catch(() => -1);
     busy = false;
-    if (num < 0) return render("Tento kód nepoznáme. Skontroluj ho, prosím. Ak nepomôže, odpíš na e-mail, v ktorom ti prišiel.") /* Master 4.6.1 (kontrola webu S5) */;
+    if (num < 0) return render("Tento kód nepoznáme. Skontroluj ho, prosím. Ak nepomôže, odpíš na e-mail, v ktorom ti prišiel.", code) /* Master 4.6.1 (kontrola webu S5) */;
     store.set(KEY_BETA, JSON.stringify(Object.assign({ ok: true, at: new Date().toISOString() }, num ? { n: num } : {})));
     decide();
   }
