@@ -3,6 +3,12 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-03 – Product Lead (Master 4.6.4: dve opravy z kontroly súkromia pri prototype Nastavení)
+- **Ukážka (`?ukazka=`) nič neukladá ani nemaže:** v okne Záloha a appka nie je Uložiť zálohu, Obnoviť zo zálohy ani Vymazať (namiesto nich „V ukážke
+  sa nič neukladá ani nemaže.“) a funkcie majú poistku. Predtým by v ukážke pracovali so skutočnými údajmi v telefóne (localStorage, databáza fotiek) –
+  na Androide zdieľa appka na ploche úložisko s prehliadačom. Ukážku pozná appka podľa príznaku `window.__g2Demo` z app.html.
+- **„Nepamätám si PIN“ na zamknutej obrazovke** ukáže potvrdenie nad zámkom (predtým ho zámok skryl a prekryl). Testy: „Kontrola 4.6.4“ (H1, H2).
+
 ## 2026-12-03 – Samo (web guguboo.com – späť pôvodný náhľad)
 - **Nový web (návrh 3.1 aj verzia 4) Samo zamietol** („ten onboarding je hrozný, chcem naspäť starý“). Vrátený je pôvodný náhľad
   `guguboo-master/web.html` a `dakujeme.html` (verzia 2 zo 16. 11.); `zacat.html`, `web.css`, `web-img/` a písma Fraunces / DM Sans sú preč.

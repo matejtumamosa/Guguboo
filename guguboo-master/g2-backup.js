@@ -26,6 +26,10 @@
 
   // Master 4.5: pozývací kód a PIN nie sú v zálohe (PIN ostáva len v tomto telefóne).
   const NOT_IN_BACKUP = [AUTH, PREFIX + "beta", PREFIX + "pin"];
+  // Master 4.6.4 (kontrola súkromia V1): v ukážke (?ukazka=) appka drží údaje len v pamäti – záloha, obnova a vymazanie by pracovali so
+  // skutočnými údajmi v telefóne (localStorage, databáza fotiek). V ukážke sa preto nič neukladá, neobnovuje ani nemaže.
+  const isDemo = () => Boolean(window.__g2Demo) || /[?&]ukazka=/.test(location.search); // __g2Demo nastaví app.html (v teste ho nastaví test)
+  const DEMO_NOTE = "V ukážke sa nič neukladá ani nemaže.";
   const keys = () => Object.keys(localStorage).filter(key => key.startsWith(PREFIX) && !NOT_IN_BACKUP.includes(key));
   const textBytes = () => keys().reduce((sum, key) => sum + (localStorage.getItem(key) || "").length, 0);
   const standalone = () => window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -62,7 +66,9 @@
         : "<p>V prehliadači otvor ponuku <strong>⋮</strong> a vyber <strong>Inštalovať aplikáciu</strong> alebo <strong>Pridať na plochu</strong>.</p>",
       "</section>",
       "<section class='g2r-info'><h3>Záloha</h3><p class='g2r-small'>Záloha je súbor so všetkými údajmi z appky, aj s fotkami a nahrávkami. Hodí sa pri novom telefóne. Ulož si ho na bezpečné miesto a nikomu ho neposielaj.</p>", // Master 4.0 (Audit T57)
+      isDemo() ? "<p class='g2r-small g2b-demo'>" + DEMO_NOTE + "</p>" :
       act("save", "download", "Uložiť zálohu", "zisťujem veľkosť…"), // Master 4.0 (Audit V9): zámok len pri Súkromnom denníku
+      isDemo() ? "" :
       "<label class='g2r-act g2q-file'><i>" + icon("upload") + "</i><span>Obnoviť zo zálohy<small>prepíše údaje v tomto telefóne</small></span><input id='g2bRestore' type='file' accept='application/json,.json'></label>",
       // Master 4.4: kedy bola posledná záloha (pripomienka raz týždenne – v5-mobile.js)
       "<p class='g2r-small'>" + (typeof state !== "undefined" && state.v5?.lastBackupAt ? "Posledná záloha: " + esc(fmtDate(state.v5.lastBackupAt)) : "Zálohu ešte nemáš uloženú.") + "</p>",
@@ -77,7 +83,7 @@
         : act("stats", "lightbulb", "Anonymné počty: vypnuté", "ťukni a zapneš – len ktoré časti appky sa používajú")) : "",
       window.G2Pin?.hasPin?.() ? act("pin", "lock", "Zmeniť PIN", "appka sa ním otvára") : "", // Master 4.5
       "</section>",
-      "<button class='g2r-link' type='button' data-g2b='wipe'>Vymazať všetky údaje z tohto telefónu</button>"
+      isDemo() ? "" :       "<button class='g2r-link' type='button' data-g2b='wipe'>Vymazať všetky údaje z tohto telefónu</button>"
     ].join("");
     backupBytes().then(bytes => { const el = byId("g2bSize"); if (el) el.textContent = "súbor bude mať približne " + sizeLabel(bytes); });
   }
@@ -128,6 +134,7 @@
     }
   }
   async function save() {
+    if (isDemo()) return V5.announce(DEMO_NOTE); // Master 4.6.4
     V5.persist();
     try { await M()?.sweep?.(); } catch (_) { /* ostane dataURL – záloha ho obsahuje v data */ }
     const payload = await exportPayload();
@@ -153,6 +160,7 @@
   }
   const fmtDate = iso => { const d = new Date(iso); return Number.isFinite(d.getTime()) ? d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() : ""; };
   function restore(file) {
+    if (isDemo()) return V5.announce(DEMO_NOTE); // Master 4.6.4
     const reader = new FileReader();
     reader.onload = async () => {
       let backup;
@@ -172,6 +180,7 @@
     reader.readAsText(file);
   }
   async function wipe() {
+    if (isDemo()) return V5.announce(DEMO_NOTE); // Master 4.6.4
     // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
     const ok = await askConfirm({ title: "Vymazať všetky údaje Guguboo z tohto telefónu?", text: "Aj fotky a nahrávky. Nedá sa to vrátiť – ak ich chceš mať, najprv si ulož zálohu.", ok: "Vymazať všetko", danger: true });
     if (!ok) return;
