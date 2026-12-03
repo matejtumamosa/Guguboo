@@ -6,6 +6,8 @@ _Naposledy aktualizované: 2. 12. 2026 (Claude – Master 4.6.1, web 3.1)_
 
 ## Verzia
 
+- **Ochrana súkromia (`sukromie.html`) – verzia 2 (3. 12., issue #15):** podľa Master 4.6.3 – prihláška s číslom kódu, Daj nám vedieť,
+  Umami so súhlasom, pozývací kód a PIN, počasie ~10 km, Pomoc v okolí (Google Mapy), bezpečnosť. Ostáva: dátum, Umami región/DPA (#13), súhlas v prihláške (#14).
 - **Web guguboo.com:** nový návrh Samo zamietol (3. 12.) – vrátený pôvodný náhľad `guguboo-master/web.html` (verzia 2 zo 16. 11.).
 - **Master 4.6.1:** texty o súkromí podľa skutočnosti (číslo kódu pri spätnej väzbe, počty bez mena, bez citlivých udalostí, PIN sa nedá obnoviť,
   na iPhone v Safari pri kóde „najprv na plochu“).

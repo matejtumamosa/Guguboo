@@ -6,7 +6,8 @@
   <title>Ochrana súkromia · Guguboo</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="icon-192.png">
-  <!-- Text: docs/master/WEB_SUKROMIE.md (Security & Privacy, 15. 11. 2026). Pred zverejnením: doplniť [DOPLNIŤ] a dať pozrieť právnikovi. -->
+  <!-- Verzia 2 (3. 12. 2026, issue #15): podľa Master 4.6.3 – Daj nám vedieť (Netlify Forms), Umami so súhlasom, pozývací kód a PIN.
+       Pôvodný text: docs/master/WEB_SUKROMIE.md (15. 11. 2026). Pred zverejnením: doplniť [DOPLNIŤ] (dátum, Umami – issue #13) a dať pozrieť právnikovi (#20). -->
   <style>
     :root { --bg: #fbf8f7; --ink: #29243a; --muted: #5d5670; --line: #e9e3f2; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 500 17px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -28,60 +29,94 @@
   <main>
     <header><a href="web.html"><img src="guguboo-logo-3d-pastel-v2.png" alt="Guguboo – späť na úvod"></a><a href="app.html">Otvoriť appku</a></header>
     <h1>Ochrana súkromia</h1>
-    <p class="meta">Účinné od: <span class="todo">[DOPLNIŤ DÁTUM]</span> · Verzia 1</p>
-    <p>Guguboo je sprievodca tehotenstvom a prvým rokom s bábätkom. Tvoje súkromie je pre nás dôležité – preto appka ukladá tvoje údaje len v tvojom telefóne a my ich nevidíme.</p>
+    <p class="meta">Účinné od: <span class="todo">[DOPLNIŤ DÁTUM ZVEREJNENIA]</span> · Verzia 2 (appka Guguboo Master 4.6)</p>
+    <p>Guguboo je sprievodca tehotenstvom a prvým rokom s bábätkom. Tvoje súkromie je pre nás dôležité – preto appka ukladá tvoje zápisy len v tvojom telefóne a my ich nevidíme. Von ide len to, čo je opísané nižšie.</p>
 
     <h2 id="kontakt">Kto sme</h2>
     <p>Prevádzkovateľ: <strong>TUMAMOSA s. r. o.</strong>, Karpatské námestie 7770/10A, 831 06 Bratislava – mestská časť Rača, IČO 57937125, DIČ 2123408386.<br>
     Kontakt pre otázky o súkromí: <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>.</p>
 
-    <h2>1. Prihláška na testovanie (formulár na úvodnej stránke)</h2>
-    <p><strong>Aké údaje:</strong> prezývka alebo meno, e-mail, typ telefónu (Android/iPhone) a to, ktorú časť appky chceš vyskúšať. Táto voľba môže prezradiť, že si tehotná alebo máš malé bábätko – preto ju spracúvame len s tvojím výslovným súhlasom.</p>
-    <p><strong>Prečo:</strong> aby sme ťa mohli pozvať do testovania a počas neho ti písať.</p>
+    <h2 id="prihlaska">1. Prihláška na testovanie (formulár na úvodnej stránke)</h2>
+    <p><strong>Aké údaje:</strong> prezývka alebo meno, e-mail, typ telefónu (Android/iPhone) a to, ktorú časť appky chceš vyskúšať. Táto voľba môže prezradiť, že si tehotná alebo máš malé bábätko – preto ju spracúvame len s tvojím výslovným súhlasom. Netlify pri odoslaní formulára uloží aj tvoju IP adresu a údaj o prehliadači.</p>
+    <p><strong>Pozývací kód:</strong> keď ťa pozveme, pošleme ti pozývací kód do appky. Pri tvojej prihláške si poznačíme <strong>číslo</strong> tohto kódu (napr. „kód 12“). Vďaka tomu vieme spojiť správu, ktorú pošleš cez „Daj nám vedieť“, s tvojou prihláškou a odpovedať ti.</p>
+    <p><strong>Prečo:</strong> aby sme ťa mohli pozvať do testovania, písať ti počas neho a spojiť tvoju spätnú väzbu s prihláškou.</p>
     <p><strong>Na akom základe:</strong> tvoj súhlas (čl. 6 ods. 1 písm. a) a čl. 9 ods. 2 písm. a) GDPR). Súhlas môžeš kedykoľvek odvolať e-mailom; to, čo sme spravili predtým, ostáva v poriadku.</p>
-    <p><strong>Ako dlho:</strong> do konca testovania, najdlhšie 12 mesiacov od prihlásenia. Po odvolaní súhlasu údaje zmažeme bez zbytočného odkladu.</p>
+    <p><strong>Ako dlho:</strong> do konca testovania, najdlhšie 12 mesiacov od prihlásenia. Potom prihlášku zmažeme z Netlify aj z e-mailovej schránky. Po odvolaní súhlasu zmažeme bez zbytočného odkladu prihlášku aj poznámku, ktorý kód patrí tebe.</p>
     <p><strong>Kto ich ešte vidí:</strong></p>
     <ul>
       <li><strong>Netlify, Inc.</strong> (USA) – hosťuje stránku a uchováva odoslané formuláre ako náš sprostredkovateľ.</li>
       <li><strong>Automattic, Inc. – Akismet</strong> (USA) – na pokyn Netlify kontroluje, či odoslanie nie je spam.</li>
-      <li><strong>Google</strong> (Gmail) – e-mailová schránka, z ktorej ti posielame pozvánky a odpovedáme.</li>
+      <li><strong>Google</strong> (Gmail) – e-mailová schránka, do ktorej nám Netlify posiela kópiu každej prihlášky a z ktorej ti posielame pozvánky a odpovedáme.</li>
     </ul>
     <p>Údaje nepredávame ani nepoužívame na reklamu.</p>
 
-    <h2>2. Appka Guguboo</h2>
+    <h2 id="appka">2. Appka Guguboo</h2>
     <ul>
-      <li><strong>Bez účtu.</strong> Nemusíš sa registrovať.</li>
-      <li><strong>Údaje ostávajú v tvojom telefóne</strong> (úložisko prehliadača). My k nim nemáme prístup a nikam ich neposielame. Keď vymažeš údaje prehliadača alebo appku z plochy, zmiznú – ak si predtým neuložíš zálohu do súboru. Zálohu si ukladáš sama a sama rozhoduješ, kde bude.</li>
+      <li><strong>Bez účtu.</strong> Nemusíš sa registrovať a nezadávaš e-mail.</li>
+      <li><strong>Zápisy ostávajú v tvojom telefóne</strong> (úložisko prehliadača) – vrátane fotiek a nahrávok. My k nim nemáme prístup a appka ich nikam neposiela. Výnimky, keď z appky niečo odíde, sú len tieto: „Daj nám vedieť“ (časť 3), počty používania so súhlasom (časť 4), počasie (časť 5) a kontrola novej verzie (nižšie).</li>
+      <li><strong>Pozývací kód a PIN</strong> sú len v tvojom telefóne, a to len ako odtlačok (nie v čitateľnej podobe). Nikam sa neposielajú a nie sú ani v zálohe. Kontrola kódu aj PIN-u prebieha v telefóne, bez servera.</li>
+      <li><strong>Zabudnutý PIN sa nedá obnoviť</strong> – ani my ho nepoznáme. Pomôže len vymazať údaje v appke a vrátiť ich zo zálohy. Preto si občas ulož zálohu.</li>
+      <li><strong>Záloha</strong> je súbor, ktorý si ukladáš sama a sama rozhoduješ, kde bude. Keď vymažeš údaje prehliadača alebo appku z plochy, zápisy bez zálohy zmiznú. Údaje môžeš kedykoľvek vymazať aj sama: Rodina → Záloha a appka → „Vymazať všetky údaje z tohto telefónu“.</li>
+      <li><strong>Kontrola novej verzie:</strong> appka si občas stiahne zo svojej adresy (guguboo.com) aktuálnu stránku appky, aby zistila, či nie je nová verzia. Nič pritom neposiela.</li>
       <li>Appka si do telefónu ukladá aj svoje súbory, aby fungovala rýchlo a bez internetu. Nie sú to sledovacie cookies.</li>
     </ul>
 
-    <h2>3. Počasie (len ak ho použiješ)</h2>
-    <p>Keď si v appke načítaš počasie, pošleme službe <strong>Open-Meteo (OpenMeteo GmbH, Švajčiarsko)</strong> len mesto, ktoré zadáš, alebo približnú polohu (asi na 1 km), ak ju povolíš. Služba pritom vidí aj tvoju IP adresu a v technických záznamoch ju uchováva najviac 90 dní. Nič o tebe ani o bábätku neposielame a polohu si neukladáme. Švajčiarsko má podľa Európskej komisie primeranú úroveň ochrany údajov.</p>
+    <h2 id="spatna-vazba">3. „Daj nám vedieť“ (spätná väzba z appky)</h2>
+    <p>Len keď správu sama odošleš (Rodina, Všetko alebo Záloha a appka → „Daj nám vedieť“).</p>
+    <p><strong>Aké údaje:</strong> typ správy (Chyba, Text, Nápad, Iné), tvoj text, odpovede na 2 krátke otázky a k tomu automaticky: verzia appky, typ zariadenia a systému (napr. „iPhone · iOS 18 · Safari“) a veľkosť obrazovky, názvy posledných 4 obrazoviek, ktoré si otvorila (napr. „Plán › Kalendár“), posledná technická chyba appky (bez textu, ktorý si napísala) a <strong>číslo tvojho pozývacieho kódu</strong>. Tvoje meno ani zápisy z appky sa neposielajú. Netlify pri odoslaní uloží aj IP adresu a údaj o prehliadači.</p>
+    <p><strong>Prosíme, nepíš do správy zdravotné údaje</strong> o sebe ani o bábätku – nepotrebujeme ich.</p>
+    <p><strong>Prečo:</strong> aby sme opravili chyby, zlepšili appku a mohli ti odpovedať (číslo kódu nám povie, od koho správa je – pozri časť 1).</p>
+    <p><strong>Na akom základe:</strong> náš oprávnený záujem na oprave chýb a zlepšovaní appky počas testovania (čl. 6 ods. 1 písm. f) GDPR). Správu posielaš dobrovoľne.</p>
+    <p><strong>Ako dlho:</strong> do konca testovania, najdlhšie 12 mesiacov od odoslania. Potom správy zmažeme z Netlify aj z e-mailovej schránky.</p>
+    <p><strong>Kto ich ešte vidí:</strong> Netlify (uchováva správy), Akismet (kontrola spamu) a Gmail (kópia správy v našej schránke) – ako pri prihláške.</p>
+    <p><strong>Bez internetu:</strong> appka ponúkne uložiť správu ako súbor do telefónu. Ten nám pošleš sama, ak chceš.</p>
 
-    <h2>4. Zdieľanie</h2>
-    <p>Keď niečo zdieľaš (napr. prehľad dňa alebo udalosť z kalendára), appka otvorí bežné zdieľanie tvojho telefónu. Sama vyberáš, komu a cez akú aplikáciu to pošleš. Guguboo pritom nič neodosiela ani neukladá.</p>
+    <h2 id="pocty">4. Počty používania (len s tvojím súhlasom)</h2>
+    <p>Počas testovania by sme radi videli, ktoré časti appky sa používajú. Appka sa ťa na to opýta; bez tvojho „Áno“ nič neposiela. Súhlas môžeš kedykoľvek zmeniť v Rodina → Záloha a appka.</p>
+    <p><strong>Aké údaje:</strong> ktorá obrazovka alebo okno sa otvorilo (napr. „Plán“), druh zápisu z kruhu (napr. plienka – nie jeho obsah ani čas), označenie odpovede GuguChatu a typ technickej chyby, k tomu jazyk a veľkosť obrazovky. <strong>Nikdy</strong> nič, čo zapíšeš alebo napíšeš, mená, dátumy, hodnoty zápisov ani číslo pozývacieho kódu. Bez cookies.</p>
+    <p><strong>Kto:</strong> služba <strong>Umami Cloud</strong> (Umami Software, Inc.). Tvoju IP adresu a údaj o prehliadači spracúva len prechodne (krajina, rozlíšenie návštev bez cookies) a neukladá ich. Výsledkom sú počty, z ktorých ťa nevieme spoznať. Z toho, ktoré obrazovky sa otvárajú, sa však dá odvodiť, či je človek v tehotenstve alebo po pôrode – preto len so súhlasom.<br>
+    <span class="todo">[DOPLNIŤ po overení účtu Umami (issue #13): kde sú údaje uložené (región), zmluva o spracúvaní a ďalší dodávatelia Umami]</span></p>
+    <p><strong>Na akom základe:</strong> tvoj súhlas (čl. 6 ods. 1 písm. a) a čl. 9 ods. 2 písm. a) GDPR).</p>
+    <p><strong>Ako dlho:</strong> súhrnné počty do konca testovania, najdlhšie 12 mesiacov. Po odvolaní súhlasu appka hneď prestane posielať.</p>
 
-    <h2>5. Prenos mimo EÚ</h2>
-    <p>Netlify a Akismet sídlia v USA. Netlify je zapojený do rámca <strong>EU-U.S. Data Privacy Framework</strong> a jeho zmluva o spracúvaní obsahuje štandardné zmluvné doložky EÚ. Open-Meteo sídli vo Švajčiarsku (rozhodnutie o primeranosti).</p>
+    <h2 id="pocasie">5. Počasie (len ak ho použiješ)</h2>
+    <p>Keď si v appke načítaš počasie, pošleme službe <strong>Open-Meteo (OpenMeteo GmbH, Švajčiarsko)</strong> len mesto, ktoré zadáš, alebo približnú polohu (zaokrúhlenú asi na 10 km), ak ju povolíš. Služba pritom vidí aj tvoju IP adresu a v technických záznamoch ju uchováva najviac 90 dní. Nič o tebe ani o bábätku neposielame. Polohu si neukladáme; mesto si appka pamätá len v tvojom telefóne, aby si ho nemusela písať znova. Švajčiarsko má podľa Európskej komisie primeranú úroveň ochrany údajov.</p>
 
-    <h2>6. Cookies a meranie návštevnosti</h2>
-    <p>Táto stránka nepoužíva cookies, analytiku ani reklamu.</p>
+    <h2 id="odkazy">6. Odkazy, mapy a zdieľanie</h2>
+    <ul>
+      <li><strong>Odkazy na zdroje</strong> (NHS, slovensko.sk, socpoist.sk…) sa otvoria, až keď na ne ťukneš. Potom platia pravidlá danej stránky.</li>
+      <li><strong>Pomoc v okolí</strong> (Cestovanie): po ťuknutí sa otvorí vyhľadávanie v <strong>Mapách Google</strong> – Google dostane hľadaný výraz (napr. „Lekáreň“) a mesto, ktoré si zadala. Platia pravidlá ochrany súkromia spoločnosti Google.</li>
+      <li><strong>Zdieľanie:</strong> keď niečo zdieľaš (napr. prehľad dňa alebo udalosť z kalendára), appka otvorí bežné zdieľanie tvojho telefónu. Sama vyberáš, komu a cez akú aplikáciu to pošleš. Guguboo pritom nič neodosiela ani neukladá.</li>
+    </ul>
 
-    <h2>7. Tvoje práva</h2>
+    <h2 id="mimo-eu">7. Prenos mimo EÚ</h2>
+    <p>Netlify, Akismet (Automattic) a Google sídlia v USA. Prenos je založený na rámci <strong>EU-U.S. Data Privacy Framework</strong> alebo na štandardných zmluvných doložkách EÚ v zmluvách o spracúvaní. Open-Meteo sídli vo Švajčiarsku (rozhodnutie o primeranosti). Umami: <span class="todo">[DOPLNIŤ po overení – issue #13]</span>.</p>
+
+    <h2 id="cookies">8. Cookies a meranie návštevnosti</h2>
+    <p>Web guguboo.com nepoužíva cookies, analytiku ani reklamu. Appka nepoužíva cookies ani reklamu; počty používania posiela len s tvojím súhlasom (časť 4).</p>
+    <p>Netlify ako hosting pri každom načítaní stránky alebo appky spracúva IP adresu a technické údaje o požiadavke (záznamy servera), aby stránka fungovala a bola chránená pred zneužitím.</p>
+
+    <h2 id="prava">9. Tvoje práva</h2>
     <p>Máš právo:</p>
     <ul>
       <li>vedieť, aké údaje o tebe máme, a dostať ich kópiu,</li>
       <li>dať ich opraviť alebo vymazať,</li>
       <li>obmedziť ich spracúvanie a dostať ich v bežnom formáte (prenosnosť),</li>
+      <li>namietať proti spracúvaniu na základe oprávneného záujmu (spätná väzba, časť 3),</li>
       <li>kedykoľvek odvolať súhlas.</li>
     </ul>
-    <p>Stačí napísať na <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>, odpovieme najneskôr do mesiaca. Ak máš pocit, že s údajmi nezaobchádzame správne, môžeš sa obrátiť na <strong>Úrad na ochranu osobných údajov Slovenskej republiky</strong> (<a href="https://dataprotection.gov.sk" target="_blank" rel="noopener noreferrer">dataprotection.gov.sk</a>).</p>
+    <p>Stačí napísať na <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>, odpovieme najneskôr do mesiaca. Zápisy v appke máme len vtedy, keby si nám ich sama poslala – inak sú len v tvojom telefóne a vymažeš ich tam. Ak máš pocit, že s údajmi nezaobchádzame správne, môžeš sa obrátiť na <strong>Úrad na ochranu osobných údajov Slovenskej republiky</strong> (<a href="https://dataprotection.gov.sk" target="_blank" rel="noopener noreferrer">dataprotection.gov.sk</a>).</p>
 
-    <h2>8. Bezpečnosť</h2>
-    <p>K prihláškam majú prístup len poverení ľudia z TUMAMOSA s.r.o. Údaje neukladáme do iných systémov ani do verejných úložísk.</p>
+    <h2 id="bezpecnost">10. Bezpečnosť</h2>
+    <ul>
+      <li>Appka sa otvára PIN-om a zamkne sa aj po 5 minútach na pozadí. V telefóne je len odtlačok PIN-u.</li>
+      <li><strong>Môj súkromný denník</strong> je šifrovaný vlastným PIN-om (aj v zálohe). Ostatné zápisy v telefóne zatiaľ šifrované nie sú – chráni ich zámok telefónu a PIN appky.</li>
+      <li><strong>Záloha nie je šifrovaná</strong> (okrem súkromného denníka). Ulož ju na miesto, kam sa nedostane nikto iný.</li>
+      <li>K prihláškam a spätnej väzbe majú prístup len poverení ľudia z TUMAMOSA s.r.o. Neukladáme ich do iných systémov ani do verejných úložísk.</li>
+    </ul>
 
-    <h2>9. Zmeny</h2>
-    <p>Ak tieto pravidlá zmeníme, novú verziu zverejníme tu s novým dátumom účinnosti.</p>
+    <h2 id="zmeny">11. Zmeny</h2>
+    <p>Ak tieto pravidlá zmeníme, novú verziu zverejníme tu s novým dátumom účinnosti. Pri podstatnej zmene ťa upozorníme v appke alebo e-mailom.</p>
 
     <footer>Guguboo nie je zdravotnícka aplikácia a neposkytuje lekárske rady.</footer>
   </main>
