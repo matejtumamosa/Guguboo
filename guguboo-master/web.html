@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guguboo – sprievodca tehotenstvom a prvým rokom bábätka</title>
-  <meta name="description" content="Tehotenstvo týždeň po týždni, rýchle záznamy kŕmenia a spánku, spomienky aj úrady a príspevky na Slovensku. Po slovensky, bez reklám a bez registrácie.">
+  <meta name="description" content="Tehotenstvo týždeň po týždni, rýchle záznamy kŕmenia a spánku, spomienky aj úrady a príspevky na Slovensku. Po slovensky, bez reklám a bez účtu.">
   <!-- Náhľad: neindexovať, kým Samo nepovolí zverejnenie -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -440,7 +440,7 @@
         <a href="#sukromie">Súkromie</a>
         <a href="#testovanie">Testovanie</a>
       </nav>
-      <a class="pill" href="app.html">Otvoriť appku</a>
+      <a class="pill" href="#testovanie">Zapojiť sa</a>
     </div>
   </header>
 
@@ -453,13 +453,14 @@
           <h1 id="h1">Pokojný sprievodca <span class="grad">od bruška po prvé narodeniny</span></h1>
           <p class="lead">Guguboo ti pomôže v tehotenstve aj v prvom roku bábätka – v bežnom dni, pri spomienkach aj pri úradoch. Pár ťuknutiami, bez tlaku a bez hodnotenia.</p>
           <div class="ctas">
-            <a class="btn btn-main" href="app.html">Otvoriť appku</a>
-            <a class="btn btn-ghost" href="#testovanie">Zapojiť sa do testovania</a>
+            <!-- Master 4.6.5 (Matej 3. 12.): appku otvorí len ten, kto sa prihlási a dostane e-mailom pozývací kód – na webe nie je „Otvoriť appku“ -->
+            <a class="btn btn-main" href="#testovanie">Zapojiť sa do testovania</a>
+            <a class="btn btn-ghost" href="#ako">Ako to funguje</a>
           </div>
           <ul class="facts" aria-label="V skratke">
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Počas testovania zadarmo</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Bez reklám</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Bez registrácie</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Bez účtu a hesla</li>
           </ul>
         </div>
 
@@ -467,7 +468,7 @@
           <div class="phone" aria-hidden="true">
             <!-- Master 3.0: skutočná appka v ukážkovom režime (app.html?ukazka=pred – vymyslené údaje, nič sa neukladá) namiesto kreslenej napodobeniny -->            <div class="screen screen-live"><iframe src="app.html?ukazka=pred" title="Ukážka appky Guguboo" loading="lazy" tabindex="-1"></iframe></div>
           </div>
-          <div class="float f1" aria-hidden="true"><span class="sq t-fam"><svg class="ic"><use href="#i-lock"/></svg></span><span>Záznamy len v telefóne<small>bez účtu a registrácie</small></span></div>
+          <div class="float f1" aria-hidden="true"><span class="sq t-fam"><svg class="ic"><use href="#i-lock"/></svg></span><span>Záznamy len v telefóne<small>bez účtu a hesla</small></span></div>
           <div class="float f2" aria-hidden="true"><span class="sq t-mama"><svg class="ic"><use href="#i-memory"/></svg></span><span>Fotka bruška<small>uložená v Našich momentoch</small></span></div>
         </div>
       </div>
@@ -811,7 +812,7 @@
           <ul>
             <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Len v telefóne</b>Záznamy, fotky aj otázky ostávajú v tvojom zariadení – von idú, len keď ich pošleš ty.</span></li>
             <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><span><b>Záloha do súboru</b>Zálohu si uložíš ako súbor a kedykoľvek ju obnovíš. Hodí sa – ak vymažeš údaje prehliadača alebo zmeníš telefón, bez zálohy sa záznamy stratia.</span></li>
-            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span><b>Bez registrácie</b>Žiadny účet, žiadne heslo. Odpovieš na tri krátke otázky a ideš.</span></li>
+            <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span><b>Bez účtu</b>Žiadny účet ani heslo – len pozývací kód z e-mailu a tvoj vlastný PIN.</span></li>
           </ul>
         </div>
         <div class="honest rv">
@@ -827,11 +828,11 @@
         <div class="rv">
           <p class="eyebrow">Ako appka</p>
           <h2 id="h-plocha">Maj Guguboo po ruke na ploche</h2>
-          <p class="intro">Guguboo nie je v obchode s aplikáciami. Otvoríš ho v prehliadači a pridáš si ho na plochu ako bežnú appku.</p>
+          <p class="intro">Guguboo nie je v obchode s aplikáciami. Po prihlásení na testovanie ti pošleme e-mailom odkaz – otvoríš ho v prehliadači a pridáš si appku na plochu.</p>
         </div>
         <div class="install">
-          <article class="rv"><h3><span class="tile t-fam"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span>Android (Chrome)</h3><ol><li>Otvor Guguboo v Chrome.</li><li>Ťukni na ⋮ vpravo hore.</li><li>Vyber „Pridať na plochu“ alebo „Inštalovať aplikáciu“.</li><li>Potvrď.</li></ol></article>
-          <article class="rv"><h3><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span>iPhone (Safari)</h3><ol><li>Otvor Guguboo v Safari.</li><li>Ťukni na Zdieľať (štvorček so šípkou).</li><li>Vyber „Pridať na plochu“.</li><li>Ťukni na „Pridať“.</li></ol></article>
+          <article class="rv"><h3><span class="tile t-fam"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span>Android (Chrome)</h3><ol><li>Otvor odkaz z e-mailu v Chrome.</li><li>Ťukni na ⋮ vpravo hore.</li><li>Vyber „Pridať na plochu“ alebo „Inštalovať aplikáciu“.</li><li>Potvrď.</li></ol></article>
+          <article class="rv"><h3><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span>iPhone (Safari)</h3><ol><li>Otvor odkaz z e-mailu v Safari.</li><li>Ťukni na Zdieľať (štvorček so šípkou).</li><li>Vyber „Pridať na plochu“.</li><li>Ťukni na „Pridať“.</li></ol></article>
         </div>
         <p class="fine">Rovnaký návod nájdeš aj v appke: Všetko → Appka a záloha.</p>
       </div>
@@ -885,10 +886,9 @@
         <div class="final rv">
           <img src="guguboo-logo-3d-pastel-v2.png" alt="" width="121" height="44">
           <h2 id="h-final">Pomoc pre bežný deň. <span class="grad">Spomienky na celý život.</span></h2>
-          <p class="intro">Otvor Guguboo v prehliadači a pridaj si ho na plochu. Bez registrácie – stačí pár ťuknutí.</p>
+          <p class="intro">Zapoj sa do testovania – pozývací kód a odkaz na appku ti pošleme e-mailom.</p>
           <div class="ctas">
-            <a class="btn btn-main" href="app.html">Otvoriť appku</a>
-            <a class="btn btn-ghost" href="#testovanie">Zapojiť sa do testovania</a>
+            <a class="btn btn-main" href="#testovanie">Zapojiť sa do testovania</a>
           </div>
         </div>
       </div>
@@ -899,7 +899,7 @@
     <div class="wrap">
       <div>
         <strong style="color:var(--ink)">Guguboo – sprievodca tehotenstvom a prvým rokom bábätka</strong>
-        <nav aria-label="Pätička"><a href="app.html">Otvoriť appku</a><a href="sukromie.html">Ochrana súkromia</a><a href="sukromie.html#kontakt">Kontakt</a><a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a></nav>
+        <nav aria-label="Pätička"><a href="#testovanie">Zapojiť sa do testovania</a><a href="podmienky.html">Podmienky testovania</a><a href="sukromie.html">Ochrana súkromia</a><a href="sukromie.html#kontakt">Kontakt</a><a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a></nav>
         <p>© 2026 Guguboo</p>
       </div>
       <div>
