@@ -3,6 +3,12 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-03 – Samo (web guguboo.com – späť pôvodný náhľad)
+- **Nový web (návrh 3.1 aj verzia 4) Samo zamietol** („ten onboarding je hrozný, chcem naspäť starý“). Vrátený je pôvodný náhľad
+  `guguboo-master/web.html` a `dakujeme.html` (verzia 2 zo 16. 11.); `zacat.html`, `web.css`, `web-img/` a písma Fraunces / DM Sans sú preč.
+  Živý guguboo.com sa nemenil. Ostáva v platnosti: testujú pozvané mamy, test cca 14 dní, appka 4.6.1 (texty o súkromí, upozornenie pre iPhone
+  pri kóde) a zoznam pre Ochranu súkromia (`beta-checklist-stav.md`). Ďalší návrh webu len cez prototyp jednej obrazovky na schválenie.
+
 ## 2026-12-02 – Samo (testovanie: kto a ako dlho)
 - **Testujú pozvané klientky (budúce mamy a mamy s bábätkom), nie partneri.** Každá dostane od nás vlastný pozývací kód. **Test trvá cca 14 dní.**
   Web podľa toho upravený: „Hľadáme budúce mamy a mamy s bábätkom…“, „Približne 14 dní…“, otázka o partnerovi preč, „Pre pozvané testerky“.

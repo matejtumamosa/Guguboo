@@ -6,8 +6,7 @@ _Naposledy aktualizované: 2. 12. 2026 (Claude – Master 4.6.1, web 3.1)_
 
 ## Verzia
 
-- **Web guguboo.com – verzia 4** (vzhľad ako dnešný guguboo.com, obsah podľa appky; predtým návrh 3.1) (náhľad `guguboo-master/web.html`, `zacat.html`, `dakujeme.html`): podľa aktuálnej appky, posúdený piatimi agentmi;
-  „Mám pozývací kód“ vedie na Ako začať (iPhone: najprv na plochu, potom kód). Čaká na schválenie Samom; Matej: súhlas v prihláške a `sukromie.html`.
+- **Web guguboo.com:** nový návrh Samo zamietol (3. 12.) – vrátený pôvodný náhľad `guguboo-master/web.html` (verzia 2 zo 16. 11.).
 - **Master 4.6.1:** texty o súkromí podľa skutočnosti (číslo kódu pri spätnej väzbe, počty bez mena, bez citlivých udalostí, PIN sa nedá obnoviť,
   na iPhone v Safari pri kóde „najprv na plochu“).
 - **Master 4.6:** „Daj nám vedieť“ odošle správu cez Netlify Forms (verzia, telefón, obrazovky, posledná chyba, číslo kódu – nie meno ani zápisy);
