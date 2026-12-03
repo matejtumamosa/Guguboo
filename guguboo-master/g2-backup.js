@@ -73,17 +73,8 @@
       // Master 4.4: kedy bola posledná záloha (pripomienka raz týždenne – v5-mobile.js)
       "<p class='g2r-small'>" + (typeof state !== "undefined" && state.v5?.lastBackupAt ? "Posledná záloha: " + esc(fmtDate(state.v5.lastBackupAt)) : "Zálohu ešte nemáš uloženú.") + "</p>",
       "</section>",
-      // Master 4.4 (call 1. 12. + Samo 2. 12.): testovacia verzia, verzia s dátumom (na spárovanie hlásení), prevádzkovateľ a spätná väzba.
-      "<section class='g2r-info'><h3>Testovacia verzia</h3><p class='g2r-small'>Guguboo " + esc(window.GUGUBOO_V2_VERSION || "") +
-        (window.GUGUBOO_BUILD ? " · " + esc(fmtDate(window.GUGUBOO_BUILD + "T12:00:00")) : "") + ". Prevádzkovateľ: Tumamosa s.r.o.</p>",
-      act("feedback", "envelope", "Daj nám vedieť", "spätná väzba k testovacej verzii"),
-      // Master 4.6: anonymné počty (Umami) – len keď je vyplnené ID webu; vypnúť ide jedným ťuknutím, zapnúť po otázke so súhlasom.
-      window.G2Stats?.configured?.() ? (window.G2Stats.consent() === true
-        ? act("stats", "lightbulb", "Anonymné počty: zapnuté", "ťukni a vypneš")
-        : act("stats", "lightbulb", "Anonymné počty: vypnuté", "ťukni a zapneš – len ktoré časti appky sa používajú")) : "",
-      window.G2Pin?.hasPin?.() ? act("pin", "lock", "Zmeniť PIN", "appka sa ním otvára") : "", // Master 4.5
-      "</section>",
-      isDemo() ? "" :       "<button class='g2r-link' type='button' data-g2b='wipe'>Vymazať všetky údaje z tohto telefónu</button>"
+      // Master 4.7: verzia s prevádzkovateľom, Daj nám vedieť, Počty používania, Zmeniť PIN a Vymazať všetky údaje sú pod ☰ (Nastavenia a profil) –
+      // tu ostáva Pridať na plochu a záloha (jedna vec, jedno miesto).
     ].join("");
     backupBytes().then(bytes => { const el = byId("g2bSize"); if (el) el.textContent = "súbor bude mať približne " + sizeLabel(bytes); });
   }
@@ -157,6 +148,7 @@
     window.G2Stats?.event?.("zaloha"); // Master 4.6: anonymný počet (so súhlasom)
     V5.persist();
     if (overlay().classList.contains("open")) render();
+    if (V5.currentView?.() === "v5Profiles") V5.renderProfiles?.(); // Master 4.7: riadok Záloha a appka v Nastaveniach – „Posledná záloha: …“
   }
   const fmtDate = iso => { const d = new Date(iso); return Number.isFinite(d.getTime()) ? d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() : ""; };
   function restore(file) {
@@ -182,7 +174,10 @@
   async function wipe() {
     if (isDemo()) return V5.announce(DEMO_NOTE); // Master 4.6.4
     // Master 4.1 (Samo): vlastné potvrdzovacie okno namiesto systémového confirm()
-    const ok = await askConfirm({ title: "Vymazať všetky údaje Guguboo z tohto telefónu?", text: "Aj fotky a nahrávky. Nedá sa to vrátiť – ak ich chceš mať, najprv si ulož zálohu.", ok: "Vymazať všetko", danger: true });
+    // Master 4.7 (kontrola súkromia N2, UX): vymazanie už nie je vedľa zálohy – potvrdenie povie, kedy bola posledná záloha, a že kód ostane.
+    const last = typeof state !== "undefined" && state.v5?.lastBackupAt ? fmtDate(state.v5.lastBackupAt) : "";
+    const text = "Zmažú sa zápisy, fotky, nahrávky, Môj súkromný denník aj PIN. Nedá sa to vrátiť" + (last ? ". Posledná záloha: " + last + "." : " a zálohu ešte nemáš uloženú.") + " Pozývací kód ostane.";
+    const ok = await askConfirm({ title: "Vymazať všetky údaje Guguboo z tohto telefónu?", text, ok: "Vymazať všetko", danger: true });
     if (!ok) return;
     // Najprv databáza fotiek (async), potom kľúče a hneď obnovenie stránky – aby appka medzitým nič neuložila späť.
     try { await M()?.clearAll(); } catch (_) { /* nič */ }
@@ -208,5 +203,5 @@
   // Master 4.1: po „Zrušiť“ sa dá ten istý súbor vybrať znova (pole sa vyprázdni).
   document.addEventListener("change", event => { if (event.target.id === "g2bRestore" && event.target.files?.[0]) { restore(event.target.files[0]); event.target.value = ""; } });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && byId("g2BackupOverlay")?.classList.contains("open")) close(); });
-  window.G2Backup = { open, close, exportPayload, parseBackup, applyBackup, backupBytes, PREFIX, AUTH, SCHEMA };
+  window.G2Backup = { open, close, wipe /* Master 4.7: rozcestník Nastavenia a profil */, exportPayload, parseBackup, applyBackup, backupBytes, PREFIX, AUTH, SCHEMA };
 })();

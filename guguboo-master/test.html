@@ -131,6 +131,11 @@
     // Testy merajú výsledné rozloženie, nie animáciu; appka sa nemení.
     "var st=document.createElement('style');st.textContent=':is(html,#g2tq#g2tq#g2tq#g2tq) *,:is(html,#g2tq#g2tq#g2tq#g2tq) *::before,:is(html,#g2tq#g2tq#g2tq#g2tq) *::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}';document.head.appendChild(st);" +
     "window.confirm=function(){return true;};window.alert=function(){};window.open=function(){return null;};" +
+    // Master 4.7 (Samo 3. 12.: počas testov vyskočilo systémové okno „Uložiť ako“ pre guguboo-spatna-vazba-….json): v testoch sa nič
+    // nestiahne ani nezdieľa – odkaz so „download“ (spätná väzba, záloha, .ics, kartičky, albumy) si len zapamätá názov súboru
+    // (app.downloads), zdieľanie telefónu (navigator.share) v rámci nie je – appka ide cestou bez neho, ako v prehliadači bez zdieľania.
+    "var ac=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')){t.downloads.push(this.getAttribute('download')||'');return;}return ac.apply(this,arguments);};" +
+    "try{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'canShare',{value:undefined,configurable:true});}catch(e){}" +
     "})();<\/script>";
   // Master 4.3.4: v úvode sú mená povinné – testy, ktoré prechádzajú úvodom, ich vyplnia (ako používateľka).
   function fillIntroNames(app, mom = "Testerka", baby = "Ema") {
@@ -166,7 +171,8 @@
     // opts.mediaDb = tá istá databáza pre ďalšie spustenie; opts.noIdb = prehliadač bez IndexedDB.
     const mediaDb = opts.mediaDb || newTestDb();
     if (opts.noIdb) { try { Object.defineProperty(win, "indexedDB", { value: undefined, configurable: true }); } catch (_) { /* nič */ } }
-    win.__g2t = { storage, session, mediaDb, report: (kind, msg) => errors.push(kind + ": " + msg) };
+    const downloads = [];
+    win.__g2t = { storage, session, mediaDb, downloads, report: (kind, msg) => errors.push(kind + ": " + msg) };
     doc.write(html.replace(/<head[^>]*>/i, m => m + GUARD));
     doc.close();
     const start = Date.now();
@@ -181,7 +187,7 @@
       frame.remove();
       if (!keepDb) await deleteDb(mediaDb);
     };
-    return { frame, win, doc, storage, session, errors, mediaDb, state: () => win.eval("state"), remove };
+    return { frame, win, doc, storage, session, errors, mediaDb, downloads, state: () => win.eval("state"), remove };
   }
 
   // ——— Testovacie databázy fotiek (IndexedDB) ———
@@ -1480,7 +1486,7 @@
         },
         // Master 3.9.1: okná, ktoré predtým test nekontroloval – v každom ≤ 5 kombinácií, nič pod 13 px, hrúbky 400/600/800 (od 4.2.8),
         // bez kapitálok a roztiahnutých písmen (> 0,02 em) a nič väčšie ako nadpis okna (okrem bežiaceho času).
-        "Ďalšie okná: prehliadka, úvod, zdieľanie, Profily rodiny, záloha, oznámenie, denník, Plán, Kalendár, okná kruhu (pred aj po)": async () => {
+        "Ďalšie okná: prehliadka, úvod, zdieľanie, Nastavenia a profil (aj podokná), záloha, oznámenie, denník, Plán, Kalendár, okná kruhu (pred aj po)": async () => {
           for (const kind of ["pred", "po"]) {
             const extra = kind === "po"
               ? { v5: { ringExtras: { pump: true, tummy: true } }, extra: { events: [ev("Kŕmenie", 25, { method: "Dojčenie", value: "Dojčenie" }), ev("Spánok", 70, { value: "40 min · denný" }), ev("Plienka", 12, { value: "Cikalo", diaper: { type: "wet" } }), ev("Odsávanie", 40, { ml: 120 }), ev("Na brušku", 50)] } }
@@ -1498,7 +1504,13 @@
                 ["Prehliadka – 1. krok", async () => { win.GugubooTour.start(); await sleep(300); await next(1); }, tour],
                 ["Prehliadka – spodná lišta", async () => { win.GugubooTour.start(); await sleep(300); await next(7); }, tour],
                 ["Poslať prehľad (zdieľanie)", async () => { doc.querySelector("#home.view.active .g2q-core").click(); await sleep(300); doc.querySelector("[data-g2q='share-preview']")?.click(); }, quick],
-                ["Profily rodiny (pozvať partnera)", async () => { V5.openFeature("profiles"); }, view],
+                // Master 4.7: ☰ = Nastavenia a profil – rozcestník a podokná
+                ["Nastavenia a profil", async () => { V5.openFeature("profiles"); }, view],
+                ["Nastavenia – Tvoj profil", async () => { V5.openFeature("profiles"); await sleep(250); doc.querySelector("#v5Profiles [data-v5-profile-tab='mother']").click(); }, view],
+                ["Nastavenia – Profil bábätka", async () => { V5.openFeature("profiles"); await sleep(250); doc.querySelector("#v5Profiles [data-v5-profile-tab='child']").click(); }, view],
+                ["Nastavenia – Ochrana súkromia", async () => { V5.openFeature("profiles"); await sleep(250); doc.querySelector("#v5Profiles [data-v5-profile-tab='privacy']").click(); }, view],
+                ["Nastavenia – Čo je nové", async () => { V5.openFeature("profiles"); await sleep(250); doc.querySelector("#v5Profiles [data-v5-profile-tab='news']").click(); }, view],
+                ["Nastavenia – Časté otázky", async () => { V5.openFeature("profiles"); await sleep(250); doc.querySelector("#v5Profiles [data-v5-profile-tab='faq']").click(); await sleep(150); doc.querySelector("#v5Profiles .g2-set-faq").open = true; }, view],
                 ["Údaje a záloha", async () => { win.G2Backup.open(); }, () => [byId("g2BackupOverlay"), byId("g2bTitle")]],
                 ["Súkromný denník", async () => { V5.openFeature("privateSpace"); }, view],
                 ["Plán", async () => { V5.openPlan(); }, () => [byId("g2PlanOverlay"), byId("g2PlanTitle")]],
@@ -2715,6 +2727,258 @@
       }
     },
     {
+      // Master 4.7 (Samo 3. 12., prototyp-nastavenia.html + kontrola piatich agentov): ☰ na domove = Nastavenia a profil – rozcestník
+      // Profil · Nastavenia · Informácie, Zamknúť appku, Vymazať všetky údaje a pätka s verziou; podokná Tvoj profil, Profil bábätka,
+      // Čo sledujem v kruhu, Ochrana súkromia, Čo je nové, Časté otázky. Záloha a appka má už len Pridať na plochu a zálohu.
+      name: "Kontrola 4.7",
+      tests: {
+        "R1 (4.7): ☰ otvorí Nastavenia a profil – skupiny Profil · Nastavenia · Informácie, riadky v poradí, Jazyk bez šípky, na lište Domov, pätka s verziou": async () => {
+          const app = await bootApp(seed("po", { keys: { [PREFIX + "pin"]: "{\"v\":1}" } }), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            const menu = doc.querySelector("#v5Header [data-v5-feature='profiles']");
+            assert(menu, "na domove chýba ☰");
+            eq(menu.getAttribute("aria-label"), "Nastavenia a profil", "aria-label ☰");
+            menu.click(); await sleep(400);
+            eq(V5.currentView(), "v5Profiles", "okno");
+            const view = doc.getElementById("v5Profiles");
+            eq(view.querySelector(":scope > .v5-universal-window-head strong")?.textContent, "Nastavenia a profil", "nadpis okna");
+            eq([...view.querySelectorAll(".g2-set-group")].map(h => h.textContent), ["Profil", "Nastavenia", "Informácie"], "skupiny");
+            const rows = [...view.querySelectorAll(".g2-hub-row")];
+            eq(rows.map(r => r.querySelector("strong")?.textContent), ["Testerka", "Tamarka", "Čo sledujem v kruhu", "Záloha a appka", "Zmeniť PIN", "Jazyk",
+              "Daj nám vedieť", "Časté otázky", "Ukázať prehliadku", "Ochrana súkromia", "Zamknúť appku", "Vymazať všetky údaje"], "riadky");
+            const sub = name => rows.find(r => r.querySelector("strong")?.textContent === name)?.querySelector("small")?.textContent || "";
+            eq(sub("Testerka"), "Tvoj profil", "podnadpis mamy");
+            assert(/^Profil bábätka · \d+\. mesiac$/.test(sub("Tamarka")), "podnadpis bábätka: " + sub("Tamarka"));
+            eq(sub("Čo sledujem v kruhu"), "Kŕmenie, Spánok a Plienky", "diely kruhu");
+            eq(sub("Záloha a appka"), "Zálohu ešte nemáš uloženú.", "posledná záloha");
+            const lang = rows.find(r => /Jazyk/.test(r.textContent));
+            eq([lang.tagName, !!lang.querySelector("b"), lang.querySelector(".g2-set-val")?.textContent], ["DIV", false, "Slovenčina"], "Jazyk – bez šípky a bez podokna");
+            assert(!view.querySelector("[data-g2-set='stats']"), "bez ID webu je tu Počty používania");
+            // štvorčeky ikon neutrálne (okno nepatrí žiadnej oblasti), Vymazať jemne ružové
+            const sq = r => win.getComputedStyle(r.querySelector(".v5-icon")).backgroundColor;
+            eq(new Set(rows.slice(0, -1).map(sq)).size, 1, "štvorčeky ikon majú rôzne farby");
+            eq(win.getComputedStyle(rows[rows.length - 1]).backgroundColor, "rgb(253, 236, 241)", "Vymazať všetky údaje – jemne ružová karta");
+            // rozostupy: 8 px medzi riadkami, 14 px medzi skupinami, 24 px pred Vymazať
+            const box = el => el.getBoundingClientRect();
+            const gap = (a, b) => Math.round(box(b).top - box(a).bottom);
+            eq(gap(rows[0], rows[1]), 8, "medzera medzi riadkami");
+            eq(gap(rows[1], view.querySelectorAll(".g2-set-group")[1]), 14, "medzera medzi skupinami");
+            eq(gap(rows[rows.length - 2], rows[rows.length - 1]), 24, "medzera pred Vymazať všetky údaje");
+            eq(await waitFor(() => doc.querySelector("#v5BottomBar [data-v2-tab][aria-current='page']")?.dataset.v2Tab === "home" ? "home" : null), "home", "na lište svieti Domov");
+            const foot = view.querySelector(".g2-set-foot");
+            assert(foot.textContent.includes("Guguboo " + win.GUGUBOO_V2_VERSION) && /\d{1,2}\. \d{1,2}\. 20\d\d/.test(foot.textContent), "pätka bez verzie a dátumu");
+            assert(foot.querySelector("[data-v5-profile-tab='news']")?.textContent.includes("Čo je nové"), "v pätke chýba Čo je nové ›");
+            assert(/Prevádzkovateľ: Tumamosa s\.r\.o\./.test(foot.textContent) && foot.textContent.includes(win.G2Safety.note), "v pätke chýba prevádzkovateľ alebo veta Guguboo informuje");
+            assert(/^(start|left)$/.test(win.getComputedStyle(foot).textAlign), "pätka nie je zarovnaná vľavo");
+            assert(view.scrollWidth <= view.clientWidth, "okno sa posúva do strany");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "R2 (4.7): pred pôrodom – riadok bábätka s týždňom; Profil bábätka: termín navrchu (kontrola), „Ešte nemáme vybrané“ vypne meno, Uložiť → rozcestník; Bábätko je na svete": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            V5.openFeature("profiles"); await sleep(400);
+            const view = doc.getElementById("v5Profiles");
+            const child = view.querySelector("[data-v5-profile-tab='child']");
+            assert(/^Bábätko$/.test(child.querySelector("strong").textContent) && /^Profil bábätka · \d+\. týždeň$/.test(child.querySelector("small").textContent), "riadok bábätka: " + child.textContent);
+            child.click(); await sleep(300);
+            eq(view.querySelector(":scope > .v5-universal-window-head strong")?.textContent, "Profil bábätka", "nadpis podokna");
+            const fields = [...view.querySelectorAll(".v5-form-card input, .v5-form-card select")].map(el => el.id);
+            eq(fields, ["v5ChildDue", "v5ChildName", "v5ChildNoName", "v5ChildSex"], "polia (termín navrchu)");
+            const name = doc.getElementById("v5ChildName"), none = doc.getElementById("v5ChildNoName"), due = doc.getElementById("v5ChildDue");
+            eq([none.checked, name.disabled], [true, true], "bez mena: zaškrtnuté a pole vypnuté");
+            none.click(); await sleep(50);
+            eq(name.disabled, false, "odškrtnutie nezapne pole mena");
+            doc.querySelector("[data-v5-action='save-child-profile']").click(); await sleep(150);
+            eq(V5.currentView() + "/" + app.state().v5.profileTab, "v5Profiles/child", "bez mena sa uložilo");
+            name.value = "Ela";
+            due.value = iso(addDays(400));
+            doc.querySelector("[data-v5-action='save-child-profile']").click(); await sleep(150);
+            eq(app.state().v5.profileTab, "child", "termín o 400 dní sa uložil");
+            assert(/Skontroluj termín pôrodu/.test(doc.getElementById("v5Live")?.textContent || ""), "chýba veta pri zlom termíne");
+            due.value = iso(addDays(70));
+            doc.querySelector("[data-v5-action='save-child-profile']").click(); await sleep(300);
+            eq([app.state().profile.name, app.state().profile.due, app.state().v5.profileTab], ["Ela", iso(addDays(70)), "hub"], "uloženie a návrat na rozcestník");
+            assert(/^Profil bábätka · \d+\. týždeň$/.test(view.querySelector("[data-v5-profile-tab='child'] small").textContent), "po uložení chýba týždeň");
+            view.querySelector("[data-v5-profile-tab='child']").click(); await sleep(300);
+            assert(view.querySelector(".g2-set-birth [data-v2-birth-open]"), "chýba Bábätko je na svete");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "R3 (4.7): podokná – späť vráti rozcestník, × zavrie okno; podokno otvorené z iného miesta (Profil bábätka) – späť vráti tam; od 1 roka bez Čo sledujem v kruhu": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            const view = doc.getElementById("v5Profiles"), title = () => view.querySelector(":scope > .v5-universal-window-head strong")?.textContent;
+            V5.openFeature("profiles"); await sleep(300);
+            const names = { mother: "Tvoj profil", child: "Profil bábätka", circle: "Čo sledujem v kruhu", privacy: "Ochrana súkromia", news: "Čo je nové", faq: "Časté otázky" };
+            for (const [tab, name] of Object.entries(names)) {
+              view.querySelector("[data-v5-profile-tab='" + tab + "']").click(); await sleep(200);
+              eq(title(), name, tab + ": nadpis");
+              V5.universalWindowBack(); await sleep(200);
+              eq([V5.currentView(), title()], ["v5Profiles", "Nastavenia a profil"], tab + ": späť");
+            }
+            view.querySelector("[data-v5-profile-tab='faq']").click(); await sleep(200);
+            view.querySelector(":scope > .v5-universal-window-head [data-v5-window-cancel]").click(); await sleep(250);
+            eq(V5.currentView(), "home", "× nezavrel okno");
+            // podokno otvorené priamo (napr. Zdravotná knižka → Profil bábätka) – späť vráti tam, odkiaľ sa otvorilo
+            V5.openFeature("calendar"); await sleep(300);
+            const from = V5.currentView();
+            const btn = doc.createElement("button"); btn.dataset.v5ProfilesOpen = "child"; doc.body.appendChild(btn); btn.click(); btn.remove(); await sleep(300);
+            eq([V5.currentView(), title()], ["v5Profiles", "Profil bábätka"], "priame otvorenie");
+            V5.universalWindowBack(); await sleep(300);
+            eq(V5.currentView(), from, "späť z priamo otvoreného podokna");
+          } finally { app.remove(); }
+          const s = seed("po"), st = JSON.parse(s[PREFIX + "state"]);
+          st.profile.birth = iso(addDays(-400)); st.profile.due = iso(addDays(-395)); s[PREFIX + "state"] = JSON.stringify(st);
+          const old = await bootApp(s, { width: 375, height: 667 });
+          try {
+            old.win.GugubooV5.openFeature("profiles"); await sleep(300);
+            assert(!old.doc.querySelector("#v5Profiles [data-v5-profile-tab='circle']"), "od 1 roka je tu Čo sledujem v kruhu");
+          } finally { old.remove(); }
+        },
+        "R4 (4.7): ukážka – bez Zmeniť PIN, Zamknúť a Vymazať; s PIN-om Zamknúť appku zamkne a po odomknutí je Domov": async () => {
+          const app = await bootApp(seed("po", { keys: { [PREFIX + "pin"]: "{\"v\":1}" } }), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app;
+            win.__g2Demo = "po";
+            win.GugubooV5.openFeature("profiles"); await sleep(300);
+            const view = doc.getElementById("v5Profiles");
+            eq([!!view.querySelector("[data-g2-set='pin']"), !!view.querySelector("[data-g2-set='lock']"), !!view.querySelector("[data-g2b='wipe']")], [false, false, false], "Zmeniť PIN / Zamknúť / Vymazať v ukážke");
+            assert(/V ukážke sa nič neukladá ani nemaže/.test(view.querySelector("[data-g2b-open]")?.textContent || ""), "pri Zálohe a appke chýba veta o ukážke");
+          } finally { app.remove(); }
+          const locked = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = locked, V5 = win.GugubooV5, T = win.G2Pin.test;
+            T.addCode("SKUS-TEST"); T.run();
+            await T.submitCode("skus-test"); await sleep(100);
+            for (const d of "1234") await T.digit(d);
+            for (const d of "1234") await T.digit(d);
+            eq(T.state(), "", "PIN nastavený");
+            V5.openFeature("profiles"); await sleep(300);
+            const lock = doc.querySelector("#v5Profiles [data-g2-set='lock']");
+            assert(lock && /Zamknúť appku/.test(lock.textContent), "chýba Zamknúť appku");
+            assert(doc.querySelector("#v5Profiles [data-g2-set='pin']"), "chýba Zmeniť PIN");
+            lock.click(); await sleep(200);
+            eq(T.state(), "pin-enter", "appka sa nezamkla");
+            for (const d of "1234") await T.digit(d);
+            eq([T.state(), V5.currentView()], ["", "home"], "po odomknutí");
+            eq(locked.errors, [], "chyby v konzole");
+          } finally { locked.remove(); }
+        },
+        "R5 (4.7): Vymazať všetky údaje – potvrdenie s poslednou zálohou a vetou o kóde, Zrušiť nič nezmaže; Záloha a appka len s Pridať na plochu a zálohou": async () => {
+          const app = await bootApp(seed("po", { v5: { lastBackupAt: new Date(2026, 10, 20, 12).toISOString() } }), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            V5.openFeature("profiles"); await sleep(300);
+            eq(doc.querySelector("#v5Profiles [data-g2b-open] small")?.textContent, "Posledná záloha: 20. 11. 2026", "riadok Záloha a appka");
+            doc.querySelector("#v5Profiles [data-g2b='wipe']").click();
+            await waitFor(() => doc.querySelector("#g2Ask.open"));
+            eq(doc.getElementById("g2AskTitle")?.textContent, "Vymazať všetky údaje Guguboo z tohto telefónu?", "nadpis potvrdenia");
+            const text = doc.getElementById("g2AskText")?.textContent || "";
+            assert(/Nedá sa to vrátiť\. Posledná záloha: 20\. 11\. 2026\./.test(text) && /Pozývací kód ostane\./.test(text), "text potvrdenia: " + text);
+            doc.querySelector("#g2Ask .g2-confirm-actions [data-g2-ask-cancel]").click(); await sleep(200);
+            assert(app.storage.getItem(PREFIX + "state"), "Zrušiť vymazalo údaje");
+            eq(V5.currentView(), "v5Profiles", "po Zrušiť ostáva okno");
+            doc.querySelector("#v5Profiles [data-g2b-open]").click(); await sleep(400);
+            const body = doc.querySelector(".g2b-body");
+            eq([...body.querySelectorAll(".g2r-info h3")].map(h => h.textContent), ["Pridať na plochu", "Záloha"], "časti Zálohy a appky");
+            eq([!!body.querySelector("[data-g2b='feedback']"), !!body.querySelector("[data-g2b='stats']"), !!body.querySelector("[data-g2b='pin']"), !!body.querySelector("[data-g2b='wipe']"), /Prevádzkovateľ/.test(body.textContent)],
+              [false, false, false, false, false], "v Zálohe a appke ostalo niečo z Nastavení");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "R6 (4.7): Počty používania – prepínač (role=switch); zapnutie cez otázku, vypnutie jedným ťuknutím s vetou; otázka hovorí o Nastaveniach a profile": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, S = win.G2Stats, real = win.fetch.bind(win);
+            win.fetch = async (url, opts = {}) => (opts.method !== "POST" ? real(url, opts) : { ok: true, status: 200 });
+            win.__g2StatsTest = true;
+            win.GUGUBOO_ANALYTICS = { umami: "test-0000-web", host: "https://umami.test.invalid" };
+            win.GugubooV5.openFeature("profiles"); await sleep(300);
+            const row = () => doc.querySelector("#v5Profiles [data-g2-set='stats']");
+            eq([row()?.getAttribute("role"), row()?.getAttribute("aria-checked"), row()?.querySelector("strong")?.textContent], ["switch", "false", "Počty používania"], "prepínač vypnutý");
+            row().click();
+            await waitFor(() => doc.querySelector("#g2Ask.open"));
+            const q = doc.getElementById("g2AskText")?.textContent || "";
+            assert(/v Nastaveniach a profile \(tri čiarky na domove\)/.test(q) && /zápis kŕmenia/.test(q) && !/Rodine → Záloha/.test(q), "text otázky: " + q);
+            doc.querySelector("#g2Ask [data-g2-ask-ok]").click(); await sleep(300);
+            eq([S.consent(), row()?.getAttribute("aria-checked")], [true, "true"], "po súhlase");
+            row().click(); await sleep(250);
+            assert(!doc.querySelector("#g2Ask.open"), "vypnutie sa pýta");
+            eq([S.consent(), row()?.getAttribute("aria-checked")], [false, "false"], "po vypnutí");
+            eq(doc.getElementById("v5Live")?.textContent, "Počty používania sú vypnuté.", "veta po vypnutí");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "R7 (4.7): Tvoj profil – meno povinné, uloženie vráti rozcestník s novým menom; staršie údaje sa ukážu len s hodnotou a dajú sa vymazať": async () => {
+          const s = seed("pred"), st = JSON.parse(s[PREFIX + "state"]);
+          st.v5.motherProfile = { name: "Testerka", email: "stary@example.test", notes: "Stará poznámka" };
+          s[PREFIX + "state"] = JSON.stringify(st);
+          const app = await bootApp(s, { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            V5.openFeature("profiles"); await sleep(300);
+            doc.querySelector("#v5Profiles [data-v5-profile-tab='mother']").click(); await sleep(250);
+            eq([...doc.querySelectorAll("#v5Profiles .v5-form-card input, #v5Profiles .v5-form-card select")].map(el => el.id), ["v5MotherName", "v5MotherPhone", "v5MotherInsurance", "v5MotherCountry"], "polia");
+            assert(doc.querySelector("#v5Profiles [data-g2-set='hospital']"), "pred pôrodom chýba Moja pôrodnica");
+            const old = doc.querySelector("#v5Profiles .g2-set-old");
+            assert(old && /stary@example\.test/.test(old.textContent) && /Stará poznámka/.test(old.textContent), "chýbajú staršie údaje");
+            doc.getElementById("v5MotherName").value = "  ";
+            doc.querySelector("[data-v5-action='save-mother-profile']").click(); await sleep(150);
+            eq(app.state().v5.profileTab, "mother", "prázdne meno sa uložilo");
+            assert(/Napíš, ako ťa môžeme oslovovať/.test(doc.getElementById("v5Live")?.textContent || ""), "chýba veta pri prázdnom mene");
+            doc.getElementById("v5MotherName").value = "Zuzka";
+            doc.querySelector("[data-v5-action='save-mother-profile']").click(); await sleep(300);
+            eq([app.state().v5.profileTab, doc.querySelector("#v5Profiles [data-v5-profile-tab='mother'] strong")?.textContent], ["hub", "Zuzka"], "po uložení");
+            eq(app.state().v5.motherProfile.email, "stary@example.test", "uloženie zmazalo staršie údaje potichu");
+            doc.querySelector("#v5Profiles [data-v5-profile-tab='mother']").click(); await sleep(250);
+            doc.querySelector("#v5Profiles [data-g2-set='old-wipe']").click();
+            await waitFor(() => doc.querySelector("#g2Ask.open"));
+            doc.querySelector("#g2Ask [data-g2-ask-ok]").click(); await sleep(250);
+            eq([app.state().v5.motherProfile.email, app.state().v5.motherProfile.notes, !!doc.querySelector("#v5Profiles .g2-set-old")], ["", "", false], "staršie údaje po vymazaní");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "R8 (4.7): Časté otázky (termín len pred pôrodom), Ochrana súkromia, Ukázať prehliadku; texty GuguChatu a prehliadky; nové ikony": async () => {
+          for (const kind of ["pred", "po"]) {
+            const app = await bootApp(seed(kind), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5;
+              V5.openFeature("profiles"); await sleep(300);
+              doc.querySelector("#v5Profiles [data-v5-profile-tab='faq']").click(); await sleep(250);
+              const qs = [...doc.querySelectorAll("#v5Profiles .g2-set-faq summary")].map(el => el.textContent);
+              eq(qs.includes("Ako zmením termín pôrodu?"), kind === "pred", kind + ": otázka o termíne");
+              assert(qs[0] === "Čo ak zabudnem PIN?" && qs.length >= 6, kind + ": otázky " + qs.join(" | "));
+              const first = doc.querySelector("#v5Profiles .g2-set-faq");
+              first.querySelector("summary").click(); await sleep(100);
+              assert(first.open && isVisible(first.querySelector("p")), kind + ": odpoveď sa neotvorila");
+              doc.querySelector("#v5Profiles .g2-set-faq [data-v5-profile-tab='privacy']").click(); await sleep(250);
+              const priv = doc.getElementById("v5Profiles").textContent;
+              assert(/len v tomto telefóne/.test(priv) && /Open-Meteo/.test(priv) && /Netlify/.test(priv) && /nie sú zašifrované/.test(priv), kind + ": Ochrana súkromia");
+              V5.universalWindowBack(); await sleep(200);
+              doc.querySelector("#v5Profiles [data-g2-set='tour']").click();
+              const tour = await waitFor(() => doc.getElementById("v2Tour")?.classList.contains("open") ? doc.getElementById("v2Tour") : null);
+              assert(tour, kind + ": prehliadka sa nespustila");
+              eq(V5.currentView(), "home", kind + ": prehliadka nie je na domove");
+              eq(app.errors, [], kind + ": chyby v konzole");
+            } finally { app.remove(); }
+          }
+          const [chat, tour] = await Promise.all(["guguchat.js", "v2-tour.js"].map(async f => (await fetch(f + "?t=" + Date.now(), { cache: "no-store" })).text()));
+          assert(/Nastaveniach a profile \(tri čiarky vpravo hore na domove\)/.test(chat) && !/nájdeš vo Všetko – Nastavenia a profil/.test(chat), "GuguChat ešte posiela do Všetko");
+          assert(/name: "Nastavenia a profil"/.test(tour) && !/name: "Menu"/.test(tour), "prehliadka ešte hovorí Menu");
+          const app = await bootApp(seed("po"));
+          try {
+            const names = app.win.GugubooV5.iconNames();
+            eq(["ringParts", "pinCode", "barChart", "globe", "shield", "trash", "refresh"].filter(n => !names.includes(n)), [], "chýbajúce ikony");
+            assert(app.win.GugubooV5.searchApps("nastavenia").some(h => h.label === "Nastavenia a profil"), "hľadanie „nastavenia“");
+          } finally { app.remove(); }
+        }
+      }
+    },
+    {
       // Master 4.6.4 (kontrola súkromia pri prototype Nastavenia, V1 a V2): v ukážke sa nedá zálohovať, obnoviť ani vymazať (pracovalo by to so
       // skutočnými údajmi v telefóne) a potvrdenie „Nepamätám si PIN“ je vidieť nad zámkom.
       name: "Kontrola 4.6.4",
@@ -2876,12 +3140,16 @@
             eq(form.querySelector("[data-v2-feedback-send]").textContent, "Skúsiť znova", "tlačidlo po chybe");
             const file = form.querySelector("[data-v2-feedback-file]");
             assert(isVisible(file), "chýba Uložiť ako súbor");
+            // Master 4.7: súbor sa naozaj nestiahne – odkaz so „download“ v rámci len zapamätá názov (GUARD); predtým vyskočilo okno „Uložiť ako“.
+            eq(app.downloads.length, 0, "stiahnutie pred kliknutím");
             file.click(); await sleep(300);
+            eq(app.downloads.length, 1, "počet súborov na stiahnutie");
+            assert(/^guguboo-spatna-vazba-\d{4}-\d{2}-\d{2}\.json$/.test(app.downloads[0]), "názov súboru: " + app.downloads[0]);
             assert(/Súbor sa stiahol/.test(doc.getElementById("v2FeedbackBody").textContent), "po uložení súboru chýba poďakovanie");
             eq(app.errors.filter(e => !/Failed to fetch/.test(e)), [], "chyby v konzole");
           } finally { app.remove(); }
         },
-        "S1 (4.6): anonymné počty – bez ID webu ani bez súhlasu nič; súhlas cez otázku v Zálohe a appke; posiela sa len obrazovka, druh zápisu a identifikátor odpovede (nie text ani mená); vypnutie zastaví": async () => {
+        "S1 (4.6): anonymné počty – bez ID webu ani bez súhlasu nič; súhlas cez otázku v Nastaveniach a profile (od 4.7, predtým v Zálohe a appke); posiela sa len obrazovka, druh zápisu a identifikátor odpovede (nie text ani mená); vypnutie zastaví": async () => {
           const app = await bootApp(ringSeed("po"), { width: 375, height: 667 });
           try {
             const { doc, win } = app, S = win.G2Stats, V5 = win.GugubooV5, calls = [], real = win.fetch.bind(win);
@@ -2891,24 +3159,26 @@
             eq(S.configured(), false, "bez ID webu je meranie zapnuté");
             V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);
             eq(calls.length, 0, "bez ID webu sa niečo poslalo");
-            win.G2Backup.open(); await sleep(300);
-            assert(!doc.querySelector(".g2b-body [data-g2b='stats']"), "bez ID webu je v Zálohe a appke prepínač počtov");
-            win.G2Backup.close(); await sleep(250);
+            // Master 4.7: prepínač počtov je v Nastaveniach a profile (☰), nie v Zálohe a appke.
+            const statsRow = () => doc.querySelector("#v5Profiles [data-g2-set='stats']");
+            V5.openFeature("profiles"); await sleep(300);
+            assert(!statsRow(), "bez ID webu je v Nastaveniach prepínač počtov");
+            V5.openHome(); await sleep(250);
             win.GUGUBOO_ANALYTICS = { umami: "test-0000-web", host: "https://umami.test.invalid" };
             eq([S.configured(), S.consent()], [true, undefined], "s ID webu, bez rozhodnutia");
             V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);
             eq(calls.length, 0, "bez súhlasu sa niečo poslalo");
-            win.G2Backup.open(); await sleep(300);
-            const toggle = doc.querySelector(".g2b-body [data-g2b='stats']");
-            assert(toggle && /vypnuté/.test(toggle.textContent), "v Zálohe a appke chýba prepínač Anonymné počty: vypnuté");
+            V5.openFeature("profiles"); await sleep(300);
+            const toggle = statsRow();
+            assert(toggle && toggle.getAttribute("role") === "switch" && toggle.getAttribute("aria-checked") === "false" && /Počty používania/.test(toggle.textContent), "v Nastaveniach chýba vypnutý prepínač Počty používania");
             toggle.click();
             const ask = await waitFor(() => doc.querySelector("#g2Ask.open"));
             assert(ask, "otázka na súhlas sa neotvorila");
             assert(/Nikdy nič, čo zapíšeš/.test(doc.getElementById("g2AskText")?.textContent || ""), "v otázke chýba, čo sa neposiela");
             doc.querySelector("#g2Ask [data-g2-ask-ok]").click(); await sleep(300);
             eq(S.consent(), true, "súhlas sa neuložil");
-            assert(/zapnuté/.test(doc.querySelector(".g2b-body [data-g2b='stats']")?.textContent || ""), "prepínač po súhlase neukazuje zapnuté");
-            win.G2Backup.close(); await sleep(300);
+            eq(statsRow()?.getAttribute("aria-checked"), "true", "prepínač po súhlase");
+            V5.openHome(); await sleep(300);
             V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);
             tapSeg(app, "diaper"); await sleep(250);
             doc.querySelector("#g2QuickOverlay [data-g2q='diaper-save']").click(); await sleep(250);
@@ -2923,11 +3193,12 @@
             assert(!/XYZQ|Tamark|Testerka|kúpaní/.test(all), "v počtoch je text otázky alebo meno");
             assert(calls.every(c => { const b = JSON.parse(c.body); return b.type === "event" && b.payload.website === "test-0000-web" && !("id" in b.payload); }), "tvar údajov pre Umami");
             assert(!/"kod"|"n":7|pozýv/.test(all), "v počtoch je číslo pozývacieho kódu");
-            win.G2Backup.open(); await sleep(300);
-            doc.querySelector(".g2b-body [data-g2b='stats']").click(); await sleep(250);
-            eq(S.consent(), false, "vypnutie sa neuložilo");
+            V5.openFeature("profiles"); await sleep(300);
+            statsRow().click(); await sleep(250);
+            assert(!doc.querySelector("#g2Ask.open"), "vypnutie sa pýta (má byť jedno ťuknutie)");
+            eq([S.consent(), statsRow()?.getAttribute("aria-checked")], [false, "false"], "vypnutie sa neuložilo");
             const n = calls.length;
-            win.G2Backup.close(); await sleep(250);
+            V5.openHome(); await sleep(250);
             V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);
             eq(calls.length, n, "po vypnutí sa ešte niečo poslalo");
             assert(win.localStorage.getItem("guguboo-m-consent"), "súhlas nie je uložený pod kľúčom guguboo-m-*");
@@ -3019,29 +3290,31 @@
       // beta veta v úvode, Zdieľať s partnerom neaktívne, poloha pre počasie ~10 km, pripomienka zálohy raz týždenne, nová verzia – obnoviť.
       name: "Kontrola 4.4",
       tests: {
-        "B1 (4.4): „Daj nám vedieť“ je v Rodine a vo Všetko (nie dole v zásuvke hľadania); otvorí spätnú väzbu. Záloha a appka: verzia s dátumom, prevádzkovateľ, Daj nám vedieť": async () => {
+        // Master 4.7 (Samo 3. 12.): Daj nám vedieť, verzia s dátumom a prevádzkovateľ sú v Nastaveniach a profile (☰ na domove), nie v Rodine,
+        // vo Všetko ani v Zálohe a appke; v hľadaní ostáva.
+        "B1 (4.4, od 4.7): „Daj nám vedieť“ je v Nastaveniach a profile a v hľadaní (nie vo Všetko ani v Rodine); otvorí spätnú väzbu. Pätka Nastavení: verzia s dátumom, prevádzkovateľ": async () => {
           const app = await bootApp(seed("po"), { width: 375, height: 667 });
           try {
             const { doc, win } = app, V5 = win.GugubooV5;
             V5.openDrawer(); await sleep(400);
             const drawer = doc.getElementById("v5Drawer");
             assert(!drawer?.querySelector(".v2-beta-note"), "v zásuvke je ešte beta pätička so spätnou väzbou");
-            assert(drawer?.querySelector("[data-v2-feedback]"), "vo Všetko chýba Daj nám vedieť");
+            assert(!drawer?.querySelector("[data-v2-feedback], [data-g2b-open]"), "vo Všetko je ešte Daj nám vedieť alebo Záloha a appka");
+            assert(V5.searchApps("spätná väzba").some(h => h.label === "Daj nám vedieť"), "v hľadaní chýba Daj nám vedieť");
+            assert(V5.searchApps("záloha").some(h => h.label === "Záloha a appka"), "v hľadaní chýba Záloha a appka");
             V5.closeDrawer(); await sleep(300);
             doc.querySelector("[data-v2-tab='family']")?.click(); await sleep(500);
-            const row = [...doc.querySelectorAll("#v5FamilyHub [data-v2-feedback]")].find(isVisible);
-            assert(row && /Daj nám vedieť/.test(row.textContent), "v Rodine chýba Daj nám vedieť");
+            assert(![...doc.querySelectorAll("#v5FamilyHub [data-v2-feedback], #v5FamilyHub [data-g2b-open]")].some(isVisible), "v Rodine je ešte Daj nám vedieť alebo Záloha a appka");
+            V5.openFeature("profiles"); await sleep(400);
+            const row = [...doc.querySelectorAll("#v5Profiles [data-v2-feedback]")].find(isVisible);
+            assert(row && /Daj nám vedieť/.test(row.textContent), "v Nastaveniach a profile chýba Daj nám vedieť");
+            const foot = doc.querySelector("#v5Profiles .g2-set-foot")?.textContent || "";
+            assert(foot.includes(win.GUGUBOO_V2_VERSION), "v pätke chýba verzia");
+            assert(/Prevádzkovateľ: Tumamosa s\.r\.o\./.test(foot), "v pätke chýba prevádzkovateľ");
+            assert(/\d{1,2}\. \d{1,2}\. 20\d\d/.test(foot), "v pätke chýba dátum verzie");
+            assert(/Zálohu ešte nemáš uloženú|Posledná záloha/.test(doc.querySelector("#v5Profiles [data-g2b-open]")?.textContent || ""), "pri Zálohe a appke chýba riadok o poslednej zálohe");
             row.click(); await sleep(400);
             assert(doc.querySelector("#v2FeedbackOverlay.open, #v2FeedbackOverlay[aria-hidden='false']"), "Daj nám vedieť neotvorilo spätnú väzbu");
-            doc.querySelector("[data-v2-feedback-close]")?.click(); await sleep(300);
-            win.G2Backup.open(); await sleep(400);
-            const text = doc.querySelector(".g2b-body")?.textContent || "";
-            assert(text.includes(win.GUGUBOO_V2_VERSION), "v Zálohe a appke chýba verzia");
-            assert(/Prevádzkovateľ: Tumamosa s\.r\.o\./.test(text), "v Zálohe a appke chýba prevádzkovateľ");
-            assert(/\d{1,2}\. \d{1,2}\. 20\d\d/.test(text), "v Zálohe a appke chýba dátum verzie");
-            assert(/Zálohu ešte nemáš uloženú|Posledná záloha/.test(text), "chýba riadok o poslednej zálohe");
-            doc.querySelector(".g2b-body [data-g2b='feedback']")?.click(); await sleep(400);
-            assert(doc.querySelector("#v2FeedbackOverlay.open, #v2FeedbackOverlay[aria-hidden='false']"), "Daj nám vedieť v Zálohe a appke neotvorilo spätnú väzbu");
             eq(app.errors, [], "chyby v konzole");
           } finally { app.remove(); }
         },
@@ -4922,7 +5195,7 @@
             eq(app.errors, [], "chyby v konzole");
           } finally { app.remove(); }
         },
-        "Mazanie udalosti v kalendári: Esc nič nezmaže, „Vymazať“ zmaže; okno nad Zálohou: Esc zavrie len potvrdenie": async () => {
+        "Mazanie udalosti v kalendári: Esc nič nezmaže, „Vymazať“ zmaže; okno nad Nastaveniami a profilom (Vymazať všetky údaje, od 4.7): Esc zavrie len potvrdenie": async () => {
           const s = seed("po");
           const st = JSON.parse(s[PREFIX + "state"]);
           st.reminders = [{ id: "r41", title: "Test udalosť", date: iso(new Date()) + "T10:00", type: "Pripomienka" }];
@@ -4944,12 +5217,13 @@
             box().querySelector("[data-g2-ask-ok]").click(); await sleep(150);
             eq(app.state().reminders.filter(r => r.id === "r41").length, 0, "„Vymazať“ udalosť nezmazal");
             V5.windowCloseAll?.(); V5.openHome(); await sleep(150);
-            win.G2Backup.open(); await sleep(300);
-            doc.querySelector("[data-g2b='wipe']").click(); await sleep(150);
+            // Master 4.7: Vymazať všetky údaje je v Nastaveniach a profile (☰), nie v Zálohe a appke.
+            V5.openFeature("profiles"); await sleep(300);
+            doc.querySelector("#v5Profiles [data-g2b='wipe']").click(); await sleep(150);
             assert(box()?.classList.contains("open"), "potvrdenie vymazania údajov sa neotvorilo");
             esc(); await sleep(150);
             assert(!box().classList.contains("open"), "potvrdenie ostalo otvorené");
-            assert(doc.getElementById("g2BackupOverlay").classList.contains("open"), "Esc zavrel aj Zálohu (má zavrieť len potvrdenie)");
+            eq(V5.currentView(), "v5Profiles", "Esc zavrel aj Nastavenia a profil (má zavrieť len potvrdenie)");
             assert(app.storage.getItem(PREFIX + "state"), "údaje sa vymazali");
             eq(app.errors, [], "chyby v konzole");
           } finally { app.remove(); }
@@ -5309,7 +5583,12 @@
     document.body.appendChild(host);
     // Master 2.9: nahlad=foto = po pôrode s testovacími fotkami a nahrávkou (fotky idú do testovacej databázy).
     const data = kind === "foto" ? mediaSeed({ night: params.get("noc") === "1" }) : seed(kind, { night: params.get("noc") === "1" });
+    // Master 4.7: &pin=1 = appka „má PIN“ (len značka v testovacom úložisku – zámok sa v náhľade neukáže), &otvor=profiles = po spustení otvorí funkciu (snímky okien).
+    if (params.get("pin") === "1") data[PREFIX + "pin"] = "nahlad";
     const app = await bootApp(data, { host, width: +params.get("w") || window.innerWidth, height: +params.get("h") || window.innerHeight, settle: 300 });
+    if (params.get("w")) app.frame.style.margin = "0"; // pevná šírka – rámec vľavo (snímka bez posunu)
+    if (params.get("otvor")) { app.win.GugubooV5?.openFeature?.(params.get("otvor")); await sleep(400); }
+    if (params.get("klik")) { app.doc.querySelector(params.get("klik"))?.click(); await sleep(400); } // napr. &klik=[data-v5-profile-tab='faq']
     window.__g2Preview = app;
     document.body.dataset.chyby = String(app.errors.length);
     document.body.dataset.zhrnutie = app.errors.join(" | ");

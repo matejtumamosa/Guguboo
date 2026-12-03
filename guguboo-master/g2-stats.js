@@ -122,8 +122,9 @@
   const QUESTION = {
     title: "Pomôžeš nám zlepšiť Guguboo?",
     // Master 4.6.1 (kontrola súkromia S1): „počty bez mena“ (Umami spracúva IP prechodne), región EÚ zatiaľ neoverený – bez „v EÚ“.
-    text: "Počas testovania by sme radi videli, ktoré časti appky sa používajú – len počty bez mena, napríklad „otvorený Plán“. " +
-      "Nikdy nič, čo zapíšeš alebo napíšeš, ani mená či dátumy. Bez cookies, cez službu Umami. Zmeníš to v Rodine → Záloha a appka.",
+    // Master 4.7: prepínač je v Nastaveniach a profile (☰ na domove), nie v Zálohe a appke; príklad aj so zápisom (počíta sa len, že bol).
+    text: "Počas testovania by sme radi videli, ktoré časti appky sa používajú – len počty bez mena, napríklad „otvorený Plán“ alebo „zápis kŕmenia“. " +
+      "Nikdy nič, čo zapíšeš alebo napíšeš, ani mená či dátumy. Bez cookies, cez službu Umami. Zmeníš to kedykoľvek v Nastaveniach a profile (tri čiarky na domove).",
     ok: "Áno, súhlasím", cancel: "Nie, ďakujem"
   };
   async function ask() {

@@ -2,6 +2,18 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
+_Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.7)_
+
+## Verzia
+
+- **Master 4.7 – Nastavenia a profil pod ☰** (Samo 3. 12., prototyp `guguboo-master/prototyp-nastavenia.html`, pozri `rozhodnutia.md`): ☰ na domove
+  otvorí rozcestník Profil (Tvoj profil, Profil bábätka) · Nastavenia (Čo sledujem v kruhu, Záloha a appka, Zmeniť PIN, Počty používania, Jazyk) ·
+  Informácie (Daj nám vedieť, Časté otázky, Ukázať prehliadku, Ochrana súkromia), Zamknúť appku, Vymazať všetky údaje a pätka s verziou.
+  Záloha a appka má už len Pridať na plochu a zálohu; Daj nám vedieť a Záloha nie sú v Rodine ani vo Všetko (ostávajú v hľadaní).
+  Testy: sada „Kontrola 4.7“ (R1–R8); v testoch sa už nič nestiahne ani nezdieľa (odkaz so súborom si len zapamätá názov). CACHE `guguboo-m-app-4.7`.
+  **Ostáva:** celé zásady ochrany súkromia (odkaz v Ochrane súkromia), Počty používania sa ukážu až s ID webu Umami od Mateja.
+- **Master 4.6.2 – 4.6.4:** nové pozývacie kódy 31, 32; chyba kódu hneď pod poľom; v ukážke sa nič neukladá ani nemaže, potvrdenie
+  „Nepamätám si PIN“ nad zámkom.
 _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na testovanie)_
 
 ## Verzia

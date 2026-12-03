@@ -542,7 +542,7 @@
     { words: ["kalendar", "termin", "pripomien"], text: "Všetky termíny a pripomienky sú v Kalendári.", label: "Kalendár", feature: "calendar" },
     { words: ["kontakt", "telefon"], text: "Kontakty na lekára, pôrodnicu a blízkych sú v Dôležitých kontaktoch (časť Rodina).", label: "Dôležité kontakty", feature: "contacts" },
     { words: ["nakup", "nakupn"], text: "Spoločný nákupný zoznam je v Nákupe.", label: "Nákup", feature: "shopping" },
-    { words: ["profil", "nastaven", "zmenit meno", "zmenit udaje", "upravit udaje"], text: "Profil (tvoj aj bábätka) a nastavenia nájdeš vo Všetko – Nastavenia a profil.", label: "Nastavenia a profil", feature: "profiles" },
+    { words: ["profil", "nastaven", "zmenit meno", "zmenit udaje", "upravit udaje"], text: "Profil (tvoj aj bábätka) a nastavenia nájdeš v Nastaveniach a profile (tri čiarky vpravo hore na domove).", label: "Nastavenia a profil", feature: "profiles" },
     { words: ["nocny rezim", "tmavy rezim"], text: "Nočný režim zapneš tlačidlom s mesiacom vpravo hore na domove." },
     { words: ["zasuvk", "vsetky aplikacie", "dalsie aplikacie", "menu"], text: "Všetko nájdeš, keď potiahneš spodnú lištu nahor – zoradené ako Bábätko, Mama a Rodina.", label: "Všetko", kind: "drawer" }
   ];

@@ -3,6 +3,33 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-03 – Samo / Product Lead (Master 4.7: Nastavenia a profil pod ☰)
+- **☰ na domove = okno „Nastavenia a profil“ ako rozcestník** (Samo: „sekcia nastavenia + informácie“, vzor appka Spendee; prototyp
+  `guguboo-master/prototyp-nastavenia.html` schválil Samo 3. 12. po kontrole piatich agentov – UX, UI, texty, súkromie, architektúra).
+  Skupiny len textom (Drobné, bez ikon): **Profil** (meno / Tvoj profil; meno bábätka / Profil bábätka · N. týždeň alebo · N. mesiac, s fotkou 40 × 40)
+  · **Nastavenia** (Čo sledujem v kruhu – do 1 roka, Záloha a appka s „Posledná záloha: …“, Zmeniť PIN – len s PIN-om, Počty používania – len s ID
+  webu Umami, Jazyk) · **Informácie** (Daj nám vedieť, Časté otázky, Ukázať prehliadku, Ochrana súkromia). Pod nimi Zamknúť appku (len s PIN-om),
+  24 px nižšie jemne ružová karta Vymazať všetky údaje a pätka vľavo: „Guguboo Master X.Y · dátum“, „Čo je nové ›“, prevádzkovateľ, veta Guguboo informuje.
+- **Riadky ako v Rodine a Mame** (`.g2-hub-row`): 8 px medzi riadkami, 14 px medzi skupinami; štvorčeky ikon neutrálne (okno nepatrí žiadnej oblasti);
+  na lište svieti Domov (☰ je na domove). Podokná (Tvoj profil, Profil bábätka, Čo sledujem v kruhu, Ochrana súkromia, Čo je nové, Časté otázky)
+  majú názov v hlavičke okna; späť = rozcestník, × zavrie okno; podokno otvorené odinakiaľ (napr. Zdravotná knižka → Profil bábätka) – späť vráti tam.
+- **Jazyk** je riadok bez šípky a bez podokna („Slovenčina“, „appka je zatiaľ len po slovensky“) – výber pribudne s druhým jazykom.
+  **Počty používania** = prepínač (`role=switch`): zapnutie cez otázku na súhlas, vypnutie jedným ťuknutím s vetou „Počty používania sú vypnuté.“
+  Otázka na súhlas: „…napríklad „otvorený Plán“ alebo „zápis kŕmenia“… Zmeníš to kedykoľvek v Nastaveniach a profile (tri čiarky na domove).“
+- **Zamknúť appku** zamkne hneď (po odomknutí je Domov). **Vymazať všetky údaje** – potvrdenie povie, kedy bola posledná záloha (alebo že ešte nie je)
+  a že pozývací kód ostane. V ukážke nie je Zmeniť PIN, Zamknúť ani Vymazať.
+- **Záloha a appka** má už len Pridať na plochu a zálohu (jedna vec, jedno miesto); Záloha a appka a Daj nám vedieť nie sú v Rodine ani vo Všetko,
+  v hľadaní ostávajú. GuguChat a prehliadka: „Nastavenia a profil (tri čiarky vpravo hore na domove)“.
+- **Tvoj profil:** meno (povinné, ako v úvode), telefón (pre Offline kartu v Cestovaní), poisťovňa, „Úrady a doklady pre“; pred pôrodom pod Uložiť
+  odkaz Moja pôrodnica. Staršie údaje, ktoré appka už nepoužíva (e-mail, dátum narodenia, kontaktná osoba, poznámky, zoznam blízkych), sa ukážu
+  len s hodnotou a dajú sa vymazať – nemažú sa potichu. **Profil bábätka pred pôrodom:** termín pôrodu navrchu (rovnaké hranice ako úvod), meno
+  alebo „Ešte nemáme vybrané“, pohlavie, pod Uložiť „Bábätko je na svete“. Po pôrode formulár bez zmeny.
+- **Ochrana súkromia, Časté otázky, Čo je nové** – texty podľa skutočnosti (čo odchádza z telefónu: Daj nám vedieť, počty so súhlasom, počasie,
+  kontrola novej verzie, odkazy a zdieľanie; PIN len zamyká, zápisy zatiaľ nie sú šifrované; záloha nie je šifrovaná). Celé zásady doplníme.
+- **Testy nič nesťahujú ani nezdieľajú** (Samo: počas testov vyskočilo okno „Uložiť ako“ pre `guguboo-spatna-vazba-….json`): v testovacom rámci
+  odkaz so súborom (spätná väzba, záloha, .ics, kartičky, albumy) len zapamätá názov a zdieľanie telefónu v ňom nie je. Testy: sada „Kontrola 4.7“
+  (R1–R8), upravené B1 (4.4), S1 a F2 (4.6), Esc pri Vymazať a typografia okien (aj podokná). Nové ikony: `ringParts`, `pinCode`, `barChart`,
+  `globe`, `shield`, `trash`, `refresh`. CACHE `guguboo-m-app-4.7`.
 ## 2026-12-03 – Matej a Samo (prihlásenie na testovanie – Master 4.6.5)
 - **Prihláška na webe:** tlačidlo „Zapojiť sa do testovania“ → len **meno alebo prezývka a e-mail** (bez priezviska, bez otázky na tehotenstvo
   a typ telefónu – obdobie si človek vyberie až v appke). **Jedno políčko:** „Mám aspoň 16 rokov a súhlasím s Podmienkami testovania“ (`podmienky.html`).

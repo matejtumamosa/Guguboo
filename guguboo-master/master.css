@@ -1630,3 +1630,83 @@ body.v5-active button[aria-disabled='true'][disabled] { opacity: .55; cursor: no
 /* Master 4.6.3: chyba kódu hneď pod poľom; prázdna nezaberá miesto */
 .g2-gate-code .g2-gate-msg { margin: 0; text-align: left; }
 .g2-gate-code .g2-gate-msg:empty { display: none; }
+
+/* ——— Master 4.7: Nastavenia a profil pod ☰ (v5-mobile.js g2ProfilesHub; prototyp-nastavenia.html, schválené Samom 3. 12.) ———
+   Riadky ako v Rodine a Mame (.g2-hub-row v .v2-book-tools), štvorčeky ikon neutrálne (okno nepatrí žiadnej oblasti).
+   8 px medzi riadkami, 14 px medzi skupinami, 24 px pred Vymazať všetky údaje. 3 úrovne textu: Bežné (riadky), Drobné (popisy, štítky skupín, pätka), Odkaz. */
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-group { margin: 14px 0 8px !important; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-group:first-child { margin-top: 4px !important; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-list { gap: 8px; margin-top: 0; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-lock { margin-top: 14px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-wipe { margin-top: 24px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-under { margin-top: 24px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-birth { margin-top: 24px; }
+/* Fotka bábätka v štvorčeku (40 × 40) */
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .v5-icon.g2-set-photo { overflow: hidden; padding: 0; background: var(--v5-surface-soft, #f4f0fb) !important; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .v5-icon.g2-set-photo img { display: block; width: 40px; height: 40px; object-fit: cover; }
+/* Jazyk – riadok bez šípky a bez podokna (zatiaľ jediná voľba) */
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-static { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; padding: 10px 12px; color: var(--v5-ink); background: var(--v5-surface, #fff); border: 1px solid var(--v5-line); border-radius: 18px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-static > .v5-icon { display: grid; place-items: center; }
+:is(html, #g2t#g2t#g2t) body.v5-active #v5Profiles .g2-set-val { font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; }
+/* Počty používania – prepínač (role=switch); vypnutý sivý s kontrastom aspoň 3 : 1, zapnutý farba značky */
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-switchrow { grid-template-columns: 40px minmax(0, 1fr) auto; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-switch { position: relative; width: 44px; height: 26px; border-radius: 13px; background: #8a8399; transition: background .2s; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .2s; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles [aria-checked="true"] .g2-set-switch { background: #5f4fb1; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles [aria-checked="true"] .g2-set-switch::after { transform: translateX(18px); }
+:is(html, #g2n#g2n) body.v5-active.night #v5Profiles .g2-set-switch { background: #8f88a6; }
+:is(html, #g2n#g2n) body.v5-active.night #v5Profiles [aria-checked="true"] .g2-set-switch { background: #c6bcff; }
+:is(html, #g2n#g2n) body.v5-active.night #v5Profiles [aria-checked="true"] .g2-set-switch::after { background: #1b2130; box-shadow: none; }
+/* Vymazať všetky údaje – jemne ružová karta (farba Mamy, nie výstražná červená) */
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-hub-row.g2-set-danger { background: #fdecf1 !important; border-color: rgba(162, 71, 102, .18) !important; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-danger strong { color: #a24766 !important; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-danger .v5-icon { background: #fff !important; color: #a24766 !important; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-danger > b { color: #a24766 !important; }
+:is(html, #g2n#g2n) body.v5-active.night #v5Profiles .g2-hub-row.g2-set-danger { background: #3a2a3a !important; border-color: rgba(255, 196, 214, .2) !important; }
+:is(html, #g2n#g2n) body.v5-active.night #v5Profiles :is(.g2-set-danger strong, .g2-set-danger > b) { color: #ffc4d6 !important; }
+:is(html, #g2n#g2n) body.v5-active.night #v5Profiles .g2-set-danger .v5-icon { background: rgba(255, 196, 214, .14) !important; color: #ffc4d6 !important; }
+/* Pätka – verzia, prevádzkovateľ, veta Guguboo informuje (vľavo, Drobné) */
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-foot { margin: 20px 4px 8px; }
+:is(html, #g2t#g2t#g2t) body.v5-active #v5Profiles .g2-set-foot p { margin: 0 0 6px; font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; text-wrap: pretty; }
+:is(html, #g2n#g2n#g2n) body.v5-active #v5Profiles .g2-set-foot > .g2-set-link { margin: -10px 0 -4px; }
+:is(html, #g2n#g2n#g2n#g2n) body.v5-active #v5Profiles .g2-set-link { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; } /* v noci bez tmavého obdĺžnika starého pravidla tlačidiel */
+:is(html, #g2t#g2t#g2t) body.v5-active #v5Profiles .g2-set-link { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--t-brand) !important; font: var(--t-link) !important; letter-spacing: 0 !important; cursor: pointer; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-link svg { width: 1em; height: 1em; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles :is(.g2-set-link, .g2-hub-row):focus-visible { outline: 3px solid var(--v5-brand-dark, #5f4fb1); outline-offset: 2px; }
+/* Formuláre podokien: pomocná veta pod poľom, „Ešte nemáme vybrané“, staršie údaje */
+:is(html, #g2t#g2t#g2t) body.v5-active #v5Profiles .g2-set-hint { display: block; margin-top: 2px; font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles label.g2-set-check { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px; min-height: 44px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles label.g2-set-check input { flex: none; width: 22px !important; height: 22px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; accent-color: var(--v5-brand-dark, #5f4fb1); }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles input:disabled { opacity: .55; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-old { margin: 28px 4px 0; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-old ul { margin: 6px 0 0; padding-left: 18px; }
+:is(html, #g2t#g2t#g2t) body.v5-active #v5Profiles .g2-set-old li { font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; overflow-wrap: anywhere; }
+/* Ochrana súkromia, Čo je nové, Časté otázky – odseky Bežné, zoznamy ako karty s riadkami */
+:is(html, #g2t#g2t#g2t) body.v5-active #v5Profiles :is(.g2-set-text, .g2-set-faq summary, .g2-set-faq p, .g2-set-news li, .g2-set-facts strong) { font: var(--t-text) !important; color: var(--t-ink) !important; letter-spacing: 0 !important; text-transform: none !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active #v5Profiles .g2-set-facts small { font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; }
+:is(html, #g2t#g2t#g2t) body.v5-active #v5Profiles .g2-set-news strong { font: var(--t-link) !important; color: var(--t-ink) !important; letter-spacing: 0 !important; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-text { margin: 4px 0 14px; text-wrap: pretty; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles p.g2-set-hint { margin: 4px 0 8px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles :is(.g2-set-facts, .g2-set-faqs) { margin: 0 0 14px; padding: 0; list-style: none; background: var(--v5-surface, #fff); border: 1px solid var(--v5-line); border-radius: 18px; overflow: hidden; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-facts li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-facts li + li { border-top: 1px solid var(--v5-line); }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-facts .v5-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-facts :is(strong, small) { display: block; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-news { margin: 4px 0 12px; padding: 14px; background: var(--v5-surface, #fff); border: 1px solid var(--v5-line); border-radius: 18px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-news p { margin: 0; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-news ul { margin: 6px 0 0; padding-left: 18px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-news li { margin: 4px 0; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faqs { margin-top: 4px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq + .g2-set-faq { border-top: 1px solid var(--v5-line); }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 12px 14px; list-style: none; cursor: pointer; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq summary::-webkit-details-marker { display: none; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq summary:focus-visible { outline: 3px solid var(--v5-brand-dark, #5f4fb1); outline-offset: -3px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq-ic { display: grid; place-items: center; flex: none; color: var(--t-muted, #5d5768); transition: transform .2s; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq-ic svg { width: 18px; height: 18px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq[open] .g2-set-faq-ic { transform: rotate(90deg); }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq p { margin: 0; padding: 0 14px 12px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-faq .g2-set-link { margin: -6px 14px 6px; }
+:is(html, #g2n#g2n) body.v5-active #v5Profiles .g2q-settings { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  :is(html, #g2n#g2n) body.v5-active #v5Profiles :is(.g2-set-switch, .g2-set-switch::after, .g2-set-faq-ic) { transition: none !important; }
+}

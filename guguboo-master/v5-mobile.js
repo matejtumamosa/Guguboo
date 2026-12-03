@@ -213,7 +213,15 @@
     onesie: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M100,36Q128,64 156,36L216,68L196,112L176,102V184Q176,212 150,214L128,190L106,214Q80,212 80,184V102L60,112L40,68Z'/></g>",
     sit: "<g fill='none' stroke='currentColor' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'><circle cx='112' cy='54' r='34'/><path d='M112,100C92,130 88,170 108,196H212'/><path d='M108,132L170,162'/></g>",
     crawl: "<circle cx='200' cy='92' r='30' fill='none' stroke='currentColor' stroke-width='20'/><path d='M82,124C110,108 140,108 162,118' fill='none' stroke='currentColor' stroke-width='38' stroke-linecap='round'/><g fill='none' stroke='currentColor' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'><path d='M160,128L168,200'/><path d='M84,134L100,198L48,198'/></g>",
-    stand: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='104' cy='48' r='24'/><path d='M104,86V156'/><path d='M104,104L168,132'/><path d='M104,156L84,220M104,156L124,220'/><path d='M168,132H224M200,132V220'/></g>"
+    stand: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><circle cx='104' cy='48' r='24'/><path d='M104,86V156'/><path d='M104,104L168,132'/><path d='M104,156L84,220M104,156L124,220'/><path d='M168,132H224M200,132V220'/></g>",
+    // Master 4.7: Nastavenia a profil pod ☰ (prototyp-nastavenia.html, kontrola UI dizajnéra) – linkové, ťah 16, plné bodky mimo <g stroke>.
+    ringParts: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round'><path d='M142.6,45.3A84,84,0,0,1,206.9,156.7M192.3,182A84,84,0,0,1,63.7,182M49.1,156.7A84,84,0,0,1,113.4,45.3'/></g><circle cx='128' cy='128' r='14'/>",
+    pinCode: "<path d='M52,80H204a28,28,0,0,1,28,28v40a28,28,0,0,1-28,28H52a28,28,0,0,1-28-28V108A28,28,0,0,1,52,80Z' fill='none' stroke='currentColor' stroke-width='16'/><path d='M65,128a11,11,0,1,0,22,0a11,11,0,1,0-22,0ZM99,128a11,11,0,1,0,22,0a11,11,0,1,0-22,0ZM135,128a11,11,0,1,0,22,0a11,11,0,1,0-22,0ZM169,128a11,11,0,1,0,22,0a11,11,0,1,0-22,0Z'/>" /* Master 4.7: len cesty (test ikon) */,
+    barChart: "<path d='M40,216H216M72,216V136M128,216V64M184,216V104' fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round'/>",
+    globe: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round'><circle cx='128' cy='128' r='96'/><path d='M128,32C104,58 92,92 92,128S104,198 128,224C152,198 164,164 164,128S152,58 128,32Z'/><path d='M40,92H216M40,164H216'/></g>",
+    shield: "<path d='M128,32L208,60V122C208,170 174,206 128,224C82,206 48,170 48,122V60Z' fill='none' stroke='currentColor' stroke-width='16' stroke-linejoin='round'/>",
+    trash: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M40,64H216'/><path d='M96,64V44A12,12,0,0,1,108,32H148A12,12,0,0,1,160,44V64'/><path d='M60,64L72,212A12,12,0,0,0,84,224H172A12,12,0,0,0,184,212L196,64'/><path d='M108,108V180M148,108V180'/></g>",
+    refresh: "<g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M200,104A76,76,0,0,0,62,86'/><path d='M56,152A76,76,0,0,0,194,170'/><path d='M208,56V104H160'/><path d='M48,200V152H96'/></g>"
   };
   const iconDuo = {
     home: "<path d='M216,120v96H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z' opacity='.2'/>",
@@ -369,7 +377,7 @@
     administration: { label: "Úrady a doklady", description: "Dávky, doklady, termíny", icon: "administration", tier: "free", view: "v5Utility" },
     products: { label: "Výbava a produkty", description: "Čo máme a čo dokúpiť", icon: "products", tier: "premium", view: "v5Utility" },
     family: { label: "Úlohy v rodine", description: "Kto čo urobí", icon: "usersThree", tier: "premium", view: "v5Utility" },
-    profiles: { label: "Nastavenia a profil" /* Master 4.0 (Audit T35) */, description: "Mama, dieťa a blízke osoby", icon: "profile", tier: "free", view: "v5Profiles" },
+    profiles: { label: "Nastavenia a profil" /* Master 4.0 (Audit T35) */, description: "Profil, záloha, PIN a informácie o appke" /* Master 4.7 */, icon: "profile", tier: "free", view: "v5Profiles" },
     // V2: falošná „AI“ (kľúčové slová) nahradená GuguChatom – odpovede z overeného obsahu + akcie.
     guguChat: { label: "GuguChat", description: "Opýtaj sa", icon: "chat", tier: "free", view: "guguChat" },
     care: { label: "Starostlivosť", description: "Plač, teplota, lekár", icon: "swaddle", tier: "free", view: "v5Care" } // Master 4.0.1 (Kontrola N15): v okne nie je téma noc
@@ -684,7 +692,7 @@
   state.v5.medicines ||= [];
   state.v5.doctorVisits ||= [];
   state.v5.travelSection ||= "home";
-  state.v5.profileTab ||= "mother";
+  state.v5.profileTab ||= "hub"; // Master 4.7: ☰ = rozcestník Nastavenia a profil
   state.v5.selectedZodiac ||= "";
   state.v5.cardPalette ||= "lavender";
   state.v5.weatherLast ||= null;
@@ -753,7 +761,7 @@
     // Master: hľadanie a otázky vždy na rovnakom mieste v hlavičke (na domove je namiesto neho pole „S čím ti môžem pomôcť?“).
     "<button class='v5-icon-button g2-head-search' type='button' data-g2-ask aria-label='Hľadaj alebo sa opýtaj'>" + icon("search") + "</button>",
     "<button class='v5-icon-button' type='button' data-v5-night aria-label='Nočný režim' aria-pressed='false'>" + icon("moon") + "</button>",
-    "<button class='v5-icon-button v2-menu-button' type='button' data-v5-feature='profiles' aria-label='Menu – profil a nastavenia'>" + icon("menu") + "</button>",
+    "<button class='v5-icon-button v2-menu-button' type='button' data-v5-feature='profiles' aria-label='Nastavenia a profil'>" + icon("menu") + "</button>",
     "</div>",
     "</header>"
   ].join(""));
@@ -837,7 +845,7 @@
   const viewTitles = {
     home: ["Domov", "Dnešný rodinný prehľad"],
     v5Flow: ["Rýchly záznam", "Jedna úloha po krokoch"],
-    v5Profiles: ["Nastavenia a profil", "Údaje o tebe a bábätku"],
+    v5Profiles: ["Nastavenia a profil", "Profil, záloha, PIN a informácie o appke"],
     v5Travel: ["Cestovanie", "Príprava a pomoc podľa miesta"],
     v5First100: ["Naše momenty", "Rodinný denník – fotky, prvé razy a spoločný príbeh"],
     v5Cards: ["Kartička narodenia", "Oznám narodenie blízkym"],
@@ -887,7 +895,11 @@
 
   const universalWindowExcluded = new Set(["home", "welcome", "birthIntro", "pregnancyIntro"]);
 
+  // Master 4.7: podokná okna Nastavenia a profil (renderProfiles) – názov v hlavičke okna, späť = rozcestník.
+  const PROFILE_SUB = { hub: "Nastavenia a profil", mother: "Tvoj profil", child: "Profil bábätka", circle: "Čo sledujem v kruhu", privacy: "Ochrana súkromia", news: "Čo je nové", faq: "Časté otázky" };
+  let profilesDirect = false, profilesNextTab = ""; // podokno otvorené inde (Zdravotná knižka, fotka bábätka) – späť sa vráti tam
   function universalWindowTitle(view) {
+    if (view === "v5Profiles") return PROFILE_SUB[state.v5.profileTab] || PROFILE_SUB.hub;
     if (view === "v5Utility") return features[state.v5.utilitySection]?.label || "Rodinné nástroje";
     if (view === "v5Flow" && state.v5.flow?.type === "teeth-intro") return features.teeth.label;
     if (view === "v5Flow") return features[state.v5.flow?.type]?.label || (state.v5.flow?.type === "note" ? "Poznámka" : "Záznam");
@@ -1027,6 +1039,14 @@
       state.v5.travelSection = "home";
       persist();
       renderTravel();
+      return;
+    }
+    // Master 4.7: Nastavenia a profil – z podokna späť na rozcestník; podokno otvorené z iného miesta → späť tam.
+    if (view === "v5Profiles" && (state.v5.profileTab || "hub") !== "hub") {
+      state.v5.profileTab = "hub";
+      persist();
+      if (profilesDirect) { profilesDirect = false; return goBack(); }
+      renderProfiles();
       return;
     }
     if (view === "v5First100" && state.v5.momentsSection !== "home") {
@@ -1190,6 +1210,7 @@
     // Master 4.2.7 (QA): otvorený Plán patrí Rodine – na lište svieti Rodina, nie Domov (ako Príprava → Mama v 4.2.3).
     if (MASTER && byId("g2PlanOverlay")?.classList.contains("open")) return "family";
     if (view === "home") return "home";
+    if (view === "v5Profiles") return "home"; // Master 4.7: Nastavenia a profil sú pod ☰ na domove – na lište svieti Domov (predtým Rodina)
     if (view === "guguChat") return "chat";
     const key = activeFeatureId();
     // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod (aj Taška do pôrodnice pred pôrodom) patrí Mame.
@@ -1199,7 +1220,7 @@
     // Master 4.0.1 (Kontrola V26): Praktické zoznamy patria Rodine; pred pôrodom je to Taška / Príprava na pôrod – od 4.2.3 Mama (predtým Bábätko).
     if (view === "v5Checklists") return state.profile.status === "expecting" ? "mama" : "family";
     const all = [...prenatalDrawerGroups, ...postpartumDrawerGroups];
-    if (all.some(([title, keys]) => title === "Rodina" && keys.includes(key)) || ["v5First100", "v5Utility", "v5Profiles"].includes(view)) return "family";
+    if (all.some(([title, keys]) => title === "Rodina" && keys.includes(key)) || ["v5First100", "v5Utility"].includes(view)) return "family";
     if (all.some(([title, keys]) => title === "Bábätko" && keys.includes(key)) || ["teeth", "v5Care"].includes(view)) return "baby";
     return "";
   }
@@ -3023,13 +3044,12 @@
       g2Feature("memories", "Rodina", "momenty fotky foto spomienky album karticka oznamit oznamenie narodenie prve razy"),
       expecting ? null : g2Feature("checklists", "Rodina", "zoznam zoznamy checklist choroba lekar cestovanie"),
       g2Feature("travel", "Rodina", "cestovanie cesta vylet dovolenka auto lietadlo"),
-      // Master 2.6: údaje len v telefóne, záloha, pridanie na plochu (g2-backup.js)
-      g2Item("backup", "Záloha a appka" /* Master 4.0 (Audit T56): jeden názov */, "Záloha, na plochu", "download", "Rodina", "data-g2b-open", "zaloha zalohovat obnovit ulozit udaje data telefon plocha instalovat nainstalovat stiahnut aplikacia appka vymazat novy telefon"),
-      // Master 4.4 (Samo 2. 12.): spätná väzba v appke (Rodina a Všetko), nie v zásuvke hľadania / GuguChatu
-      g2Item("feedback", "Daj nám vedieť", "Spätná väzba k testovacej verzii", "envelope", "Rodina", "data-v2-feedback", "spatna vazba daj nam vediet napisat nam chyba problem nazor feedback pripomienka nahlasit")
     ].filter(Boolean);
     // Len pre hľadanie (nie sú samostatné dlaždice): pomoc, profil, kartičky.
     const extra = [
+      // Master 4.7: Záloha a appka a Daj nám vedieť sú pod ☰ (Nastavenia a profil) – v Rodine a Všetko už nie sú, v hľadaní a GuguChate ostávajú.
+      g2Item("backup", "Záloha a appka" /* Master 4.0 (Audit T56): jeden názov */, "Záloha, na plochu", "download", "Rodina", "data-g2b-open", "zaloha zalohovat obnovit ulozit udaje data telefon plocha instalovat nainstalovat stiahnut aplikacia appka vymazat novy telefon"),
+      g2Item("feedback", "Daj nám vedieť", "Spätná väzba k testovacej verzii", "envelope", "Rodina", "data-v2-feedback", "spatna vazba daj nam vediet napisat nam chyba problem nazor feedback pripomienka nahlasit"),
       // Master 4.2.6 (Samo 29. 11.): Taška do pôrodnice v hľadaní s vlastnou ikonou tašky (otvorí zoznam v Príprave na pôrod).
       expecting ? g2Item("bag", "Taška do pôrodnice", "V Príprave na pôrod", "bag", "Mama", "data-v5-today-action='hospital'", "taska taska do porodnice zbalit balit co zbalit veci do porodnice") : null,
       // Master 4.2.11 (QA 4.2.10 S7): „Doklady“ (oblasť v Príprave a v Pláne, jeden názov od 4.2.6) – GuguChat na názov ukáže zoznam Doklady.
@@ -3038,7 +3058,7 @@
       expecting ? null : g2Item("questions", "Otázky pre lekára", "Pre mňa a pre bábätko", "doctorQ", "Bábätko", "data-g2-questions-open", "otazky otazka lekar pediater opytat zabudnem"),
       g2Item("urgent", "Kontakty na pomoc", expecting ? "Pôrodnica, záchranka a blízki" : "Pediater, pohotovosť a blízki" /* Master 4.0 (Audit F13) */, "contacts", "Rodina", "data-v5-urgent", "pomoc pohotovost zachranka krvacanie bolest boli lekarska sluzba 155 112 linka"),
       g2Item("mamaHub", "Mama", "Tvoje telo, pitie a nálada", "mama", "Mama", "data-v5-feature='mama'", "mama ja moje telo pitie nalada"),
-      g2Item("profile", "Nastavenia a profil", "Údaje o tebe a bábätku", "profile", "Rodina", "data-v5-feature='profiles'", "nastavenia profil udaje meno termin datum porodu narodenie zmenit nocny rezim"),
+      g2Item("profile", "Nastavenia a profil", "Profil, záloha, PIN a informácie o appke" /* Master 4.7 */, "profile", "Rodina", "data-v5-feature='profiles'", "nastavenia profil udaje meno termin datum porodu narodenie zmenit nocny rezim pin zmenit pin zamknut sukromie ochrana sukromia caste otazky faq co je nove novinky jazyk pocty pouzivania verzia"),
       expecting ? g2Item("announce", "Oznámiť tehotenstvo", "Kartička pre blízkych", "cards", "Rodina", "data-v5-feature='announce'", "oznamit oznamenie tehotenstvo karticka povedat rodine") /* Master 4.3.3: rovno kartička (predtým Naše momenty, kde nebola) */ : g2Item("announce", "Kartička narodenia", "Oznám narodenie blízkym", "cards", "Rodina", "data-v5-feature='cards'", "karticka narodenie oznamit oznamenie") /* Master 4.3.2: rovno kartička (predtým Naše momenty – kým kartička nebola hotová, nebola tam) */
     ].filter(Boolean);
     // Krátke návrhy podľa obdobia – len odkazy na existujúce položky.
@@ -4229,6 +4249,11 @@
       return;
     }
     if (key === "profiles") {
+      // Master 4.7: ☰ otvorí rozcestník; podokno len keď ho otvára iné miesto (openProfiles).
+      state.v5.profileTab = profilesNextTab || "hub";
+      profilesDirect = Boolean(profilesNextTab);
+      profilesNextTab = "";
+      persist();
       routeTo("v5Profiles");
       renderProfiles();
       return;
@@ -5070,105 +5095,223 @@
     ].join("")).join("");
   }
 
-  function renderProfiles() {
-    const target = byId("v5ProfilesContent");
-    if (!target) return;
-    const tab = state.v5.profileTab || "mother";
-    syncMotherProfileFromUser();
+  // ——— Master 4.7 (Samo 3. 12.; prototyp-nastavenia.html + kontrola piatich agentov): Nastavenia a profil pod ☰ ———
+  // ☰ na domove otvorí rozcestník (Profil · Nastavenia · Informácie, Zamknúť appku, Vymazať všetky údaje, pätka s verziou) namiesto
+  // formulára mamy. Podokná (state.v5.profileTab): mother, child, circle, privacy, news, faq – späť = rozcestník (universalWindowBack),
+  // × zavrie okno. Riadky ako v Rodine a Mame (.g2-hub-row), štvorčeky ikon neutrálne (okno nepatrí žiadnej oblasti), na lište Domov.
+  const g2SetDemo = () => Boolean(window.__g2Demo) || /[?&]ukazka=/.test(location.search);
+  const g2SetDate = iso => { const d = new Date(iso); return Number.isFinite(d.getTime()) ? d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() : ""; };
+  const g2SetAnd = list => list.length > 1 ? list.slice(0, -1).join(", ") + " a " + list[list.length - 1] : list.join("");
+  const g2SetChev = () => "<b aria-hidden='true'>" + glyph("chevronRight") + "</b>";
+  const g2SetRow = (attrs, ic, title, sub, cls = "") => "<button type='button' class='g2-hub-row" + cls + "' " + attrs + "><span class='v5-icon'>" + icon(ic) + "</span><span><strong>" + escapeHtml(title) + "</strong>" + (sub ? "<small>" + escapeHtml(sub) + "</small>" : "") + "</span>" + g2SetChev() + "</button>";
+  const g2SetList = (rows, cls = "") => "<div class='v2-book-tools g2-hub-list g2-set-list" + cls + "'>" + rows.filter(Boolean).join("") + "</div>";
+  const g2SetGroup = name => "<h2 class='v2-book-group g2-set-group'>" + escapeHtml(name) + "</h2>";
+  const g2SetCircleOn = () => MASTER && (state.profile.status === "expecting" || g2qDays() < 365);
+  function g2ProfilesHub() {
+    const expecting = state.profile.status === "expecting";
     const mother = state.v5.motherProfile;
+    const myName = String(mother.preferredName || mother.name || state.user?.name || "").trim();
+    const week = expecting ? g2qWeek() : 0;
+    const age = expecting ? null : ageData();
+    const babySub = "Profil bábätka" + (expecting ? (week ? " · " + week + ". týždeň" : "") : (age?.label && !age.invalid ? " · " + age.label : ""));
+    const photo = !expecting && state.profile.photo;
+    const demo = g2SetDemo(), pin = !demo && Boolean(window.G2Pin?.hasPin?.());
+    const stats = window.G2Stats?.configured?.() ? window.G2Stats.consent() === true : null;
+    const build = window.GUGUBOO_BUILD ? g2SetDate(window.GUGUBOO_BUILD + "T12:00:00") : "";
+    return [
+      g2SetGroup("Profil"),
+      g2SetList([
+        g2SetRow("data-v5-profile-tab='mother'", "user", myName || "Tvoj profil", myName ? "Tvoj profil" : ""),
+        "<button type='button' class='g2-hub-row' data-v5-profile-tab='child'><span class='v5-icon" + (photo ? " g2-set-photo" : "") + "'>" + (photo ? "<img " + mediaImgSrc(state.profile.photo) + " alt=''>" : icon("baby")) + "</span><span><strong>" + escapeHtml(state.profile.name || "Bábätko") + "</strong><small>" + escapeHtml(babySub) + "</small></span>" + g2SetChev() + "</button>"
+      ]),
+      g2SetGroup("Nastavenia"),
+      g2SetList([
+        g2SetCircleOn() ? g2SetRow("data-v5-profile-tab='circle'", "ringParts", "Čo sledujem v kruhu", g2SetAnd(g2qSegments().map(s => s.label))) : "",
+        g2SetRow("data-g2b-open", "download", "Záloha a appka", demo ? "V ukážke sa nič neukladá ani nemaže." : state.v5.lastBackupAt ? "Posledná záloha: " + g2SetDate(state.v5.lastBackupAt) : "Zálohu ešte nemáš uloženú."),
+        pin ? g2SetRow("data-g2-set='pin'", "pinCode", "Zmeniť PIN", "appka sa ním otvára") : "",
+        stats === null ? "" : "<button type='button' class='g2-hub-row g2-set-switchrow' role='switch' aria-checked='" + stats + "' data-g2-set='stats'><span class='v5-icon'>" + icon("barChart") + "</span><span><strong>Počty používania</strong><small>len počty bez mena</small></span><span class='g2-set-switch' aria-hidden='true'></span></button>",
+        // Jazyk: zatiaľ jediná voľba – bez šípky a bez podokna (UX); výber pribudne s druhým jazykom.
+        "<div class='g2-hub-row g2-set-static'><span class='v5-icon'>" + icon("globe") + "</span><span><strong>Jazyk</strong><small>appka je zatiaľ len po slovensky</small></span><span class='g2-set-val'>Slovenčina</span></div>"
+      ]),
+      g2SetGroup("Informácie"),
+      g2SetList([
+        g2SetRow("data-v2-feedback", "envelope", "Daj nám vedieť", "spätná väzba k testovacej verzii"),
+        g2SetRow("data-v5-profile-tab='faq'", "question", "Časté otázky", "PIN, záloha, nový telefón"),
+        g2SetRow("data-g2-set='tour'", "play", "Ukázať prehliadku", "čo je na domove"),
+        g2SetRow("data-v5-profile-tab='privacy'", "shield", "Ochrana súkromia", "čo ostáva v telefóne a čo nie")
+      ]),
+      pin ? g2SetList([g2SetRow("data-g2-set='lock'", "lock", "Zamknúť appku", "otvorí sa znova PIN-om")], " g2-set-lock") : "",
+      demo ? "" : g2SetList([g2SetRow("data-g2b='wipe'", "trash", "Vymazať všetky údaje", "z tohto telefónu, aj fotky a nahrávky", " g2-set-danger")], " g2-set-wipe"),
+      // Verzia a „Čo je nové ›“ pod sebou – na šírke telefónu by sa odkaz aj tak zalomil (a „·“ by ostala visieť na konci riadku).
+      "<div class='g2-set-foot'><p>Guguboo " + escapeHtml(window.GUGUBOO_V2_VERSION || "") + (build ? " · " + escapeHtml(build) : "") + "</p>" +
+        "<button type='button' class='g2-set-link' data-v5-profile-tab='news'>Čo je nové" + glyph("chevronRight") + "</button>",
+      "<p>Prevádzkovateľ: Tumamosa s.r.o.</p><p>" + escapeHtml(window.G2Safety?.note || "Guguboo informuje, neradí – pri otázkach o zdraví ti najlepšie pomôže tvoj lekár.") + "</p></div>"
+    ].join("");
+  }
+  function g2ProfileMother() {
+    const mother = state.v5.motherProfile, expecting = state.profile.status === "expecting";
     const countries = typeof euCountries !== "undefined"
       ? Object.entries(euCountries).map(item => "<option value='" + item[0] + "'" + (item[0] === mother.country ? " selected" : "") + ">" + escapeHtml(item[1]) + "</option>").join("")
       : "<option value='SK'>Slovensko</option>";
-    const tabs = [
-      ["mother", state.parentRole === "otec" ? "Otec" : "Mama"],
-      ["child", "Bábätko"], // Master 4.0 (Audit T109)
-      ["family", "Rodina"],
-      ["settings", "Nastavenia"]
-    ].map(item => "<button type='button' class='" + (tab === item[0] ? "active" : "") + "' data-v5-profile-tab='" + item[0] + "'>" + item[1] + "</button>").join("");
-    let content = "";
-    if (tab === "mother") {
-      content = [
-        "<div class='v5-form-card'><label>Meno<input id='v5MotherName' value='", escapeHtml(mother.name), "'></label>",
-        "<label>Preferované oslovenie<input id='v5MotherPreferred' value='", escapeHtml(mother.preferredName), "'></label>",
-        "<label>Dátum narodenia<input id='v5MotherBirth' type='date' value='", escapeHtml(mother.birthDate), "'></label>",
-        "<label>Telefón<input id='v5MotherPhone' type='tel' value='", escapeHtml(mother.phone), "'></label>",
-        "<label>E-mail<input id='v5MotherEmail' type='email' value='", escapeHtml(mother.email), "'></label>",
-        "<label>Krajina<select id='v5MotherCountry'>", countries, "</select></label>",
-        "<label>Pôrodnica – nepovinné<input id='v5MotherHospital' value='", escapeHtml(mother.hospital), "'></label>",
-        "<label>Poisťovňa – nepovinné<input id='v5MotherInsurance' value='", escapeHtml(mother.insurance), "'></label>",
-        "<label>Kontaktná osoba – nepovinné<input id='v5MotherEmergency' value='", escapeHtml(mother.emergencyContact), "'></label>",
-        "<label>Dôležité poznámky – nepovinné<textarea id='v5MotherNotes'>", escapeHtml(mother.notes), "</textarea></label></div>",
-        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-mother-profile'>Uložiť môj profil</button></div>"
-      ].join("");
-    } else if (tab === "child") {
-      content = [
-        "<div class='v5-form-card'>",
-        state.profile.status === "expecting" ? "" : [
-          "<div class='v5-child-photo-card'>",
-          state.profile.photo ? "<img " + mediaImgSrc(state.profile.photo) + " alt='Fotografia bábätka'>" : "<span aria-hidden='true'>" + icon("baby") + "</span>",
-          "<div><strong>Fotografia bábätka</strong><small>Zobrazí sa na domove.</small><label class='v5-photo-picker'>", state.profile.photo ? "Zmeniť fotografiu" : "Nahrať fotografiu", "<input id='v5ChildPhoto' type='file' accept='image/*'></label></div></div>"
-        ].join("") ,
-        "<label>Meno<input id='v5ChildName' value='", escapeHtml(state.profile.name || ""), "'></label>",
-        "<label>Obdobie<select id='v5ChildStatus'><option value='expecting'", state.profile.status === "expecting" ? " selected" : "", ">Čakám bábätko</option><option value='born'", state.profile.status !== "expecting" ? " selected" : "", ">Bábätko už je s nami</option></select></label>", // Master 4.0 (Audit T109): voľby ako v úvode
-        "<label>Pohlavie<select id='v5ChildSex'><option value=''>Nechcem uviesť / zatiaľ nevieme</option><option value='girl'", state.profile.sex === "girl" ? " selected" : "", ">Dievčatko</option><option value='boy'", state.profile.sex === "boy" ? " selected" : "", ">Chlapček</option></select></label>",
-        "<details class='v5-profile-section'><summary>Narodenie a pôrodné údaje</summary><div>",
-        "<label>Termín pôrodu<input id='v5ChildDue' type='date' value='", escapeHtml(state.profile.due || ""), "'></label>",
-        "<label>Dátum narodenia<input id='v5ChildBirth' type='date' value='", escapeHtml(state.profile.birth || ""), "'></label>",
-        "<label>Čas narodenia<input id='v5ChildBirthTime' type='time' value='", escapeHtml(state.profile.birthTime || ""), "'></label>",
-        "<label>Miesto narodenia<input id='v5ChildBirthPlace' value='", escapeHtml(state.profile.birthPlace || ""), "'></label>",
-        "<label>Gestačný týždeň<input id='v5ChildGestWeek' type='number' min='20' max='42' inputmode='numeric' value='", escapeHtml(state.profile.gestationalWeek || ""), "'></label>",
-        "<label>Gestačný deň<input id='v5ChildGestDay' type='number' min='0' max='6' inputmode='numeric' value='", escapeHtml(state.profile.gestationalDay ?? ""), "'></label>",
-        "<label>Pôrodná hmotnosť<input id='v5ChildBirthWeight' placeholder='napr. 3 450 g' value='", escapeHtml(state.profile.weight || ""), "'></label>",
-        "<label>Pôrodná dĺžka<input id='v5ChildBirthHeight' placeholder='napr. 51 cm' value='", escapeHtml(state.profile.height || ""), "'></label>",
-        "</div></details><details class='v5-profile-section' open><summary>Aktuálne merania a potreby</summary><div>",
-        "<label>Aktuálna hmotnosť<input id='v5ChildCurrentWeight' placeholder='napr. 6,4 kg' value='", escapeHtml(state.profile.currentWeight || ""), "'></label>",
-        "<label>Aktuálna dĺžka<input id='v5ChildCurrentHeight' placeholder='napr. 64 cm' value='", escapeHtml(state.profile.currentHeight || ""), "'></label>",
-        "<label>Obvod hlavy<input id='v5ChildHead' placeholder='napr. 41 cm' value='", escapeHtml(state.profile.headCircumference || ""), "'></label>",
-        "<label>Veľkosť plienky<select id='v5ChildDiaperSize'><option value=''>Neuvádzať</option>",
-        ["0", "1", "2", "3", "4", "5", "6", "7"].map(size => "<option value='" + size + "'" + (String(state.profile.diaperSize || "") === size ? " selected" : "") + ">" + size + "</option>").join(""),
-        "</select></label>",
-        "</div></details><details class='v5-profile-section'><summary>Zdravie a starostlivosť</summary><div>",
-        "<label>Poisťovňa<input id='v5ChildInsurance' value='", escapeHtml(state.profile.insurance || ""), "'></label>",
-        "<label>Pediater<input id='v5ChildPediatrician' value='", escapeHtml(state.profile.pediatrician || ""), "'></label>",
-        "<label>Alergie a dôležité poznámky<textarea id='v5ChildNotes'>", escapeHtml(state.profile.notes || ""), "</textarea></label>",
-        "</div></details>",
-        "</div><div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-child-profile'>Uložiť profil bábätka</button>",
-        // Kartička narodenia je úloha v kruhu Organizácia → Rodina (jedno miesto, robí sa raz).
-        (MASTER ? "" : "<button class='v5-secondary' type='button' data-v5-action='open-original-child-profile'>Rozšírené pôrodné údaje</button>") + "</div>"
-      ].join("");
-    } else if (tab === "family") {
-      content = [
-        "<div class='v5-list'>",
-        state.v5.familyMembers.length ? state.v5.familyMembers.map((member, index) =>
-          // Master 4.0 (Audit F7, T55; Samo 27. 11.): bez oprávnení a upozornení – appka nemá účty, nikto iný ju nevidí.
-          "<div class='v5-row-card'><span class='v5-icon'>" + icon("family") + "</span><div><strong>" + escapeHtml(member.name) + " · " + escapeHtml(member.relationship) + "</strong>" + (MASTER ? (member.phone ? "<span>" + escapeHtml(member.phone) + "</span>" : "") : "<span>" + escapeHtml(member.accessLabel || "Zobrazenie") + (member.notifications ? " · upozornenia zapnuté" : "") + "</span>") + "</div><button class='v5-link-button' type='button' data-v5-remove-member='" + index + "'>Odobrať</button></div>"
-        ).join("") : "<div class='v5-empty'>Zatiaľ tu nikto nie je.</div>",
-        "</div><div class='v5-form-card' style='margin-top:14px'><label>Meno<input id='v5MemberName' placeholder='napr. Martin'></label>",
-        "<label>Vzťah k bábätku<select id='v5MemberRelationship'><option>Otec</option><option>Partner alebo partnerka</option><option>Stará mama</option><option>Starý otec</option><option>Opatrovateľ</option><option>Iná blízka osoba</option></select></label>",
-        "<label>Telefón – nepovinné<input id='v5MemberPhone' type='tel'></label><label>E-mail – nepovinné<input id='v5MemberEmail' type='email'></label>",
-        // Master 4.0 (Audit F7, T55; Samo 27. 11.): Oprávnenie a Upozornenia sú vypnuté (nie zmazané), kým nebudú účty a zdieľanie –
-        // appka údaje nikomu neposiela, voľby by sľubovali niečo, čo nerobí. Zapnúť späť: odstrániť podmienku MASTER.
-        MASTER ? "" : "<label>Oprávnenie<select id='v5MemberAccess'><option value='view'>Iba zobrazenie</option><option value='add'>Zobrazenie a pridávanie</option><option value='edit'>Pridávanie a úpravy</option><option value='manage'>Správa rodiny</option></select></label>",
-        MASTER ? "</div>" : "<label>Upozornenia<select id='v5MemberNotifications'><option value='important'>Iba dôležité</option><option value='all'>Všetky požadované</option><option value='none'>Bez upozornení</option></select></label></div>",
-        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='add-family-member'>Pridať osobu</button></div>"
-      ].join("");
-    } else {
-      const summary = [
-        ["Záznamy", (state.events || []).length + (state.v5.babyMoves || []).length + (state.v5.contractions || []).length], // Master 4.0 (Audit F26): aj pohyby a kontrakcie
-        ["Momenty", (state.v5.firstMoments || []).length],
-        ["Merania", (state.growth || []).length],
-        ["Udalosti", (state.reminders || []).length]
-      ];
-      // Master 3.4: „Čo sledujem v kruhu“ (po pôrode Odsávanie a Na brušku) – ten istý prepínač ako v okne Dnes.
-      // Master 3.5: aj pred pôrodom (výber dielov); od 1 roka sa kruh nenastavuje.
-      content = (MASTER && (state.profile.status === "expecting" || g2qDays() < 365) ? "<section class='v5-form-card g2q-settings'><strong>Čo sledujem v kruhu</strong><small>" + g2qFixedLine() + "</small>" + g2qExtrasHtml() + "</section>" : "") +
-        "<p class='g2-note v5-settings-count'>V tomto telefóne: " + summary.map(item => item[0] + " " + item[1]).join(" · ") + "</p>" + /* Master 4.0 (Audit F26): len text – riadky s ikonou vyzerali ako tlačidlá, ale nič nerobili */
-        "<div class='v5-info-box'><strong>Súkromie</strong><br>Bez reklám. Tvoje údaje nepredávame ani nesledujeme.<br>Údaje sú uložené len v tomto telefóne.</div>" +
-        "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='export-family-data'>Záloha a appka</button><button class='v5-secondary' type='button' data-v5-feature='privateSpace'>Otvoriť súkromný denník</button></div>";
-    }
-    target.innerHTML = "" /* Master 4.0 (Audit T35, T30): názov je v hlavičke okna („Nastavenia a profil“) – bez druhého nadpisu „Profily rodiny“ */ +
-      "<nav class='v5-profile-tabs' aria-label='Profily'>" + tabs + "</nav>" + content;
-    window.GugubooParentBirth?.limit(byId("v5MotherBirth"));
+    // Staršie údaje (Master 4.7, kontrola súkromia S4): appka ich nikde nepoužíva – ukážu sa len s hodnotou a dajú sa vymazať (nie potichu).
+    const old = [["E-mail", mother.email], ["Dátum narodenia", mother.birthDate ? g2SetDate(mother.birthDate + "T12:00:00") : ""], ["Kontaktná osoba", mother.emergencyContact], ["Dôležité poznámky", mother.notes]].filter(item => item[1]);
+    const family = (state.v5.familyMembers || []).map(m => [m.name, m.relationship, m.phone].filter(Boolean).join(" · "));
+    return [
+      "<div class='v5-form-card'>",
+      "<label>Tvoje meno<input id='v5MotherName' autocomplete='given-name' value='", escapeHtml(mother.preferredName || mother.name || ""), "'></label>",
+      "<label>Telefón – nepovinné<input id='v5MotherPhone' type='tel' value='", escapeHtml(mother.phone || ""), "'><small class='g2-set-hint'>Ukáže sa v Offline karte v Cestovaní.</small></label>",
+      "<label>Poisťovňa – nepovinné<input id='v5MotherInsurance' value='", escapeHtml(mother.insurance || ""), "'></label>",
+      "<label>Úrady a doklady pre<select id='v5MotherCountry'>", countries, "</select><small class='g2-set-hint'>Úrady a doklady sú zatiaľ len pre Slovensko.</small></label>",
+      "</div>",
+      "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-mother-profile'>Uložiť</button></div>",
+      // Moja pôrodnica má vlastné okno a ukladá sa v ňom – preto až pod Uložiť (inak by sa zdalo, že ju uloží toto tlačidlo).
+      expecting ? g2SetList([g2SetRow("data-g2-set='hospital'", "hospital", "Moja pôrodnica", mother.hospital || state.prenatal?.hospital || "")], " g2-set-under") : "",
+      old.length || family.length ? "<section class='g2-set-old'><p class='g2-set-hint'>Staršie údaje – appka ich už nepoužíva</p><ul>" +
+        old.map(item => "<li>" + escapeHtml(item[0] + ": " + item[1]) + "</li>").join("") + family.map(text => "<li>" + escapeHtml(text) + "</li>").join("") +
+        "</ul><button type='button' class='g2-set-link' data-g2-set='old-wipe'>Vymazať staršie údaje</button></section>" : ""
+    ].join("");
+  }
+  function g2ProfileChildPre() {
+    const p = state.profile, unnamed = !p.name || p.name === "Bábätko";
+    return [
+      "<div class='v5-form-card'>",
+      "<label>Termín pôrodu<input id='v5ChildDue' type='date' value='", escapeHtml(p.due || ""), "'><small class='g2-set-hint'>Ak sa termín zmení, oprav ho tu – týždeň sa prepočíta v celej appke.</small></label>",
+      "<label>Meno<input id='v5ChildName' value='", escapeHtml(unnamed ? "" : p.name), "'", unnamed ? " disabled" : "", "></label>",
+      "<label class='g2-set-check'><input id='v5ChildNoName' type='checkbox'", unnamed ? " checked" : "", "> Ešte nemáme vybrané</label>",
+      "<label>Pohlavie<select id='v5ChildSex'><option value=''>Nechcem uviesť / zatiaľ nevieme</option><option value='girl'", p.sex === "girl" ? " selected" : "", ">Dievčatko</option><option value='boy'", p.sex === "boy" ? " selected" : "", ">Chlapček</option></select></label>",
+      "</div>",
+      "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-child-profile'>Uložiť</button></div>",
+      // „Bábätko je na svete“ v každom týždni (aj pri predčasnom pôrode) – pod tlačidlom s odstupom (UX).
+      g2SetList([g2SetRow("data-v2-birth-open", "baby", "Bábätko je na svete", "Prepnúť na prvé dni")], " g2-set-birth")
+    ].join("");
+  }
+  function g2ProfileChildBorn() {
+    return [
+      "<div class='v5-form-card'>",
+      "<div class='v5-child-photo-card'>",
+      state.profile.photo ? "<img " + mediaImgSrc(state.profile.photo) + " alt='Fotografia bábätka'>" : "<span aria-hidden='true'>" + icon("baby") + "</span>",
+      "<div><strong>Fotografia bábätka</strong><small>Zobrazí sa na domove.</small><label class='v5-photo-picker'>", state.profile.photo ? "Zmeniť fotografiu" : "Nahrať fotografiu", "<input id='v5ChildPhoto' type='file' accept='image/*'></label></div></div>",
+      "<label>Meno<input id='v5ChildName' value='", escapeHtml(state.profile.name || ""), "'></label>",
+      // Obdobie ostáva – oprava omylom zapísaného pôrodu (UX 4.7).
+      "<label>Obdobie<select id='v5ChildStatus'><option value='expecting'", state.profile.status === "expecting" ? " selected" : "", ">Čakám bábätko</option><option value='born'", state.profile.status !== "expecting" ? " selected" : "", ">Bábätko už je s nami</option></select></label>", // Master 4.0 (Audit T109): voľby ako v úvode
+      "<label>Pohlavie<select id='v5ChildSex'><option value=''>Nechcem uviesť / zatiaľ nevieme</option><option value='girl'", state.profile.sex === "girl" ? " selected" : "", ">Dievčatko</option><option value='boy'", state.profile.sex === "boy" ? " selected" : "", ">Chlapček</option></select></label>",
+      "<details class='v5-profile-section'><summary>Narodenie a pôrodné údaje</summary><div>",
+      "<label>Termín pôrodu<input id='v5ChildDue' type='date' value='", escapeHtml(state.profile.due || ""), "'></label>",
+      "<label>Dátum narodenia<input id='v5ChildBirth' type='date' value='", escapeHtml(state.profile.birth || ""), "'></label>",
+      "<label>Čas narodenia<input id='v5ChildBirthTime' type='time' value='", escapeHtml(state.profile.birthTime || ""), "'></label>",
+      "<label>Miesto narodenia<input id='v5ChildBirthPlace' value='", escapeHtml(state.profile.birthPlace || ""), "'></label>",
+      "<label>Gestačný týždeň<input id='v5ChildGestWeek' type='number' min='20' max='42' inputmode='numeric' value='", escapeHtml(state.profile.gestationalWeek || ""), "'></label>",
+      "<label>Gestačný deň<input id='v5ChildGestDay' type='number' min='0' max='6' inputmode='numeric' value='", escapeHtml(state.profile.gestationalDay ?? ""), "'></label>",
+      "<label>Pôrodná hmotnosť<input id='v5ChildBirthWeight' placeholder='napr. 3 450 g' value='", escapeHtml(state.profile.weight || ""), "'></label>",
+      "<label>Pôrodná dĺžka<input id='v5ChildBirthHeight' placeholder='napr. 51 cm' value='", escapeHtml(state.profile.height || ""), "'></label>",
+      "</div></details><details class='v5-profile-section' open><summary>Aktuálne merania a potreby</summary><div>",
+      "<label>Aktuálna hmotnosť<input id='v5ChildCurrentWeight' placeholder='napr. 6,4 kg' value='", escapeHtml(state.profile.currentWeight || ""), "'></label>",
+      "<label>Aktuálna dĺžka<input id='v5ChildCurrentHeight' placeholder='napr. 64 cm' value='", escapeHtml(state.profile.currentHeight || ""), "'></label>",
+      "<label>Obvod hlavy<input id='v5ChildHead' placeholder='napr. 41 cm' value='", escapeHtml(state.profile.headCircumference || ""), "'></label>",
+      "<label>Veľkosť plienky<select id='v5ChildDiaperSize'><option value=''>Neuvádzať</option>",
+      ["0", "1", "2", "3", "4", "5", "6", "7"].map(size => "<option value='" + size + "'" + (String(state.profile.diaperSize || "") === size ? " selected" : "") + ">" + size + "</option>").join(""),
+      "</select></label>",
+      "</div></details><details class='v5-profile-section'><summary>Zdravie a starostlivosť</summary><div>",
+      "<label>Poisťovňa<input id='v5ChildInsurance' value='", escapeHtml(state.profile.insurance || ""), "'></label>",
+      "<label>Pediater<input id='v5ChildPediatrician' value='", escapeHtml(state.profile.pediatrician || ""), "'></label>",
+      "<label>Alergie a dôležité poznámky<textarea id='v5ChildNotes'>", escapeHtml(state.profile.notes || ""), "</textarea></label>",
+      "</div></details>",
+      "</div><div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-child-profile'>Uložiť profil bábätka</button></div>"
+    ].join("");
+  }
+  function g2ProfileCircle() {
+    // Ten istý prepínač ako v okne Dnes (g2qExtrasHtml) – názov je v hlavičke okna.
+    return "<section class='v5-form-card g2q-settings'><small>" + g2qFixedLine() + "</small>" + g2qExtrasHtml() + "</section>";
+  }
+  function g2ProfilePrivacy() {
+    const stats = window.G2Stats?.configured?.();
+    const fact = (ic, title, text) => "<li><span class='v5-icon'>" + icon(ic) + "</span><span><strong>" + escapeHtml(title) + "</strong><small>" + escapeHtml(text) + "</small></span></li>";
+    return [
+      "<p class='g2-set-text'>Tvoje zápisy sú len v tomto telefóne – my ich nevidíme. Účet nepotrebuješ.</p>",
+      g2SetGroup("Z telefónu odchádza len toto:"),
+      "<ul class='g2-set-facts'>",
+      fact("envelope", "Daj nám vedieť", "Keď správu odošleš (služba Netlify): tvoja správa a odpovede, verzia appky, typ telefónu, posledné obrazovky, posledná chyba appky a číslo tvojho pozývacieho kódu – podľa neho vieme, od koho správa je. Tvoje zápisy nie."),
+      stats ? fact("barChart", "Počty používania", "Len ak súhlasíš: ktoré časti appky a úlohy sa otvárajú, druh zápisu (napr. kŕmenie) a téma odpovede GuguChatu. Nikdy text, mená, dátumy ani hodnoty. Bez cookies, služba Umami. Zapneš alebo vypneš v Nastaveniach.") : "",
+      fact("weather", "Počasie a oblečenie", "Len keď v ňom zadáš mesto alebo povolíš polohu: službe Open-Meteo ide mesto alebo približná poloha (asi 10 km). Mesto si appka pamätá len v telefóne, polohu nie."),
+      fact("refresh", "Appka a nové verzie", "Appka sa sťahuje z nášho webu ako každá stránka a pri návrate do nej (najviac raz za 30 minút) sa pozrie, či je novšia verzia. Server pritom vidí adresu IP a typ prehliadača, nie tvoje zápisy."),
+      fact("paperPlane", "Odkazy a zdieľanie", "Zdroje (napr. NHS, slovensko.sk), mapy v Pomoci v okolí a zdieľanie cez telefón (kartička, prehľad, záloha) sa otvoria, len keď na ne ťukneš."),
+      "</ul>",
+      "<p class='g2-set-text'>PIN zamyká appku. Zápisy zatiaľ nie sú zašifrované; Môj súkromný denník má vlastný PIN a je zašifrovaný. PIN ani pozývací kód nie sú v zálohe.</p>",
+      "<p class='g2-set-text'>Záloha je súbor, ktorý si uložíš ty – nie je zašifrovaný. Ulož ho na bezpečné miesto a nikomu ho neposielaj.</p>",
+      "<p class='g2-set-text'>Vymazať všetky údaje maže len tento telefón. Ak chceš, aby sme vymazali tvoje správy z Daj nám vedieť alebo prihlášku na testovanie, odpíš na e-mail, z ktorého ti prišiel pozývací kód.</p>",
+      "<p class='g2-set-hint'>Celé zásady ochrany súkromia doplníme. Prevádzkovateľ: Tumamosa s.r.o.</p>"
+    ].join("");
+  }
+  function g2ProfileNews() {
+    const build = window.GUGUBOO_BUILD ? g2SetDate(window.GUGUBOO_BUILD + "T12:00:00") : "";
+    const block = (head, items) => "<section class='g2-set-news'><p><strong>" + escapeHtml(head) + "</strong></p><ul>" + items.map(t => "<li>" + escapeHtml(t) + "</li>").join("") + "</ul></section>";
+    return [
+      block("Verzia 4.7" + (build ? " · " + build : ""), [
+        "Nastavenia a profil sú na jednom mieste – pod tlačidlom s tromi čiarkami na domove. Je tu aj Záloha a appka a Daj nám vedieť (v Rodine už nie sú).",
+        "Termín pôrodu opravíš hneď navrchu v Profile bábätka.",
+        "Nové: Časté otázky, Ochrana súkromia a Zamknúť appku."
+      ]),
+      block("Testovacia verzia (4.5 – 4.6)", [
+        "Pozývací kód (zadáva sa raz) a PIN, ktorým sa appka otvára – aj po 5 minútach mimo appky.",
+        "Daj nám vedieť – spätná väzba priamo z appky."
+      ])
+    ].join("");
+  }
+  function g2ProfileFaq() {
+    const expecting = state.profile.status === "expecting";
+    const stats = window.G2Stats?.configured?.();
+    const q = (question, answer, action = "") => "<details class='g2-set-faq'><summary>" + escapeHtml(question) + "<span class='g2-set-faq-ic' aria-hidden='true'>" + glyph("chevronRight") + "</span></summary><p>" + escapeHtml(answer) + "</p>" + action + "</details>";
+    const link = (attrs, label) => "<button type='button' class='g2-set-link' " + attrs + ">" + escapeHtml(label) + glyph("chevronRight") + "</button>";
+    return "<div class='g2-set-faqs'>" + [
+      q("Čo ak zabudnem PIN?", "Tvoj PIN nemáme – je len v tvojom telefóne, preto sa nedá obnoviť. Na obrazovke PIN-u ťukni na Nepamätám si PIN. Údaje v tomto telefóne sa vymažú (aj fotky a nahrávky) a appka začne od úvodu – pozývací kód zadávať netreba. Nastavíš si nový PIN a ak máš uloženú zálohu, vrátiš údaje cez Záloha a appka → Obnoviť zo zálohy. Čo pribudlo po poslednej zálohe, sa vrátiť nedá. Platí to pre PIN appky – Môj súkromný denník má vlastný PIN."),
+      q("Ako si uložím zálohu?", "Nastavenia a profil (tri čiarky na domove) → Záloha a appka → Uložiť zálohu. V telefóne sa otvorí zdieľanie – vyber napríklad Uložiť do Súborov alebo Disk Google. Záloha je jeden súbor so všetkými údajmi, aj s fotkami a nahrávkami. Nie je zašifrovaná – ulož ju na bezpečné miesto a nikomu ju neposielaj. PIN a pozývací kód v nej nie sú."),
+      q("Ako prenesiem Guguboo do nového telefónu?", "V starom telefóne si ulož zálohu tam, kam sa dostaneš aj z nového (napríklad iCloud alebo Disk Google). V novom otvor Guguboo – na iPhone ho najprv pridaj na plochu a otvor z plochy –, zadaj ten istý pozývací kód, prejdi úvodom a nastav PIN. Potom Nastavenia a profil → Záloha a appka → Obnoviť zo zálohy. Môj súkromný denník otvoríš svojím PIN-om denníka."),
+      q("Funguje Guguboo bez internetu?", "Áno – keď ho raz otvoríš so signálom, otvorí sa aj bez neho a zápisy fungujú. Internet treba na Počasie a oblečenie, na odoslanie Daj nám vedieť (bez signálu ju môžeš uložiť ako súbor) a na odkazy na zdroje."),
+      q("Vidí niekto moje zápisy?", "Nie. Tvoje zápisy, fotky ani nahrávky nevidíme – sú len v tvojom telefóne. Vidíme len správy, ktoré nám pošleš cez Daj nám vedieť (s číslom tvojho pozývacieho kódu)" + (stats ? ", a ak súhlasíš, počty používania bez mena." : "."), link("data-v5-profile-tab='privacy'", "Ochrana súkromia")),
+      expecting ? q("Ako zmením termín pôrodu?", "Nastavenia a profil → riadok bábätka → Termín pôrodu → Uložiť. Týždeň sa prepočíta v celej appke.", link("data-v5-profile-tab='child'", "Profil bábätka")) : "",
+      q("Niečo nefunguje – komu napíšem?", "Napíš nám cez Daj nám vedieť. Ak sa appka nedá otvoriť (napríklad pri pozývacom kóde), odpíš na e-mail, v ktorom ti prišiel kód.", link("data-v2-feedback", "Daj nám vedieť"))
+    ].join("") + "</div>";
+  }
+  function renderProfiles() {
+    const target = byId("v5ProfilesContent");
+    if (!target) return;
+    let tab = state.v5.profileTab || "hub";
+    // Staré záložky (family, settings) a neplatné hodnoty → rozcestník; Čo sledujem v kruhu od 1 roka nie je.
+    if (!PROFILE_SUB[tab] || (tab === "circle" && !g2SetCircleOn())) tab = state.v5.profileTab = "hub";
+    syncMotherProfileFromUser();
+    const view = byId("v5Profiles"), changed = view?.dataset.g2Tab !== tab;
+    target.innerHTML = tab === "mother" ? g2ProfileMother()
+      : tab === "child" ? (state.profile.status === "expecting" ? g2ProfileChildPre() : g2ProfileChildBorn())
+      : tab === "circle" ? g2ProfileCircle()
+      : tab === "privacy" ? g2ProfilePrivacy()
+      : tab === "news" ? g2ProfileNews()
+      : tab === "faq" ? g2ProfileFaq()
+      : g2ProfilesHub();
+    if (view) { view.dataset.g2Tab = tab; if (changed) view.scrollTop = 0; }
+  }
+  // Po uložení profilu späť na rozcestník (alebo tam, odkiaľ sa podokno otvorilo).
+  function g2ProfilesAfterSave() {
+    if (currentView() !== "v5Profiles" || state.v5.profileTab === "hub") return;
+    state.v5.profileTab = "hub";
+    persist();
+    if (profilesDirect) { profilesDirect = false; return goBack(); }
+    renderProfiles();
+  }
+  function openProfiles(tab) {
+    profilesNextTab = PROFILE_SUB[tab] && tab !== "hub" ? tab : "";
+    openFeature("profiles");
+  }
+  async function g2WipeOldProfile() {
+    const ok = await window.G2Confirm?.ask({ title: "Vymazať staršie údaje z profilu?", text: "E-mail, dátum narodenia, kontaktná osoba, poznámky a zoznam blízkych. Appka ich nepoužíva.", ok: "Vymazať", danger: true });
+    if (!ok) return;
+    const mother = state.v5.motherProfile;
+    mother.email = ""; mother.birthDate = ""; mother.emergencyContact = ""; mother.notes = "";
+    state.user ||= {};
+    delete state.user.email; delete state.user.birthDate; delete state.user.birthYear;
+    state.v5.familyMembers = [];
+    if (typeof save === "function") save(); else persist();
+    renderProfiles();
+    announce("Staršie údaje sú vymazané.");
   }
 
   function renderTravel() {
@@ -6100,7 +6243,7 @@
       "<button type='button' data-v5-feature='teeth'><span class='v5-icon'>", icon("tooth"), "</span><span><strong>Zúbky</strong></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>",
       "</div><h2 class='v2-book-group'>K lekárovi</h2><div class='v2-book-tools'>",
       row("questions", "book", "Otázky pre lekára", questions.length ? skCount(questions.length, "pripravená", "pripravené", "pripravených") : "Na najbližšiu kontrolu"),
-      "<button type='button' data-v5-feature='profiles'><span class='v5-icon'>", icon("profile"), "</span><span><strong>Profil bábätka</strong><small>Poisťovňa, pediater, alergie</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>",
+      "<button type='button' data-v5-profiles-open='child'><span class='v5-icon'>", icon("profile"), "</span><span><strong>Profil bábätka</strong><small>Poisťovňa, pediater, alergie</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>",
       "</div>",
       "<button class='v5-secondary v2-book-doctor' type='button' data-v2-child-section='doctor'>Prehľad pre pediatra</button>",
       "<p class='v5-book-note'>Tvoj osobný prehľad. Nenahrádza zdravotný záznam u pediatra.</p>"
@@ -6502,34 +6645,47 @@
 
   function saveMotherProfile() {
     const mother = state.v5.motherProfile;
-    const birthError = window.GugubooParentBirth?.error(byId("v5MotherBirth").value);
-    if (birthError) return announce(birthError);
-    mother.name = byId("v5MotherName").value.trim();
-    mother.preferredName = byId("v5MotherPreferred").value.trim();
-    mother.birthDate = byId("v5MotherBirth").value;
-    mother.phone = byId("v5MotherPhone").value.trim();
-    mother.email = byId("v5MotherEmail").value.trim();
-    mother.country = byId("v5MotherCountry").value;
-    mother.hospital = byId("v5MotherHospital").value.trim();
-    mother.insurance = byId("v5MotherInsurance").value.trim();
-    mother.emergencyContact = byId("v5MotherEmergency").value.trim();
-    mother.notes = byId("v5MotherNotes").value.trim();
+    // Master 4.7: Tvoj profil má len niektoré polia – čo v okne nie je (staršie údaje), ostáva bez zmeny (nespadne ani sa potichu nezmaže).
+    const has = id => Boolean(byId(id));
+    const text = (id, old) => has(id) ? byId(id).value.trim() : (old || "");
+    if (has("v5MotherBirth")) {
+      const birthError = window.GugubooParentBirth?.error(byId("v5MotherBirth").value);
+      if (birthError) return announce(birthError);
+    }
+    const name = text("v5MotherName", mother.name);
+    if (has("v5MotherName") && !name) { byId("v5MotherName").focus(); return announce("Napíš, ako ťa môžeme oslovovať."); } // ako v úvode (4.3.4)
+    mother.name = name;
+    // Jedno pole „Tvoje meno“ = meno aj oslovenie (predtým dve polia s rovnakým obsahom; pozdrav berie oslovenie).
+    mother.preferredName = has("v5MotherPreferred") ? byId("v5MotherPreferred").value.trim() : name;
+    mother.birthDate = has("v5MotherBirth") ? byId("v5MotherBirth").value : (mother.birthDate || "");
+    mother.phone = text("v5MotherPhone", mother.phone);
+    mother.email = text("v5MotherEmail", mother.email);
+    mother.country = has("v5MotherCountry") ? byId("v5MotherCountry").value : mother.country;
+    mother.hospital = text("v5MotherHospital", mother.hospital);
+    mother.insurance = text("v5MotherInsurance", mother.insurance);
+    mother.emergencyContact = text("v5MotherEmergency", mother.emergencyContact);
+    mother.notes = text("v5MotherNotes", mother.notes);
     state.user ||= {};
     state.user.name = mother.name;
-    state.user.birthDate = mother.birthDate;
+    if (has("v5MotherBirth")) state.user.birthDate = mother.birthDate;
     state.user.phone = mother.phone;
-    state.user.email = mother.email;
-    state.profile.country = mother.country;
+    if (has("v5MotherEmail")) state.user.email = mother.email;
+    if (mother.country) state.profile.country = mother.country;
     state.prenatal ||= {};
-    state.prenatal.hospital = mother.hospital;
+    if (has("v5MotherHospital")) state.prenatal.hospital = mother.hospital;
     if (typeof save === "function") save(); else persist();
     renderAll();
     announce("Profil je uložený."); // Master 4.0 (Audit T23): aj na záložke Otec
+    g2ProfilesAfterSave();
   }
 
   function saveChildProfile() {
-    const nextStatus = byId("v5ChildStatus").value;
-    const nextBirth = byId("v5ChildBirth").value;
+    const p = state.profile;
+    // Master 4.7: profil bábätka pred pôrodom má len termín, meno a pohlavie – ostatné polia ostávajú bez zmeny.
+    const has = id => Boolean(byId(id));
+    const text = (id, old) => has(id) ? byId(id).value.trim() : (old ?? "");
+    const nextStatus = has("v5ChildStatus") ? byId("v5ChildStatus").value : p.status;
+    const nextBirth = has("v5ChildBirth") ? byId("v5ChildBirth").value : (p.birth || "");
     if (nextStatus !== "expecting" && nextBirth) {
       const parsedBirth = new Date(nextBirth + "T12:00:00");
       const ageDays = Math.floor((Date.now() - parsedBirth.getTime()) / 86400000);
@@ -6538,28 +6694,39 @@
         return announce("Skontroluj dátum narodenia dieťaťa.");
       }
     }
-    state.profile.name = byId("v5ChildName").value.trim();
-    state.profile.status = nextStatus;
-    state.profile.sex = byId("v5ChildSex").value;
-    state.profile.due = byId("v5ChildDue").value;
-    state.profile.birth = nextBirth;
-    state.profile.birthTime = byId("v5ChildBirthTime").value;
-    state.profile.birthPlace = byId("v5ChildBirthPlace").value.trim();
-    state.profile.gestationalWeek = byId("v5ChildGestWeek").value ? Number(byId("v5ChildGestWeek").value) : "";
-    state.profile.gestationalDay = byId("v5ChildGestDay").value !== "" ? Number(byId("v5ChildGestDay").value) : "";
-    state.profile.weight = byId("v5ChildBirthWeight").value.trim();
-    state.profile.height = byId("v5ChildBirthHeight").value.trim();
-    state.profile.currentWeight = byId("v5ChildCurrentWeight").value.trim();
-    state.profile.currentHeight = byId("v5ChildCurrentHeight").value.trim();
-    state.profile.headCircumference = byId("v5ChildHead").value.trim();
-    state.profile.diaperSize = byId("v5ChildDiaperSize")?.value || "";
-    state.profile.insurance = byId("v5ChildInsurance").value.trim();
-    state.profile.pediatrician = byId("v5ChildPediatrician").value.trim();
-    state.profile.notes = byId("v5ChildNotes").value.trim();
-    state.welcomeStatus = state.profile.status;
+    if (has("v5ChildNoName")) {
+      // Pred pôrodom: termín navrchu (rovnaké hranice ako úvod – najviac 42 týždňov dopredu), meno alebo „Ešte nemáme vybrané“ (= „Bábätko“).
+      const due = byId("v5ChildDue").value;
+      const dueDays = due ? Math.round((new Date(due + "T12:00:00").getTime() - Date.now()) / 864e5) : NaN;
+      if (!Number.isFinite(dueDays) || dueDays < -21 || dueDays > 294) { byId("v5ChildDue").focus(); return announce("Skontroluj termín pôrodu."); }
+      const noName = byId("v5ChildNoName").checked, babyName = byId("v5ChildName").value.trim();
+      if (!noName && !babyName) { byId("v5ChildName").focus(); return announce("Napíš meno bábätka alebo zaškrtni „Ešte nemáme vybrané“."); }
+      p.name = noName ? "Bábätko" : babyName;
+    } else {
+      p.name = text("v5ChildName", p.name);
+    }
+    p.status = nextStatus;
+    p.sex = has("v5ChildSex") ? byId("v5ChildSex").value : (p.sex || "");
+    p.due = has("v5ChildDue") ? byId("v5ChildDue").value : (p.due || "");
+    p.birth = nextBirth;
+    p.birthTime = has("v5ChildBirthTime") ? byId("v5ChildBirthTime").value : (p.birthTime || "");
+    p.birthPlace = text("v5ChildBirthPlace", p.birthPlace);
+    if (has("v5ChildGestWeek")) p.gestationalWeek = byId("v5ChildGestWeek").value ? Number(byId("v5ChildGestWeek").value) : "";
+    if (has("v5ChildGestDay")) p.gestationalDay = byId("v5ChildGestDay").value !== "" ? Number(byId("v5ChildGestDay").value) : "";
+    p.weight = text("v5ChildBirthWeight", p.weight);
+    p.height = text("v5ChildBirthHeight", p.height);
+    p.currentWeight = text("v5ChildCurrentWeight", p.currentWeight);
+    p.currentHeight = text("v5ChildCurrentHeight", p.currentHeight);
+    p.headCircumference = text("v5ChildHead", p.headCircumference);
+    if (has("v5ChildDiaperSize")) p.diaperSize = byId("v5ChildDiaperSize").value || "";
+    p.insurance = text("v5ChildInsurance", p.insurance);
+    p.pediatrician = text("v5ChildPediatrician", p.pediatrician);
+    p.notes = text("v5ChildNotes", p.notes);
+    state.welcomeStatus = p.status;
     if (typeof save === "function") save(); else persist();
     renderAll();
     announce("Profil je uložený.");
+    g2ProfilesAfterSave();
   }
 
   document.addEventListener("click", event => {
@@ -6834,12 +7001,7 @@
         if (byId("v5OOverlay")?.classList.contains("open") && state.v5.adaptiveO.modalSource === "organization") renderOrganizationMenu(state.v5.organizationSection);
       }
     }
-    if (event.target.closest("[data-v5-org-invite]")) {
-      state.v5.profileTab = "family";
-      persist();
-      openFeature("profiles");
-      return;
-    }
+    if (event.target.closest("[data-v5-org-invite]")) return openProfiles("hub"); // Master 4.7: záložka Rodina v profile už nie je
     if (event.target.closest("[data-v5-org-list]")) {
       renderOrganizationTaskList(state.v5.organizationSection);
       return;
@@ -6863,10 +7025,24 @@
       if (willOpen) announce("Zobrazená približná veľkosť bábätka.");
       return;
     }
-    if (event.target.closest("[data-v5-child-avatar]")) {
-      state.v5.profileTab = "child";
-      persist();
-      openFeature("profiles");
+    if (event.target.closest("[data-v5-child-avatar]")) return openProfiles("child"); // Master 4.7: rovno Profil bábätka, späť sem
+    const profilesOpen = event.target.closest("[data-v5-profiles-open]");
+    if (profilesOpen) return openProfiles(profilesOpen.dataset.v5ProfilesOpen);
+    // Master 4.7: riadky rozcestníka Nastavenia a profil (Zmeniť PIN, Počty používania, prehliadka, Zamknúť, Moja pôrodnica, staršie údaje)
+    const setAction = event.target.closest("[data-g2-set]");
+    if (setAction) {
+      const what = setAction.dataset.g2Set;
+      if (what === "pin") return window.G2Pin?.change?.();
+      if (what === "stats") {
+        const stats = window.G2Stats;
+        if (!stats) return;
+        if (stats.consent() === true) { stats.set(false); renderProfiles(); return announce("Počty používania sú vypnuté."); }
+        return stats.ask().then(() => renderProfiles());
+      }
+      if (what === "tour") { windowCloseAll(); openHome(); return setTimeout(() => window.GugubooTour?.start?.(), 250); }
+      if (what === "lock") { openHome(); return window.G2Pin?.lock?.(); }
+      if (what === "old-wipe") return g2WipeOldProfile();
+      if (what === "hospital") { openFeature("beforeBirth"); state.v5.prenatalSection = "hospital"; prenatalFromLink = "Tvoj profil"; lastPrenatalShown = ""; persist(); return renderPrenatal(); }
       return;
     }
     const adaptiveSection = event.target.closest("[data-v5-o-section]");
@@ -7671,6 +7847,16 @@
   });
 
   document.addEventListener("change", event => {
+    // Master 4.7: Profil bábätka pred pôrodom – „Ešte nemáme vybrané“ vypne pole mena (ako v úvode).
+    if (event.target.id === "v5ChildNoName") {
+      const nameInput = byId("v5ChildName");
+      if (nameInput) {
+        nameInput.disabled = event.target.checked;
+        if (event.target.checked) nameInput.value = "";
+        else nameInput.focus();
+      }
+      return;
+    }
     const summaryTimeSelect = event.target.closest("[data-v2-summary-time]");
     if (summaryTimeSelect) {
       state.v5.summaryTime = summaryTimeSelect.value;
@@ -7897,7 +8083,7 @@
     // Master 4.0 (Audit F5): jeden výpočet veku bábätka (aj pre Zúbky a test.html)
     babyAge, ageData,
     ringSheet: () => g2qCur, /* Master 4.6: G2Stats – ktoré okno kruhu je otvorené */
-    renderHome, renderBottomBar, renderDrawer, persist, announce, icon, glyph /* Master 3.9 */, escapeHtml, features,
+    renderHome, renderBottomBar, renderDrawer, persist, announce, icon, glyph /* Master 3.9 */, escapeHtml, features, renderProfiles /* Master 4.7: g2-backup.js (Posledná záloha) */,
     iconNames: () => Object.keys(iconPaths), searchApps, /* Master 3.0: test.html, GuguChat */ findPlace, sentences: g2Sentences, /* Master 4.2.11 (QA 4.2.10 S7, S5): GuguChat, test.html */ rerenderMoments: () => renderFirst100(), rerenderPeriod: () => (currentView() === "v5Period" ? renderPeriod() : renderMama()), daySummaryData, calendarItems,
     // Master: položka Plánu otvorí detail jednej veci v novej appke (nie starú obrazovku V1 „Pred narodením“).
     openPrep(prep) {

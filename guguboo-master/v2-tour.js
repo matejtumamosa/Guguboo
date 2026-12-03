@@ -61,9 +61,9 @@
       {
         top: true,
         target: () => document.querySelector("#v5Header [data-v5-night]")?.parentElement,
-        title: "Menu a nočný režim",
+        title: "Nastavenia a nočný režim", // Master 4.7: ☰ = Nastavenia a profil
         items: [
-          { icon: "menu", name: "Menu", text: "profil a nastavenia." },
+          { icon: "menu", name: "Nastavenia a profil", text: "tvoj profil, záloha, PIN a informácie o appke." },
           { icon: "moon", name: "Nočný režim", text: "stlmí farby, keď si hore v noci." }
         ]
       },

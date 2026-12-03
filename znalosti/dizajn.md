@@ -118,6 +118,16 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
   aby sa nepodobala ikonám s blízkym významom ani spánku (`sleepZ`, `moon`).
 - Master 4.2.11: „Bábätko je na svete?“ (Plán od 37. t.) = `baby` ako vo Všetko a v hľadaní (predtým znak ♡; `swaddle` je Starostlivosť); „Vybavené“ v GuguChate = `check`
   ako v Pláne (predtým znak ✓).
+- Master 4.7 (Nastavenia a profil): `ringParts` = Čo sledujem v kruhu (tri oblúky okolo bodky), `pinCode` = Zmeniť PIN (pole so štyrmi bodkami),
+  `barChart` = Počty používania, `globe` = Jazyk, `shield` = Ochrana súkromia, `trash` = Vymazať všetky údaje, `refresh` = Appka a nové verzie
+  (v Ochrane súkromia). Tvoj profil = `user`, Záloha a appka = `download`, Zamknúť appku = `lock`. Plné bodky v ikone mimo `<g stroke>`
+  (`svg.ph [stroke] *` má `fill: none`).
+
+## Nastavenia a profil (Master 4.7)
+- Okno pod ☰ na domove je rozcestník z riadkov `.g2-hub-row` (ako Rodina, Mama): 8 px medzi riadkami, 14 px medzi skupinami, 24 px pred kartou
+  Vymazať všetky údaje (jemne ružová `#fdecf1` / text `#a24766`, v noci `#3a2a3a` / `#ffc4d6`). Štítky skupín = Drobné bez ikon; štvorčeky ikon
+  neutrálne (okno nepatrí oblasti); na lište svieti Domov. Prepínač Počty používania 44 × 26: vypnutý `#8a8399` (noc `#8f88a6`), zapnutý `#5f4fb1`
+  (noc `#c6bcff`, guľka `#1b2130`). Pätka vľavo, Drobné; „Čo je nové ›“ = Odkaz. CSS na konci `master.css` (`.g2-set-*`).
 
 ## Pohyb
 - Jemné animácie; vždy rešpektuj `prefers-reduced-motion` (bez animácie, rovno výsledok).
