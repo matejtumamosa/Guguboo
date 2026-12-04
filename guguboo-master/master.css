@@ -1710,3 +1710,16 @@ body.v5-active button[aria-disabled='true'][disabled] { opacity: .55; cursor: no
 @media (prefers-reduced-motion: reduce) {
   :is(html, #g2n#g2n) body.v5-active #v5Profiles :is(.g2-set-switch, .g2-set-switch::after, .g2-set-faq-ic) { transition: none !important; }
 }
+
+/* Master 4.7.1 (Samo 4. 12., snímky z iPhonu): „Nepamätám si PIN“ je len textový odkaz (bez rámčeka – v noci mu ho dávalo všeobecné pravidlo tlačidiel). */
+:is(html, #g2n#g2n) body .g2-gate .g2-gate-link { -webkit-appearance: none !important; appearance: none !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 10px 12px !important; color: var(--t-brand, #5f4fb1) !important; font: var(--t-link, 600 15px/20px Montserrat, sans-serif) !important; }
+/* Master 4.7.1: Profil bábätka v noci – karta fotky a rozbaľovacie časti mali svetlé (denné) pozadie a slabý text. */
+:is(html, #g2n#g2n) body.night .v5-child-photo-card { background: var(--g2-hero) !important; border-color: var(--v5-line) !important; }
+:is(html, #g2n#g2n) body.night .v5-child-photo-card > span { background: var(--v5-surface) !important; }
+:is(html, #g2n#g2n) body.night .v5-child-photo-card strong { color: var(--t-ink) !important; }
+:is(html, #g2n#g2n) body.night .v5-child-photo-card small { color: var(--t-muted) !important; }
+:is(html, #g2n#g2n) body.night .v5-profile-section { background: var(--v5-surface) !important; border-color: var(--v5-line) !important; }
+:is(html, #g2n#g2n) body.night .v5-profile-section summary { color: var(--t-ink) !important; }
+/* Master 4.7.1 (Samo 4. 12., iPhone): na domove bola za pozdravom viditeľná obdĺžniková vrstva (matné sklo z 4.3.7). Domov sa neposúva,
+   sklo tam netreba – vrstva je len v ostatných obrazovkách s hlavičkou. */
+body.v5-active #v5Header[data-home="true"]::before { content: none !important; }

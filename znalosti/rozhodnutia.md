@@ -3,6 +3,12 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-04 – Samo (Master 4.7.1: tri chyby zo snímok z iPhonu)
+- **„Nepamätám si PIN“ je len textový odkaz** (v noci ho všeobecné pravidlo tlačidiel orámovalo – teraz bez pozadia, rámika a tieňa).
+- **Profil bábätka v noci:** karta fotky a rozbaľovacie časti (Narodenie a pôrodné údaje, Aktuálne merania…) sú tmavé – mali denné svetlé pozadie.
+- **Domov bez obdĺžnika za pozdravom:** matné sklo z 4.3.7 (vrstva pod hlavičkou) je len mimo domova – domov sa neposúva, sklo tam netreba.
+- Testy: „Kontrola 4.7.1“ (K1–K3).
+
 ## 2026-12-03 – Samo / Product Lead (Master 4.7: Nastavenia a profil pod ☰)
 - **☰ na domove = okno „Nastavenia a profil“ ako rozcestník** (Samo: „sekcia nastavenia + informácie“, vzor appka Spendee; prototyp
   `guguboo-master/prototyp-nastavenia.html` schválil Samo 3. 12. po kontrole piatich agentov – UX, UI, texty, súkromie, architektúra).

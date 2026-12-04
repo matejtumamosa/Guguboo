@@ -2727,6 +2727,59 @@
       }
     },
     {
+      // Master 4.7.1 (Samo 4. 12., snímky z iPhonu): „Nepamätám si PIN“ bez rámčeka, Profil bábätka v noci bez svetlých plôch,
+      // na domove bez obdĺžnika (matného skla) za pozdravom.
+      name: "Kontrola 4.7.1",
+      tests: {
+        "K1 (4.7.1): zámok – „Nepamätám si PIN“ je len text (bez pozadia, rámika a tieňa) cez deň aj v noci": async () => {
+          for (const night of [false, true]) {
+            const app = await bootApp(seed("po", { night }), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, T = win.G2Pin.test;
+              T.addCode("SKUS-TEST"); T.run();
+              await T.submitCode("skus-test"); await sleep(100);
+              for (const d of "1234") await T.digit(d);
+              for (const d of "1234") await T.digit(d);
+              win.G2Pin.lock(); await sleep(100);
+              const cs = win.getComputedStyle(doc.querySelector(".g2-gate-link"));
+              eq([cs.backgroundColor, cs.backgroundImage, cs.borderTopStyle, cs.boxShadow], ["rgba(0, 0, 0, 0)", "none", "none", "none"], (night ? "noc" : "deň") + ": Nepamätám si PIN");
+            } finally { app.remove(); }
+          }
+        },
+        "K2 (4.7.1): Profil bábätka v noci – karta fotky a rozbaľovacie časti sú tmavé, text čitateľný": async () => {
+          const app = await bootApp(seed("po", { night: true }), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app;
+            win.GugubooV5.openFeature("profiles"); await sleep(400);
+            doc.querySelector("[data-v5-profile-tab='child']")?.click(); await sleep(400);
+            const lum = c => { const m = (c.match(/[\d.]+/g) || []).map(Number); return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; };
+            const out = [];
+            const card = doc.querySelector("#v5Profiles .v5-child-photo-card");
+            assert(card, "chýba karta fotky");
+            const bgImg = win.getComputedStyle(card).backgroundImage;
+            const stops = bgImg.match(/rgba?\([^)]+\)/g) || [];
+            if (!stops.length || stops.some(c => lum(c) > 0.35)) out.push("karta fotky má svetlé pozadie: " + bgImg.slice(0, 80));
+            doc.querySelectorAll("#v5Profiles .v5-profile-section").forEach(sec => {
+              const bg = win.getComputedStyle(sec).backgroundColor;
+              if (lum(bg) > 0.35) out.push("rozbaľovacia časť má svetlé pozadie " + bg);
+              const sum = sec.querySelector("summary");
+              if (sum && lum(win.getComputedStyle(sum).color) < 0.6) out.push("nadpis časti je tmavý v noci");
+            });
+            eq(out, [], "Profil bábätka v noci");
+          } finally { app.remove(); }
+        },
+        "K3 (4.7.1): domov – za pozdravom nie je obdĺžniková vrstva (matné sklo len mimo domova)": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app;
+            const head = await waitFor(() => doc.querySelector("#v5Header[data-home='true']"));
+            assert(head, "chýba hlavička domova");
+            eq(win.getComputedStyle(head, "::before").content, "none", "vrstva ::before na domove");
+          } finally { app.remove(); }
+        }
+      }
+    },
+    {
       // Master 4.7 (Samo 3. 12., prototyp-nastavenia.html + kontrola piatich agentov): ☰ na domove = Nastavenia a profil – rozcestník
       // Profil · Nastavenia · Informácie, Zamknúť appku, Vymazať všetky údaje a pätka s verziou; podokná Tvoj profil, Profil bábätka,
       // Čo sledujem v kruhu, Ochrana súkromia, Čo je nové, Časté otázky. Záloha a appka má už len Pridať na plochu a zálohu.
