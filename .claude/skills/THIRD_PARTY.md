@@ -32,6 +32,14 @@ v `references/shared/`. Kto ich používa: `znalosti/tim.md`.
 - `code-review-and-quality`: formát commitu, mutácie len mimo repa, veľké súbory nedeliť bez rozhodnutia.
 - `debugging-and-error-recovery`: testy v `test.html`, `git bisect` len po dohode, bez trvalého zberu chýb a metrík.
 
+## Ďalšie posúdené nástroje (4. 12. 2026)
+- **Ponytail** (DietrichGebert/ponytail, v5.3.3, MIT) – plugin, hooky ani panel sme neinštalovali; 5 myšlienok („najprv použi existujúce“, „nájdi
+  všetky volania“, „najmenšia zmena“, „nič nemaž“, „povedz, čo si nekontroloval“) je vlastným znením v `incremental-implementation` (označené).
+- **RTK** (rtk-ai/rtk v1.3.0) – neprevzaté: hook vie obísť zákazy (`rtk git push …`, issue #3970), skracuje diffy a logy, chyby so skrytím zlyhaní.
+- **Caveman** (JuliusBrussee/caveman) – neprevzaté: proxy vypína Remote Control, ukladá prompty, telemetria inštalátora; stačí pravidlo stručnosti v `tim.md`.
+- **OmniRoute** (originál cheaper-inference/OmniRoute; `Zyndaai/OmniRoute` je podozrivá kópia) – neprevzaté: vypína Remote Control, riziko
+  pri predplatnom, kód by išiel ďalším poskytovateľom.
+
 ## Aktualizácia
 Len ručne: nová verzia → porovnať zmeny → celý text skontroluje `guguboo-security-privacy` → Samo schváli → prepísať a znova označiť úpravy.
 Nič sa neaktualizuje samo (nie je to nainštalovaný plugin).

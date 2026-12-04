@@ -3,6 +3,21 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-04 – Samo (ďalšie nástroje pre Claude Code, overenie tímu, šifrovanie PIN-om)
+- **Overenie tímu (fáza 3):** konfigurácia sa načítala (agenti, 10 skills, QA bez Bash), zákazy blokujú (aj `sh -c`, `env`, `git -c`, `--force-with-lease`),
+  bežný push do `v2` prejde. Tri skúšobné úlohy vo vetve `faza3-skusky` (Jazyk, Pohlavie, špecifikácia šifrovania) – nezávislé kontroly našli skutočné
+  chyby (text v rozpore so schváleným prototypom; možná strata údajov pri šifrovaní). Výsledky sú základ na porovnanie pri ďalšom meraní.
+- **Nástroje (audit 4. 12., Samo schválil):** **Ponytail** len ako 5 viet vlastným znením v `incremental-implementation` (bez pluginu, hookov a panela);
+  **RTK, Caveman, OmniRoute neprevzaté** – RTK vie obísť naše zákazy a skracuje diffy; Caveman a OmniRoute vypínajú Remote Control a posielajú
+  alebo ukladajú dáta; OmniRoute z poslaného odkazu (`Zyndaai/OmniRoute`) je podozrivá kópia, originál je `cheaper-inference/OmniRoute`.
+  Dôvody v `.claude/skills/THIRD_PARTY.md`.
+- **Zákazy s hviezdičkou na začiatku** (`*git push *main*`, `*git * push *main*`…), aby ich neobišli obaly. Push do `v2` ako samostatný príkaz.
+- **Šetrenie tokenov podľa merania** (`tim.md`): najdrahší je veľký kontext (2,73 mld. tokenov opakovaného čítania vs. 4,3 mil. odpovedí) → nová relácia
+  pre väčšiu úlohu, čítanie po častiach, ťažké čítanie agentom, menej snímok, stručnosť bez skracovania varovaní. Skripty: `.claude/tools/meranie-*.ps1`.
+- **Šifrovanie PIN-om (#24):** počas testu sa formát údajov ani PIN-u nemení; najprv **ochranná verzia** (stará otvorená karta, nejasné stavy, plná pamäť –
+  nesmú zmazať údaje). Špecifikácia a jej kritika lokálne v `guguboo-v2/docs/master/sifrovanie-pin-spec.md`. Otvorené: vlastná subdoména pre appku,
+  úprimnejší text o sile 4-ciferného PIN-u v zásadách (Matej).
+
 ## 2026-12-04 – Samo (AI tím v Claude Code: agenti, skills, zákazy a kratšie pravidlá)
 - **Samo** chcel posunúť vývoj na úroveň profesionálneho tímu a preveriť Agent Skills (addyosmani/agent-skills). Po audite (fáza 1) schválil:
   - **Nie celý plugin, ale 8 skopírovaných skills** na overenej verzii 0.6.19 (commit `57d90c8`, MIT): code-review-and-quality, doubt-driven-development,

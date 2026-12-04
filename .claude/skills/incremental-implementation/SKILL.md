@@ -11,6 +11,13 @@ description: Delivers changes incrementally in thin, verifiable slices. Use when
 
 Build in thin vertical slices — implement one piece, test it, verify it, then expand. Avoid implementing an entire feature in one pass. Each increment should leave the system in a working, testable state. This is the execution discipline that makes large features manageable.
 
+### Guguboo – menej kódu, nie menej kvality (myšlienky inšpirované nástrojom Ponytail, DietrichGebert/ponytail, MIT; vlastné znenie, 4. 12. 2026)
+- **Najprv použi, čo už existuje** – funkciu, token, triedu, okno, test. Nový kód až keď nič existujúce nesedí (grep v `guguboo-master/`).
+- **Pred opravou nájdi všetky miesta**, ktoré menenú funkciu, selektor alebo kľúč používajú, a skontroluj ich (aj nočný režim, pred aj po pôrode).
+- **Najmenšia zmena, ktorá splní zadanie** – nikdy však na úkor testov, prístupnosti, bezpečnosti, súkromia, nočného režimu ani schváleného dizajnu.
+- **Nič nemaž, čo zadanie nežiada:** cudzí kód vypni s komentárom a dôvodom, testy nemaž ani neoslabuj, bezpečnostné vety v `g2-safety.js` nemeň.
+- **Na konci povedz, čo si nekontroloval** (zariadenia, obdobia, režimy) – neoverené nie je hotové.
+
 ## When to Use
 
 - Implementing any multi-file change
