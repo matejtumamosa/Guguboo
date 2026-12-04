@@ -2731,6 +2731,23 @@
       // (#f4eff4, v noci #0b0e18), karty biele (v noci #20263a) – karta sa od stránky odlíši plochou, okraj ostáva jemný. Úvod bez zmeny.
       name: "Kontrola 4.8",
       tests: {
+        "J1 (skúška 4. 12.): Nastavenia a profil – podnadpis riadku Jazyk je na 375 px na jednom riadku, na 320 px smie mať dva (text sa nemení), vždy celý v karte": async () => {
+          const out = [];
+          for (const width of [375, 320]) {
+            const app = await bootApp(seed("po"), { width, height: 667 });
+            try {
+              const { doc, win } = app;
+              win.GugubooV5.openFeature("profiles"); await sleep(400);
+              const row = await waitFor(() => [...doc.querySelectorAll("#v5Profiles .g2-set-static")].find(x => /Jazyk/.test(x.textContent)));
+              assert(row, "chýba riadok Jazyk");
+              const sm = row.querySelector("small"), rs = sm.getBoundingClientRect(), rr = row.getBoundingClientRect();
+              const lines = Math.round(rs.height / parseFloat(win.getComputedStyle(sm).lineHeight));
+              if (lines > (width >= 375 ? 1 : 2)) out.push(width + " px: podnadpis má " + lines + " riadky");
+              if (rs.right > rr.right - 8) out.push(width + " px: podnadpis presahuje okraj karty");
+            } finally { app.remove(); }
+          }
+          eq(out, [], "Jazyk");
+        },
         "B1 (4.8): domov – stránka #f4eff4 / v noci #0b0e18, karta „Dnes stačí jedno“ biela / #20263a a odlíši sa od stránky (deň ≥ 1,1 : 1, noc ≥ 1,25 : 1)": async () => {
           const hex = c => "#" + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
           const ratio = (a, b) => (Math.max(lumOf(a), lumOf(b)) + .05) / (Math.min(lumOf(a), lumOf(b)) + .05);
