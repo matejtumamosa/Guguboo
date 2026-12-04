@@ -2727,6 +2727,65 @@
       }
     },
     {
+      // Master 4.8 (Samo 4. 12., prototyp-karty.html – variant B „Kontrast plôch“): karty splývali so stránkou. Stránka je o odtieň tmavšia
+      // (#f4eff4, v noci #0b0e18), karty biele (v noci #20263a) – karta sa od stránky odlíši plochou, okraj ostáva jemný. Úvod bez zmeny.
+      name: "Kontrola 4.8",
+      tests: {
+        "B1 (4.8): domov – stránka #f4eff4 / v noci #0b0e18, karta „Dnes stačí jedno“ biela / #20263a a odlíši sa od stránky (deň ≥ 1,1 : 1, noc ≥ 1,25 : 1)": async () => {
+          const hex = c => "#" + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+          const ratio = (a, b) => (Math.max(lumOf(a), lumOf(b)) + .05) / (Math.min(lumOf(a), lumOf(b)) + .05);
+          const out = [];
+          for (const night of [false, true]) for (const kind of ["po", "pred"]) {
+            const app = await bootApp(seed(kind, { night }), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app;
+              const card = await waitFor(() => doc.querySelector(".g2-today"));
+              assert(card, "chýba karta Dnes stačí jedno");
+              // Stránka = token --v5-bg (na domove cez deň leží nad ním ozdobný prechod, ten sa nemeria); v noci aj plocha .main.
+              const tok = win.getComputedStyle(doc.body).getPropertyValue("--v5-bg").trim().toLowerCase();
+              const page = { r: parseInt(tok.slice(1, 3), 16), g: parseInt(tok.slice(3, 5), 16), b: parseInt(tok.slice(5, 7), 16) };
+              const surf = backgroundsOf(win, card)[0];
+              const want = night ? ["#0b0e18", "#20263a", 1.25] : ["#f4eff4", "#ffffff", 1.1];
+              if (night) { const m = rgbaOf(win.getComputedStyle(doc.querySelector(".main")).backgroundColor); if (!m || hex(m) !== "#0b0e18") out.push("noc " + kind + ": plocha .main " + (m ? hex(m) : "?")); }
+              const tag = (night ? "noc" : "deň") + " " + kind + ": ";
+              if (hex(page) !== want[0]) out.push(tag + "stránka " + hex(page) + " (čakám " + want[0] + ")");
+              if (hex(surf) !== want[1]) out.push(tag + "karta " + hex(surf) + " (čakám " + want[1] + ")");
+              if (ratio(page, surf) < want[2]) out.push(tag + "karta splýva so stránkou " + ratio(page, surf).toFixed(2) + " : 1");
+            } finally { app.remove(); }
+          }
+          eq(out, [], "plochy domova");
+        },
+        "B2 (4.8): hlavné obrazovky a okná deň aj noc – žiadna plocha si nenechala starú farbu stránky ani nočnej karty (#fbf8f7, #fffaf8 / #111827, #101421, #0d1422, #1b2130)": async () => {
+          const OLD = { day: ["rgb(251, 248, 247)", "rgb(255, 250, 248)"], night: ["rgb(17, 24, 39)", "rgb(16, 20, 33)", "rgb(13, 20, 34)", "rgb(27, 33, 48)"] };
+          const out = [];
+          for (const night of [false, true]) for (const kind of ["po", "pred"]) {
+            const app = await bootApp(contrastSeed(kind, night), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app, V5 = win.GugubooV5;
+              const list = [["Domov", () => V5.openHome()], ["Bábätko", () => V5.openFeature("babyHub")], ["Mama", () => V5.openFeature("mama")],
+                ["Rodina", () => V5.openFeature("familyHub")], ["Nastavenia a profil", () => V5.openFeature("profiles")], ["Kalendár", () => V5.openFeature("calendar")],
+                ["Plán", () => V5.openPlan()], ["Záloha a appka", () => win.G2Backup.open()], ...contrastWindows(app, kind)];
+              for (const [name, open] of list) {
+                try { doc.querySelector("#g2QuickOverlay.open [data-g2q='close']")?.click(); doc.querySelector("#v2AdminOverlay.open [data-v2-admin-close]")?.click(); V5.closeMonth?.(); V5.windowCloseAll?.(); V5.openHome(); } catch (_) { /* nič */ }
+                await sleep(200); await open(); await sleep(450);
+                const root = ["#g2QuickOverlay.open", "#v2AdminOverlay.open", "#g2MonthOverlay.open", "#g2PlanOverlay.open", "#g2BackupOverlay.open"].map(s => doc.querySelector(s)).find(Boolean) || doc.querySelector(".view.active");
+                if (!root || !isVisible(root)) { out.push(name + ": okno sa neotvorilo"); continue; }
+                const bad = new Set();
+                [root, ...root.querySelectorAll("*")].forEach(el => {
+                  const r = el.getBoundingClientRect();
+                  if (r.width < 36 || r.height < 24 || !isVisible(el)) return;
+                  const bg = win.getComputedStyle(el).backgroundColor;
+                  if (OLD[night ? "night" : "day"].includes(bg)) bad.add((el.id ? "#" + el.id : el.tagName.toLowerCase() + "." + String(el.className || "").trim().split(/\s+/)[0]) + " " + bg);
+                });
+                bad.forEach(b => out.push((night ? "noc " : "deň ") + kind + " · " + name + ": " + b));
+              }
+            } finally { app.remove(); }
+          }
+          eq(out, [], "plochy so starou farbou");
+        }
+      }
+    },
+    {
       // Master 4.7.1 (Samo 4. 12., snímky z iPhonu): „Nepamätám si PIN“ bez rámčeka, Profil bábätka v noci bez svetlých plôch,
       // na domove bez obdĺžnika (matného skla) za pozdravom.
       name: "Kontrola 4.7.1",

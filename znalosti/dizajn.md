@@ -55,7 +55,8 @@ aby nové veci vyzerali rovnako.
 | Fialová svetlá | `#8171ce` |
 | Ružová (srdce, cieľ) | `#f07f98`, text `#d4627d` |
 | Broskyňová (akcent, iskričky) | `#f6c89f` |
-| Pozadie kariet | prechod `#f6f0ff` → `#fff1ec` (hero `#f4f0ff` → `#fff4f0`) |
+| Stránka a karty (Master 4.8, variant B) | stránka `--v5-bg` `#f4eff4`, karta biela; noc stránka `#0b0e18`, karta `--v5-surface` `#20263a`, `--v5-surface-soft` `#2a3049`. Karta sa od stránky odlíši plochou (deň 1,14 : 1, noc 1,28 : 1), nie rámikom. Úvod bez zmeny (`#fbf8f7`). |
+| Pozadie kariet | prechod `#f6f0ff` → `#fff1ec`; karta týždňa / bábätka (hero) od 4.8 `#f9f6ff` → `#fff6f2` (predtým `#f4f0ff` → `#fff4f0` – na tónovanej stránke splývala) |
 | Oblasti | Bábätko `#eaf4fb`/`#2f6a8f`, Mama `#fdecf1`/`#a24766`, Rodina `#e5f3ee`/`#24715f`, Ja `#fff7dc`/`#7d5a10` |
 
 Nočný režim (`body.night`) má vlastné hodnoty tých istých tokenov – nové farby pridávaj ako token aj pre noc.
@@ -88,6 +89,9 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
 
 ## Tvary
 - Karty zaoblené 22–24 px, jemný tieň, tenký fialový okraj `rgba(117, 96, 181, .14)`.
+- **Jeden recept karty (Master 4.8):** tokeny `--g2-card-line` (okraj, deň `rgba(91, 76, 132, .10)`, noc `rgba(224, 216, 255, .10)`), `--g2-card-sh`
+  (tieň karty), `--g2-card-sh2` (karta týždňa), `--g2-row-sh` (riadok), `--g2-card-hi` (v noci jemná svetlá linka hore) – karty domova, kruh,
+  Pitný režim aj riadky (Rodina, Mama, Bábätko, Nastavenia) rovnako. Nová karta = tieto tokeny, nie vlastný okraj a tieň. CSS na konci `master.css`.
 - Okno = zaoblená karta nad lištou (25 px, na širšom displeji 30 px; okraj `rgba(104, 82, 139, .13)`), hlavička 68 px nepriehľadná – aj Plán a Tvoj mesiac (4.2.3).
 - Ikona v štvorčeku: 34–46 px, zaoblenie 12–15 px; pozadie a farba ikony podľa oblasti (vyššie), mimo oblastí `rgba(123, 97, 200, .12)` / `#6a4fc4`.
 - Hlavička okna (Master 4.2): jeden nadpis = názov otvoreného okna alebo časti, na jednom riadku (na úzkom displeji sa najprv skryje lupa,

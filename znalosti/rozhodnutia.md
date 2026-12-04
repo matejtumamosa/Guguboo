@@ -3,6 +3,17 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-04 – Samo (Master 4.8: výraznejšie karty – variant B „Kontrast plôch“)
+- **Samo:** rámčeky splývajú s pozadím a appka pôsobí „porozhadzovane“. UI dizajnér pripravil `guguboo-master/prototyp-karty.html`
+  (skutočná appka, 7 obrazoviek, deň aj noc) so 4 variantmi: A jemný zdvih (výraznejší okraj a tieň), B kontrast plôch, C skupiny (riadky v jednej
+  karte), D = B + C (odporúčanie dizajnéra). **Samo vybral B.**
+- **B:** stránka o odtieň tmavšia `#f4eff4` (v noci `#0b0e18`), karty čisto biele (v noci `#20263a`) – karta sa odlíši plochou (1,14 : 1, noc 1,28 : 1;
+  predtým 1,04 a 1,10), okraj ostáva jemný. Jeden recept okraja a tieňa pre všetky karty a riadky (tokeny `--g2-card-*`, pozri `dizajn.md`).
+  Karta týždňa / bábätka o odtieň svetlejšia, aby na tónovanej stránke nesplynula. Rozloženie, texty, písmo, ikony, farby značky a oblastí bez zmeny;
+  úvod bez zmeny. Farba lišty prehliadača / plochy (`theme-color`, manifest) `#f4eff4`.
+- Testy: sada „Kontrola 4.8“ (B1 plochy domova a ich rozdiel, B2 žiadna plocha so starou farbou stránky na 16 obrazovkách a oknách, deň aj noc,
+  pred aj po pôrode); kontrast textu ≥ 4,5 : 1 na oknách (sada Kontrast) bez zmeny. CACHE `guguboo-m-app-4.8`.
+
 ## 2026-12-04 – Samo (Master 4.7.1: tri chyby zo snímok z iPhonu)
 - **„Nepamätám si PIN“ je len textový odkaz** (v noci ho všeobecné pravidlo tlačidiel orámovalo – teraz bez pozadia, rámika a tieňa).
 - **Profil bábätka v noci:** karta fotky a rozbaľovacie časti (Narodenie a pôrodné údaje, Aktuálne merania…) sú tmavé – mali denné svetlé pozadie.

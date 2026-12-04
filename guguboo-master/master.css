@@ -1723,3 +1723,38 @@ body.v5-active button[aria-disabled='true'][disabled] { opacity: .55; cursor: no
 /* Master 4.7.1 (Samo 4. 12., iPhone): na domove bola za pozdravom viditeľná obdĺžniková vrstva (matné sklo z 4.3.7). Domov sa neposúva,
    sklo tam netreba – vrstva je len v ostatných obrazovkách s hlavičkou. */
 body.v5-active #v5Header[data-home="true"]::before { content: none !important; }
+/* Master 4.8 (Samo 4. 12., prototyp-karty.html – variant B „Kontrast plôch“): karty splývali so stránkou (biela na #fbf8f7 ≈ 1,04 : 1,
+   v noci #1b2130 na #111827 ≈ 1,10 : 1) a každý druh karty mal iný okraj a tieň. Stránka je o odtieň tmavšia, karty čisto biele
+   (v noci stránka tmavšia, karty svetlejšie); jeden recept okraja a tieňa pre karty domova, kruh, Pitný režim a riadky. Úvod bez zmeny.
+   Predpona s 5 id prebije aj pravidlá appky so 4 id. */
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active:not(.night):not(.welcome-mode):not(.intro-only) {
+  --g2-card-line: rgba(91, 76, 132, .10) !important;
+  --g2-card-sh: 0 1px 2px rgba(58, 44, 83, .05), 0 6px 16px -6px rgba(58, 44, 83, .10) !important;
+  --g2-card-sh2: 0 1px 2px rgba(58, 44, 83, .05), 0 10px 24px -8px rgba(58, 44, 83, .14) !important;
+  --g2-row-sh: 0 1px 2px rgba(58, 44, 83, .05) !important;
+  --g2-card-hi: 0 0 0 0 transparent !important;
+  --v5-bg: #f4eff4 !important;
+  --g2-hero: linear-gradient(135deg, #f9f6ff 0%, #fff6f2 100%) !important;
+}
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active.night:not(.welcome-mode):not(.intro-only) {
+  --g2-card-line: rgba(224, 216, 255, .10) !important;
+  --g2-card-sh: 0 1px 2px rgba(0, 0, 0, .35), 0 6px 16px -6px rgba(0, 0, 0, .5) !important;
+  --g2-card-sh2: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 24px -8px rgba(0, 0, 0, .55) !important;
+  --g2-row-sh: 0 1px 2px rgba(0, 0, 0, .3) !important;
+  --g2-card-hi: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+  --v5-bg: #0b0e18 !important;
+  --v5-surface: #20263a !important;
+  --v5-surface-soft: #2a3049 !important;
+}
+/* Noc: stránka domova (app.html má .app a .main natvrdo #111827) */
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active.night:not(.welcome-mode):not(.intro-only),
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active.night:not(.welcome-mode):not(.intro-only) .app,
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active.night:not(.welcome-mode):not(.intro-only) .main { background: #0b0e18 !important; }
+/* Karty domova – okraj je vnútorný tieň */
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active:not(.welcome-mode):not(.intro-only) :is(.g2-ask, .g2-short, .g2-today, .g2q-me) { box-shadow: inset 0 0 0 1px var(--g2-card-line), var(--g2-card-hi), var(--g2-card-sh) !important; }
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-hero { box-shadow: inset 0 0 0 1px var(--g2-card-line), var(--g2-card-hi), var(--g2-card-sh2) !important; }
+/* Karta kruhu a Pitný režim mali vlastný okraj aj tieň – teraz rovnaký recept */
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active:not(.welcome-mode):not(.intro-only) .v5-o-card.g2-ring-card { background: var(--v5-surface) !important; border-color: var(--g2-card-line) !important; box-shadow: var(--g2-card-hi), var(--g2-card-sh) !important; }
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-mama-water { border-color: var(--g2-card-line) !important; box-shadow: var(--g2-card-hi), var(--g2-card-sh) !important; }
+/* Riadky (Rodina, Mama, Bábätko, Nastavenia a profil) */
+:is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active:not(.welcome-mode):not(.intro-only) :is(.v2-book-tools > button:not(.g2-rec-plus):not(.g2-set-danger), .v2-book-tools > .g2-rec-row > .g2-hub-row, .v2-book-tools > .g2-set-static) { border-color: var(--g2-card-line) !important; box-shadow: var(--g2-card-hi), var(--g2-row-sh) !important; }
