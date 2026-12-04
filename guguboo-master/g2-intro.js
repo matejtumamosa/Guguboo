@@ -96,6 +96,20 @@
             Ešte nemáme vybrané
           </button>
         </div>
+        <!-- Master 4.8.1 (Samo 4. 12.): po pôrode je pohlavie povinné – rovnaký štýl ako „Ešte nemáme vybrané“, len pre narodené bábätko -->
+        <div class="field" id="g2i-sexField" hidden>
+          <p class="g2i-sex-label" id="g2i-sexLabel">Pohlavie</p>
+          <div class="g2i-sex" role="radiogroup" aria-labelledby="g2i-sexLabel">
+            <button class="check" id="g2i-sexGirl" role="radio" aria-checked="false" data-sex="girl">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              Dievčatko
+            </button>
+            <button class="check" id="g2i-sexBoy" role="radio" aria-checked="false" data-sex="boy">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              Chlapček
+            </button>
+          </div>
+        </div>
       </div>
       <div class="country">Úrady a doklady pre: <strong id="g2i-countryName">Slovensko</strong><button class="link" id="g2i-countryBtn" aria-haspopup="dialog">Zmeniť</button></div>
     </section>
@@ -366,7 +380,7 @@
     lmp: addDays(today, -56), cycle: 28, cycleEdit: false,
     conception: addDays(today, -42),
     birth: addDays(today, -10),
-    mom: "", baby: "", noName: false, country: "Slovensko"
+    mom: "", baby: "", noName: false, sex: "", country: "Slovensko"
   };
   const ORDER = ["hook", "stage", "date", "names", "aha"];
 
@@ -496,22 +510,45 @@
   // ——— Obrazovka 4 ———
   // Master 4.3.4 (Samo 30. 11.): mená sú povinné pred aj po pôrode – tvoje meno vždy, meno bábätka alebo (pred pôrodom) „Ešte nemáme vybrané“.
   // Kým chýbajú, Pokračovať je neaktívne; po ťuku sa pri prázdnom poli ukáže, čo chýba (chyba pri poli, nie hlásenie – 1.7).
-  const namesMissing = () => ({ mom: !String(S.mom || "").trim(), baby: !S.noName && !String(S.baby || "").trim() });
-  const namesOk = () => { const m = namesMissing(); return !m.mom && !m.baby; };
+  // Master 4.8.1 (Samo 4. 12.): po pôrode aj pohlavie (Dievčatko / Chlapček); pred pôrodom sa nepýta.
+  const namesMissing = () => ({ mom: !String(S.mom || "").trim(), baby: !S.noName && !String(S.baby || "").trim(), sex: S.stage === "born" && S.sex !== "girl" && S.sex !== "boy" });
+  const namesOk = () => { const m = namesMissing(); return !m.mom && !m.baby && !m.sex; };
   function nameHint(id, text) {
     const field = $(id)?.closest(".field");
     if (!field) return;
     let hint = field.querySelector(".g2i-name-hint");
     if (!text) { hint?.remove(); return; }
-    if (!hint) { field.querySelector(".input").insertAdjacentHTML("afterend", "<p class='g2i-name-hint' role='alert'></p>"); hint = field.querySelector(".g2i-name-hint"); }
+    if (!hint) { (field.querySelector(".input") || field.querySelector(".g2i-sex")).insertAdjacentHTML("afterend", "<p class='g2i-name-hint' role='alert'></p>"); hint = field.querySelector(".g2i-name-hint"); }
     hint.textContent = text;
   }
   function namesChanged() {
     const m = namesMissing();
     if (!m.mom) nameHint("momName", "");
     if (!m.baby) nameHint("babyName", "");
+    if (!m.sex) nameHint("sexGirl", "");
     if (ORDER[S.screen] === "names") renderFooter();
   }
+  function syncSex() {
+    // Master 4.8.1 (QA N1): výber jednej možnosti – do poradia Tab patrí len vybraná (alebo prvá) voľba, šípky prepínajú ako pri výbere obdobia.
+    $("sexGirl").setAttribute("aria-checked", String(S.sex === "girl"));
+    $("sexBoy").setAttribute("aria-checked", String(S.sex === "boy"));
+    $("sexGirl").tabIndex = S.sex === "boy" ? -1 : 0;
+    $("sexBoy").tabIndex = S.sex === "boy" ? 0 : -1;
+  }
+  function setSex(sex) {
+    S.sex = sex;
+    syncSex();
+    namesChanged();
+  }
+  $("sexGirl").addEventListener("click", () => setSex("girl"));
+  $("sexBoy").addEventListener("click", () => setSex("boy"));
+  $("sexGirl").parentElement.addEventListener("keydown", e => {
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+    e.preventDefault();
+    const to = document.activeElement === $("sexGirl") ? "boy" : "girl";
+    setSex(to);
+    $(to === "girl" ? "sexGirl" : "sexBoy").focus();
+  });
   $("momName").addEventListener("input", e => { S.mom = e.target.value; namesChanged(); });
   $("babyName").addEventListener("input", e => { S.baby = e.target.value; namesChanged(); });
   $("momName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("babyName").disabled ? next() : $("babyName").focus(); } });
@@ -534,6 +571,7 @@
     const born = S.stage === "born";
     $("noName").hidden = born;
     if (born && S.noName) { S.noName = false; $("noName").setAttribute("aria-checked", "false"); $("babyName").disabled = false; $("babyName").value = S.baby; }
+    $("sexField").hidden = !born; // Master 4.8.1
   }
 
   // ——— Vlastné okno: krajina / koniec prototypu ———
@@ -658,7 +696,8 @@
       const m = namesMissing();
       nameHint("momName", m.mom ? "Napíš, ako ťa môžeme oslovovať." : "");
       nameHint("babyName", m.baby ? (S.stage === "born" ? "Napíš meno bábätka." : "Napíš meno bábätka alebo zaškrtni „Ešte nemáme vybrané“.") : "");
-      $(m.mom ? "momName" : "babyName").focus();
+      nameHint("sexGirl", m.sex ? "Vyber, či je to dievčatko alebo chlapček." : ""); // Master 4.8.1
+      $(m.mom ? "momName" : m.baby ? "babyName" : "sexGirl").focus();
       return;
     }
     if (name === "aha") return finish();
@@ -692,6 +731,8 @@
     ["due", "lmp", "conception", "birth"].forEach(k => P[k].setValue(S[k], false));
     root.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-checked", String((x.dataset.choice === "born" ? "born" : "pregnant") === S.stage)));
     $("momName").value = S.mom; $("babyName").value = S.noName ? "Bábätko" : S.baby; $("babyName").disabled = S.noName; $("noName").setAttribute("aria-checked", String(S.noName));
+    S.sex = has && (profile.sex === "girl" || profile.sex === "boy") ? profile.sex : ""; // Master 4.8.1
+    syncSex();
     $("countryName").textContent = S.country;
     show(0, 0);
   }
@@ -716,6 +757,7 @@
     // Master 4.0 (Audit F22): oslovenie z úvodu platí aj pre pozdrav na domove (berie preferredName z profilu pred user.name).
     if (state.v5?.motherProfile && cap(S.mom)) state.v5.motherProfile.preferredName = cap(S.mom);
     state.profile = { ...state.profile, ...patch, due: patch.status === "expecting" ? patch.due : (state.profile.due || ""), avatarType: patch.status === "expecting" ? "fruit" : (state.profile.photo ? "photo" : "") };
+    if (patch.status === "born") state.profile.sex = S.sex; // Master 4.8.1: po pôrode povinné; pred pôrodom sa pohlavie z profilu nemení
     try { if (typeof scheduleBirthCardReminders === "function") scheduleBirthCardReminders(); } catch (error) { /* pripomienky kartičky nie sú nutné pre štart */ }
     state.onboarded = true;
     state.welcomeStep = 1;

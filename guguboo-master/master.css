@@ -1758,7 +1758,7 @@ body.v5-active #v5Header[data-home="true"]::before { content: none !important; }
 :is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active:not(.welcome-mode):not(.intro-only) .v2-mama-water { border-color: var(--g2-card-line) !important; box-shadow: var(--g2-card-hi), var(--g2-card-sh) !important; }
 /* Riadky (Rodina, Mama, Bábätko, Nastavenia a profil) */
 :is(html, #g2k#g2k#g2k#g2k#g2k) body.v5-active:not(.welcome-mode):not(.intro-only) :is(.v2-book-tools > button:not(.g2-rec-plus):not(.g2-set-danger), .v2-book-tools > .g2-rec-row > .g2-hub-row, .v2-book-tools > .g2-set-static) { border-color: var(--g2-card-line) !important; box-shadow: var(--g2-card-hi), var(--g2-row-sh) !important; }
-/* Fáza 3 (skúšobná úloha, 4. 12.): Jazyk v Nastaveniach a profile – na 375 px sa podnadpis „appka je zatiaľ len po slovensky“ lámal na 2 riadky
+/* Master 4.8.1 (Samo 4. 12.): Jazyk v Nastaveniach a profile – na 375 px sa podnadpis „appka je zatiaľ len po slovensky“ lámal na 2 riadky
    (hodnota „Slovenčina“ mu brala miesto). Názov a hodnota ostávajú v prvom riadku, podnadpis ide pod ne na celú šírku. Text bez zmeny. */
 :is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-static { row-gap: 2px; }
 :is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-static > .v5-icon { grid-row: 1 / span 2; }

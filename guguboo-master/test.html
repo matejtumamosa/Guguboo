@@ -138,6 +138,7 @@
     "try{Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'canShare',{value:undefined,configurable:true});}catch(e){}" +
     "})();<\/script>";
   // Master 4.3.4: v úvode sú mená povinné – testy, ktoré prechádzajú úvodom, ich vyplnia (ako používateľka).
+  // Master 4.8.1: po pôrode je pri menách povinné aj pohlavie – vyberie Dievčatko (ako používateľka).
   function fillIntroNames(app, mom = "Testerka", baby = "Ema") {
     for (const [id, value] of [["g2i-momName", mom], ["g2i-babyName", baby]]) {
       const el = app.doc.getElementById(id);
@@ -145,6 +146,8 @@
       el.value = value;
       el.dispatchEvent(new app.win.Event("input", { bubbles: true }));
     }
+    const girl = app.doc.getElementById("g2i-sexGirl");
+    if (girl && !girl.closest("[hidden]") && girl.getAttribute("aria-checked") !== "true") girl.click();
   }
   async function bootApp(seed, opts = {}) {
     const html = await appHtml();
@@ -2727,16 +2730,17 @@
       }
     },
     {
-      // Master 4.8 (Samo 4. 12., prototyp-karty.html – variant B „Kontrast plôch“): karty splývali so stránkou. Stránka je o odtieň tmavšia
-      // (#f4eff4, v noci #0b0e18), karty biele (v noci #20263a) – karta sa od stránky odlíši plochou, okraj ostáva jemný. Úvod bez zmeny.
-      name: "Kontrola 4.8",
+      // Master 4.8.1 (Samo 4. 12.): Jazyk v Nastaveniach na 375 px na jednom riadku; pohlavie bábätka – pred pôrodom „Zatiaľ nevieme“ (nepovinné),
+      // po pôrode povinné (Dievčatko / Chlapček) v Profile bábätka, v okne „Bábätko je na svete“ aj v úvode. Voľby sa zmestia do poľa celé.
+      name: "Kontrola 4.8.1",
       tests: {
-        "J1 (skúška 4. 12.): Nastavenia a profil – podnadpis riadku Jazyk je na 375 px na jednom riadku, na 320 px smie mať dva (text sa nemení), vždy celý v karte": async () => {
+        "J1 (4.8.1): Nastavenia a profil – podnadpis riadku Jazyk je na 375 px na jednom riadku, na 320 px smie mať dva (text sa nemení), vždy celý v karte": async () => {
           const out = [];
           for (const width of [375, 320]) {
             const app = await bootApp(seed("po"), { width, height: 667 });
             try {
               const { doc, win } = app;
+              try { await doc.fonts.ready; } catch (_) { /* nič */ }
               win.GugubooV5.openFeature("profiles"); await sleep(400);
               const row = await waitFor(() => [...doc.querySelectorAll("#v5Profiles .g2-set-static")].find(x => /Jazyk/.test(x.textContent)));
               assert(row, "chýba riadok Jazyk");
@@ -2748,7 +2752,7 @@
           }
           eq(out, [], "Jazyk");
         },
-        "M1 (skúška 4. 12.): Profil bábätka – vybraná voľba každého výberu (Pohlavie, Obdobie, Veľkosť plienky) sa zmestí do poľa celá (375 a 320 px, pred aj po pôrode, písmo 16 px); Pohlavie = Neuvádzať (hodnota '') · Dievčatko · Chlapček": async () => {
+        "M1 (4.8.1): Profil bábätka – voľby Pohlavie (pred pôrodom „Zatiaľ nevieme“, po pôrode „Vyber…“ neaktívne) a každá voľba každého výberu sa zmestí do poľa celá (375 a 320 px, písmo 16 px)": async () => {
           const out = [];
           for (const kind of ["po", "pred"]) for (const width of [375, 320]) {
             const app = await bootApp(seed(kind), { width, height: 667 });
@@ -2759,7 +2763,7 @@
               doc.querySelector("[data-v5-profile-tab='child']")?.click(); await sleep(400);
               const s = await waitFor(() => doc.querySelector("#v5ChildSex"));
               assert(s, kind + ": chýba výber Pohlavie");
-              eq([...s.options].map(o => [o.value, o.text]), [["", "Neuvádzať"], ["girl", "Dievčatko"], ["boy", "Chlapček"]], kind + ": voľby Pohlavie");
+              eq([...s.options].map(o => [o.value, o.text, o.disabled]), [["", kind === "po" ? "Vyber…" : "Zatiaľ nevieme", kind === "po"], ["girl", "Dievčatko", false], ["boy", "Chlapček", false]], kind + ": voľby Pohlavie");
               doc.querySelectorAll("#v5Profiles select").forEach(sel => {
                 if (!isVisible(sel)) return;
                 const cs = win.getComputedStyle(sel), c = doc.createElement("canvas").getContext("2d");
@@ -2773,6 +2777,120 @@
           }
           eq(out, [], "výbery v Profile bábätka");
         },
+        "P1 (4.8.1): Profil bábätka po pôrode – bez pohlavia sa neuloží (veta pri chybe, fokus na výber), po výbere Dievčatko sa uloží; pred pôrodom sa uloží aj „Zatiaľ nevieme“": async () => {
+          for (const kind of ["po", "pred"]) {
+            const app = await bootApp(seed(kind), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app;
+              const saved = () => JSON.parse(app.storage.getItem(PREFIX + "state")).profile;
+              win.GugubooV5.openFeature("profiles"); await sleep(400);
+              doc.querySelector("[data-v5-profile-tab='child']")?.click(); await sleep(400);
+              const sel = await waitFor(() => doc.querySelector("#v5ChildSex"));
+              assert(sel, kind + ": chýba výber Pohlavie");
+              eq(sel.value, "", kind + ": pohlavie zatiaľ nevyplnené");
+              const name = doc.querySelector("#v5ChildName");
+              if (name && kind === "po") { name.value = "Tamara"; name.dispatchEvent(new win.Event("input", { bubbles: true })); }
+              doc.querySelector("#v5Profiles [data-v5-action='save-child-profile']").click(); await sleep(400);
+              if (kind === "po") {
+                assert(doc.activeElement === sel, "po: fokus nie je na výbere Pohlavie");
+                assert(doc.body.textContent.includes("Vyber, či je to dievčatko alebo chlapček."), "po: chýba veta pri chybe");
+                eq(saved().name, "Tamarka", "po: profil sa nesmie uložiť bez pohlavia");
+                sel.value = "girl"; sel.dispatchEvent(new win.Event("change", { bubbles: true }));
+                doc.querySelector("#v5Profiles [data-v5-action='save-child-profile']")?.click(); await sleep(400);
+                eq([saved().sex, saved().name], ["girl", "Tamara"], "po: uloženie po výbere");
+              } else {
+                assert(!doc.body.textContent.includes("Vyber, či je to dievčatko alebo chlapček."), "pred: bez pohlavia sa nesmie zablokovať");
+                assert(doc.body.textContent.includes("Profil je uložený."), "pred: profil sa neuložil");
+                eq(saved().sex || "", "", "pred: pohlavie ostáva „Zatiaľ nevieme“");
+              }
+              eq(app.errors, [], kind + ": chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "P4 (4.8.1, QA S1): Profil bábätka → „Bábätko je na svete“ → uložiť s Dievčatko → zavrieť okno → starý formulár „pred pôrodom“ sa prekreslí a pohlavie ostane": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app;
+            const saved = () => JSON.parse(app.storage.getItem(PREFIX + "state")).profile;
+            win.GugubooV5.openFeature("profiles"); await sleep(400);
+            doc.querySelector("[data-v5-profile-tab='child']")?.click(); await sleep(400);
+            assert(doc.querySelector("#v5ChildNoName"), "profil pred pôrodom sa neotvoril");
+            doc.querySelector("#v5Profiles [data-v2-birth-open]").click(); await sleep(400);
+            const sel = await waitFor(() => doc.querySelector("#v2BirthSex"));
+            assert(sel, "okno narodenia sa neotvorilo");
+            sel.value = "girl"; doc.querySelector("#v2BirthName").value = "Ema";
+            doc.querySelector("#v2BirthForm button[type='submit']").click(); await sleep(400);
+            eq([saved().status, saved().sex], ["born", "girl"], "uložené narodenie");
+            doc.querySelector("[data-v2-birth-close]")?.click(); await sleep(400);
+            eq([!!doc.querySelector("#v5Profiles #v5ChildNoName"), doc.querySelector("#v5Profiles #v5ChildSex")?.value], [false, "girl"], "profil sa prekreslil na formulár po pôrode");
+            doc.querySelector("#v5Profiles [data-v5-action='save-child-profile']")?.click(); await sleep(400);
+            eq([saved().status, saved().sex, saved().name], ["born", "girl", "Ema"], "uloženie profilu pohlavie nezmazalo");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "P2 (4.8.1): „Bábätko je na svete“ – bez pohlavia sa neprepne (veta „Vyber, či je to dievčatko alebo chlapček.“), po výbere sa uloží; pohlavie z tehotenstva je predvyplnené": async () => {
+          for (const pre of ["", "boy"]) {
+            const app = await bootApp(seed("pred", pre ? { extra: { profile: { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(5)), birth: "", sex: pre } } } : {}), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app;
+              const saved = () => JSON.parse(app.storage.getItem(PREFIX + "state")).profile;
+              const opener = doc.createElement("button"); opener.setAttribute("data-v2-birth-open", ""); doc.body.appendChild(opener); opener.click(); await sleep(400);
+              const sel = await waitFor(() => doc.querySelector("#v2BirthSex"));
+              assert(sel, "chýba výber Pohlavie v okne narodenia");
+              eq(sel.value, pre, "predvyplnené pohlavie");
+              doc.querySelector("#v2BirthName").value = "Oliver";
+              if (!pre) {
+                doc.querySelector("#v2BirthForm button[type='submit']").click(); await sleep(300);
+                eq([saved().status, doc.querySelector("#v2BirthError").hidden, doc.querySelector("#v2BirthError").textContent], ["expecting", false, "Vyber, či je to dievčatko alebo chlapček."], "bez pohlavia sa neprepne");
+                sel.value = "girl";
+              }
+              doc.querySelector("#v2BirthForm button[type='submit']").click(); await sleep(400);
+              eq([saved().status, saved().sex, saved().name], ["born", pre || "girl", "Oliver"], "uložené narodenie");
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+        },
+        "P3 (4.8.1): úvod – po pôrode je pri menách povinná voľba Dievčatko / Chlapček (Pokračovať neaktívne, veta pri poli), pred pôrodom sa nezobrazí; uloží sa do profilu": async () => {
+          for (const choice of ["born", "pregnant"]) {
+            const app = await bootApp(seed("uvod"));
+            try {
+              const { doc } = app, R = doc.getElementById("g2Intro"), next = doc.getElementById("g2i-next");
+              for (let i = 1; i < 4; i++) {
+                if (i === 2) { R.querySelector(".choice[data-choice='" + choice + "']").click(); await sleep(200); }
+                next.click(); await sleep(700);
+              }
+              eq(R.querySelector(".screen.on")?.dataset.screen, "names", choice + ": obrazovka mien");
+              const field = doc.getElementById("g2i-sexField");
+              eq(field.hidden, choice !== "born", choice + ": voľba pohlavia viditeľná len po pôrode");
+              for (const [id, value] of [["g2i-momName", "Testerka"], ["g2i-babyName", "Ema"]]) { const el = doc.getElementById(id); el.value = value; el.dispatchEvent(new app.win.Event("input", { bubbles: true })); }
+              await sleep(100);
+              if (choice === "born") {
+                eq(next.getAttribute("aria-disabled"), "true", "born: bez pohlavia je Pokračovať neaktívne");
+                next.click(); await sleep(300);
+                assert(field.textContent.includes("Vyber, či je to dievčatko alebo chlapček."), "born: chýba veta pri poli");
+                assert(doc.activeElement === doc.getElementById("g2i-sexGirl"), "born: fokus nie je na voľbe Dievčatko");
+                // šípka prepne voľbu (výber jednej možnosti), Tab vedie len na vybranú voľbu
+                doc.getElementById("g2i-sexGirl").dispatchEvent(new app.win.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); await sleep(100);
+                eq([doc.getElementById("g2i-sexBoy").getAttribute("aria-checked"), doc.activeElement?.id, doc.getElementById("g2i-sexGirl").tabIndex, doc.getElementById("g2i-sexBoy").tabIndex], ["true", "g2i-sexBoy", -1, 0], "born: šípka vybrala Chlapček");
+                doc.getElementById("g2i-sexGirl").click(); await sleep(100);
+                eq([doc.getElementById("g2i-sexGirl").getAttribute("aria-checked"), next.getAttribute("aria-disabled") === "true", field.querySelector(".g2i-name-hint")], ["true", false, null], "born: po výbere");
+              }
+              next.click(); await sleep(700);
+              eq(R.querySelector(".screen.on")?.dataset.screen, "aha", choice + ": pokračuje na koniec úvodu");
+              next.click(); await sleep(700);
+              const p = JSON.parse(app.storage.getItem(PREFIX + "state")).profile;
+              eq(p.sex || "", choice === "born" ? "girl" : "", choice + ": uložené pohlavie");
+              eq(app.errors, [], choice + ": chyby v konzole");
+            } finally { app.remove(); }
+          }
+        }
+      }
+    },
+    {
+      // Master 4.8 (Samo 4. 12., prototyp-karty.html – variant B „Kontrast plôch“): karty splývali so stránkou. Stránka je o odtieň tmavšia
+      // (#f4eff4, v noci #0b0e18), karty biele (v noci #20263a) – karta sa od stránky odlíši plochou, okraj ostáva jemný. Úvod bez zmeny.
+      name: "Kontrola 4.8",
+      tests: {
         "B1 (4.8): domov – stránka #f4eff4 / v noci #0b0e18, karta „Dnes stačí jedno“ biela / #20263a a odlíši sa od stránky (deň ≥ 1,1 : 1, noc ≥ 1,25 : 1)": async () => {
           const hex = c => "#" + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
           const ratio = (a, b) => (Math.max(lumOf(a), lumOf(b)) + .05) / (Math.min(lumOf(a), lumOf(b)) + .05);

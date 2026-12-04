@@ -3,6 +3,17 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-04 – Samo (Master 4.8.1: pohlavie bábätka po pôrode povinné, Jazyk na jednom riadku)
+- **Pohlavie bábätka:** pred pôrodom nepovinné – prázdna voľba „Zatiaľ nevieme“ (predtým „Nechcem uviesť / zatiaľ nevieme“, na telefóne orezané);
+  **po pôrode povinné** (Samo: „každý by mal vyplniť, či má chlapca alebo dievča“) – Dievčatko / Chlapček: v Profile bábätka po pôrode („Vyber…“,
+  bez výberu sa neuloží), v okne „Bábätko je na svete“ (predvyplnené z tehotenstva) a v úvode po pôrode pri menách (Pokračovať neaktívne, kým
+  nevyberie; schválené zo snímok). Veta pri chybe: „Vyber, či je to dievčatko alebo chlapček.“ Testerky bez pohlavia sa vyzve pri ďalšom uložení profilu.
+  Pohlavie mení len slovné tvary (kartička „Narodila sa / Narodil sa“, moment „Bude to dievčatko“); staré témy `theme-boy/girl` na vzhľad Master
+  nemajú vplyv (overené: 0 rozdielov farieb na domove, v Mame a v profile). Odporúčanie nechať po pôrode nepovinné (menej údajov) Samo nezvolil.
+- **Jazyk** v Nastaveniach a profile: podnadpis na 375 px na jednom riadku (na 320 px smie mať dva – text sa nemení).
+- Nezávislá kontrola: Code Reviewer (S1 – starý formulár „pred pôrodom“ po zápise pôrodu by pohlavie zmazal → profil sa prekreslí a starý formulár
+  sa neuloží), QA v prehliadači bez V/S; šípky vo voľbe v úvode, `aria-required` / `aria-invalid`. Testy: sada „Kontrola 4.8.1“ (J1, M1, P1–P4).
+
 ## 2026-12-04 – Samo (ďalšie nástroje pre Claude Code, overenie tímu, šifrovanie PIN-om)
 - **Overenie tímu (fáza 3):** konfigurácia sa načítala (agenti, 10 skills, QA bez Bash), zákazy blokujú (aj `sh -c`, `env`, `git -c`, `--force-with-lease`),
   bežný push do `v2` prejde. Tri skúšobné úlohy vo vetve `faza3-skusky` (Jazyk, Pohlavie, špecifikácia šifrovania) – nezávislé kontroly našli skutočné

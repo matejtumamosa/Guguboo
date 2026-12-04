@@ -3134,7 +3134,7 @@
   <link rel="stylesheet" href="master.css?v=m4.8.1">
   <link rel="stylesheet" href="g2-icons.css?v=m1.4">
   <link rel="stylesheet" href="g2-type.css?v=m4.2.8">
-  <link rel="stylesheet" href="g2-intro.css?v=m4.3.4">
+  <link rel="stylesheet" href="g2-intro.css?v=m4.8.1">
   <link rel="stylesheet" href="g2-ring.css?v=m4.3">
   <link rel="stylesheet" href="g2-text.css?v=m4.2.8"><!-- Master 3.7: 3 úrovne textu (Hlavné · Bežné · Drobné) + Odkaz – musí byť posledný CSS -->
 </head>
@@ -5665,7 +5665,7 @@
       const ago = min => new Date(Date.now() - min * 60000).toISOString();
       const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
       const demo = g2Demo === "po"
-        ? { profile: { status: "born", birth: day(-95), name: "Ema", country: "SK" }, user: { name: "Lucia" }, onboarded: true,
+        ? { profile: { status: "born", birth: day(-95), name: "Ema", sex: "girl", country: "SK" }, user: { name: "Lucia" }, onboarded: true,
             sleepTimer: { active: true, start: ago(47), type: "day" },
             events: [{ id: "d1", type: "Kŕmenie", value: "Dojčenie · Ľavý prsník · 18 min", side: "Ľavý prsník", method: "Dojčenie", created: ago(130) },
                      { id: "d2", type: "Plienka", value: "Cikalo", created: ago(60), diaper: { type: "wet", reason: "Cikalo" } }], // Master 4.0 (Audit F51)
@@ -10044,7 +10044,7 @@ Otázky:
   <script src="g2-stats.js?v=m4.7"></script><!-- Master 4.6: anonymné počty so súhlasom, stopa obrazoviek pre spätnú väzbu -->
   <script src="v5-mobile.js?v=m4.8.1"></script>
   <script src="guguchat.js?v=m4.7"></script>
-  <script src="v2-birth.js?v=m4.0"></script>
+  <script src="v2-birth.js?v=m4.8.1"></script>
   <script src="v2-tour.js?v=m4.7"></script>
   <script src="v2-announce.js?v=m4.0"></script>
   <script src="v2-moments.js?v=m4.2.6"></script>
@@ -10057,7 +10057,7 @@ Otázky:
   <script src="teeth.js?v=m4.0.1"></script>
   <script src="activities.js?v=m4.0.2"></script>
   <script src="g2-windows.js?v=m4.6"></script>
-  <script src="g2-intro.js?v=m4.5"></script>
+  <script src="g2-intro.js?v=m4.8.1"></script>
   <script src="g2-ring.js?v=m4.3"></script>
   <script src="g2-weather.js?v=m4.4"></script>
   <script src="g2-backup.js?v=m4.7"></script>

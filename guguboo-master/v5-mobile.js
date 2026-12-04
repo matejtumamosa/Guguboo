@@ -5178,7 +5178,7 @@
       "<label>Termín pôrodu<input id='v5ChildDue' type='date' value='", escapeHtml(p.due || ""), "'><small class='g2-set-hint'>Ak sa termín zmení, oprav ho tu – týždeň sa prepočíta v celej appke.</small></label>",
       "<label>Meno<input id='v5ChildName' value='", escapeHtml(unnamed ? "" : p.name), "'", unnamed ? " disabled" : "", "></label>",
       "<label class='g2-set-check'><input id='v5ChildNoName' type='checkbox'", unnamed ? " checked" : "", "> Ešte nemáme vybrané</label>",
-      "<label>Pohlavie<select id='v5ChildSex'><option value=''>Neuvádzať</option><option value='girl'", p.sex === "girl" ? " selected" : "", ">Dievčatko</option><option value='boy'", p.sex === "boy" ? " selected" : "", ">Chlapček</option></select></label>",
+      "<label>Pohlavie<select id='v5ChildSex'><option value=''>Zatiaľ nevieme</option><option value='girl'", p.sex === "girl" ? " selected" : "", ">Dievčatko</option><option value='boy'", p.sex === "boy" ? " selected" : "", ">Chlapček</option></select></label>",
       "</div>",
       "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-action='save-child-profile'>Uložiť</button></div>",
       // „Bábätko je na svete“ v každom týždni (aj pri predčasnom pôrode) – pod tlačidlom s odstupom (UX).
@@ -5194,7 +5194,7 @@
       "<label>Meno<input id='v5ChildName' value='", escapeHtml(state.profile.name || ""), "'></label>",
       // Obdobie ostáva – oprava omylom zapísaného pôrodu (UX 4.7).
       "<label>Obdobie<select id='v5ChildStatus'><option value='expecting'", state.profile.status === "expecting" ? " selected" : "", ">Čakám bábätko</option><option value='born'", state.profile.status !== "expecting" ? " selected" : "", ">Bábätko už je s nami</option></select></label>", // Master 4.0 (Audit T109): voľby ako v úvode
-      "<label>Pohlavie<select id='v5ChildSex'><option value=''>Neuvádzať</option><option value='girl'", state.profile.sex === "girl" ? " selected" : "", ">Dievčatko</option><option value='boy'", state.profile.sex === "boy" ? " selected" : "", ">Chlapček</option></select></label>",
+      "<label>Pohlavie<select id='v5ChildSex' aria-required='true'><option value='' disabled", state.profile.sex === "girl" || state.profile.sex === "boy" ? "" : " selected", ">Vyber…</option><option value='girl'", state.profile.sex === "girl" ? " selected" : "", ">Dievčatko</option><option value='boy'", state.profile.sex === "boy" ? " selected" : "", ">Chlapček</option></select></label>",
       "<details class='v5-profile-section'><summary>Narodenie a pôrodné údaje</summary><div>",
       "<label>Termín pôrodu<input id='v5ChildDue' type='date' value='", escapeHtml(state.profile.due || ""), "'></label>",
       "<label>Dátum narodenia<input id='v5ChildBirth' type='date' value='", escapeHtml(state.profile.birth || ""), "'></label>",
@@ -6686,6 +6686,10 @@
     const text = (id, old) => has(id) ? byId(id).value.trim() : (old ?? "");
     const nextStatus = has("v5ChildStatus") ? byId("v5ChildStatus").value : p.status;
     const nextBirth = has("v5ChildBirth") ? byId("v5ChildBirth").value : (p.birth || "");
+    // Master 4.8.1 (QA S1): formulár „pred pôrodom“ zostal otvorený, hoci sa medzitým zapísal pôrod – prekresliť, nič neuložiť.
+    if (has("v5ChildNoName") && p.status !== "expecting") { renderProfiles(); return announce("Bábätko je už na svete – profil je obnovený."); }
+    // Master 4.8.1 (Samo 4. 12.): po pôrode je pohlavie povinné (Dievčatko / Chlapček); pred pôrodom smie ostať „Zatiaľ nevieme“.
+    if (has("v5ChildSex") && !has("v5ChildNoName") && nextStatus !== "expecting" && !["girl", "boy"].includes(byId("v5ChildSex").value)) { byId("v5ChildSex").setAttribute("aria-invalid", "true"); byId("v5ChildSex").focus(); return announce("Vyber, či je to dievčatko alebo chlapček."); }
     if (nextStatus !== "expecting" && nextBirth) {
       const parsedBirth = new Date(nextBirth + "T12:00:00");
       const ageDays = Math.floor((Date.now() - parsedBirth.getTime()) / 86400000);

@@ -36,6 +36,8 @@
       "<label>Dátum narodenia<input id='v2BirthDate' type='date' required max='", todayKey(), "' value='", todayKey(), "'></label>",
       "<label>Čas narodenia – nepovinné<input id='v2BirthTime' type='time' value='", esc(state.profile.birthTime || ""), "'></label>",
       "<label>Meno bábätka<input id='v2BirthName' autocomplete='off' value='", esc(name), "' placeholder='napr. Oliver'></label>",
+      // Master 4.8.1 (Samo 4. 12.): po pôrode je pohlavie povinné – Dievčatko / Chlapček (predvyplní sa z tehotenstva).
+      "<label>Pohlavie<select id='v2BirthSex' aria-required='true' aria-describedby='v2BirthError'><option value='' disabled", state.profile.sex === "girl" || state.profile.sex === "boy" ? "" : " selected", ">Vyber…</option><option value='girl'", state.profile.sex === "girl" ? " selected" : "", ">Dievčatko</option><option value='boy'", state.profile.sex === "boy" ? " selected" : "", ">Chlapček</option></select></label>",
       "<div class='v2-birth-row'>",
       "<label>Hmotnosť – nepovinné<input id='v2BirthWeight' inputmode='numeric' placeholder='napr. 3030' aria-describedby='v2BirthWeightUnit'><small id='v2BirthWeightUnit'>gramov</small></label>", // Master 4.0 (Audit T32)
       "<label>Dĺžka – nepovinné<input id='v2BirthHeight' inputmode='numeric' placeholder='napr. 50' aria-describedby='v2BirthHeightUnit'><small id='v2BirthHeightUnit'>cm</small></label>",
@@ -92,6 +94,8 @@
     const fail = text => { error.textContent = text; error.hidden = false; };
     if (!date) return fail("Vyber dátum narodenia.");
     if (date > todayKey()) return fail("Dátum narodenia nemôže byť v budúcnosti.");
+    const sex = byId("v2BirthSex").value;
+    if (sex !== "girl" && sex !== "boy") { byId("v2BirthSex").setAttribute("aria-invalid", "true"); byId("v2BirthSex").focus(); return fail("Vyber, či je to dievčatko alebo chlapček."); }
     const weight = digits(byId("v2BirthWeight").value);
     const height = digits(byId("v2BirthHeight").value);
     if (weight !== null && (weight < 300 || weight > 7000)) return fail("Váhu zadaj v gramoch, napr. 3030.");
@@ -101,6 +105,7 @@
     state.profile.status = "born";
     state.profile.birth = date;
     state.profile.birthTime = byId("v2BirthTime").value || "";
+    state.profile.sex = sex;
     if (name) state.profile.name = name;
     // Pôrodné miery sa ukladajú ako pôrodné – aktuálne merania (rast) sa neprepisujú.
     if (weight !== null) state.profile.weight = weight + " g";
@@ -114,6 +119,8 @@
     if (typeof window.save === "function") window.save();
     V5.renderBottomBar();
     V5.renderDrawer();
+    // Master 4.8.1 (QA S1): otvorený Profil bábätka sa prekreslí na formulár po pôrode – starý formulár „pred pôrodom“ by pohlavie potichu zmazal.
+    if (V5.currentView?.() === "v5Profiles") V5.renderProfiles?.();
     V5.renderHome();
     byId("v2BirthBody").innerHTML = welcomeHtml();
   }

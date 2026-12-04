@@ -49,6 +49,8 @@ zmení platné pravidlo, zapíš ho do `rozhodnutia.md` a uprav aj tento súbor.
   Oznámiť tehotenstvo (pred pôrodom) a Kartička narodenia (po pôrode) sú v Pláne → Rodina; v hľadaní otvoria rovno kartičku.
 - ☰ na domove = Nastavenia a profil (4.7): Profil · Nastavenia · Informácie, Zamknúť appku, Vymazať všetky údaje, pätka s verziou.
 - Úvod: 3 otázky (obdobie → termín alebo narodenie → oslovenie), mená povinné; pozývací kód pri prvom spustení; povinný PIN (4 číslice).
+- **Pohlavie bábätka (4.8.1):** pred pôrodom nepovinné („Zatiaľ nevieme“); po pôrode povinné (Dievčatko / Chlapček) v úvode, v okne
+  „Bábätko je na svete“ aj v Profile bábätka.
 
 ## Texty
 - Slovenčina, tykanie, kde sa dá bez rodu. Pokojný tón, bez výčitiek a strašenia; 155 / 112 len keď to situácia vyžaduje.

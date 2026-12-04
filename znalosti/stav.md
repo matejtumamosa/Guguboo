@@ -6,6 +6,8 @@ _Naposledy aktualizované: 4. 12. 2026 (Claude – Master 4.8)_
 
 ## Verzia
 
+- **Master 4.8.1:** pohlavie bábätka po pôrode povinné (úvod, „Bábätko je na svete“, Profil bábätka), pred pôrodom „Zatiaľ nevieme“; Jazyk na jednom riadku.
+  Testy „Kontrola 4.8.1“. **Rozpracované:** prototyp navigácie „Plocha + Knižnica“ (záložky = vybrané veci teraz, Všetko = všetko, Samo 4. 12.).
 - **Master 4.8 – výraznejšie karty** (Samo 4. 12., variant B z `guguboo-master/prototyp-karty.html`): stránka o odtieň tmavšia (`#f4eff4`, noc `#0b0e18`),
   karty biele (noc `#20263a`), jeden recept okraja a tieňa. Testy: „Kontrola 4.8“. CACHE `guguboo-m-app-4.8`.
 - **Master 4.7.1:** „Nepamätám si PIN“ len text, Profil bábätka v noci tmavý, domov bez obdĺžnika za pozdravom.

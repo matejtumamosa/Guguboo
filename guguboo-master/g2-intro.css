@@ -256,7 +256,7 @@
 
   /* ——— 4 Oslovenie ——— */
   #g2Intro .fields { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 4px; text-align: left; }
-  #g2Intro .field label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 6px 4px; }
+  #g2Intro .field label, #g2Intro .field .g2i-sex-label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 6px 4px; }
   #g2Intro .input {
     display: flex; align-items: center; gap: 10px;
     min-height: 54px; padding: 0 16px; border-radius: var(--radius-sm);
@@ -455,3 +455,6 @@ body.g2-intro-on :is(#v5BottomBar, #v5Header, .v2-tour-resume) { display: none !
 #g2Intro .input input:autofill { box-shadow: 0 0 0 1000px #fff inset !important; -webkit-text-fill-color: var(--ink, #3a3350) !important; } /* samostatne – neznámy selektor by zrušil celé pravidlo */
 /* Master 4.3.4 (Samo 30. 11.): mená povinné – pokojná veta pod prázdnym poľom (Drobné, bez červenej), zarovnaná s popisom poľa. */
 #g2Intro .g2i-name-hint { margin: 6px 4px 0; font-size: 14px; line-height: 20px; color: var(--ink, #3a3350); text-align: left; }
+/* Master 4.8.1 (Samo 4. 12.): po pôrode voľba pohlavia (Dievčatko / Chlapček) – rovnaké políčko ako „Ešte nemáme vybrané“, okrúhle ako výber jednej možnosti. */
+#g2Intro .g2i-sex { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+#g2Intro .g2i-sex .check .box { border-radius: 50%; }
