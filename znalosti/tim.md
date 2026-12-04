@@ -11,17 +11,17 @@ Platí od 4. 12. 2026 (Samo schválil návrh po audite). Zmena = zápis do `rozh
 ## Agenti (`.claude/agents/`)
 | Agent | Rola | Model | Smie | Skills |
 |---|---|---|---|---|
-| `guguboo-code-reviewer` | nezávislá kontrola zmeny pred nahratím | Opus | len čítať | code-review-and-quality, doubt-driven-development |
-| `guguboo-qa-tester` | testy, scenáre, regresie, prístupnosť v prehliadači | Sonnet | čítať, Bash, prehliadač | debugging-and-error-recovery, accessibility-engineering |
+| `guguboo-code-reviewer` | nezávislá kontrola zmeny pred nahratím | Opus | len čítať | code-review-and-quality |
+| `guguboo-qa-tester` | testy, scenáre, regresie, prístupnosť v prehliadači | Sonnet | čítať, prehliadač | debugging-and-error-recovery, accessibility-engineering |
 | `guguboo-security-privacy` | bezpečnosť, súkromie, GDPR, externé balíky a skills | Opus | čítať, web | security-and-hardening |
 | `guguboo-content-reviewer` | obsah o zdraví, úradoch a sumách, zdroje | Opus | čítať, web | – |
-| `guguboo-software-architect` | architektúra, dáta, výkon, Netlify Functions | Opus | čítať, Bash, web | security-and-hardening |
+| `guguboo-software-architect` | architektúra, dáta, výkon, Netlify Functions | Opus | čítať, web | security-and-hardening |
 | `guguboo-product-strategist` | produkt, priority, rozsah, analytika | Sonnet | čítať, web | – |
 | `guguboo-ux-architect` | používateľské cesty, navigácia, informačná architektúra | Sonnet | čítať, prehliadač | – |
 | `guguboo-ui-designer` | vizuál, dizajnový systém, prístupnosť, prototypy | Sonnet | čítať, prehliadač, písať prototypy vo worktree | accessibility-engineering |
 | `guguboo-ux-copywriter` | texty appky, názvy, tón | Opus | len čítať | – |
 
-Orchestrátor používa: planning-and-task-breakdown, incremental-implementation, debugging-and-error-recovery, interview-me (len pri nejasnom
+Orchestrátor používa: planning-and-task-breakdown, incremental-implementation, debugging-and-error-recovery, doubt-driven-development (riziková zmena), interview-me (len pri nejasnom
 väčšom zadaní) a vlastné `guguboo-release`, `guguboo-qa-kolo`. Hľadanie v kóde môže dostať lacný agent Explore.
 
 ## Úrovne úloh
@@ -49,6 +49,8 @@ Testy sa nikdy nemažú ani neoslabujú, aby prešli – len keď sa zmenilo sch
 ## Bezpečnosť (technicky v `.claude/settings.json`)
 - Zakázané pre Claude aj agentov: push do `main`, force push, mazanie vetiev na GitHube, `git reset --hard`, `git clean`, `git branch -D`,
   `npx`, `npm install`. Zákazy sa dajú obísť (napr. iným zápisom príkazu) – preto aj ochrana vetvy `main` na GitHube (Matej).
+- Nástroje agentov: kontrolóri len čítajú (bez Bash a zápisu). Zápis má len UI dizajnér (prototypy) – smie len do worktree zo zadania;
+  zatiaľ to stráži len pokyn, preto ho orchestrátor vždy pošle do worktree. Úprava agentov, skills a nastavení Claude sa vždy pýta.
 - `main` = guguboo.com: zmena len cez PR so Samovým súhlasom. `v2` = náhľad za prihlásením: push po testoch (Samo 4. 12.).
 - Autopush (len u Sama, `.claude/settings.local.json`): po každej odpovedi commitne a pushne zmeny **hlavného priečinka** na `v2`. Preto sa
   v hlavnom priečinku nič nerozpracováva – práca vo worktree (`Guguboo-intXX`).

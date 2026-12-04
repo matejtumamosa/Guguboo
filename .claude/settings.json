@@ -4,32 +4,50 @@
   },
   "permissions": {
     "deny": [
-      "Bash(git push origin main*)",
-      "Bash(git push origin *:main*)",
+      "Bash(git push *main*)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push * --force*)",
       "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(git push -d *)",
+      "Bash(git push * -d *)",
       "Bash(git push * --delete*)",
+      "Bash(git push * :*)",
       "Bash(git push * --mirror*)",
+      "Bash(git push * --prune*)",
+      "Bash(git -C * push *)",
       "Bash(git reset --hard*)",
+      "Bash(git -C * reset --hard*)",
       "Bash(git clean*)",
+      "Bash(git -C * clean*)",
       "Bash(git branch -D*)",
       "Bash(npx *)",
       "Bash(npm install*)",
       "Bash(npm i *)",
       "Bash(npm ci*)",
-      "PowerShell(git push origin main*)",
+      "PowerShell(git push *main*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
       "PowerShell(git push * --force*)",
       "PowerShell(git push * -f*)",
+      "PowerShell(git push * +*)",
+      "PowerShell(git push * --delete*)",
+      "PowerShell(git push * :*)",
+      "PowerShell(git push * --mirror*)",
+      "PowerShell(git -C * push *)",
       "PowerShell(git reset --hard*)",
       "PowerShell(git clean*)",
       "PowerShell(npx *)",
-      "PowerShell(npm install*)"
+      "PowerShell(npm install*)",
+      "PowerShell(npm i *)",
+      "PowerShell(npm ci*)"
     ],
     "ask": [
       "Edit(**/.claude/settings.json)",
-      "Edit(**/.claude/settings.local.json)"
+      "Edit(**/.claude/settings.local.json)",
+      "Edit(**/.claude/agents/**)",
+      "Edit(**/.claude/skills/**)"
     ]
   }
 }

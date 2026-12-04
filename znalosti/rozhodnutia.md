@@ -3,6 +3,26 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-04 – Samo (AI tím v Claude Code: agenti, skills, zákazy a kratšie pravidlá)
+- **Samo** chcel posunúť vývoj na úroveň profesionálneho tímu a preveriť Agent Skills (addyosmani/agent-skills). Po audite (fáza 1) schválil:
+  - **Nie celý plugin, ale 8 skopírovaných skills** na overenej verzii 0.6.19 (commit `57d90c8`, MIT): code-review-and-quality, doubt-driven-development,
+    debugging-and-error-recovery, incremental-implementation, planning-and-task-breakdown, interview-me, security-and-hardening, accessibility-engineering.
+    Celý text skontroloval `guguboo-security-privacy` (bez skrytých pokynov); konfliktné miesta upravené a označené „Guguboo“ (bez npx, externých AI,
+    priebežných commitov a súborov v repe). Plugin by mal 26 skills pre projekty s npm / CI, príkazy kolidujúce so vstavanými a agentov bez obmedzení.
+    `frontend-ui-engineering` vyradený (React, Tailwind, protirečí `dizajn.md`). Záznam a licencia: `.claude/skills/THIRD_PARTY.md`.
+  - **Tím 9 agentov + orchestrátor** (hlavná relácia): nový `guguboo-code-reviewer` (nezávislá kontrola pred nahratím), `guguboo-product-analyst` zlúčený
+    s `guguboo-product-strategist`; agenti majú aktuálne fakty (Master, `znalosti/`), užšie nástroje (kontrolóri len čítajú) a model (Opus na kontrolu
+    a bezpečnosť, Sonnet na QA, UI, UX, produkt). Vlastné skills `guguboo-release` a `guguboo-qa-kolo`. Úrovne úloh a Definition of Done: `tim.md`.
+  - **Technické zákazy** v `.claude/settings.json` (push do `main`, force push, `reset --hard`, `clean`, `branch -D`, `npx`, `npm install`; agenti
+    nespúšťajú ďalších agentov). Úprava nastavení Claude sa vždy pýta.
+  - **CLAUDE.md načítava `pravidla.md` (prehľad platných pravidiel) a `tim.md` namiesto celého `rozhodnutia.md`** (~100 KB → ~15 KB pri každom štarte
+    relácie aj agenta). Prehľad nezávisle porovnal `guguboo-product-strategist` s celým záznamom (doplnených 15 bodov).
+  - **Autopush ostáva** (Samo: „nechať“). **Push do `v2` po testoch ako doteraz**; `main` len so Samovým súhlasom.
+  - Matej informovaný (issue #25) a požiadaný o ochranu vetvy `main` na GitHube.
+  - Po nezávislej kontrole konfigurácie: zákaz pushu do `main` v každom tvare (aj `-q`, `-C`), force push aj cez `+`, mazanie vetiev na GitHube;
+    QA a architekt bez Bash (kontrolóri len čítajú); `doubt-driven-development` používa len orchestrátor; `guguboo-release` len hlavná relácia;
+    úprava agentov, skills a nastavení sa vždy pýta; `.claude/serve.ps1` je v repe. Zápis má len UI dizajnér (prototypy, do worktree zo zadania).
+
 ## 2026-12-04 – Samo (Master 4.8: výraznejšie karty – variant B „Kontrast plôch“)
 - **Samo:** rámčeky splývajú s pozadím a appka pôsobí „porozhadzovane“. UI dizajnér pripravil `guguboo-master/prototyp-karty.html`
   (skutočná appka, 7 obrazoviek, deň aj noc) so 4 variantmi: A jemný zdvih (výraznejší okraj a tieň), B kontrast plôch, C skupiny (riadky v jednej

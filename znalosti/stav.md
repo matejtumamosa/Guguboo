@@ -9,8 +9,10 @@ _Naposledy aktualizované: 4. 12. 2026 (Claude – Master 4.8)_
 - **Master 4.8 – výraznejšie karty** (Samo 4. 12., variant B z `guguboo-master/prototyp-karty.html`): stránka o odtieň tmavšia (`#f4eff4`, noc `#0b0e18`),
   karty biele (noc `#20263a`), jeden recept okraja a tieňa. Testy: „Kontrola 4.8“. CACHE `guguboo-m-app-4.8`.
 - **Master 4.7.1:** „Nepamätám si PIN“ len text, Profil bábätka v noci tmavý, domov bez obdĺžnika za pozdravom.
-- **Rozpracované (4. 12.):** audit AI tímu a Agent Skills (fáza 1 hotová, čaká na Samovo schválenie – nič nenainštalované ani nezmenené).
-  Na rozhodnutie: autopush hook, push do `v2`, nastavenie GitHubu (Matej); CLAUDE.md načítava celé `rozhodnutia.md` (~35 tis. tokenov pri každom štarte).
+- **AI tím (4. 12., vetva `agent-skills-integration`, do `v2` až po Samovom schválení výsledkov):** 9 agentov (nový Code Reviewer,
+  analytik zlúčený so stratégom), 8 skills z addyosmani/agent-skills 0.6.19 (upravené, bez pluginu) + vlastné `guguboo-release`, `guguboo-qa-kolo`,
+  zákazy v `.claude/settings.json`, CLAUDE.md načítava `pravidla.md` + `tim.md` namiesto celého `rozhodnutia.md`. Postup: `znalosti/tim.md`.
+  **Ostáva:** Matej – ochrana vetvy `main` na GitHube (issue #25); praktické overenie troma skúšobnými úlohami.
 - **Master 4.7 – Nastavenia a profil pod ☰** (Samo 3. 12., prototyp `guguboo-master/prototyp-nastavenia.html`, pozri `rozhodnutia.md`): ☰ na domove
   otvorí rozcestník Profil (Tvoj profil, Profil bábätka) · Nastavenia (Čo sledujem v kruhu, Záloha a appka, Zmeniť PIN, Počty používania, Jazyk) ·
   Informácie (Daj nám vedieť, Časté otázky, Ukázať prehliadku, Ochrana súkromia), Zamknúť appku, Vymazať všetky údaje a pätka s verziou.

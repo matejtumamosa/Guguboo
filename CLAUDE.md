@@ -14,7 +14,8 @@ Guguboo je slovenská webová appka pre tehotenstvo, prvé roky s bábätkom a r
 | `guguboo-v2/` | Staršia beta (V2 2.x). Meniť len keď o to niekto výslovne požiada. |
 | `guguboo-v2-upratanie/` | Len kópia na pozretie – tu nepracovať (pozri jej `README.md`). |
 | koreň repa (`index.html`, `app.html`, `v5-*.js`…) | Staršia verzia; bez dohody nemeniť. |
-| `znalosti/` | Spoločné znalosti: dizajn, rozhodnutia, `stav.md` (kde sme skončili). |
+| `znalosti/` | Spoločné znalosti: `pravidla.md` (platné pravidlá), `tim.md` (AI tím a postup), dizajn, rozhodnutia, `stav.md` (kde sme skončili). |
+| `.claude/agents/`, `.claude/skills/` | AI tím: agenti (kontrola, testy, dizajn…) a pracovné postupy – pozri `znalosti/tim.md`. `.claude/settings.json` = technické zákazy pre Claude. |
 | `guguboo-master/prototyp-*.html` | Schválené prototypy (kruh, úvod) – vzor pre appku, appka na ne neodkazuje. |
 | `guguboo-master/web.html`, `sukromie.html`, `dakujeme.html` | Náhľad webu guguboo.com (zatiaľ nenasadený namiesto koreňového `index.html`). |
 | `guguboo-v2/docs/00-audit-a-plan.md` | Produktový plán a rozhodnutia Samuela z 28. 9. 2026. |
@@ -26,6 +27,7 @@ Náhľad (vetva `v2`, Netlify, za prihlásením):
 ## Postup práce
 
 - Na začiatku prečítaj `znalosti/stav.md`, na konci práce ho aktualizuj.
+- Úrovne úloh (jednoduchá / stredná / komplexná), kedy zapojiť agentov a Definition of Done: `znalosti/tim.md`.
 - Pracuje sa vo vetve **`v2`**. Push do nej Netlify sám nasadí do minúty-dvoch. Vetva `main` je stará –
   ak je priečinok na `main`, upozorni a nepokračuj.
 - Na appke robíme dvaja: **pred úpravou vždy stiahni najnovšiu `v2`** (`git pull --rebase`).
@@ -39,7 +41,8 @@ Náhľad (vetva `v2`, Netlify, za prihlásením):
 - Pred pushom over zmenu lokálne v prehliadači (stačí ľubovoľný statický server v koreni repa),
   pred aj po pôrode, na šírke mobilu (375 px, aj nízka obrazovka 375 × 667), cez deň aj v noci,
   a skontroluj konzolu.
-- Commit a push robí človek (GitHub Desktop) alebo Claude len po jeho súhlase. Po úpravách napíš text do Summary.
+- Commit a push robí človek (GitHub Desktop) alebo Claude po jeho súhlase. Samo súhlasí trvalo s pushom do `v2` po testoch (4. 12. 2026);
+  do `main` (guguboo.com) len cez PR s jeho súhlasom. Po úpravách napíš text do Summary.
 - Každé nové rozhodnutie o dizajne, textoch alebo postupe zapíš do `znalosti/rozhodnutia.md`.
 
 ## Verzie a cache
@@ -80,5 +83,9 @@ zmluvy ani financie.
 
 ## Znalosti
 
+@znalosti/pravidla.md
+@znalosti/tim.md
 @znalosti/dizajn.md
-@znalosti/rozhodnutia.md
+
+Záznam všetkých rozhodnutí je v `znalosti/rozhodnutia.md` (najnovšie hore, ~100 KB) – od 4. 12. 2026 sa nenačítava automaticky.
+Pri práci v nejakej oblasti si v ňom vyhľadaj podrobnosti. Nové rozhodnutie zapíš navrch; ak mení platné pravidlo, uprav aj `pravidla.md`.

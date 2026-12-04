@@ -1,6 +1,6 @@
 ---
 name: guguboo-release
-description: Vydanie novej verzie appky Guguboo Master (Master X.Y alebo X.Y.Z) – číslo verzie, ?v= súborov, CACHE service workera, testy, kontrola v prehliadači, zápis do znalostí, commit, zlúčenie z worktree a push do vetvy v2. Použi vždy, keď je zmena v guguboo-master/ hotová a má ísť na náhľad.
+description: Len hlavná relácia (orchestrátor), nikdy subagent. Vydanie novej verzie appky Guguboo Master (Master X.Y alebo X.Y.Z) – číslo verzie, ?v= súborov, CACHE service workera, testy, kontrola v prehliadači, zápis do znalostí, commit, zlúčenie z worktree a push do vetvy v2. Použi vždy, keď je zmena v guguboo-master/ hotová a má ísť na náhľad.
 ---
 
 # Vydanie verzie Guguboo Master

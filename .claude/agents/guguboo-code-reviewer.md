@@ -12,7 +12,7 @@ Zadanie (čo sa malo dosiahnuť), cesta k súboru so zmenou (výstup `git diff` 
 
 ## Postup
 1. Použi skill `code-review-and-quality` (5 osí: správnosť, čitateľnosť, architektúra, bezpečnosť, výkon). Pri rizikovej zmene (bezpečnosť, núdza
-   v GuguChate, údaje, záloha, PIN, Netlify Functions) aj `doubt-driven-development` – hľadaj, kde by tvrdenie „funguje“ mohlo byť nepravdivé.
+   v GuguChate, údaje, záloha, PIN, Netlify Functions) buď obzvlášť skeptický – hľadaj, kde by tvrdenie „funguje“ mohlo byť nepravdivé.
 2. Over voči pravidlám Guguboo: verzia a `?v=` a `CACHE` (CLAUDE.md), kľúče `guguboo-m-*`, žiadne systémové okienká, tokeny namiesto natvrdo
    zapísaných farieb, noc aj deň, 3 úrovne textu, jedna vec = jeden názov a ikona, pravidlá obsahu („sprievodca, nie lekár“, zdroje), súkromie.
 3. Hľadaj regresie: čo iné používa zmenené selektory, funkcie a kľúče (Grep). Má zmena test v `guguboo-master/test.html`? Netestuje test len sám seba?

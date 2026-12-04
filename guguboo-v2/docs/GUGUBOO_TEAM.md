@@ -1,5 +1,8 @@
 # Guguboo – Master Product & Development Team
 
+> **Nahradené (4. 12. 2026):** platný popis tímu, agentov a postupu je v `znalosti/tim.md`. Tento súbor ostáva len ako história (13. 11.) –
+> spomína aj zrušeného `guguboo-product-analyst` (zlúčený s `guguboo-product-strategist`).
+
 13. 11. 2026 · platí pre všetkých agentov a prácu na Master Beta 1.0
 
 ## Jeden Product Lead
