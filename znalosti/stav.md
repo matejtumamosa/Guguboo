@@ -9,6 +9,9 @@ _Naposledy aktualizované: 4. 12. 2026 (Claude – Master 4.9)_
 - **Zhodnotenie trhu a zákazníčok (4. 12.):** `znalosti/zhodnotenie-trhu-2026-12-04.md` – verdikt (nika, malý trh), čo brzdí (obchody s appkami,
   appka sa sama neozve, chýba Umami ID, strata údajov, partner), poradie zlepšení, možnosti zarábania (najreálnejšie B2B partneri), čo zistiť v teste.
   Odporúčanie, nie rozhodnutie – čaká na Sama a Mateja (úloha na GitHube).
+- **Odporúčanie na ďalší vývoj (4. 12.):** `znalosti/odporucanie-vyvoj-2026-12-04.md` – upozornenia (priorita Sama: kalendár hneď, Web Push so
+  serverom „budík“ bez údajov po rozhodnutí Mateja, v obchode bez servera), Najbližšie týždne, ochrana údajov, partner, úvod, GuguChat, Európa,
+  čo chýba do spustenia, poradie a zoznam rozhodnutí na stretnutie Sama a Mateja.
 - **Master 4.9 – záložky = čo je teraz** (Samo 4. 12., `prototyp-vsetko.html` P1): Bábätko / Mama / Rodina ukazujú 4–6 vecí podľa obdobia + riadok
   „Všetko v … ›“ (skupina navrchu Všetko); Všetko vyzerá ako v 4.8.1 (mriežku, návrhy a pole Samo po ukážke zamietol), výška do 92 %; Čas pre teba
   v Mame jeden riadok s čipmi; kartička Kontrola po pôrode v 28.–55. dni; Rodina pred pôrodom aj s Úradmi a dokladmi; GuguChat podľa novej navigácie
