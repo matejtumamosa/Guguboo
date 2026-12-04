@@ -15,6 +15,8 @@ zmení platné pravidlo, zapíš ho do `rozhodnutia.md` a uprav aj tento súbor.
 - 5 pilierov: vývoj bábätka · každodenná starostlivosť a aktivity · emócie a spomienky · úrady a financie · GuguChat. Hodnotné emocionálne funkcie
   neodstraňovať kvôli minimalizmu. Cieľová skupina: najmä prvorodičky; appku používa mama aj partner.
 - **Rozsah: tehotenstvo a 1. rok bábätka.** Obdobie od 1 roka až po spustení (náklady pomenovať zvlášť).
+- **Smer (Samo 4. 12.): celoeurópska appka** – Slovensko → Česko → ďalšie krajiny; úrady a dávky v každej krajine s miestnym partnerom; cieľ appka
+  v App Store a Google Play. Nové texty a obsah krajiny písať tak, aby sa dali oddeliť (preklady, úrady, sumy, zdroje, núdzové čísla).
 - Pohyby bábätka sa nepočítajú (NHS: „You do not need to count…“); Pitný režim bez cieľa; Odsávanie bez predvoleného množstva; umelé mlieko bez
   teploty a pomeru (podľa návodu na balení + spoločné body NHS); kofeín a ryby len „NHS uvádza…“.
 - Týždeň tehotenstva = dovŕšené týždne (39+0 až 39+6 = „39. týždeň“), jeden výpočet v `journey-engine.js`; vek bábätka v kalendárnych dňoch.

@@ -3,6 +3,14 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-04 – Samo (smer: celoeurópska appka, appka v obchodoch)
+- **Guguboo má byť celoeurópske:** začíname Slovenskom, potom Česko, potom ďalšie krajiny. Úrady a dávky sú v každej krajine iné – riešenie
+  podľa Sama: **spojiť sa s partnerom v danej krajine** (dodá a overí miestny obsah). Zdravotný obsah (NHS, CDC, WHO) je spoločný.
+- **Smer: plnohodnotná appka v App Store a Google Play** (dnes len PWA cez prehliadač).
+- Dôsledok (orchestrátor): appka dnes nemá jazykovú ani krajinovú vrstvu – texty sú napevno po slovensky v kóde (`v5-mobile.js` 655 KB,
+  `guguchat.js`), úrady, sumy, zdroje a čísla (155 / 112) sú slovenské. Pred Českom treba oddeliť texty (preklady) a obsah krajiny (úrady, sumy,
+  zdroje, núdzové čísla, partner a dátum overenia). Podklad: `znalosti/zhodnotenie-trhu-2026-12-04.md`. Kedy a ako, rozhodne Samo (s Matejom pri dátach).
+
 ## 2026-12-04 – Samo (Master 4.9: navigácia „Plocha + Knižnica“ – záložka = čo je teraz, Všetko = všetky funkcie)
 - **Problém (Samo):** Všetko (úchyt lišty) obsahovalo to isté ako záložky Bábätko / Mama / Rodina, nešlo až hore a v Mame bola navrchu veľká karta
   Čas pre teba. **Model ako iPhone** (Samo: „plocha ukazuje vybrané appky a Knižnica appiek všetky – toto je správne smerovanie“; „jednoduchosť nájdenia
