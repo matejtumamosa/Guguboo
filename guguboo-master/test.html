@@ -2748,6 +2748,31 @@
           }
           eq(out, [], "Jazyk");
         },
+        "M1 (skúška 4. 12.): Profil bábätka – vybraná voľba každého výberu (Pohlavie, Obdobie, Veľkosť plienky) sa zmestí do poľa celá (375 a 320 px, pred aj po pôrode, písmo 16 px); Pohlavie = Neuvádzať (hodnota '') · Dievčatko · Chlapček": async () => {
+          const out = [];
+          for (const kind of ["po", "pred"]) for (const width of [375, 320]) {
+            const app = await bootApp(seed(kind), { width, height: 667 });
+            try {
+              const { doc, win } = app;
+              try { await doc.fonts.ready; } catch (_) { /* nič */ }
+              win.GugubooV5.openFeature("profiles"); await sleep(400);
+              doc.querySelector("[data-v5-profile-tab='child']")?.click(); await sleep(400);
+              const s = await waitFor(() => doc.querySelector("#v5ChildSex"));
+              assert(s, kind + ": chýba výber Pohlavie");
+              eq([...s.options].map(o => [o.value, o.text]), [["", "Neuvádzať"], ["girl", "Dievčatko"], ["boy", "Chlapček"]], kind + ": voľby Pohlavie");
+              doc.querySelectorAll("#v5Profiles select").forEach(sel => {
+                if (!isVisible(sel)) return;
+                const cs = win.getComputedStyle(sel), c = doc.createElement("canvas").getContext("2d");
+                c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+                const free = sel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 24; // ~24 px šípka výberu (Chromium)
+                [...sel.options].forEach(o => { const w = c.measureText(o.text).width; if (w > free) out.push(kind + " " + width + " px #" + sel.id + ": „" + o.text + "“ " + Math.round(w) + " px > " + Math.round(free) + " px"); });
+                if (parseFloat(cs.fontSize) < 16) out.push(kind + " " + width + " px #" + sel.id + ": písmo " + cs.fontSize);
+              });
+              eq(app.errors, [], "chyby v konzole");
+            } finally { app.remove(); }
+          }
+          eq(out, [], "výbery v Profile bábätka");
+        },
         "B1 (4.8): domov – stránka #f4eff4 / v noci #0b0e18, karta „Dnes stačí jedno“ biela / #20263a a odlíši sa od stránky (deň ≥ 1,1 : 1, noc ≥ 1,25 : 1)": async () => {
           const hex = c => "#" + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
           const ratio = (a, b) => (Math.max(lumOf(a), lumOf(b)) + .05) / (Math.min(lumOf(a), lumOf(b)) + .05);
