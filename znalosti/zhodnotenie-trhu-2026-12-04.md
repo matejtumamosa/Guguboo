@@ -106,7 +106,7 @@ Obchod rieši, ako sa k appke mama dostane. Samotná appka má tieto medzery (zo
 5. **Úvod:** pozývací kód + 3 otázky + povinný PIN. V obchode kód odpadne; povinný PIN hneď na začiatku je možné miesto, kde mamy odpadnú – zmerať v teste.
 6. **GuguChat** často odpovie „Na toto zatiaľ nemám overenú odpoveď“ – môže sklamať. AI verzia ako navigátor po teste (podľa plánu).
 7. **Základ pre Európu a obchod (technický dlh):** všetky texty sú napevno po slovensky v kóde (`v5-mobile.js` 655 KB, jeden súbor s mnohými
-   vrstvami opráv; CSS s vynútenými pravidlami `!important`). Pred Českom treba: (a) **texty do jazykových súborov** (preklady), (b) **obsah krajiny**
+   vrstvami opráv; CSS s vynútenými pravidlami `!important`). Pred Českom treba: (a) **texty do jazykových súborov** (preklady), (b) **obsah krajiny** (úrady a dávky už sú v samostatných súboroch `guguboo-v2/content/life-admin-sk.js`, `dieta-sk.js` s kľúčmi `sk.*` a strážením zmien v zdrojoch – dobrý základ; zvyšok ako núdzové čísla, prehliadky a očkovanie ešte nie)
    ako dáta (úrady, sumy, zdroje, partner, dátum overenia, núdzové čísla), (c) rozdeliť veľký súbor na menšie časti, aby sa appka dala bezpečne
    rozvíjať a testovať. Je to najväčšia technická práca – oplatí sa ju spraviť **spolu s prechodom do obchodu**, nie potom.
 

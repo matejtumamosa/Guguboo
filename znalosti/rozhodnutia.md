@@ -8,7 +8,7 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   podľa Sama: **spojiť sa s partnerom v danej krajine** (dodá a overí miestny obsah). Zdravotný obsah (NHS, CDC, WHO) je spoločný.
 - **Smer: plnohodnotná appka v App Store a Google Play** (dnes len PWA cez prehliadač).
 - Dôsledok (orchestrátor): appka dnes nemá jazykovú ani krajinovú vrstvu – texty sú napevno po slovensky v kóde (`v5-mobile.js` 655 KB,
-  `guguchat.js`), úrady, sumy, zdroje a čísla (155 / 112) sú slovenské. Pred Českom treba oddeliť texty (preklady) a obsah krajiny (úrady, sumy,
+  `guguchat.js`), úrady a dávky sú už v samostatných súboroch `sk` (`guguboo-v2/content/`), ale núdzové čísla (155 / 112), prehliadky a zdroje sú napevno slovenské. Pred Českom treba oddeliť texty (preklady) a obsah krajiny (úrady, sumy,
   zdroje, núdzové čísla, partner a dátum overenia). Podklad: `znalosti/zhodnotenie-trhu-2026-12-04.md`. Kedy a ako, rozhodne Samo (s Matejom pri dátach).
 
 ## 2026-12-04 – Samo (Master 4.9: navigácia „Plocha + Knižnica“ – záložka = čo je teraz, Všetko = všetky funkcie)
