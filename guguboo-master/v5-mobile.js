@@ -3068,6 +3068,30 @@
       : (days <= 42 ? ["records", "care", "administration", "help"] : days < 365 ? ["month", "records", "sounds", days >= 120 ? "teeth" : "activities"] : ["month", "activities", "childBook", "calendar"]);
     return { groups: [["Bábätko", baby], ["Mama", mama], ["Rodina", rod]], extra, chips };
   }
+  // ——— Master 4.9 (Samo 4. 12., prototyp-vsetko.html – P1): záložka = „plocha“, Všetko = „knižnica“ ———
+  // Záložka Bábätko / Mama / Rodina ukazuje len 4–6 vecí dôležitých v tomto období + posledný riadok „Všetko v … ›“.
+  // Výber je redakčný (podľa obdobia), nič nehodnotí; položky sú odkazy na funkcie z katalógu (rovnaký názov, ikona aj akcia).
+  // Čo katalóg v danom období nemá, vynechá sa. Katalóg sa nemení – všetko ostáva vo Všetko aj v hľadaní.
+  const G2_ALL_IN = { "Bábätko": "Všetko v Bábätku", "Mama": "Všetko v Mame", "Rodina": "Všetko v Rodine" };
+  function g2HubIds(area) {
+    const expecting = state.profile.status === "expecting";
+    const week = g2qWeek();
+    const months = babyAge()?.months ?? 0;
+    if (area === "Bábätko") return expecting
+      ? ["babySize", "moves", "questions", "pregnancy", "birth" /* v katalógu od 37. t. */]
+      : ["records", "care", "childBook", "month", months >= 4 ? "activities" : "sounds" /* do 4. mesiaca Spánok a zvuky, potom Aktivity */];
+    if (area === "Rodina") return expecting
+      ? ["plan", "calendar", "administration" /* Master 4.9 (UX S6): materské a doklady sú pred pôrodom hlavná téma */, "shopping", week < 14 ? "announce" : "" /* ako návrh v hľadaní (do 14. t.) */]
+      : ["plan", "calendar", "administration", "memories", "shopping"];
+    return expecting ? ["me", "water", "help", "body", "troubles", week >= 20 ? "beforeBirth" : ""] : ["me", "water", "help", "troubles"];
+  }
+  function g2HubItems(area) {
+    const cat = g2Catalog();
+    const pool = [...((cat.groups.find(([group]) => group === area) || [, []])[1]), ...cat.extra.filter(item => item.group === area)];
+    return g2HubIds(area).filter(Boolean).map(id => pool.find(item => item.id === id)).filter(Boolean);
+  }
+  // Posledný riadok záložky – otvorí Všetko s rozbalenou touto skupinou navrchu (ostatné zbalené).
+  const g2AllInRow = area => "<button type='button' class='g2-all-in' data-g2-all-group='" + area + "'><span class='g2-all-in-ic' aria-hidden='true'>" + icon("grid") + "</span><span>" + G2_ALL_IN[area] + "</span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>";
   function g2Lev(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
     let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -3103,7 +3127,11 @@
     const cat = g2Catalog();
     const q = normalized(query).trim();
     if (!q) {
-      return cat.groups.map(([group, items]) => "<section class='g2-sec g2-sec-" + G2_GROUP[group] + "' aria-label='" + group + "'><h3><span class='g2-sec-ic' aria-hidden='true'>" + icon(group === "Bábätko" ? "baby" : group === "Mama" ? "mama" : "family") + "</span>" + group + "</h3>" +
+      // Master 4.9 (Samo 4. 12., po ukážke mriežky: „tu to bolo prehľadnejšie a krajšie“): Všetko vyzerá ako v 4.8.1 – všetky funkcie
+      // v skupinách Bábätko · Mama · Rodina, dlaždice v 2 stĺpcoch, bez poľa, návrhov a zbaľovania. Z „Všetko v X ›“ je skupina X navrchu.
+      const focus = drawerFocus && cat.groups.some(([group]) => group === drawerFocus) ? drawerFocus : "";
+      const groups = focus ? [...cat.groups.filter(([group]) => group === focus), ...cat.groups.filter(([group]) => group !== focus)] : cat.groups;
+      return groups.map(([group, items]) => "<section class='g2-sec g2-sec-" + G2_GROUP[group] + "' aria-label='" + group + "'><h3><span class='g2-sec-ic' aria-hidden='true'>" + icon(group === "Bábätko" ? "baby" : group === "Mama" ? "mama" : "family") + "</span>" + group + "</h3>" +
         // Master 4.2.3 (Samo 29. 11.): Nálada a spánok / podpora = dlaždica ako ostatné (bez šípky a podnadpisu), na celú šírku navrchu Mamy.
         "<div class='g2-tiles'>" + (group === "Mama" ? g2Btn(items[0], "g2-tile g2-help") : "") + items.filter(item => item.id !== "help").map(item => g2Btn(item, "g2-tile")).join("") + "</div></section>").join("") +
         "<div class='g2-drawer-foot'><button type='button' data-g2-go data-v5-urgent>Kontakty na pomoc</button><button type='button' data-g2-go data-v5-feature='profiles'>Nastavenia a profil</button></div>" + (window.GugubooV2?.betaFooterHtml?.() || ""); // beta poznámka a spätná väzba (presunuté z domova)
@@ -3182,6 +3210,10 @@
     }).join("");
   }
 
+  // Master 4.9: stav Všetko – len v pamäti (žiadny nový kľúč úložiska). drawerFocus = skupina otvorená z „Všetko v X ›“ (navrchu;
+  // "" = z lišty, poradie Bábätko · Mama · Rodina); drawerScrollTop = miesto, kam sa vráti krok späť.
+  let drawerFocus = "";
+  let drawerScrollTop = 0;
   // Zásuvka (upratanie 2.36): skupiny podľa oblastí namiesto kariet Praktické / Spomienky.
   function renderDrawer() {
     const scroll = byId("v5DrawerScroll");
@@ -3224,10 +3256,11 @@
       ? (expecting ? (pregnancyWeek ? pregnancyWeek + ". týždeň tehotenstva" : "Tehotenstvo") : age?.label && !age.invalid ? age.label : "")
       : MASTER ? "" : "Momenty, kalendár, nákup a úrady";
     if (MASTER) {
-      // Master 1.7 (S10, S11): hub má rovnaký obsah ako zásuvka Všetko (g2Catalog), ikony vo farbe oblasti;
-      // bez druhého nadpisu – názov je v hlavičke okna, pod ňou len krátky riadok (napr. týždeň).
+      // Master 1.7 (S10, S11): ikony vo farbe oblasti; bez druhého nadpisu – názov je v hlavičke okna, pod ňou len krátky riadok (napr. týždeň).
+      // Master 4.9 (Samo 4. 12.): záložka = „plocha“ – len vybrané veci na teraz (g2HubItems), posledný riadok „Všetko v … ›“.
+      // Predtým (od 1.7) celý katalóg skupiny – to isté ako Všetko (duplicita).
       const area = baby ? "Bábätko" : "Rodina";
-      const items = (g2Catalog().groups.find(([title]) => title === area) || [, []])[1];
+      const items = g2HubItems(area);
       const g = G2_GROUP[area];
       target.innerHTML = [
         subtitle ? "<p class='g2-hub-sub'>" + escapeHtml(subtitle) + "</p>" : "",
@@ -3238,7 +3271,8 @@
           ? "<div class='g2-rec-row'><button type='button' class='g2-hub-row g2-" + g + "' " + item.attrs + "><span class='v5-icon'>" + icon(item.ic) + "</span><span><strong>" + escapeHtml(item.label) + "</strong><small>" + escapeHtml(item.sub) + "</small></span></button>" +
             "<button type='button' class='g2-rec-plus' data-v5-open-record aria-label='Nový záznam'>" + icon("plus") + "</button></div>"
           : "<button type='button' class='g2-hub-row g2-" + g + "' " + item.attrs + "><span class='v5-icon'>" + icon(item.ic) + "</span><span><strong>" + escapeHtml(item.label) + "</strong><small>" + escapeHtml(item.sub) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>").join(""),
-        "</div>"
+        "</div>",
+        g2AllInRow(area)
       ].join("");
       return;
     }
@@ -4209,18 +4243,27 @@
     window.GugubooV2?.openChat?.(q);
   });
 
-  function openDrawer() {
+  // Master 4.9 (Samo 4. 12.): openDrawer() z lišty = poradie Bábätko · Mama · Rodina; openDrawer("Mama") z „Všetko v Mame ›“ = Mama
+  // navrchu. reopenDrawer() = krok späť do Všetko (systém okien) – rovnaké poradie aj miesto ako pred odchodom.
+  function openDrawer(group) {
+    drawerFocus = typeof group === "string" && G2_ALL_IN[group] ? group : "";
+    drawerScrollTop = 0;
+    showDrawer(0);
+  }
+  function reopenDrawer() { showDrawer(drawerScrollTop); }
+  function showDrawer(scrollTop) {
     renderDrawer();
     const overlay = byId("v5DrawerOverlay");
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    byId("v5DrawerScroll").scrollTop = 0;
+    byId("v5DrawerScroll").scrollTop = scrollTop || 0;
     setTimeout(() => byId("v5Drawer").querySelector("[aria-label='Zavrieť']") /* Master 4.0 (Audit T37) */?.focus(), 40);
   }
 
   function closeDrawer() {
     const overlay = byId("v5DrawerOverlay");
+    if (overlay.classList.contains("open")) drawerScrollTop = byId("v5DrawerScroll")?.scrollTop || 0; // Master 4.9: späť do Všetko na to isté miesto
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -5246,7 +5289,13 @@
     const build = window.GUGUBOO_BUILD ? g2SetDate(window.GUGUBOO_BUILD + "T12:00:00") : "";
     const block = (head, items) => "<section class='g2-set-news'><p><strong>" + escapeHtml(head) + "</strong></p><ul>" + items.map(t => "<li>" + escapeHtml(t) + "</li>").join("") + "</ul></section>";
     return [
-      block("Verzia 4.7" + (build ? " · " + build : ""), [
+      // Master 4.9 (Kontrola N7, UX N4): nová navigácia – záložka = čo je dôležité teraz, Všetko = všetky funkcie.
+      block("Verzia 4.9" + (build ? " · " + build : ""), [
+        "Bábätko, Mama a Rodina ukazujú len to, čo je dôležité teraz. Ostatné nájdeš vo Všetko – ťukni na „Všetko v …“ dole v záložke alebo potiahni spodnú lištu nahor.",
+        "Vo Všetko sú všetky funkcie pokope – skupina, z ktorej prídeš, je navrchu.",
+        "Kontrola po pôrode sa v Mame ukáže v čase, keď sa blíži."
+      ]),
+      block("Verzia 4.7", [
         "Nastavenia a profil sú na jednom mieste – pod tlačidlom s tromi čiarkami na domove. Je tu aj Záloha a appka a Daj nám vedieť (v Rodine už nie sú).",
         "Termín pôrodu opravíš hneď navrchu v Profile bábätka.",
         "Nové: Časté otázky, Ochrana súkromia a Zamknúť appku."
@@ -5928,6 +5977,17 @@
   let mamaSection = "home";
   let mamaWeek = 0;
   let mamaFromLink = false; // podsekcia otvorená odkazom z inej obrazovky → šípka späť vráti tam
+  // Master 4.9 (Kontrola V1): časť Mamy sa dá otvoriť priamo (GuguChat) – riadok (Jedlo a pohyb, Kontrola po pôrode)
+  // už nemusí byť v záložke Mama, kde by sa naň dalo ťuknúť.
+  function openMamaSection(section, week) {
+    mamaSection = section || "home";
+    mamaWeek = Number(week) || 0;
+    mamaFromLink = currentView() !== "v5Mama";
+    if (currentView() !== "v5Mama") routeTo("v5Mama");
+    renderMama();
+    if (byId("v5Mama")) byId("v5Mama").scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
   function renderMama() {
     const target = byId("v5MamaContent");
     if (!target) return;
@@ -6054,30 +6114,54 @@
       return "<button type='button' data-v5-feature='period'><span class='v5-icon'>" + icon("calendarDots") + "</span><span><strong>Menštruačný kalendár</strong><small>" + escapeHtml(sub) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>";
     };
     const row = (sectionId, iconName, title, sub) => "<button type='button' data-v2-mama-section='" + sectionId + "'><span class='v5-icon'>" + icon(iconName) + "</span><span><strong>" + escapeHtml(title) + "</strong><small>" + escapeHtml(sub) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>";
+    // Master 4.9 (Samo 4. 12.): kartička „teraz“ len pri udalosti s dátumom – Kontrola po pôrode v 5.–8. týždni (28.–56. deň od narodenia).
+    // Termín = narodenie + 42 dní (ako v časti Kontrola po pôrode a v Kalendári). Ťuk otvorí to isté ako riadok Kontrola po pôrode.
+    // Vtedy sa Kontrola neukáže aj ako riadok; mimo tohto obdobia je len vo Všetko. Iné kartičky nie sú.
+    const checkCard = (() => {
+      if (!MASTER || expecting || !content || !state.profile.birth) return "";
+      const days = babyAge()?.days;
+      // Master 4.9 (Kontrola N5): 28.–55. deň = 5.–8. týždeň (56. deň už podnadpis Mamy volá „9. týždeň po pôrode“).
+      if (!Number.isFinite(days) || days < 28 || days > 55) return "";
+      const date = new Date(state.profile.birth + "T12:00:00");
+      date.setDate(date.getDate() + 42);
+      const left = 42 - days, dm = date.getDate() + ". " + (date.getMonth() + 1) + ".";
+      // Master 4.9 (Kontrola S2): od 42. dňa bez „dnes“ a „pred N dňami“ – termín slúži na načasovanie, nepôsobí ako zmeškaný.
+      const when = left > 0 ? "o " + skCount(left, "deň", "dni", "dní") : "6 týždňov po pôrode";
+      return "<button type='button' class='g2-now-card' data-v2-mama-section='check'><span class='v5-icon' aria-hidden='true'>" + icon("stethoscope") + "</span><span class='g2-now-text'><strong>Kontrola po pôrode</strong><small>" + escapeHtml(when + " · " + dm) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>";
+    })();
+    // Master 4.9 (Samo 4. 12.): záložka Mama = „plocha“ – len vybrané riadky (g2HubIds) a posledný riadok „Všetko v Mame ›“.
+    // Predtým (Master 1.7 S10) rovnaké položky ako skupina Mama vo Všetko. Riadky, ktoré tu už nie sú (Jedlo a pohyb, Menštruačný kalendár,
+    // Môj súkromný denník, Kontrola po pôrode mimo 5.–8. týždňa), ostávajú definované nižšie – sú vo Všetko a v hľadaní.
+    const mamaRows = {
+      // Master 1.7 (S10): „Nálada a podpora“ (Master 3.0, predtým „Keď je mi ťažko“) v tehotenstve, po pôrode Nálada a spánok.
+      help: () => expecting ? (MASTER ? "<button type='button' data-g2-chat='Potrebujem pomoc a podporu'><span class='v5-icon'>" + icon("moodBubble") + "</span><span><strong>Nálada a podpora</strong><small>Pocity, únava, opora</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" : "")
+        : content ? row("mood", "moodBubble" /* Master 4.2 (Samo, návrh 3A) */, "Nálada a spánok", "Pocity, únava, opora") : "",
+      body: () => expecting && size?.you ? row("body", "mama", "Tvoje telo" /* Master 4.0 (Audit T66) */, Math.max(4, currentWeek) + ". týždeň") : "",
+      troubles: () => !content ? "" : expecting ? row("troubles", "leaf", "Čo je bežné", "Telo, spánok, trávenie")
+        : row("troubles", "mama" /* Master 4.2.4 (QA N2): lotos ako Tvoje telo, nie lístok Čo je bežné */, "Telo po pôrode", "Hojenie, prsia, panvové dno"),
+      food: () => expecting && content ? row("food", "meal", "Jedlo a pohyb", "Čo uvádza NHS") : "",
+      // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame (predtým v Bábätku).
+      beforeBirth: () => MASTER && expecting ? "<button type='button' data-v5-feature='beforeBirth'><span class='v5-icon'>" + icon(features.beforeBirth.icon) + "</span><span><strong>" + escapeHtml(features.beforeBirth.label) + "</strong><small>" + escapeHtml(features.beforeBirth.description) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" : "",
+      check: () => !expecting && content && !checkCard ? row("check", "stethoscope" /* Master 4.2.4 (QA N3) */, "Kontrola po pôrode", "6 týždňov po pôrode") : "",
+      period: () => !expecting && content ? periodRow() : "",
+      privateSpace: () => "<button type='button' data-v5-feature='privateSpace'><span class='v5-icon'>" + icon("lock") + "</span><span><strong>Môj súkromný denník</strong><small>" +
+        (state.v5.diaryLastEntry === todayKey() ? "Dnes zapísané" : "Len pre teba, s PIN-om") + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>"
+    };
+    const mamaIds = MASTER ? g2HubIds("Mama") : ["help", "body", "troubles", "food", "beforeBirth", "check", "period", "privateSpace"];
     target.innerHTML = [
       // Master 1.7 (S11): bez druhého nadpisu („Mama“ je v hlavičke okna) – len krátky riadok o období.
       MASTER ? "<p class='g2-hub-sub'>" + (expecting ? (currentWeek ? currentWeek + ". týždeň tehotenstva" : "Tehotenstvo") : escapeHtml(afterBirth)) + "</p>"
         : "<section class='v2-book-hero v2-mama-hero'><h1>" + escapeHtml(parentDisplayName() || "Mama") + "</h1><p>" + (expecting ? (currentWeek ? currentWeek + ". týždeň tehotenstva" : "Tehotenstvo") : escapeHtml(afterBirth)) + "</p></section>",
+      checkCard,
       // Master 2.1 (Samo 15. 11.): Čas pre teba sa presunul z domova sem – navrchu Mamy, tri časti na jedno ťuknutie.
-      MASTER ? "<section class='g2q-me' aria-label='Čas pre teba'><button type='button' class='g2q-me-head' data-v5-o-section='care'><span><strong>Čas pre teba</strong><small>Malá chvíľa</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button><div class='g2q-me-parts'><button type='button' class='g2r-part g2r-p1' data-g2-ring-part='rest'>" + icon("feather") + "<span>Oddych</span></button><button type='button' class='g2r-part g2r-p2' data-g2-ring-part='body'>" + icon("personTaiChi") + "<span>Telo</span></button><button type='button' class='g2r-part g2r-p3' data-g2-ring-part='sup'>" + icon("handshake") + "<span>Opora</span></button></div></section>" : "",
-      "<div class='v2-mama-water'><span class='v5-icon'>", icon("glassWater"), "</span><button type='button' class='v2-mama-water-open' data-v2-mama-section='water'><strong>Pitný režim</strong>", water.count ? "<small>" + escapeHtml(waterProgressText()) + "</small>" : "" /* Master 3.9 (QA N4): bez „· nastaviť“; Master 4.2.1 (kontrola N6): bez „pridať pohár“ – stačí „+“ */,
-      "</button>",
-      "<button type='button' data-v5-water-add aria-label='Pridať pohár'>" + glyph("plus") + "</button></div>",
+      // Master 4.9 (Samo 4. 12.): jeden riadok – názov a tri čipy Oddych · Telo · Opora vedľa seba (predtým karta s „Malá chvíľa“ a šípkou).
+      MASTER && mamaIds.includes("me") ? "<section class='g2q-me g2q-me-row' aria-label='Čas pre teba'><button type='button' class='g2q-me-head' data-v5-o-section='care'><span><strong>Čas pre teba</strong></span></button><div class='g2q-me-parts'><button type='button' class='g2r-part g2r-p1' data-g2-ring-part='rest'>" + icon("feather") + "<span>Oddych</span></button><button type='button' class='g2r-part g2r-p2' data-g2-ring-part='body'>" + icon("personTaiChi") + "<span>Telo</span></button><button type='button' class='g2r-part g2r-p3' data-g2-ring-part='sup'>" + icon("handshake") + "<span>Opora</span></button></div></section>" : "",
+      !MASTER || mamaIds.includes("water") ? "<div class='v2-mama-water'><span class='v5-icon'>" + icon("glassWater") + "</span><button type='button' class='v2-mama-water-open' data-v2-mama-section='water'><strong>Pitný režim</strong>" + (water.count ? "<small>" + escapeHtml(waterProgressText()) + "</small>" : "") /* Master 3.9 (QA N4): bez „· nastaviť“; Master 4.2.1 (kontrola N6): bez „pridať pohár“ – stačí „+“ */ +
+        "</button><button type='button' data-v5-water-add aria-label='Pridať pohár'>" + glyph("plus") + "</button></div>" : "",
       "<div class='v2-book-tools'>",
-      // Master 1.7 (S10): rovnaké položky ako zásuvka Všetko – aj „Nálada a podpora“ (Master 3.0, predtým „Keď je mi ťažko“) v tehotenstve (po pôrode je to Nálada a spánok).
-      MASTER && expecting ? "<button type='button' data-g2-chat='Potrebujem pomoc a podporu'><span class='v5-icon'>" + icon("moodBubble") + "</span><span><strong>Nálada a podpora</strong><small>Pocity, únava, opora</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" : "",
-      expecting && size?.you ? row("body", "mama", "Tvoje telo" /* Master 4.0 (Audit T66) */, Math.max(4, currentWeek) + ". týždeň") : "",
-      expecting && content ? row("troubles", "leaf", "Čo je bežné", "Telo, spánok, trávenie") : "",
-      expecting && content ? row("food", "meal", "Jedlo a pohyb", "Čo uvádza NHS") : "",
-      // Master 4.2.3 (Samo 29. 11.): Príprava na pôrod patrí Mame – rovnaké položky ako skupina Mama vo Všetko (predtým v Bábätku).
-      MASTER && expecting ? "<button type='button' data-v5-feature='beforeBirth'><span class='v5-icon'>" + icon(features.beforeBirth.icon) + "</span><span><strong>" + escapeHtml(features.beforeBirth.label) + "</strong><small>" + escapeHtml(features.beforeBirth.description) + "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>" : "",
-      !expecting && content ? row("troubles", "mama" /* Master 4.2.4 (QA N2): lotos ako Tvoje telo, nie lístok Čo je bežné */, "Telo po pôrode", "Hojenie, prsia, panvové dno") : "",
-      !expecting && content ? row("check", "stethoscope" /* Master 4.2.4 (QA N3) */, "Kontrola po pôrode", "6 týždňov po pôrode") : "",
-      !expecting && content ? periodRow() : "",
-      !expecting && content ? row("mood", "moodBubble" /* Master 4.2 (Samo, návrh 3A) */, "Nálada a spánok", "Pocity, únava, opora") : "",
-      "<button type='button' data-v5-feature='privateSpace'><span class='v5-icon'>", icon("lock"), "</span><span><strong>Môj súkromný denník</strong><small>",
-      state.v5.diaryLastEntry === todayKey() ? "Dnes zapísané" : "Len pre teba, s PIN-om", "</small></span><b aria-hidden='true'>" + glyph("chevronRight") + "</b></button>",
+      mamaIds.filter(id => mamaRows[id]).map(id => mamaRows[id]()).join(""),
       "</div>",
+      MASTER ? g2AllInRow("Mama") : "",
       "<p class='v5-book-note'>" + escapeHtml(window.G2Safety?.note || "") + "</p>" // Master 4.0 (Audit T115): poistka len z g2-safety.js
     ].join("");
   }
@@ -6943,16 +7027,7 @@
       return;
     }
     const mamaNav = event.target.closest("[data-v2-mama-section]");
-    if (mamaNav) {
-      mamaSection = mamaNav.dataset.v2MamaSection || "home";
-      mamaWeek = Number(mamaNav.dataset.v2MamaWeek) || 0;
-      mamaFromLink = currentView() !== "v5Mama";
-      if (currentView() !== "v5Mama") routeTo("v5Mama");
-      renderMama();
-      if (byId("v5Mama")) byId("v5Mama").scrollTop = 0;
-      window.scrollTo({ top: 0, behavior: "instant" });
-      return;
-    }
+    if (mamaNav) return openMamaSection(mamaNav.dataset.v2MamaSection, mamaNav.dataset.v2MamaWeek);
     const sizeWeek = event.target.closest("[data-v2-size-week]");
     if (sizeWeek) {
       babySizeWeek = Math.max(4, Math.min(42, Number(sizeWeek.dataset.v2SizeWeek) || 20));
@@ -7401,6 +7476,9 @@
     // Master 3.0 (Samo 16. 11.): pole „Hľadaj alebo sa opýtaj“ a lupa (data-g2-ask) otvoria LEN GuguChat s kurzorom v poli; zásuvka Všetko je len zoznam aplikácií.
     if (event.target.closest("[data-g2-ask]")) { closeDrawer(); window.GugubooChat?.open?.(); setTimeout(() => byId("v2ChatInput")?.focus(), 120); return; }
     if (event.target.closest("[data-g2-all]")) return openDrawer();
+    // Master 4.9 (Samo 4. 12.): „Všetko v Mame ›“ v záložke = Všetko s Mamou navrchu.
+    const g2AllGroup = event.target.closest("[data-g2-all-group]");
+    if (g2AllGroup) return openDrawer(g2AllGroup.dataset.g2AllGroup);
     if (event.target.closest("[data-g2-plan-close]")) return closePlan();
     if (event.target.closest("[data-g2-month-close]")) return closeMonth();
     const g2Month = event.target.closest("[data-g2-month]");
@@ -8079,7 +8157,7 @@
   }, 1000);
   // V2: verejné rozhranie pre Journey Engine a GuguChat (guguchat.js), aby nemuseli poznať vnútro v5.
   window.GugubooV5 = {
-    openFeature, routeTo, openHome, openDrawer, openAdaptiveOMenu, openQuickRecord, openChecklistCategory, openUrgentModal, reopenOrganizationMenu,
+    openFeature, routeTo, openHome, openDrawer, reopenDrawer /* Master 4.9: späť do Všetko v rovnakom stave (g2-windows.js) */, openMamaSection, openAdaptiveOMenu, openQuickRecord, openChecklistCategory, openUrgentModal, reopenOrganizationMenu,
     // Master 1.8: spoločný systém okien (g2-windows.js)
     closeDrawer, closeQuickRecord, closeAdaptiveOMenu, cancelAdaptiveOMenu, openPlan, closePlan, openMonth, closeMonth, universalWindowBack, windowCloseAll, currentView,
     // Master 2.7: jeden zoznam otázok pre lekára + okno „Zapísať ako otázku…“ (GuguChat, aktivity, kruh, momenty).

@@ -44,6 +44,11 @@ zmení platné pravidlo, zapíš ho do `rozhodnutia.md` a uprav aj tento súbor.
   každou témou, aj bez diakritiky; pri plači rozlišuje, kto plače (bábätko = pediater + E5, pýtajúci sa = odpoveď o nálade). „Daj nám vedieť“ nie je
   v GuguChate ani v zásuvke hľadania. AI verzia GuguChatu až po testoch, hlavne ako navigátor.
 - **Lišta:** Domov · Bábätko · Mama · Rodina (záložky bez × a späť; druhé ťuknutie zavrie). Úchyt lišty otvorí Všetko. Hľadanie = GuguChat.
+- **Záložka = plocha, Všetko = knižnica (4.9, model iPhone):** záložka ukazuje 4–6 vecí dôležitých v tomto období (`g2HubIds`) + posledný riadok
+  „Všetko v Bábätku / Mame / Rodine ›“ (skupina navrchu); Všetko má všetky funkcie – vzhľad ako v 4.8.1 (dlaždice v 2 stĺpcoch, bez poľa, návrhov
+  a mriežky – Samo ich zamietol ako neupratané).
+  Čo nie je v záložke, je vo Všetko a v hľadaní – nič sa nestráca. Kartička „teraz“ len pri udalosti s dátumom (Kontrola po pôrode v 28.–55. dni).
+  Vety o mieste funkcie (GuguChat, sprievodca) podľa toho, kde naozaj je („vo Všetko v skupine Mama“).
 - **Jedna vec = jeden názov a jedna ikona** všade (domov, lišta, Všetko, hľadanie, sprievodca, GuguChat). V názvoch a ikonách nekomunikujeme negatíva.
 - Plán (Rodina) má hlavné úlohy; pred pôrodom je podrobný zoznam jeden – v Príprave na pôrod (Mama). Oblasti: „Doma“, „Doklady“, „Pôrodnica“.
   Oznámiť tehotenstvo (pred pôrodom) a Kartička narodenia (po pôrode) sú v Pláne → Rodina; v hľadaní otvoria rovno kartičku.

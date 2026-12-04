@@ -1766,3 +1766,53 @@ body.v5-active #v5Header[data-home="true"]::before { content: none !important; }
 :is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-static > span:nth-child(2) > strong { grid-column: 2; grid-row: 1; align-self: end; }
 :is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-static > span:nth-child(2) > small { grid-column: 2 / -1; grid-row: 2; align-self: start; }
 :is(html, #g2n#g2n) body.v5-active #v5Profiles .g2-set-static > .g2-set-val { grid-column: 3; grid-row: 1; align-self: end; }
+
+/* ===== Master 4.9 (Samo 4. 12., prototyp-vsetko.html – variant P1): záložka = „plocha“ =====
+   Záložky Bábätko / Mama / Rodina ukazujú len vybrané veci na teraz + posledný riadok „Všetko v … ›“. Všetko vyzerá ako v 4.8.1.
+   Predpona s 5 id prebije :is(html, #g2k…×5) aj pravidlá písma #g2t. */
+/* „Všetko v Mame ›“ – odkaz (nie karta funkcie): štvorček ikony neutrálny (mimo oblastí), text = Odkaz vo farbe značky */
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-all-in {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin: 8px 0 0; padding: 4px 12px;
+  border: 0 !important; border-radius: 16px; background: transparent !important; box-shadow: none !important; text-align: left; cursor: pointer;
+  color: var(--t-brand, #5f4fb1) !important; font: var(--t-link) !important; letter-spacing: 0 !important;
+}
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-all-in > span:nth-child(2) { flex: 1 1 auto; min-width: 0; font: var(--t-link) !important; color: var(--t-brand, #5f4fb1) !important; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-all-in-ic { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 13px; background: rgba(123, 97, 200, .12); color: #6a4fc4; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active.night .g2-all-in-ic { background: rgba(198, 188, 255, .14); color: var(--t-brand, #c6bcff); }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-all-in-ic svg { width: 20px; height: 20px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-all-in > b { display: grid; place-items: center; color: var(--t-brand, #5f4fb1); }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-all-in > b svg { width: 16px; height: 16px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-all-in:focus-visible { outline: 3px solid var(--v5-brand-dark, #5f4fb1); outline-offset: 2px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active #v5Mama .g2-all-in + .v5-book-note { margin-top: 14px; }
+
+/* Kartička „teraz“ v Mame (len Kontrola po pôrode v 5.–8. týždni) – recept karty 4.8 (plocha --g2-hero, okraj a tieň --g2-card-*) */
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-now-card {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr) 16px; align-items: center; gap: 12px; width: 100%; min-height: 76px; margin: 0 0 12px; padding: 14px;
+  border: 0 !important; border-radius: 22px; text-align: left; cursor: pointer; color: var(--t-ink);
+  background: var(--g2-hero) !important; box-shadow: inset 0 0 0 1px var(--g2-card-line, rgba(91, 76, 132, .1)), var(--g2-card-hi, 0 0 0 0 transparent), var(--g2-card-sh2, 0 6px 16px -6px rgba(58, 44, 83, .1)) !important;
+}
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-now-card > .v5-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--g2-mama-bg) !important; color: var(--g2-mama) !important; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-now-card > .v5-icon svg { width: 24px; height: 24px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-now-text { display: grid; gap: 2px; min-width: 0; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-now-text strong { font: var(--t-main) !important; color: var(--t-ink) !important; letter-spacing: 0 !important; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active:not(.welcome-mode):not(.intro-only) .g2-now-text small { font: var(--t-small) !important; color: var(--t-muted) !important; letter-spacing: 0 !important; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-now-card > b { display: grid; place-items: center; color: var(--t-muted); }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-now-card > b svg { width: 16px; height: 16px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2-now-card:focus-visible { outline: 3px solid var(--v5-brand-dark, #5f4fb1); outline-offset: 2px; }
+
+/* Čas pre teba v Mame = jeden riadok: názov vľavo, tri čipy Oddych · Telo · Opora vpravo (farby čipov ako doteraz, deň aj noc) */
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me.g2q-me-row { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 6px 6px 6px 8px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me-row .g2q-me-head { flex: 1 1 auto; width: auto; min-width: 0; min-height: 56px; padding: 0 4px 0 6px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me-row .g2q-me-parts { flex: 0 0 auto; display: flex; gap: 6px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me-row .g2r-part { width: 64px; min-height: 56px; padding: 6px 2px; border-radius: 16px; gap: 2px; }
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me-row .g2r-part svg { width: 20px !important; height: 20px !important; }
+/* 320 px: vedľa troch čipov sa „Čas pre teba“ nezmestí (prekrýval by Oddych) – názov ide nad čipy v tej istej karte, čipy na celú šírku */
+@media (max-width: 359px) {
+  :is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me.g2q-me-row { flex-wrap: wrap; row-gap: 2px; padding: 4px 8px 8px; }
+  :is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me-row .g2q-me-head { flex: 1 1 100%; min-height: 44px; }
+  :is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me-row .g2q-me-parts { flex: 1 1 100%; }
+  :is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active .g2q-me-row .g2r-part { flex: 1 1 0; width: auto; }
+}
+
+/* Všetko: výška až 92 % (pod bezpečným okrajom iPhonu). Master 4.9 (Samo 4. 12., po ukážke): vzhľad Všetko ostáva ako v 4.8.1 – dlaždice v 2 stĺpcoch, bez poľa, návrhov a mriežky (pôsobili neupratane). */
+:is(html, #g2v#g2v#g2v#g2v#g2v) body.v5-active #v5Drawer.g2-drawer { max-height: min(92dvh, calc(100dvh - env(safe-area-inset-top, 0px) - 8px), 900px) !important; }

@@ -127,6 +127,15 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
   (v Ochrane súkromia). Tvoj profil = `user`, Záloha a appka = `download`, Zamknúť appku = `lock`. Plné bodky v ikone mimo `<g stroke>`
   (`svg.ph [stroke] *` má `fill: none`).
 
+## Všetko a záložky (Master 4.9)
+- **Záložka (plocha):** riadky v recepte karty 4.8 (`--g2-card-*`, `--g2-row-sh`); posledný riadok „Všetko v … ›“ (`.g2-all-in`, ≥ 44 px, ikona `grid`
+  v neutrálnom štvorčeku 40 px – rovnakú ikonu majú Albumy). Kartička „teraz“ (`.g2-now-card`, Kontrola po pôrode) navrchu Mamy: recept karty, ≥ 76 px,
+  nadpis Hlavné, podnadpis Drobné, ikona v štvorčeku 46 px vo farbe Mamy. Čas pre teba = jeden riadok (`.g2q-me-row`): názov Bežné + tri čipy ≥ 44 px
+  vo farbách kruhu Pohody; na 320 px názov nad čipmi.
+- **Všetko:** vzhľad ako v 4.8.1 – dlaždice v 2 stĺpcoch (ikona vo farbe oblasti + názov), Nálada na celú šírku, nadpisy skupín s ikonou, pätka
+  Kontakty na pomoc a Nastavenia a profil. Zmena v 4.9 len výška do 92 % (`min(92dvh, 100dvh − safe-area-top − 8 px, 900px)`). **Mriežka 3 stĺpcov,
+  fialové návrhy (pilulky) a pole hľadania vo Všetko – zamietnuté** (Samo 4. 12.: neprehľadné, neupratané).
+
 ## Nastavenia a profil (Master 4.7)
 - Okno pod ☰ na domove je rozcestník z riadkov `.g2-hub-row` (ako Rodina, Mama): 8 px medzi riadkami, 14 px medzi skupinami, 24 px pred kartou
   Vymazať všetky údaje (jemne ružová `#fdecf1` / text `#a24766`, v noci `#3a2a3a` / `#ffc4d6`). Štítky skupín = Drobné bez ikon; štvorčeky ikon

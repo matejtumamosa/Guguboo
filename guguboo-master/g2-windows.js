@@ -28,7 +28,8 @@
   // Master 4.0 (Audit F9): reopen = ako okno znova otvoriť, keď sa späť vracia do neho z okna/obrazovky, ktorú otvorilo
   // (Všetko → položka → späť = Všetko; Plán → Oznámenie → späť = Plán; Dnes → Spánok a zvuky → späť = Dnes).
   const LAYERS = [
-    { id: "v5DrawerOverlay", kind: "sheet", back: () => V5.closeDrawer(), close: () => V5.closeDrawer(), reopen: () => V5.openDrawer() },
+    // Master 4.9 (Samo 4. 12.): späť do Všetko = rovnaké rozbalené skupiny a miesto (napr. otvorené z „Všetko v Mame ›“).
+    { id: "v5DrawerOverlay", kind: "sheet", back: () => V5.closeDrawer(), close: () => V5.closeDrawer(), reopen: () => (V5.reopenDrawer || V5.openDrawer)() },
     { id: "v5QuickRecordOverlay", kind: "sheet", back: () => V5.closeQuickRecord(), close: () => V5.closeQuickRecord(), reopen: () => V5.openQuickRecord() },
     // Master 4.0.1 (Kontrola F9): Esc ide o krok (Starostlivosť → Plač, teplota a iné → Teplota → Esc = späť), × zavrie;
     // oblasť Plánu (Vybaviť…) sa dá znova otvoriť, keď sa späť vracia z obrazovky, ktorú otvorila (Oznámenie).

@@ -516,7 +516,7 @@
     { words: ["fotk", "fotograf", "spomien", "moment", "casova os", "casovu os"], text: "Fotky a spomienky sú v Našich momentoch – v časovej osi sa zapisujú samy.", label: "Časová os", go: "moments:timeline" },
     { words: ["prve razy", "prvy raz", "prvy usmev", "prve kroky", "prve slovo"], text: "Prvé razy zapíšeš jedným ťuknutím v Našich momentoch.", label: "Prvé razy", go: "moments:firsts" },
     { words: ["uspavank", "nahravk", "nahrat hlas", "moj hlas", "nahrany hlas", "nahrane"], text: "Nahrávky tvojím hlasom sú v Môj hlas pre bábätko. Po narodení ich nájdeš aj v Spánku a zvukoch.", label: "Môj hlas pre bábätko", feature: "voice" },
-    { words: ["dennik", "nalad", "list babatku", "listy babatku"], text: "Môj súkromný denník je v časti Mama – chránený PIN-om.", label: "Môj súkromný denník", feature: "privateSpace" },
+    { words: ["dennik", "nalad", "list babatku", "listy babatku"], text: "Môj súkromný denník nájdeš vo Všetko v skupine Mama – je chránený PIN-om." /* Master 4.9: v záložke Mama už nie je */, label: "Môj súkromný denník", feature: "privateSpace" },
     { words: ["oznamit tehotenstvo", "oznamenie tehotenstva", "oznamit blizkym", "kartick oznam"], stage: "pre", text: "Kartičku na oznámenie tehotenstva vytvoríš v Našich momentoch alebo priamo tu.", label: "Vytvoriť kartičku", feature: "announce" },
     { words: ["kartick"], stage: "post", text: "Kartičku narodenia vytvoríš, upravíš alebo znova pošleš tu.", label: "Kartička narodenia", feature: "cards" },
     // Tehotenská knižka
@@ -529,18 +529,20 @@
     { words: ["knizk"], stage: "pre", text: "Tehotenská knižka je v časti Bábätko.", label: "Tehotenská knižka", feature: "pregnancy" },
     { words: ["task", "do porodnice", "priprav"], stage: "pre", text: "Taška do pôrodnice a príprava domova sú v Príprave na pôrod.", label: "Príprava na pôrod", feature: "beforeBirth" },
     { words: ["ake velke", "velkost babatka", "ovoci"], stage: "pre", text: "Ťukni na týždeň na domove – otvorí sa Tvoj týždeň.", label: "Tvoj týždeň", feature: "babySize" },
-    { words: ["menstruacny kalendar", "kalendar menstru", "zapisat menstru", "zapisem menstru", "zapis menstru", "sledovat menstru", "dlzka cyklu", "kalendar cyklu"], stage: "post", text: "Menštruačný kalendár je v časti Mama.", label: "Menštruačný kalendár", feature: "period" },
-    { words: ["telo", "tazkost", "pitny rezim", "pitie", "okienko mama"], text: "Tvoje telo, čo je bežné, jedlo a pitný režim sú v časti Mama.", label: "Mama", feature: "mama" },
+    { words: ["menstruacny kalendar", "kalendar menstru", "zapisat menstru", "zapisem menstru", "zapis menstru", "sledovat menstru", "dlzka cyklu", "kalendar cyklu"], stage: "post", text: "Menštruačný kalendár nájdeš vo Všetko v skupine Mama." /* Master 4.9 */, label: "Menštruačný kalendár", feature: "period" },
+    // Master 4.9 (Kontrola S1): podľa obdobia – Jedlo a pohyb je len pred pôrodom a v záložke Mama už nie je.
+    { words: ["telo", "tazkost", "pitny rezim", "pitie", "okienko mama"], stage: "pre", text: "Tvoje telo, Čo je bežné a Pitný režim sú v časti Mama. Jedlo a pohyb nájdeš vo Všetko v skupine Mama.", label: "Mama", feature: "mama" },
+    { words: ["telo", "tazkost", "pitny rezim", "pitie", "okienko mama"], stage: "post", text: "Telo po pôrode, Pitný režim a Nálada a spánok sú v časti Mama.", label: "Mama", feature: "mama" },
     // Po pôrode
     { words: ["ockovan"], stage: "post", text: "Očkovania zapíšeš v Zdravotnej knižke dieťaťa.", label: "Očkovanie", go: "childBook|[data-v2-child-section='vaccines']" },
     { words: ["prehliadk", "pediatr"], stage: "post", text: "Prehliadky u pediatra (aj nárok podľa zákona) sú v Zdravotnej knižke dieťaťa.", label: "Prehliadky", go: "childBook|[data-v2-child-section='checks']" },
     { words: ["rast", "vaha", "vyska", "dlzka", "meran"], stage: "post", text: "Rast (hmotnosť a dĺžka v grafe) je v Zdravotnej knižke dieťaťa.", label: "Rast", go: "childBook|[data-v2-child-section='growth']" },
     { words: ["zdravotn"], stage: "post", text: "Zdravotná knižka dieťaťa je v časti Bábätko.", label: "Zdravotná knižka", feature: "childBook" },
-    { words: ["zubk", "zub"], stage: "post", text: "Zúbky nájdeš v časti Bábätko alebo keď potiahneš spodnú lištu nahor.", label: "Zúbky", feature: "teeth" },
-    { words: ["aktivit", "hrat sa", "hry "], stage: "post", text: "Aktivity podľa veku sú v časti Bábätko.", label: "Aktivity", feature: "activities" },
+    { words: ["zubk", "zub"], stage: "post", text: "Zúbky nájdeš vo Všetko v skupine Bábätko – potiahni spodnú lištu nahor." /* Master 4.9 */, label: "Zúbky", feature: "teeth" },
+    { words: ["aktivit", "hrat sa", "hry "], stage: "post", text: "Aktivity podľa veku nájdeš vo Všetko v skupine Bábätko." /* Master 4.9: v záložke až od 4 mesiacov */, label: "Aktivity", feature: "activities" },
     // Praktické
     { words: ["kalendar", "termin", "pripomien"], text: "Všetky termíny a pripomienky sú v Kalendári.", label: "Kalendár", feature: "calendar" },
-    { words: ["kontakt", "telefon"], text: "Kontakty na lekára, pôrodnicu a blízkych sú v Dôležitých kontaktoch (časť Rodina).", label: "Dôležité kontakty", feature: "contacts" },
+    { words: ["kontakt", "telefon"], text: "Kontakty na lekára, pôrodnicu a blízkych sú v Dôležitých kontaktoch – vo Všetko v skupine Rodina." /* Master 4.9 */, label: "Dôležité kontakty", feature: "contacts" },
     { words: ["nakup", "nakupn"], text: "Spoločný nákupný zoznam je v Nákupe.", label: "Nákup", feature: "shopping" },
     { words: ["profil", "nastaven", "zmenit meno", "zmenit udaje", "upravit udaje"], text: "Profil (tvoj aj bábätka) a nastavenia nájdeš v Nastaveniach a profile (tri čiarky vpravo hore na domove).", label: "Nastavenia a profil", feature: "profiles" },
     { words: ["nocny rezim", "tmavy rezim"], text: "Nočný režim zapneš tlačidlom s mesiacom vpravo hore na domove." },
@@ -1127,6 +1129,9 @@
         }
         const [feature, selector] = value.split("|");
         V5.openFeature(feature);
+        // Master 4.9 (Kontrola V1): časť Mamy sa otvorí priamo – riadok (Jedlo a pohyb, Kontrola po pôrode) už nemusí byť v záložke Mama.
+        const mamaPart = feature === "mama" && /data-v2-mama-section='([^']+)'/.exec(selector || "");
+        if (mamaPart && V5.openMamaSection) return setTimeout(() => V5.openMamaSection(mamaPart[1]), 80);
         return setTimeout(() => document.querySelector(".view.active " + selector)?.click(), 80);
       }
       if (kind === "home") return V5.openHome();

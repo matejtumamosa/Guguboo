@@ -3,6 +3,36 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-04 – Samo (Master 4.9: navigácia „Plocha + Knižnica“ – záložka = čo je teraz, Všetko = všetky funkcie)
+- **Problém (Samo):** Všetko (úchyt lišty) obsahovalo to isté ako záložky Bábätko / Mama / Rodina, nešlo až hore a v Mame bola navrchu veľká karta
+  Čas pre teba. **Model ako iPhone** (Samo: „plocha ukazuje vybrané appky a Knižnica appiek všetky – toto je správne smerovanie“; „jednoduchosť nájdenia
+  aplikácií je dôležitá funkcia, lebo ich je veľa“). Prototyp `prototyp-vsetko.html`, schválená varianta P1 + podmienená kartička.
+- **Záložka = plocha:** 4–6 vecí dôležitých v tomto období (redakčný výber, nič nehodnotí) + posledný riadok **„Všetko v Bábätku / Mame / Rodine ›“**
+  (otvorí Všetko s touto skupinou navrchu a rozbalenou). Zoznamy v `g2HubIds` (`v5-mobile.js`):
+  po pôrode Bábätko: Denné záznamy, Starostlivosť, Zdravotná knižka, Tvoj mesiac + Spánok a zvuky (do 4 mesiacov) alebo Aktivity (od dovŕšených 4 mesiacov);
+  Mama: Čas pre teba, Pitný režim, Nálada a spánok, Telo po pôrode; Rodina: Plán, Kalendár, Úrady a doklady, Naše momenty, Nákup.
+  Pred pôrodom Bábätko: Tvoj týždeň, Pohyby, Otázky pre lekára, Tehotenská knižka, od 37. t. Bábätko je na svete; Mama: Čas pre teba, Pitný režim,
+  Nálada a podpora, Tvoje telo, Čo je bežné, od 20. t. Príprava na pôrod; Rodina: Plán, Kalendár, **Úrady a doklady** (doplnené po kontrole UX –
+  materské a doklady sú pred pôrodom hlavná téma; inak by mala Rodina od 14. t. len 3 položky), Nákup, do 14. t. Oznámiť tehotenstvo.
+- **Kartička „Kontrola po pôrode“** v Mame len v 28.–55. dni (5.–8. týždeň), termín = narodenie + 42 dní: „o N dní · D. M.“, od 42. dňa
+  „6 týždňov po pôrode · D. M.“ (nie „dnes“ ani „pred N dňami“ – termín slúži na načasovanie, nepôsobí ako zmeškaný). Mimo okna je Kontrola vo Všetko.
+- **Všetko = všetky funkcie, vzhľad ako v 4.8.1:** knižnicu z prototypu (pole hľadania, fialové návrhy, mriežka 3 stĺpcov, zbaliteľné skupiny) Samo
+  po ukážke v appke zamietol („menu je neprehľadné, návrhy sa dizajnovo nehodia, pôsobí to neupratane“ – „v 4.8.1 to bolo prehľadnejšie a krajšie“).
+  Ostáva zásuvka 4.8.1 (dlaždice v 2 stĺpcoch, ikona vo farbe oblasti + názov, nadpisy skupín s ikonou, pätka Kontakty na pomoc a Nastavenia
+  a profil, bez „Naposledy“). Z 4.9 ostáva: „Všetko v X ›“ dá skupinu X navrchu, výška do 92 % obrazovky s horným bezpečným okrajom, krok späť vráti
+  Všetko v rovnakom poradí a na to isté miesto (len v pamäti). Hľadanie ostáva na domove a v GuguChate. Nič sa nestratilo (test V1 porovnáva so zoznamom 4.8.1).
+- **Mama pred pôrodom ostáva so 6 položkami** (Samo nechal na agentoch; rozhodol orchestrátor): UX navrhol jednu odobrať (podobnosť so skupinou Mama
+  vo Všetko), ale na 375 × 667 je obsah o ~140 px vyšší ako obrazovka – ani bez jednej položky by sa „Všetko v Mame“ nezmestilo bez posunutia.
+  Záložka sa smie posúvať (pravidlo „bez posúvania“ platí pre domov); Všetko je vždy aj cez úchyt lišty.
+- **Čas pre teba** v Mame = jeden riadok: názov a tri čipy Oddych · Telo · Opora (bez „Malá chvíľa“); na 320 px názov nad čipmi.
+- **GuguChat:** vety o mieste funkcie podľa novej navigácie („… nájdeš vo Všetko v skupine Mama“); tlačidlá „Jedlo a pohyb“ a „Kontrola po pôrode“
+  otvoria časť Mamy priamo (`GugubooV5.openMamaSection`) – predtým ťukali na riadok záložky, ktorý už nie je (Kontrola V1).
+- Čo je nové: záznam „Verzia 4.9“. Ikona „Všetko v …“ = `grid` ako v prototype (rovnakú majú Albumy).
+- Nezávislá kontrola: Code Reviewer (V1 tlačidlá GuguChatu, S texty GuguChatu a kartičky), QA v prehliadači (bez V; S1 fokus po návrate do Všetko
+  sa nepodarilo zopakovať – fokus je na nadpise), UI dizajnér (bez V), UX architekt (Úrady v Rodine pred pôrodom, texty GuguChatu).
+  Nechané na neskôr: Kartička narodenia len v Pláne a v hľadaní (UX S1, ako pred 4.9), Oznámiť tehotenstvo nie je dlaždica vo Všetko (ako pred 4.9),
+  úchyt zásuvky je prvý v poradí Tab (ako pred 4.9). Testy: sada „Kontrola 4.9“ (V1–V9).
+
 ## 2026-12-04 – Samo (Master 4.8.1: pohlavie bábätka po pôrode povinné, Jazyk na jednom riadku)
 - **Pohlavie bábätka:** pred pôrodom nepovinné – prázdna voľba „Zatiaľ nevieme“ (predtým „Nechcem uviesť / zatiaľ nevieme“, na telefóne orezané);
   **po pôrode povinné** (Samo: „každý by mal vyplniť, či má chlapca alebo dievča“) – Dievčatko / Chlapček: v Profile bábätka po pôrode („Vyber…“,

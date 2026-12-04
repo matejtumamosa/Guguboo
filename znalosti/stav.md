@@ -2,12 +2,17 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 4. 12. 2026 (Claude – Master 4.8)_
+_Naposledy aktualizované: 4. 12. 2026 (Claude – Master 4.9)_
 
 ## Verzia
 
+- **Master 4.9 – záložky = čo je teraz** (Samo 4. 12., `prototyp-vsetko.html` P1): Bábätko / Mama / Rodina ukazujú 4–6 vecí podľa obdobia + riadok
+  „Všetko v … ›“ (skupina navrchu Všetko); Všetko vyzerá ako v 4.8.1 (mriežku, návrhy a pole Samo po ukážke zamietol), výška do 92 %; Čas pre teba
+  v Mame jeden riadok s čipmi; kartička Kontrola po pôrode v 28.–55. dni; Rodina pred pôrodom aj s Úradmi a dokladmi; GuguChat podľa novej navigácie
+  (tlačidlá Jedlo a pohyb / Kontrola otvoria časť priamo). Testy „Kontrola 4.9“ (V1–V9); náhľad `test.html?nahlad=po&dni=35` = kartička Kontrola.
+  **Ostáva:** overiť na skutočnom iPhone horný okraj Všetko (výrez displeja); Kartička narodenia len v Pláne a hľadaní (UX S1, ako pred 4.9).
 - **Master 4.8.1:** pohlavie bábätka po pôrode povinné (úvod, „Bábätko je na svete“, Profil bábätka), pred pôrodom „Zatiaľ nevieme“; Jazyk na jednom riadku.
-  Testy „Kontrola 4.8.1“. **Rozpracované:** prototyp navigácie „Plocha + Knižnica“ (záložky = vybrané veci teraz, Všetko = všetko, Samo 4. 12.).
+  Testy „Kontrola 4.8.1“.
 - **Master 4.8 – výraznejšie karty** (Samo 4. 12., variant B z `guguboo-master/prototyp-karty.html`): stránka o odtieň tmavšia (`#f4eff4`, noc `#0b0e18`),
   karty biele (noc `#20263a`), jeden recept okraja a tieňa. Testy: „Kontrola 4.8“. CACHE `guguboo-m-app-4.8`.
 - **Master 4.7.1:** „Nepamätám si PIN“ len text, Profil bábätka v noci tmavý, domov bez obdĺžnika za pozdravom.
