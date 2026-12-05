@@ -3758,6 +3758,10 @@
             const { doc, win } = app, S = win.G2Stats, V5 = win.GugubooV5, calls = [], real = win.fetch.bind(win);
             win.fetch = async (url, opts = {}) => { if (opts.method !== "POST") return real(url, opts); calls.push({ url: String(url), body: opts.body || "" }); return { ok: true, status: 200 }; };
             win.__g2StatsTest = true;
+            // Master 4.9.1: app.html už má skutočné ID webu z Umami – stav „bez ID“ test nasimuluje (kontrola ostáva rovnaká).
+            const realCfg = win.GUGUBOO_ANALYTICS;
+            assert(/^[0-9a-f-]{36}$/.test(String(realCfg?.umami || "")), "app.html nemá ID webu z Umami");
+            win.GUGUBOO_ANALYTICS = { umami: "", host: realCfg.host };
             S.test.reset();
             eq(S.configured(), false, "bez ID webu je meranie zapnuté");
             V5.openPlan(); await sleep(300); V5.closePlan(); await sleep(300);

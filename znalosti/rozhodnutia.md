@@ -3,6 +3,15 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-05 – Matej (Umami Cloud a Netlify Forms zapnuté)
+- **Umami Cloud:** účet firmy, plán Hobby (zadarmo, 100 tis. udalostí mesačne, 1 web, uchovanie 6 mesiacov), **dátový región EU (Frankfurt)** –
+  overené v nastaveniach účtu, nedá sa zmeniť. DPA Umami sa prijíma používaním účtu (bez podpisu), obsahuje štandardné zmluvné doložky EÚ.
+  Mimo regiónu môžu byť CDN, bezpečnosť, podpora a prevádzkové logy (dodávatelia v USA – AWS, Cloudflare, Axiom). ID webu je v `app.html` (Master 4.9.1).
+- Texty o súkromí: presné je „štatistiky sú uložené v EÚ (Frankfurt)“, nie „všetky údaje v EÚ“. Či a ako zmeniť text súhlasu a zásad, rozhodne Samo
+  (dovtedy platí „počty bez mena“ bez „v EÚ“).
+- **Netlify Forms:** Form detection zapnutá, upozornenia idú na firemnú skupinovú adresu (potvrdená v Netlify). Formuláre `testerky`
+  a `guguboo-feedback` zaregistrované z deployu `v2`; guguboo.com (`main`) ich zatiaľ nemá.
+
 ## 2026-12-04 – Samo (smer: celoeurópska appka, appka v obchodoch)
 - **Guguboo má byť celoeurópske:** začíname Slovenskom, potom Česko, potom ďalšie krajiny. Úrady a dávky sú v každej krajine iné – riešenie
   podľa Sama: **spojiť sa s partnerom v danej krajine** (dodá a overí miestny obsah). Zdravotný obsah (NHS, CDC, WHO) je spoločný.

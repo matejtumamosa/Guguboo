@@ -73,7 +73,7 @@ zmení platné pravidlo, zapíš ho do `rozhodnutia.md` a uprav aj tento súbor.
   Pod „Daj nám vedieť“: „Nepíš sem, prosím, zdravotné údaje o sebe ani o bábätku.“
 - Súhlas s počtami: nie v prvej polhodine, až pri ďalšom otvorení na domove, raz („Nie, ďakujem“ = už nepýtať); zmena prepínačom v Nastaveniach.
 - PIN zamyká appku, zápisy zatiaľ nešifruje (ďalší krok); PIN a kód nie sú v zálohe. Ukážka (`?ukazka=`) nič neukladá ani nemaže.
-- **Texty o súkromí podľa skutočnosti:** „počty bez mena“ (nie „anonymné“) a bez „v EÚ“, kým Matej neoverí región a DPA; PIN appku „zamyká“ –
+- **Texty o súkromí podľa skutočnosti:** „počty bez mena“ (nie „anonymné“) a bez „v EÚ“, kým Samo neschváli nový text (Matej 5. 12. overil: Umami región EU – Frankfurt, DPA prijaté; presne „štatistiky uložené v EÚ“); PIN appku „zamyká“ –
   nikdy „údaje sú v bezpečí“; záloha je nešifrovaný súbor; spätná väzba ide s číslom kódu („podľa neho vieme, od koho správa je“).
 - Web: „Mám pozývací kód“ vedie na Ako začať, nie do appky (na iPhone má appka na ploche vlastné úložisko).
 - Testy používajú len izolované úložisko a nič nesťahujú ani nezdieľajú.
