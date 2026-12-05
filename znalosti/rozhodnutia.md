@@ -3,6 +3,14 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-05 – Matej (náhľad webu – opravy faktov, #16)
+- Issue #16 opisovalo nový web, ktorý Samo 3. 12. zamietol – sekcie beta pruh, Ako prebieha test, Časté otázky a `zacat.html` na náhľade nie sú.
+- V pôvodnom náhľade (`web.html`) opravené len nepravdivé fakty (dizajn bez zmeny): Súkromie – von ide aj „Daj nám vedieť“ a počty so súhlasom
+  (nie „jediná výnimka je počasie“); kruh pred pôrodom podľa appky (Pohyby + vybrané diely, od 36. t. pribudnú Kontrakcie); stred kruhu ťuknutím
+  otvorí okno merania (neukončí ho); návod na plochu „☰ → Záloha a appka“. `sukromie.html`: Umami – uloženie v EÚ (Frankfurt), dodávatelia v USA,
+  štandardné zmluvné doložky; súhlas sa mení „☰ → Počty používania“. Na guguboo.com až po Samovom schválení.
+- Otvorené pre Mateja: lehota zmazania mena a e-mailu z prihlášky na webe („po skončení zmažeme“) a „približne 14 dní“ na webe.
+
 ## 2026-12-05 – Matej (Umami Cloud a Netlify Forms zapnuté)
 - **Umami Cloud:** účet firmy, plán Hobby (zadarmo, 100 tis. udalostí mesačne, 1 web, uchovanie 6 mesiacov), **dátový región EU (Frankfurt)** –
   overené v nastaveniach účtu, nedá sa zmeniť. DPA Umami sa prijíma používaním účtu (bez podpisu), obsahuje štandardné zmluvné doložky EÚ.
