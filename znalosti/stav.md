@@ -8,7 +8,7 @@ _Naposledy aktualizované: 5. 12. 2026 (Claude – Master 4.9.1)_
 
 - **Master 4.9.1 – ID webu Umami** (Matej 5. 12.): počty používania sa po súhlase posielajú do Umami Cloud (región EU – Frankfurt).
   Prepínač Počty používania sa v Nastaveniach ukáže. Netlify Forms zapnuté (upozornenia e-mailom). **Ostáva:** Samo – text súhlasu a zásad
-  („štatistiky uložené v EÚ“?), zásady ochrany súkromia doplniť o Umami a Netlify Forms.
+  („štatistiky uložené v EÚ“?); schváliť opravy faktov v náhľade webu a Umami v `sukromie.html` (#16, 5. 12.). V zásadách ostáva dátum účinnosti a právnik (#20).
 - **Zhodnotenie trhu a zákazníčok (4. 12.):** `znalosti/zhodnotenie-trhu-2026-12-04.md` – verdikt (nika, malý trh), čo brzdí (obchody s appkami,
   appka sa sama neozve, chýba Umami ID, strata údajov, partner), poradie zlepšení, možnosti zarábania (najreálnejšie B2B partneri), čo zistiť v teste.
   Odporúčanie, nie rozhodnutie – čaká na Sama a Mateja (úloha na GitHube).
