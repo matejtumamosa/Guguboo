@@ -315,9 +315,11 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
 - **Rozpracované: nový vzhľad webu** – Samo 20. 12.: web = prezentácia appky (ľudia majú pochopiť, čo to je), hravý a upokojujúci, málo textu,
   ale informácie v zmysluplných sekciách; prvky identické s appkou; ovocie nie ako ikony. Smer „medzi A a C“ → **`prototyp-web-ac.html`** (úvod +
   „Čo v appke nájdeš“: 5 kariet s ikonami z `iconPaths`, živá appka `app.html?ukazka=pred` v telefóne). Detaily vybral UI dizajnér (Samo ho nechal
-  rozhodnúť): písmo Nunito (Fredoka nemá slovenské znaky), ružové slovo `#d4627d` (3,2 : 1 – len veľký text). **Čaká na Samovo schválenie** úvodu
-  a navrhnutej štruktúry 8 sekcií (úvod · pre koho · čo nájdeš · deň s appkou · sprievodca, nie lekár · súkromie · ako sa zapojiť · otázky).
-  Otvorené: karta „Kruh na domove“ (v appke nie je funkcia s týmto názvom), Nunito z vlastného servera, odkaz tlačidla (→ Ako začať).
+  rozhodnúť): písmo Nunito (Fredoka nemá slovenské znaky), ružové slovo `#d4627d` (3,2 : 1 – len veľký text, Samo OK). **Samo 20. 12. schválil** úvod a štruktúru 8 sekcií
+  (úvod · pre koho · čo nájdeš · deň s appkou · sprievodca, nie lekár · súkromie · ako sa zapojiť · otázky); karta „Kŕmenie a spánok“.
+  **Ďalší krok (nová relácia):** postaviť celý web podľa prototypu (každá sekcia: nadpis + veta + ukážka z appky, podrobnosti pod „Viac“), Nunito
+  z vlastného servera, tlačidlo → Ako začať, preniesť opravy textov z `web.html` → kontrola agentmi (UI, texty, obsah) → snímky 375 a 1280 →
+  Samovo schválenie → PR do `main`.
   Worktree `../Guguboo-webv2`, vetva `web-vylepsenia`.
 - Web guguboo.com: zapnúť Netlify Form detection, doplniť dátum účinnosti a e-mail na pozvánky v `sukromie.html`,
   právnik pred spustením. Potom web + Master nahradia V1 na guguboo.com (cez PR do `main`).
