@@ -144,3 +144,13 @@ V noci bez filtra jasu, ikona priehľadnosť .85, stav .92.
 
 ## Pohyb
 - Jemné animácie; vždy rešpektuj `prefers-reduced-motion` (bez animácie, rovno výsledok).
+
+## Web guguboo.com – nie ako AI šablóna (Samo 20. 12. 2026)
+Celé pravidlá sú v Samovom globálnom skille `web-bez-ai-sablony` (len na jeho počítači) – podstata pre všetkých:
+- nadpis jedným tónom – žiadne slovo inou farbou, „fixkou“ ani podčiarknuté;
+- nad nadpisom obyčajný text s krátkou čiarou, nie pilulka či štítok so svietiacou bodkou;
+- bez rozmazanej farebnej žiary v pozadí a bez farebných svetelných tieňov;
+- bez vzoru bodiek, mriežky, bežiaceho pásu a veľkých čísel krokov (01 – 04);
+- malé nadpisy sekcií obyčajným písmom, bez kapitálok;
+- bez animácií pri posúvaní a nadvihovania kariet; pohyb len `transform` a `prefers-reduced-motion`.
+Web ostáva písmom Nunito a ikonami, farbami oblastí a snímkami z appky (rozhodnutie 20. 12.).

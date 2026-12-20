@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Prototyp – úvod webu (varianty A, B, C)</title>
+  <title>Prototyp – úvod webu (varianty A a C)</title>
   <!-- Prototyp 20. 12. 2026 (Samo: „prázdna prvá strana, nudná, červené písmo hrozné, chceme fakt super web“).
-       Tri varianty úvodu webu guguboo.com; ?v=a|b|c, ?snimka=1 skryje prepínač. Obsah textov rovnaký ako na webe – mení sa len vzhľad.
+       Varianty úvodu webu guguboo.com A a C (B so zvýraznením „fixkou“ vyradené – Samo 20. 12.: nie ako od AI); ?v=a|c, ?snimka=1 skryje prepínač. Obsah textov rovnaký ako na webe – mení sa len vzhľad.
        Ukážky appky = skutočné snímky z ukážkového režimu (web-ukazky/), nič sa nekreslí nanovo. -->
   <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/nunito.css">
@@ -27,7 +27,7 @@
 
     /* Spoločné */
     .top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
-    .top img { height: 30px; width: auto; display: block; }
+    .top img { height: 38px; width: auto; display: block; }
     .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--brand);
             font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 6px 16px rgba(95, 79, 177, .15); }
     .layout { position: relative; z-index: 2; display: grid; grid-template-areas: "txt" "stage" "who"; }
@@ -35,6 +35,9 @@
     .stage { grid-area: stage; position: relative; }
     .who { grid-area: who; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 18px 0 0; padding: 0 0 36px; list-style: none; }
     .who li { background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 600; box-shadow: 0 4px 12px rgba(72, 55, 100, .08); }
+    /* Nad nadpisom obyčajný text s krátkou čiarou (Samo: nie pilulka, nie štítky) */
+    .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--muted); margin: 0 0 10px; }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: currentColor; flex: none; }
     .hero h1 { font-size: 36px; line-height: 1.08; margin-bottom: 12px; letter-spacing: -.005em; }
     .lead { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
     .btn { display: flex; justify-content: center; align-items: center; min-height: 56px; padding: 0 24px; border-radius: 22px; background: var(--btn);
@@ -52,10 +55,14 @@
 
     /* ===== A – Telefón v kruhu: pastelový prechod ako dnes, telefón s appkou, za ním kruh vo farbách kruhu z appky ===== */
     .va { background: linear-gradient(170deg, #f4efff 0%, #fff4ee 62%, #fff 100%); }
-    .va h1 span { color: var(--brand); }
-    .va .stage { display: grid; place-items: start center; padding-top: 18px; }
-    .va .ring { position: absolute; left: 50%; top: 40px; width: 330px; aspect-ratio: 1; margin-left: -165px; border-radius: 50%;
-                background: conic-gradient(from 200deg, #c3d1f7, #ddd1fb, #f5c3d2, #fbd3b0, #c9ebdd, #c3d1f7);
+    .va .stage { display: flex; flex-direction: column; align-items: center; padding-top: 6px; height: 390px; }
+    /* Prepínač ukážky: tehotenstvo / s bábätkom (skutočné snímky appky) */
+    .seg { position: relative; z-index: 1; display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 16px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(72, 55, 100, .10); }
+    .seg button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 700 16px/1 var(--font); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: #ebe3fc; color: #352270; }
+    .seg button:focus-visible { outline: 3px solid #1c2a66; outline-offset: 2px; }
+    .va .ring { position: absolute; left: 50%; top: 110px; width: 300px; aspect-ratio: 1; margin-left: -150px; border-radius: 50%;
+                background: conic-gradient(from 200deg, #aebfee, #c8b8f0, #eeb3c5, #f3bd8f, #a6dcc6, #aebfee);
                 -webkit-mask: radial-gradient(circle, transparent 46%, #000 47%); mask: radial-gradient(circle, transparent 46%, #000 47%);
                 animation: spin 90s linear infinite; }
     .va .phone { position: relative; width: 236px; rotate: -3deg; }
@@ -70,23 +77,18 @@
     .vb .p2 { rotate: 5deg; translate: -18px 0; z-index: 1; }
 
     /* ===== C – Odvážna farba: fialová plocha značky, biele písmo, broskyňové zvýraznenie, telefón s appkou, oblúk do bieleho ===== */
-    .vc { background: linear-gradient(155deg, #4c3d9f 0%, #6450c0 55%, #7864d0 100%); color: #fff; }
-    .vc .glow { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .45; pointer-events: none; }
-    .vc .g1 { width: 420px; height: 420px; background: #f07f98; right: -120px; top: 40px; opacity: .3; }
-    .vc .g2 { width: 360px; height: 360px; background: #f6c89f; left: -160px; bottom: 40px; opacity: .3; }
+    .vc { background: linear-gradient(160deg, #4b3c9e 0%, #5847b2 60%, #6150bf 100%); color: #fff; }
     .vc .arc { position: absolute; z-index: 1; left: -20%; right: -20%; bottom: -1px; height: 90px; background: #fff; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
     .vc .logo { background: #fff; border-radius: 16px; padding: 7px 12px; box-shadow: 0 6px 16px rgba(20, 10, 60, .2); }
     .vc .pill { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: none; border: 1.5px solid rgba(255, 255, 255, .55); }
     .vc h1 { color: #fff; }
-    .vc h1 span { color: #ffd6b5; }
     .vc .lead { color: #fff; }
+    .vc .eyebrow { color: #f1edff; }
     .vc .fine { color: #f1edff; }
     .vc .fine a { color: #fff; }
     .vc .btn { background: #fff; color: #4c3d9f; box-shadow: 0 5px 0 #33287a; }
     .vc .who li { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: none; border: 1px solid rgba(255, 255, 255, .4); }
     .vc .stage { display: grid; place-items: start center; padding-top: 16px; }
-    .vc .halo { position: absolute; left: 50%; top: 10px; width: 320px; height: 320px; margin-left: -160px; border-radius: 50%;
-                background: radial-gradient(circle, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 68%); }
     .vc .phone { position: relative; width: 236px; rotate: 3deg; background: #211b36; box-shadow: 0 30px 70px rgba(20, 10, 60, .45); }
     .vc .who { padding-bottom: 96px; }
 
@@ -97,9 +99,9 @@
       .vb .phone { width: 148px; }
     }
     @media (min-width: 900px) {
-      .layout { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); grid-template-rows: auto auto; grid-template-areas: "txt stage" "who stage";
+      .layout { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); grid-template-areas: "txt stage";
                 column-gap: 48px; align-content: center; min-height: min(calc(100svh - 72px), 780px); padding-bottom: 40px; }
-      .txt { padding-top: 0; align-self: end; }
+      .txt { padding-top: 0; align-self: center; }
       .who { align-self: start; justify-content: flex-start; padding-bottom: 0; }
       .stage { height: auto; margin-top: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; align-self: center; padding: 0 !important; }
       .hero h1 { font-size: 60px; margin-bottom: 16px; }
@@ -108,8 +110,8 @@
       .fine { text-align: left; }
       .phone { animation: float 7s ease-in-out infinite; }
 
-      .va .stage { min-height: 620px; place-items: center; }
-      .va .ring { width: 540px; margin-left: -270px; top: 50%; margin-top: -270px; }
+      .va .stage { min-height: 680px; height: auto; justify-content: center; }
+      .va .ring { width: 540px; margin-left: -270px; top: 50%; margin-top: -240px; }
       .va .phone { width: 300px; }
 
       .vb .stage { min-height: 620px; align-items: center; }
@@ -118,11 +120,10 @@
       .vb .p2 { translate: -16px -20px; }
 
       .vc .stage { min-height: 620px; place-items: center; }
-      .vc .halo { width: 560px; height: 560px; margin-left: -280px; top: 50%; margin-top: -280px; }
       .vc .phone { width: 300px; }
       .vc .who { padding-bottom: 0; }
       .vc .logo { height: 46px; padding: 8px 14px; }
-      .vc .layout { padding-bottom: 110px; }
+      .vc .layout { padding-top: 24px; padding-bottom: 90px; }
       .vc .arc { height: 120px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -145,73 +146,59 @@
       <div class="top"><img src="web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Zapojiť sa</a></div>
       <div class="layout">
         <div class="txt">
-          <h1>Pokojne od bruška<br> <span>po prvé narodeniny</span></h1>
+          <p class="eyebrow">Pre budúce mamy a mamy s bábätkom</p>
+          <h1>Pokojne od bruška<br> po prvé narodeniny</h1>
           <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
           <a class="btn" href="#zapojit">Zapojiť sa do testovania</a>
           <p class="fine">Počas testovania zadarmo · bez reklám</p>
           <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>
         </div>
-        <div class="stage" aria-hidden="true">
-          <span class="ring"></span>
-          <div class="phone"><div class="screen"><img src="web-ukazky/domov-pred.webp" width="750" height="1560" alt=""></div></div>
+        <div class="stage">
+          <span class="ring" aria-hidden="true"></span>
+          <div class="seg" role="group" aria-label="Ukážka appky">
+            <button type="button" aria-pressed="true" data-img="web-ukazky/domov-pred.webp" data-alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov.">Tehotenstvo</button>
+            <button type="button" aria-pressed="false" data-img="web-ukazky/domov-po.webp" data-alt="Domov appky po pôrode: Ema, 4. mesiac, kruh Kŕmenie, Spánok a Plienky.">S bábätkom</button>
+          </div>
+          <div class="phone"><div class="screen"><img id="va-img" src="web-ukazky/domov-pred.webp" width="750" height="1560" alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov."></div></div>
         </div>
-        <ul class="who"><li>Pre budúce mamy</li><li>Pre mamy s bábätkom</li><li>Aj pre partnera</li></ul>
-      </div>
-    </div>
-  </header>
-
-  <!-- ================= B – Dva telefóny ================= -->
-  <header class="hero vb">
-    <div class="wrap">
-      <div class="top"><img src="web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Zapojiť sa</a></div>
-      <div class="layout">
-        <div class="txt">
-          <h1>Pokojne od bruška<br> <span>po prvé narodeniny</span></h1>
-          <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
-          <a class="btn" href="#zapojit">Zapojiť sa do testovania</a>
-          <p class="fine">Počas testovania zadarmo · bez reklám</p>
-          <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>
-        </div>
-        <div class="stage" aria-hidden="true">
-          <div class="phone p1"><div class="screen"><img src="web-ukazky/domov-pred.webp" width="750" height="1560" alt=""></div></div>
-          <div class="phone p2"><div class="screen"><img src="web-ukazky/domov-po.webp" width="750" height="1560" alt=""></div></div>
-        </div>
-        <ul class="who"><li>Pre budúce mamy</li><li>Pre mamy s bábätkom</li><li>Aj pre partnera</li></ul>
       </div>
     </div>
   </header>
 
   <!-- ================= C – Odvážna farba ================= -->
   <header class="hero vc">
-    <span class="glow g1"></span><span class="glow g2"></span><span class="arc"></span>
+    <span class="arc"></span>
     <div class="wrap">
       <div class="top"><img class="logo" src="web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Zapojiť sa</a></div>
       <div class="layout">
         <div class="txt">
-          <h1>Pokojne od bruška<br> <span>po prvé narodeniny</span></h1>
+          <p class="eyebrow">Pre budúce mamy a mamy s bábätkom</p>
+          <h1>Pokojne od bruška<br> po prvé narodeniny</h1>
           <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
           <a class="btn" href="#zapojit">Zapojiť sa do testovania</a>
           <p class="fine">Počas testovania zadarmo · bez reklám</p>
           <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>
         </div>
         <div class="stage" aria-hidden="true">
-          <span class="halo"></span>
           <div class="phone"><div class="screen"><img src="web-ukazky/domov-po.webp" width="750" height="1560" alt=""></div></div>
         </div>
-        <ul class="who"><li>Pre budúce mamy</li><li>Pre mamy s bábätkom</li><li>Aj pre partnera</li></ul>
       </div>
     </div>
   </header>
 
   <p class="rest">Ďalej pokračuje web ako teraz (Pre koho je Guguboo…).</p>
 
-  <nav class="switch" aria-label="Varianty"><a href="?v=a">A</a><a href="?v=b">B</a><a href="?v=c">C</a></nav>
+  <nav class="switch" aria-label="Varianty"><a href="?v=a">A</a><a href="?v=c">C</a></nav>
   <script>
     (function () {
       var q = new URLSearchParams(location.search), v = (q.get("v") || "a").toLowerCase();
-      if (!/^[abc]$/.test(v)) v = "a";
+      if (!/^[ac]$/.test(v)) v = "a";
       document.body.dataset.v = v;
       if (q.get("snimka")) document.body.classList.add("snimka");
+      var seg = document.querySelector(".va .seg"), img = document.getElementById("va-img");
+      function pick(b) { seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); img.src = b.dataset.img; img.alt = b.dataset.alt; }
+      seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) pick(b); });
+      if (q.get("ukazka") === "po") pick(seg.querySelectorAll("button")[1]);
       document.querySelectorAll(".switch a").forEach(function (a) { if (a.getAttribute("href") === "?v=" + v) a.setAttribute("aria-current", "true"); });
     })();
   </script>

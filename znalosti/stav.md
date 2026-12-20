@@ -319,8 +319,8 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   (úvod · pre koho · čo nájdeš · deň s appkou · sprievodca, nie lekár · súkromie · ako sa zapojiť · otázky); karta „Kŕmenie a spánok“.
   **20. 12. večer: Samo schválil, commit `51d4eac` na `v2`; PR #32 do `main` zlúčený – nový web je na guguboo.com** (vetva `web-novy-vzhlad`,
   worktree `../Guguboo-web-main`). Neoverené: skúšobná prihláška cez Netlify Forms a skutočný telefón.
-  **Potom Samo: úvod „prázdny, nudný, červené písmo hrozné“** → prototyp `prototyp-web-uvod.html` (varianty A, B, C; snímky
-  `guguboo-v2/docs/ux-master/web-uvod/`, lokálne) – **čaká na Samov výber**, potom úprava `web.html` + koreňového `index.html` a nový PR do `main`.
+  **Potom Samo: úvod „prázdny, nudný, červené písmo hrozné“** → prototyp `prototyp-web-uvod.html` (B vyradený – „fixka“; skupina agentov vybrala **A** s prepínačom
+  Tehotenstvo / S bábätkom; snímky `guguboo-v2/docs/ux-master/web-uvod/`, lokálne) – **čaká na Samovo schválenie A**, potom úprava `web.html` + koreňového `index.html` a nový PR do `main`.
   Pôvodne: celý web postavený (`guguboo-master/web.html`, worktree `../Guguboo-webv2`, vetva `web-vylepsenia`): 8 sekcií,
   Nunito z vlastného servera (`fonts/nunito.css`, OFL), ikony z `iconPaths`, ukážky = živá appka + skutočné snímky appky v ukážke (`web-ukazky/*.webp`,
   robí ich skript cez headless Edge, čas 10:40). Kontrola UI, textov a obsahu (37 opráv zapracovaných). Overené 375 / 320 / 1280, konzola bez chýb.

@@ -8,7 +8,18 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   (predtým schválený), prázdna pravá polovica na počítači a na mobile bez appky na prvej obrazovke.
 - Prototyp `guguboo-master/prototyp-web-uvod.html` – 3 varianty, texty bez zmeny: **A** telefón s appkou (tehotenstvo) v kruhu vo farbách kruhu
   appky, fialový riadok; **B** dva telefóny (tehotenstvo → bábätko), broskyňové zvýraznenie; **C** fialová plocha značky, biele písmo, broskyňový riadok,
-  biele tlačidlo, telefón s appkou (bábätko). Nezávislý UI kontrolór odporučil C. **Čaká na Samov výber**; potom sa zjednotí zvyšok webu.
+  biele tlačidlo, telefón s appkou (bábätko). Nezávislý UI kontrolór odporučil C.
+- **Samo: web nesmie vyzerať ako od AI** („hlavne tie podčiarknuté nadpisy“) – platia jeho pravidlá z VizitWebu (24. 11.), teraz globálny skill
+  `web-bez-ai-sablony` a súhrn v `dizajn.md` (Web guguboo.com). **B vyradený** (zvýraznenie „fixkou“). A aj C upravené: nadpis jedným tónom
+  (bez farebného druhého riadku), nad nadpisom text s čiarou „Pre budúce mamy a mamy s bábätkom“ namiesto štítkov (štítok „Aj pre partnera“
+  z úvodu preč – testujú mamy), C bez rozmazanej žiary.
+- Samovi sa páčia A aj C; **výber nechal na skupine agentov** (cieľová skupina, identita značky – „či tá fialová môže fungovať“).
+  Výsledok: UX architekt **A**, UI dizajnér (značka) **A**, produktový stratég C → **A** (svetlé a pokojné ako appka, logo a zvyšok webu sú
+  pastelové; celoplošná fialová by z akcentu urobila plochu – „iná značka“). Do A doplnené podmienky skupiny: prepínač „Tehotenstvo / S bábätkom“
+  nad telefónom (skutočné snímky appky – nájde sa aj mama s bábätkom), sýtejší kruh vo farbách kruhu appky, väčšie logo, vybraný stav prepínača
+  svetlý (plná fialová len na hlavnom tlačidle). **Fialová ako plocha:** jeden pás nižšie (prihláška), nie celý úvod – návrh pri úprave zvyšku webu.
+- **Skills (Samo 20. 12., pravidlo pre všetky projekty):** skill pridaný do jedného projektu má Claude používať všade – všeobecné skills
+  globálne (`~/.claude/skills/`), v projekte len skills s predponou projektu; zapísané v Samovom globálnom `CLAUDE.md`.
 
 ## 2026-12-20 – Product Lead (stavba nového webu podľa `prototyp-web-ac.html`, schválené a nasadené – PR #32)
 - **Písmo Nunito** stiahnuté z Google Fonts (v32, latin + latin-ext, 75 kB) so Samovým súhlasom – `fonts/nunito.css`, licencia `fonts/OFL-nunito.txt`.
