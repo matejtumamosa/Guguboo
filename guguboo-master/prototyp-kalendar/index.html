@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skúška kalendára">
+<meta name="theme-color" content="#f4eff4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<title>Skúška kalendára</title>
+<!--
+  Prototyp Master 4.10 (Samo 4. 12. 2026: „A hneď do testu“ – termíny z Guguboo do kalendára v telefóne).
+  Len skúška na skutočnom telefóne: ktorý spôsob pridania súboru .ics funguje v Safari a v appke na ploche (iPhone, Android).
+  Nič neukladá ani neposiela – dve skúšobné udalosti vzniknú v telefóne. Appka na túto stránku neodkazuje.
+-->
+<style>
+  :root { --ink: #3a3350; --muted: #5d5768; --brand: #5f4fb1; --bg: #f4eff4; --card: #fff; --line: rgba(91, 76, 132, .12); }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ebe6f5; --muted: #bfb9cf; --brand: #c6bcff; --bg: #0b0e18; --card: #20263a; --line: rgba(224, 216, 255, .12); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink);
+    font: 400 15px/22px "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; }
+  h1 { font-size: 18px; line-height: 24px; font-weight: 600; margin: 8px 0 8px; }
+  p, li { margin: 0 0 8px; }
+  small, .muted { color: var(--muted); font-size: 14px; line-height: 20px; }
+  ol { padding-left: 20px; margin: 0 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 14px 16px; margin: 12px 0; }
+  .info { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .info b { color: var(--ink); font-weight: 600; }
+  button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin: 8px 0; padding: 10px 14px; border-radius: 16px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  button .k { flex: 0 0 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: rgba(123, 97, 200, .14); color: var(--brand); font-weight: 600; }
+  button span:last-child { display: grid; }
+  #log { white-space: pre-wrap; font-size: 14px; line-height: 20px; color: var(--muted); min-height: 20px; }
+  iframe { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Skúška: termíny do kalendára</h1>
+  <p>Stránka je len na skúšku – nič neukladá ani neposiela. Každé tlačidlo skúsi iným spôsobom pridať do kalendára v telefóne dve skúšobné udalosti:</p>
+  <p class="muted">„Guguboo skúška 1“ zajtra o 10:00 (pripomenúť 30 minút vopred) a „Guguboo skúška 2“ o 3 dni, celý deň (pripomenúť deň vopred o 9:00). Potom ich v kalendári vymaž.</p>
+
+  <div class="card">
+    <ol>
+      <li><b>V Safari:</b> ťukni postupne na A až F. Zapíš si, pri ktorom sa ukázal kalendár s tlačidlom na pridanie (napr. „Pridať všetko“).</li>
+      <li><b>Na ploche:</b> Zdieľať → Pridať na plochu. Otvor ikonu „Skúška kalendára“ a ťukni znova A až F.</li>
+      <li>Pri pridanej udalosti v kalendári pozri, či má upozornenie (skúška 1: 30 minút vopred).</li>
+      <li>Pošli výsledok, napr. „Safari A, D · plocha A · upozornenie áno“. Pri Androide rovnako (Chrome a appka na ploche).</li>
+    </ol>
+    <p class="muted">Ak sa stránka zasekne alebo ukáže text, vráť sa späť. Na ploche ju zavri a otvor znova.</p>
+  </div>
+
+  <p class="info" id="info">Zisťujem telefón…</p>
+
+  <button type="button" data-way="A"><span class="k">A</span><span>Rovno do kalendára<small>pomocník v telefóne (bez servera)</small></span></button>
+  <button type="button" data-way="B"><span class="k">B</span><span>Rovno do kalendára v pozadí<small>pomocník v telefóne, stránka ostane</small></span></button>
+  <button type="button" data-way="C"><span class="k">C</span><span>Zdieľať súbor<small>ponuka Zdieľať</small></span></button>
+  <button type="button" data-way="D"><span class="k">D</span><span>Otvoriť súbor<small>spôsob 1 (blob)</small></span></button>
+  <button type="button" data-way="E"><span class="k">E</span><span>Otvoriť súbor<small>spôsob 2 (data)</small></span></button>
+  <button type="button" data-way="F"><span class="k">F</span><span>Stiahnuť súbor<small>do Stiahnutých / Súborov</small></span></button>
+
+  <p id="log" role="status" aria-live="polite"></p>
+  <iframe id="frame" title="Kalendár v pozadí" aria-hidden="true" tabindex="-1"></iframe>
+</main>
+<script>
+(() => {
+  const STORE = "guguboo-m-proto-kalendar";
+  const icsUrl = new URL("kalendar.ics", location.href).href;
+  const pad = n => String(n).padStart(2, "0");
+  const day = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+
+  function ics() {
+    const t = new Date(); t.setDate(t.getDate() + 1); t.setHours(10, 0, 0, 0);
+    const e = new Date(t.getTime() + 3600000);
+    const a = new Date(); a.setDate(a.getDate() + 3);
+    const a2 = new Date(a); a2.setDate(a2.getDate() + 1);
+    const alarm = (trigger, text) => ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + text, "TRIGGER:" + trigger, "END:VALARM"];
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Guguboo//Skuska kalendara//SK", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT", "UID:skuska-1@guguboo", "DTSTAMP:" + stamp,
+      "DTSTART:" + day(t) + "T" + pad(t.getHours()) + pad(t.getMinutes()) + "00", "DTEND:" + day(e) + "T" + pad(e.getHours()) + pad(e.getMinutes()) + "00",
+      "SUMMARY:Guguboo skúška 1", "DESCRIPTION:Skúšobná udalosť z Guguboo – môžeš ju vymazať."].concat(alarm("-PT30M", "Guguboo skúška 1"), ["END:VEVENT",
+      "BEGIN:VEVENT", "UID:skuska-2@guguboo", "DTSTAMP:" + stamp,
+      "DTSTART;VALUE=DATE:" + day(a), "DTEND;VALUE=DATE:" + day(a2),
+      "SUMMARY:Guguboo skúška 2", "DESCRIPTION:Skúšobná udalosť z Guguboo – môžeš ju vymazať."], alarm("-PT15H", "Guguboo skúška 2"), ["END:VEVENT",
+      "END:VCALENDAR"]).map(fold).join("\r\n") + "\r\n";
+  }
+  // Riadok najviac 75 bajtov (RFC 5545), pokračovanie začína medzerou; nedelí znak UTF-8.
+  function fold(line) {
+    const enc = new TextEncoder();
+    if (enc.encode(line).length <= 75) return line;
+    const out = []; let cur = "", size = 0;
+    for (const ch of line) {
+      const n = enc.encode(ch).length;
+      if (size + n > (out.length ? 74 : 75)) { out.push(cur); cur = ""; size = 0; }
+      cur += ch; size += n;
+    }
+    out.push(cur);
+    return out.join("\r\n ");
+  }
+  const ready = () => Boolean(navigator.serviceWorker?.controller?.scriptURL.endsWith("/prototyp-kalendar/sw.js"));
+  const blob = () => new Blob([ics()], { type: "text/calendar;charset=utf-8" });
+  const log = text => { document.getElementById("log").textContent = new Date().toLocaleTimeString("sk-SK") + " · " + text; };
+
+  async function prepare() {
+    if (!("caches" in window) || !ready()) throw new Error("Pomocník v telefóne ešte nie je pripravený – zavri stránku a otvor ju znova.");
+    const cache = await caches.open(STORE);
+    await cache.put(icsUrl, new Response(ics(), { headers: { "Content-Type": "text/calendar; charset=utf-8" } }));
+  }
+
+  const ways = {
+    async A() { await prepare(); log("A: otváram kalendár…"); location.href = icsUrl; },
+    async B() { await prepare(); log("B: otváram kalendár v pozadí…"); document.getElementById("frame").src = icsUrl + "?t=" + Date.now(); },
+    async C() {
+      const file = new File([blob()], "guguboo-skuska.ics", { type: "text/calendar" });
+      if (!navigator.canShare?.({ files: [file] })) return log("C: tento telefón nevie zdieľať súbor.");
+      try { await navigator.share({ files: [file], title: "Guguboo skúška" }); log("C: zdieľanie skončilo."); }
+      catch (error) { log(error?.name === "AbortError" ? "C: zdieľanie zrušené." : "C: chyba – " + (error?.name || error)); }
+    },
+    async D() { log("D: otváram súbor…"); location.href = URL.createObjectURL(blob()); },
+    async E() { log("E: otváram súbor…"); location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics()); },
+    async F() {
+      const url = URL.createObjectURL(blob());
+      const a = Object.assign(document.createElement("a"), { href: url, download: "guguboo-skuska.ics" });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      log("F: sťahujem súbor…");
+    }
+  };
+
+  document.addEventListener("click", event => {
+    const btn = event.target.closest("[data-way]");
+    if (!btn) return;
+    const way = btn.dataset.way;
+    Promise.resolve().then(() => ways[way]()).catch(error => log(way + ": " + (error?.message || error)));
+  });
+
+  function info() {
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const ios = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || [])[0];
+    const android = (navigator.userAgent.match(/Android [\d.]+/) || [])[0];
+    const ok = ready();
+    document.getElementById("info").innerHTML = "Telefón: <b>" + (ios ? "iOS " + ios.slice(3).replace("_", ".") : android || "iný") + "</b> · režim: <b>" +
+      (standalone ? "plocha" : "prehliadač") + "</b> · pomocník: <b>" + (ok ? "pripravený" : "pripravuje sa") + "</b>";
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", info);
+  }
+  info();
+  setTimeout(info, 1500);
+})();
+</script>
+</body>
+</html>

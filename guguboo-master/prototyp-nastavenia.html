@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nastavenia a profil – prototyp</title>
+<link rel="stylesheet" href="fonts/montserrat.css">
+<style>
+  /* Prototyp (Product Lead, 3. 12. 2026) – okno pod ☰ na domove „Nastavenia a profil“ ako rozcestník v kartách (vzor Spendee „Viac“).
+     Podklad: guguboo-v2/docs/ux-master/navrh-nastavenia.md (UX architekt) + Samo 3. 12.: aj Jazyk, Čo je nové, Časté otázky,
+     podpora (= Daj nám vedieť), Zamknúť appku (namiesto Odhlásiť sa) a Vymazať údaje (namiesto Vymazať účet).
+     Appka na tento súbor neodkazuje. Vzhľad podľa znalosti/dizajn.md: 3 úrovne textu (Hlavné 600 18/24, Bežné 400 15/22, Drobné 400 14/20),
+     okno neutrálne – štvorčeky ikon vo fialovej mimo oblastí rgba(123,97,200,.12) / #6a4fc4, karty 22 px s okrajom. Ikony z iconPaths;
+     nové (gear, info, shield, globe, megaphone, pinCode, trash) sú linkové, ťah 16 – na posúdenie. */
+  :root {
+    --ink: #3a3350; --muted: #5d5768; --brand: #5f4fb1; --line: rgba(117, 96, 181, .14);
+    --page: #f6f2fb; --bg: #fbf8f7; --card: #fff; --sq-bg: rgba(123, 97, 200, .12); --sq: #6a4fc4;
+    --pink-bg: #fdecf1; --pink: #a24766; --toggle: #5f4fb1;
+    --font: Montserrat, "Segoe UI", system-ui, sans-serif;
+  }
+  .night {
+    --ink: #ebe6f5; --muted: #bfb9cf; --brand: #c6bcff; --line: rgba(224, 216, 255, .16);
+    --bg: #141a2b; --card: #1f2537; --sq-bg: rgba(198, 188, 255, .16); --sq: #c6bcff;
+    --pink-bg: #3a2a3a; --pink: #ffc4d6; --toggle: #8f7fe0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: #3a3350; font: 400 15px/22px var(--font); }
+  svg.ph { width: 22px; height: 22px; fill: currentColor; flex: none; display: block; overflow: visible; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font: 600 24px/30px var(--font); margin: 0 0 6px; }
+  h2.board { font: 600 18px/24px var(--font); margin: 36px 0 12px; }
+  .note { color: #5d5768; font-size: 14px; line-height: 20px; max-width: 900px; }
+  .boardcard { background: #fff; border-radius: 22px; box-shadow: inset 0 0 0 1px rgba(117,96,181,.14); padding: 18px 20px; margin-top: 14px; }
+  .boardcard ul { margin: 6px 0 0; padding-left: 20px; } .boardcard li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; } td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(117,96,181,.14); vertical-align: top; } th { font-weight: 600; }
+  .phones { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .phone-wrap { width: 375px; }
+  .phone-wrap > p { margin: 10px 4px 0; color: #5d5768; font-size: 14px; line-height: 20px; }
+  .phone-wrap > b { display: block; margin: 0 4px 8px; font-weight: 600; }
+
+  /* ——— telefón (375 px) ——— */
+  .scr { position: relative; width: 375px; background: var(--bg); color: var(--ink); border-radius: 34px; box-shadow: 0 18px 44px rgba(72,55,120,.14), inset 0 0 0 1px rgba(117,96,181,.14); overflow: hidden; padding-bottom: 86px; }
+  .whead { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; height: 68px; padding: 0 14px; background: var(--bg); }
+  .whead h3 { flex: 1; margin: 0; font: 600 18px/24px var(--font); }
+  .ibtn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--card); color: var(--brand); box-shadow: inset 0 0 0 1px var(--line); }
+  .ibtn svg.ph { width: 20px; height: 20px; }
+  .body { padding: 4px 16px 18px; }
+  .label { display: flex; align-items: center; gap: 8px; margin: 16px 4px 8px; color: var(--muted); font: 400 14px/20px var(--font); }
+  .label svg.ph { width: 16px; height: 16px; color: var(--muted); }
+  .card { background: var(--card); border-radius: 22px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 14px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .sq { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--sq-bg); color: var(--sq); flex: none; }
+  .sq.pink { background: var(--pink-bg); color: var(--pink); }
+  .sq.photo { background: linear-gradient(145deg, #f6f0ff, #fff1ec); color: #2f6a8f; }
+  .night .sq.photo { background: #2b4166; color: #a9c4f2; }
+  .rt { flex: 1; min-width: 0; }
+  .rt span { display: block; font: 400 15px/22px var(--font); }
+  .rt small { display: block; color: var(--muted); font: 400 14px/20px var(--font); }
+  .chev { color: var(--muted); } .chev svg.ph { width: 18px; height: 18px; }
+  .val { color: var(--muted); font-size: 14px; }
+  .sw { width: 46px; height: 28px; border-radius: 99px; background: var(--toggle); position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+  .pinkrow span { color: var(--pink); }
+  .foot { margin: 20px 8px 0; text-align: center; color: var(--muted); font: 400 14px/20px var(--font); }
+  .foot p { margin: 0 0 6px; }
+  .bar { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; grid-template-columns: repeat(4, 1fr); height: 66px; border-radius: 24px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 -4px 18px rgba(58,44,83,.06); }
+  .bar div { display: grid; justify-items: center; align-content: center; gap: 3px; color: var(--muted); font: 400 13px/16px var(--font); }
+  .bar div svg.ph { width: 22px; height: 22px; }
+  .bar .on { color: var(--brand); }
+  /* formuláre */
+  .field { display: grid; gap: 6px; margin: 14px 4px 0; }
+  .field label { font: 400 15px/22px var(--font); }
+  .field small { color: var(--muted); font: 400 14px/20px var(--font); }
+  .inp { min-height: 48px; padding: 12px 14px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font: 400 16px/24px var(--font); color: var(--ink); }
+  .inp.ph { color: var(--muted); }
+  .btn { display: grid; place-items: center; min-height: 52px; margin: 18px 4px 0; border-radius: 16px; background: #6a5abd; color: #fff; font: 600 15px/20px var(--font); }
+  .txt { margin: 12px 4px 0; font: 400 15px/22px var(--font); }
+  .txt.small { color: var(--muted); font-size: 14px; line-height: 20px; }
+  .facts { margin: 8px 0 0; padding: 0; list-style: none; }
+  .facts li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 12px 14px; }
+  .facts li + li { border-top: 1px solid var(--line); }
+  .facts b { display: block; font-weight: 600; }
+  .facts small { display: block; color: var(--muted); font: 400 14px/20px var(--font); }
+  .news { padding: 14px; } .news + .news { border-top: 1px solid var(--line); }
+  .news b { display: block; font-weight: 600; } .news small { display: block; color: var(--muted); font-size: 14px; line-height: 20px; }
+  .news ul { margin: 6px 0 0; padding-left: 18px; } .news li { margin: 3px 0; }
+  .faqi { padding: 14px; } .faqi + .faqi { border-top: 1px solid var(--line); }
+  .faqi b { display: flex; justify-content: space-between; gap: 10px; font-weight: 400; }
+  .faqi b::after { content: "›"; color: var(--muted); }
+  .faqi.open b::after { content: "‹"; transform: rotate(-90deg); }
+  .faqi p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+  .radio { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--brand); display: grid; place-items: center; flex: none; }
+  .radio.on::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); }
+  /* potvrdzovacie okno */
+  .veil { position: absolute; inset: 0; z-index: 5; background: rgba(40, 33, 51, .32); display: grid; align-items: end; padding: 12px; }
+  .confirm { background: var(--card); border-radius: 26px; padding: 22px 20px 18px; box-shadow: 0 -8px 30px rgba(0,0,0,.12); }
+  .confirm h4 { margin: 0 0 8px; font: 600 18px/24px var(--font); }
+  .confirm p { margin: 0; font: 400 15px/22px var(--font); }
+  .confirm .b1 { display: grid; place-items: center; min-height: 50px; margin-top: 18px; border-radius: 16px; background: var(--pink-bg); color: var(--pink); font: 600 15px/20px var(--font); }
+  .confirm .b2 { display: grid; place-items: center; min-height: 50px; margin-top: 8px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); color: var(--brand); font: 600 15px/20px var(--font); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-user" viewBox="0 0 256 256"><path d='M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z'/></symbol>
+    <symbol id="i-baby" viewBox="0 0 256 256"><path d='M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.46,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z'/></symbol>
+    <symbol id="i-clock" viewBox="0 0 256 256"><path d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z'/></symbol>
+    <symbol id="i-download" viewBox="0 0 256 256"><path d='M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z'/></symbol>
+    <symbol id="i-lock" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><rect x='44' y='108' width='168' height='112' rx='16'/><path d='M92,108V76a36,36,0,0,1,72,0v32'/><path d='M128,150v28'/></g></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 256 256"><path d='M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z'/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 256 256"><path d='M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z'/></symbol>
+    <symbol id="i-question" viewBox="0 0 256 256"><path d='M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z'/></symbol>
+    <symbol id="i-play" viewBox="0 0 256 256"><path d='M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z'/></symbol>
+    <symbol id="i-chevronRight" viewBox="0 0 256 256"><path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' d='M96,48L176,128L96,208'/></symbol>
+    <symbol id="i-chevronLeft" viewBox="0 0 256 256"><path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' d='M160,48L80,128L160,208'/></symbol>
+    <symbol id="i-close" viewBox="0 0 256 256"><path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' d='M60,60L196,196M196,60L60,196'/></symbol>
+    <symbol id="i-home" viewBox="0 0 256 256"><path d='M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H48V120l80-80,80,80Z'/></symbol>
+    <symbol id="i-family" viewBox="0 0 256 256"><path d='M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z'/></symbol>
+    <symbol id="i-mama" viewBox="0 0 256 256"><path d='M245.83,121.63a15.53,15.53,0,0,0-9.52-7.33,73.51,73.51,0,0,0-22.17-2.22c4-19.85,1-35.55-2.06-44.86a16.15,16.15,0,0,0-18.79-10.88,85.53,85.53,0,0,0-28.55,12.12,94.58,94.58,0,0,0-27.11-33.25,16.05,16.05,0,0,0-19.26,0A94.48,94.48,0,0,0,91.26,68.46,85.53,85.53,0,0,0,62.71,56.34,16.15,16.15,0,0,0,43.92,67.22c-3,9.31-6,25-2.06,44.86a73.51,73.51,0,0,0-22.17,2.22,15.53,15.53,0,0,0-9.52,7.33,16,16,0,0,0-1.6,12.27c3.39,12.57,13.8,36.48,45.33,55.32S113.13,208,128.05,208s42.67,0,74-18.78c31.53-18.84,41.94-42.75,45.33-55.32A16,16,0,0,0,245.83,121.63ZM59.14,72.14a.2.2,0,0,1,.23-.15A70.43,70.43,0,0,1,85.18,83.66,118.65,118.65,0,0,0,80,119.17c0,18.74,3.77,34,9.11,46.28A123.59,123.59,0,0,1,69.57,140C51.55,108.62,55.3,84,59.14,72.14Zm3,103.35C35.47,159.57,26.82,140.05,24,129.7a59.82,59.82,0,0,1,22.5-1.17,129.08,129.08,0,0,0,9.15,19.41,142.28,142.28,0,0,0,34,39.56A114.92,114.92,0,0,1,62.1,175.49ZM128,190.4c-9.33-6.94-32-28.23-32-71.23C96,76.7,118.38,55.24,128,48c9.62,7.26,32,28.72,32,71.19C160,162.17,137.33,183.46,128,190.4ZM170.82,83.66A70.43,70.43,0,0,1,196.63,72a.2.2,0,0,1,.23.15C200.7,84,204.45,108.62,186.43,140a123.32,123.32,0,0,1-19.54,25.48c5.34-12.26,9.11-27.54,9.11-46.28A118.65,118.65,0,0,0,170.82,83.66ZM232,129.72c-2.77,10.25-11.4,29.81-38.09,45.77a114.92,114.92,0,0,1-27.55,12,142.28,142.28,0,0,0,34-39.56,129.08,129.08,0,0,0,9.15-19.41A59.69,59.69,0,0,1,232,129.71Z'/></symbol>
+    <symbol id="i-profile" viewBox="0 0 256 256"><path d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z'/></symbol>
+    <symbol id="i-moon" viewBox="0 0 256 256"><path d='M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z'/></symbol>
+    <symbol id="i-check" viewBox="0 0 256 256"><path d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/></symbol>
+    <symbol id="i-gear" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"><path d="M199.2,107.8 L222.6,111.5 L222.6,144.5 L199.2,148.2 L192.6,164.1 L206.5,183.2 L183.2,206.5 L164.1,192.6 L148.2,199.2 L144.5,222.6 L111.5,222.6 L107.8,199.2 L91.9,192.6 L72.8,206.5 L49.5,183.2 L63.4,164.1 L56.8,148.2 L33.4,144.5 L33.4,111.5 L56.8,107.8 L63.4,91.9 L49.5,72.8 L72.8,49.5 L91.9,63.4 L107.8,56.8 L111.5,33.4 L144.5,33.4 L148.2,56.8 L164.1,63.4 L183.2,49.5 L206.5,72.8 L192.6,91.9 Z"/><circle cx="128" cy="128" r="30"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"><circle cx="128" cy="128" r="96"/><path d="M128 120v56"/></g><circle cx="128" cy="84" r="12"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 256 256"><path d="M128 32 L208 60 V122 C208 170 174 206 128 224 C82 206 48 170 48 122 V60 Z" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="16"><circle cx="128" cy="128" r="96"/><ellipse cx="128" cy="128" rx="40" ry="96"/><path d="M32 128h192"/></g></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"><path d="M56 100h40l88-44v144l-88-44H56a16 16 0 0 1-16-16v-24a16 16 0 0 1 16-16Z"/><path d="M96 156l14 44"/><path d="M216 112v32"/></g></symbol>
+    <symbol id="i-pinCode" viewBox="0 0 256 256"><rect x="32" y="72" width="192" height="112" rx="24" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="88" cy="128" r="12"/><circle cx="128" cy="128" r="12"/><circle cx="168" cy="128" r="12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M40 64h176"/><path d="M96 64V44a12 12 0 0 1 12-12h40a12 12 0 0 1 12 12v20"/><path d="M60 64l12 148a12 12 0 0 0 12 12h88a12 12 0 0 0 12-12l12-148"/><path d="M108 108v72M148 108v72"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <h1>Nastavenia a profil (pod ☰ na domove) – prototyp</h1>
+  <p class="note">Návrh na schválenie (3. 12. 2026). ☰ vedľa mesiačika otvorí rozcestník v kartách namiesto formulára mamy. Takmer všetko je presun toho, čo appka už má; nové sú Jazyk, Čo je nové, Časté otázky, Ochrana súkromia (krátke fakty) a Zamknúť appku. Bez účtov, prihlásenia a predplatného – appka ich nemá. Ukážkové údaje sú vymyslené.</p>
+
+  <div class="boardcard">
+    <b>Predvoľby (dá sa zmeniť):</b>
+    <ul>
+      <li>Záloha a appka a Daj nám vedieť sú len tu (z Rodiny a Všetko odídu, v hľadaní ostanú).</li>
+      <li>V profile mamy sa skryjú polia, ktoré appka nepoužíva (e-mail, dátum narodenia, kontaktná osoba) a zoznam „Rodina“ – údaje sa nezmažú.</li>
+      <li>Ochrana súkromia hneď ako krátke fakty; celé zásady doplníme od Mateja.</li>
+      <li>Riadok „Počty používania“ sa ukáže, len keď je meranie zapnuté (ID webu od Mateja).</li>
+    </ul>
+  </div>
+
+  <div class="boardcard">
+    <b>Úpravy po kontrole piatich agentov (zapracované v 4.7):</b>
+    <ul>
+      <li>Riadky ako v Rodine a Mame (samostatné karty, 8 px medzi riadkami, 14 px medzi skupinami); štítky skupín len textom, štvorčeky ikon neutrálne, na lište svieti Domov.</li>
+      <li>Poradie Informácií: Daj nám vedieť, Časté otázky, Ukázať prehliadku, Ochrana súkromia. Jazyk bez šípky a bez ďalšieho kroku.</li>
+      <li>Počty používania ako prepínač: zapnutie cez otázku na súhlas, vypnutie jedným ťuknutím s vetou „Počty používania sú vypnuté.“</li>
+      <li>Vymazať všetky údaje 24 px nižšie ako jemne ružová karta (nie červená); potvrdenie povie, kedy bola posledná záloha, a že pozývací kód ostane. Zamknúť appku – po odomknutí Domov.</li>
+      <li>Pätka vľavo: verzia s dátumom a „Čo je nové ›“, prevádzkovateľ, veta „Guguboo informuje, neradí…“.</li>
+      <li>Staršie údaje profilu mamy sa neskrývajú potichu: ukážu sa (len keď majú hodnotu) s možnosťou ich vymazať.</li>
+      <li>Profil bábätka pred pôrodom: termín pôrodu navrchu, meno alebo „Ešte nemáme vybrané“, pod Uložiť „Bábätko je na svete“.</li>
+      <li>Ochrana súkromia, Časté otázky a Čo je nové s textami podľa skutočnosti (čo z telefónu odchádza, PIN len zamyká, záloha nie je šifrovaná).</li>
+      <li>V ukážke (odkaz s ?ukazka=) nie je Zmeniť PIN, Zamknúť ani Vymazať.</li>
+    </ul>
+  </div>
+
+  <h2 class="board">1. Rozcestník – po pôrode, deň aj noc · pred pôrodom</h2>
+  <div class="phones" id="p-main"></div>
+
+  <h2 class="board">2. Ďalší krok v tom istom okne (späť = rozcestník)</h2>
+  <div class="phones" id="p-sub"></div>
+
+  <h2 class="board">3. Zo Spendee a čo je u nás</h2>
+  <div class="boardcard">
+    <table>
+      <tr><th>Spendee</th><th>Guguboo</th></tr>
+      <tr><td>Profil (meno, e-mail)</td><td>Tvoj profil + Profil bábätka (bez e-mailu – appka nemá účet)</td></tr>
+      <tr><td>Jazyk</td><td>Jazyk – Slovenčina (ďalšie jazyky pripravujeme)</td></tr>
+      <tr><td>Vzhľad</td><td>zatiaľ mesiac na domove; neskôr „Automaticky v noci“</td></tr>
+      <tr><td>Export, Heslo, Face ID</td><td>Záloha a appka, Zmeniť PIN, Zamknúť appku</td></tr>
+      <tr><td>Čo je nové, FAQ, Kontaktovať podporu</td><td>Čo je nové, Časté otázky, Daj nám vedieť</td></tr>
+      <tr><td>Obchodné podmienky</td><td>Ochrana súkromia (Podmienky používania, keď bude text)</td></tr>
+      <tr><td>Obnoviť nákup</td><td>– (appka nemá platby)</td></tr>
+      <tr><td>Odhlásiť sa</td><td>Zamknúť appku (PIN)</td></tr>
+      <tr><td>Vymazať účet</td><td>Vymazať všetky údaje z tohto telefónu</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+  const ic = (n, cls = "") => `<svg class="ph ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const chev = `<span class="chev">${ic("chevronRight")}</span>`;
+  const row = (icon, title, sub, right = chev, sqcls = "") => `<div class="row"><span class="sq ${sqcls}">${ic(icon)}</span><span class="rt"><span>${title}</span>${sub ? `<small>${sub}</small>` : ""}</span>${right}</div>`;
+  const head = (title, back) => `<div class="whead">${back ? `<span class="ibtn">${ic("chevronLeft")}</span>` : ""}<h3>${title}</h3><span class="ibtn">${ic("close")}</span></div>`;
+  const bar = `<div class="bar"><div class="on">${ic("home")}Domov</div><div>${ic("baby")}Bábätko</div><div>${ic("mama")}Mama</div><div>${ic("family")}Rodina</div></div>`;
+  const phone = (cls, html, title, note) => `<div class="phone-wrap"><b>${title}</b><div class="scr ${cls}">${html}${bar}</div>${note ? `<p>${note}</p>` : ""}</div>`;
+
+  function main(pred) {
+    return head("Nastavenia a profil") + `<div class="body">
+      <div class="label">${ic("user")}Profil</div>
+      <div class="card">
+        ${row("user", "Lucia", "Tvoj profil")}
+        ${pred ? row("baby", "Bábätko", "Termín pôrodu 12. 3. 2027 · 28. týždeň", chev, "photo") : row("baby", "Ema", "Profil bábätka · 4. mesiac", chev, "photo")}
+      </div>
+      <div class="label">${ic("gear")}Nastavenia</div>
+      <div class="card">
+        ${row("clock", "Čo sledujem v kruhu", pred ? "Pohyby, Pitný režim, Čo beriem, Otázky pre lekára" : "Kŕmenie, Spánok, Plienky")}
+        ${row("download", "Záloha a appka", "Posledná záloha 1. 12. 2026")}
+        ${row("pinCode", "Zmeniť PIN", "appka sa ním otvára")}
+        ${row("lightbulb", "Počty používania", "len počty bez mena · zapnuté", `<span class="sw" role="img" aria-label="zapnuté"></span>`)}
+        ${row("globe", "Jazyk", "", `<span class="val">Slovenčina</span>${chev}`)}
+      </div>
+      <div class="label">${ic("info")}Informácie</div>
+      <div class="card">
+        ${row("megaphone", "Čo je nové", "Guguboo Master 4.7")}
+        ${row("question", "Časté otázky", "PIN, záloha, nový telefón")}
+        ${row("envelope", "Daj nám vedieť", "spätná väzba k testovacej verzii")}
+        ${row("play", "Ukázať prehliadku", "kde čo v appke nájdeš")}
+        ${row("shield", "Ochrana súkromia", "čo je v telefóne a čo odchádza")}
+      </div>
+      <div class="card" style="margin-top:14px">${row("lock", "Zamknúť appku", "otvorí sa znova PIN-om", "")}</div>
+      <div class="card pinkrow" style="margin-top:10px">${row("trash", "Vymazať všetky údaje z tohto telefónu", "", "", "pink")}</div>
+      <div class="foot"><p>Guguboo Master 4.7 · 3. 12. 2026</p><p>Prevádzkovateľ: Tumamosa s.r.o.</p><p>Guguboo informuje, neradí – pri otázkach o zdraví ti najlepšie pomôže tvoj lekár.</p></div>
+    </div>`;
+  }
+
+  const babyPred = head("Profil bábätka", true) + `<div class="body">
+    <div class="field"><label>Termín pôrodu</label><div class="inp">12. 3. 2027</div><small>Keď ti ho lekár posunie, oprav ho tu.</small></div>
+    <div class="field"><label>Meno</label><div class="inp ph">Ešte nemáme vybrané</div></div>
+    <div class="field"><label>Pohlavie</label><div class="inp ph">Zatiaľ nevieme</div></div>
+    <div class="card" style="margin-top:18px">${row("baby", "Bábätko je na svete", "Prepnúť na prvé dni")}</div>
+    <div class="btn">Uložiť</div></div>`;
+
+  const mom = head("Tvoj profil", true) + `<div class="body">
+    <div class="field"><label>Tvoje meno</label><div class="inp">Lucia</div></div>
+    <div class="field"><label>Telefón – nepovinné</label><div class="inp ph">napr. 0900 123 456</div><small>Ukáže sa v Offline karte pri Cestovaní.</small></div>
+    <div class="field"><label>Poisťovňa – nepovinné</label><div class="inp ph">napr. VšZP</div></div>
+    <div class="field"><label>Pôrodnica – nepovinné</label><div class="inp ph">názov pôrodnice</div><small>Tá istá ako v Mojej pôrodnici.</small></div>
+    <div class="field"><label>Krajina</label><div class="inp">Slovensko</div></div>
+    <div class="field"><label>Dôležité poznámky – nepovinné</label><div class="inp ph" style="min-height:72px">napr. alergie</div></div>
+    <div class="btn">Uložiť</div></div>`;
+
+  const privacy = head("Ochrana súkromia", true) + `<div class="body">
+    <p class="txt">Tvoje zápisy sú len v tomto telefóne. My ich nevidíme a nepotrebuješ účet.</p>
+    <div class="label">Von ide len:</div>
+    <div class="card"><ul class="facts">
+      <li><span class="sq">${ic("envelope")}</span><span><b>Daj nám vedieť</b><small>Keď správu odošleš – s verziou appky, typom telefónu, poslednými obrazovkami, poslednou chybou appky a číslom tvojho pozývacieho kódu, podľa ktorého vieme, od koho je.</small></span></li>
+      <li><span class="sq">${ic("lightbulb")}</span><span><b>Počty používania</b><small>Len ak súhlasíš – ktoré časti appky sa otvárajú, bez mena a bez cookies (služba Umami).</small></span></li>
+      <li><span class="sq">${ic("globe")}</span><span><b>Počasie a oblečenie</b><small>Len keď si ho otvoríš – mesto alebo približná poloha (asi 10 km), služba Open-Meteo.</small></span></li>
+      <li><span class="sq">${ic("download")}</span><span><b>Nová verzia</b><small>Appka sa raz za čas pozrie na guguboo.com, či je novšia verzia.</small></span></li>
+    </ul></div>
+    <p class="txt">PIN zamyká appku. Zápisy zatiaľ nie sú zašifrované, Môj súkromný denník áno.</p>
+    <p class="txt">Záloha je súbor, ktorý si uložíš ty – nie je zašifrovaný, ulož ho na bezpečné miesto.</p>
+    <p class="txt small">Celé zásady ochrany súkromia doplníme. Prevádzkovateľ: Tumamosa s.r.o.</p></div>`;
+
+  const news = head("Čo je nové", true) + `<div class="body"><div class="card" style="margin-top:8px">
+    <div class="news"><b>Master 4.7</b><small>3. 12. 2026</small><ul><li>Nastavenia a profil na jednom mieste – pod ☰ na domove.</li><li>Termín pôrodu opravíš navrchu profilu bábätka.</li></ul></div>
+    <div class="news"><b>Master 4.6</b><small>2. 12. 2026</small><ul><li>Daj nám vedieť pošle správu priamo z appky.</li><li>Jasnejšie texty o súkromí a PIN-e.</li></ul></div>
+    <div class="news"><b>Master 4.5</b><small>2. 12. 2026</small><ul><li>Pozývací kód a PIN pri otvorení appky.</li></ul></div>
+  </div></div>`;
+
+  const faq = head("Časté otázky", true) + `<div class="body"><div class="card" style="margin-top:8px">
+    <div class="faqi open"><b>Čo ak zabudnem PIN?</b><p>PIN je len v tvojom telefóne, preto sa nedá obnoviť. Ťukni na Nepamätám si PIN – údaje v telefóne sa vymažú a vrátiš ich zo zálohy.</p></div>
+    <div class="faqi"><b>Ako si uložím zálohu?</b></div>
+    <div class="faqi"><b>Ako preniesť Guguboo na nový telefón?</b></div>
+    <div class="faqi"><b>Funguje Guguboo bez internetu?</b></div>
+    <div class="faqi"><b>Čo od teba vidíme?</b></div>
+    <div class="faqi"><b>Ako opravím termín pôrodu?</b></div>
+    <div class="faqi"><b>Niečo nefunguje – komu napíšem?</b></div>
+  </div></div>`;
+
+  const lang = head("Jazyk", true) + `<div class="body"><div class="card" style="margin-top:8px">
+    ${row("globe", "Slovenčina", "", `<span class="radio on" role="img" aria-label="vybraté"></span>`)}
+  </div><p class="txt small">Ďalšie jazyky pripravujeme.</p></div>`;
+
+  const wipe = main(false) + `<div class="veil"><div class="confirm"><h4>Vymazať všetky údaje Guguboo z tohto telefónu?</h4><p>Aj fotky a nahrávky. Nedá sa to vrátiť – ak ich chceš mať, najprv si ulož zálohu.</p><div class="b1">Vymazať všetko</div><div class="b2">Zrušiť</div></div></div>`;
+
+  document.getElementById("p-main").innerHTML =
+    phone("", main(false), "Po pôrode", "Profil · Nastavenia · Informácie, dole Zamknúť appku a Vymazať údaje, pod tým verzia. Na lište svieti Domov.") +
+    phone("night", main(false), "Po pôrode – noc", "Rovnaké okno v nočných farbách.") +
+    phone("", main(true), "Pred pôrodom (28. týždeň)", "Riadok bábätka ukáže termín pôrodu; kruh má diely tehotenstva.");
+  document.getElementById("p-sub").innerHTML =
+    phone("", babyPred, "Profil bábätka – pred pôrodom", "Termín pôrodu navrchu (dnes je v zatvorenej časti). „Bábätko je na svete“ v každom týždni, aj pri predčasnom pôrode.") +
+    phone("", mom, "Tvoj profil", "Jedno pole na meno (dnes Meno aj Preferované oslovenie). Skryté: e-mail, dátum narodenia, kontaktná osoba.") +
+    phone("", privacy, "Ochrana súkromia", "Krátke fakty podľa skutočných tokov dát (4.6.1). Celé zásady doplníme od Mateja.") +
+    phone("", news, "Čo je nové", "Pár viet k verzii – pre testerky.") +
+    phone("", faq, "Časté otázky", "Ťuk otvorí odpoveď. Texty ako na webe a v appke.") +
+    phone("", lang, "Jazyk", "Zatiaľ len slovenčina; s prekladmi sa zmení na výber.") +
+    phone("", wipe, "Vymazať všetky údaje", "Potvrdenie Guguboo (jemne ružové, nie červené) – text ako dnes v Zálohe a appke.");
+</script>
+</body>
+</html>
