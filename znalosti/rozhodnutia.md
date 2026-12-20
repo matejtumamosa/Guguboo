@@ -3,6 +3,21 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-20 večer – Samo (web = domovská stránka appky; testovanie len pre pozvané)
+- **Web guguboo.com je domovská stránka appky a zároveň miesto pre pozvané testerky.** Nábor posiela tím sám (osobné pozvánky); náhodní
+  návštevníci sa na test nemajú hlásiť – úvod preto nevyzýva „Zapojiť sa do testovania“ ani „Chcem vyskúšať“, test je nenápadný vstup pre pozvané.
+  Formulár prihlášky ostáva (Samo potvrdil: pozvané dostanú odkaz na web, prihlásia sa, tím schvaľuje a posiela kód – `testovanie-prihlasky.md`).
+  Náhodný návštevník si appku len pozrie – žiadny zber e-mailov ani „daj mi vedieť“ (bol by to nový tok údajov).
+- Úvod D po nasadení (PR #33): **veta nad nadpisom preč** („Pre budúce mamy a mamy s bábätkom“ – netreba); **logo v bielej tabletke „hrozné“**,
+  biele logo na svetlofialovej s bielym okrúhlym písmom **„ako reklama na Milku“**; smer: **„skôr sa s písmom pohrať“**, nie ďalší odtieň pozadia.
+- **Samo nechce riešiť detaily dizajnu** („máme agentov na vytvorenie super stránky“): návrh robí UI dizajnér (3 smery), výber hodnotitelia,
+  Samo dostane jeden hotový výsledok na áno / nie (PR).
+- **Výsledok:** prototyp `prototyp-web-pismo.html` (A tmavá fialová, B krémová + Montserrat, C rozdelená plocha). Dizajnér odporučil A, UX hodnotiteľ A,
+  produktový B (svetlá – riziko „prázdne“, ktoré Samo 2× zamietol). Rozhodol orchestrátor: **A + nadpisy celej stránky Montserrat 600** (písmo appky –
+  biele okrúhle Nunito 800 bolo súčasťou dojmu „Milka“; Samo: „pohrať sa s písmom“). Logo plnofarebné na tmavej fialovej; úvod: „Pozri, čo appka vie“ +
+  „Už máš pozývací kód? Ako začať“, v lište „Mám pozvánku“ (dva vstupy pre pozvané namiesto troch – podmienka oboch hodnotiteľov); sekcia #zapojit
+  „Testovanie Guguboo“ pre pozvané; z úvodu a popisu stránky preč „Počas testovania zadarmo“. Web nesľubuje test náhodným návštevníkom.
+
 ## 2026-12-20 – Samo (úvod nasadeného webu: „prázdna prvá strana, nudná, červené písmo hrozné, chceme fakt super web“)
 - Nový web je od 20. 12. na guguboo.com (PR #32). Samo po nasadení zamietol vzhľad úvodu: **ružový druhý riadok nadpisu (`#d4627d`) už nie**
   (predtým schválený), prázdna pravá polovica na počítači a na mobile bez appky na prvej obrazovke.
