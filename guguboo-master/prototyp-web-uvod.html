@@ -84,7 +84,11 @@
     .vc .g1 { width: 420px; height: 420px; background: #f07f98; right: -120px; top: -80px; }
     .vc .g2 { width: 360px; height: 360px; background: #f6c89f; left: -160px; bottom: 40px; opacity: .3; }
     /* D – farebné prechody z kruhu appky okolo telefónu, bez rozmazania */
-    .vc2 .ring { position: absolute; left: 50%; top: 30px; width: 300px; aspect-ratio: 1; margin-left: -150px; border-radius: 50%;
+    /* D (výber skupiny agentov, 3 : 0): presná farba značky #5f4fb1 → tlačidlo #6a58c6, bez modrého nádychu; logo v bielej tabletke väčšie */
+    .vc2 { background: linear-gradient(160deg, #5f4fb1 0%, #6a58c6 100%); }
+    .vc2 .logo { height: 44px; padding: 7px 12px; }
+    .vc2 .stage { display: flex; flex-direction: column; align-items: center; padding-top: 6px; height: 390px; }
+    .vc2 .ring { position: absolute; left: 50%; top: 110px; width: 300px; aspect-ratio: 1; margin-left: -150px; border-radius: 50%;
                 background: conic-gradient(from 200deg, #9fb3f0, #c3b1f3, #f0a9c0, #f6b98a, #9fd9c1, #9fb3f0);
                 -webkit-mask: radial-gradient(circle, transparent 46%, #000 47%); mask: radial-gradient(circle, transparent 46%, #000 47%); }
     .vc .arc { position: absolute; z-index: 1; left: -20%; right: -20%; bottom: -1px; height: 90px; background: #fff; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
@@ -134,7 +138,9 @@
       .vc .logo { height: 46px; padding: 8px 14px; }
       .vc .layout { padding-top: 24px; padding-bottom: 90px; }
       .vc .arc { height: 120px; }
-      .vc2 .ring { width: 560px; margin-left: -280px; top: 50%; margin-top: -280px; }
+      .vc2 .ring { width: 560px; margin-left: -280px; top: 50%; margin-top: -250px; }
+      .vc2 .stage { min-height: 680px; height: auto; justify-content: center; }
+      .vc2 .logo { height: 50px; padding: 8px 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .phone, .va .ring { animation: none !important; }
@@ -210,9 +216,13 @@
           <p class="fine">Počas testovania zadarmo · bez reklám</p>
           <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>
         </div>
-        <div class="stage" aria-hidden="true">
-          <span class="ring"></span>
-          <div class="phone"><div class="screen"><img src="web-ukazky/domov-po.webp" width="750" height="1560" alt=""></div></div>
+        <div class="stage">
+          <span class="ring" aria-hidden="true"></span>
+          <div class="seg" role="group" aria-label="Ukážka appky">
+            <button type="button" aria-pressed="true" data-img="web-ukazky/domov-pred.webp" data-alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov.">Tehotenstvo</button>
+            <button type="button" aria-pressed="false" data-img="web-ukazky/domov-po.webp" data-alt="Domov appky po pôrode: Ema, 4. mesiac, kruh Kŕmenie, Spánok a Plienky.">S bábätkom</button>
+          </div>
+          <div class="phone"><div class="screen"><img src="web-ukazky/domov-pred.webp" width="750" height="1560" alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov."></div></div>
         </div>
       </div>
     </div>
@@ -227,10 +237,12 @@
       if (!/^[acd]$/.test(v)) v = "a";
       document.body.dataset.v = v;
       if (q.get("snimka")) document.body.classList.add("snimka");
-      var seg = document.querySelector(".va .seg"), img = document.getElementById("va-img");
-      function pick(b) { seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); img.src = b.dataset.img; img.alt = b.dataset.alt; }
-      seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) pick(b); });
-      if (q.get("ukazka") === "po") pick(seg.querySelectorAll("button")[1]);
+      document.querySelectorAll(".seg").forEach(function (seg) {
+        var img = seg.parentNode.querySelector(".screen img");
+        function pick(b) { seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); img.src = b.dataset.img; img.alt = b.dataset.alt; }
+        seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) pick(b); });
+        if (q.get("ukazka") === "po") pick(seg.querySelectorAll("button")[1]);
+      });
       document.querySelectorAll(".switch a").forEach(function (a) { if (a.getAttribute("href") === "?v=" + v) a.setAttribute("aria-current", "true"); });
     })();
   </script>

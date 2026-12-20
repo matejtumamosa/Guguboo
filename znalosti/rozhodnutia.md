@@ -18,6 +18,11 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   pastelové; celoplošná fialová by z akcentu urobila plochu – „iná značka“). Do A doplnené podmienky skupiny: prepínač „Tehotenstvo / S bábätkom“
   nad telefónom (skutočné snímky appky – nájde sa aj mama s bábätkom), sýtejší kruh vo farbách kruhu appky, väčšie logo, vybraný stav prepínača
   svetlý (plná fialová len na hlavnom tlačidle). **Fialová ako plocha:** jeden pás nižšie (prihláška), nie celý úvod – návrh pri úprave zvyšku webu.
+- **Samo: „biela mi príde prázdna“, páči sa mu fialová s farebnými prechodmi; výber nechal na odborníkoch.** Pribudli C (fialová s rozmazanou
+  žiarou – v rozpore s jeho pravidlom) a D (fialová s kruhom vo farbách kruhu appky, bez rozmazania). Druhé kolo tých istých troch agentov:
+  **D 3 : 0** (C vypadol pre žiaru). Zapracované podmienky: prepínač Tehotenstvo / S bábätkom aj v D (predvolené tehotenstvo), presná farba
+  značky `#5f4fb1` → `#6a58c6` (bez modrého nádychu), logo v bielej tabletke väčšie. Ďalej: biely oblúk = farba sekcie pod ním (`#fff`),
+  nižšie jeden fialový pás (prihláška), aby úvod nepôsobil ako iná stránka. **Čaká na Samovo schválenie D na web.**
 - **Skills (Samo 20. 12., pravidlo pre všetky projekty):** skill pridaný do jedného projektu má Claude používať všade – všeobecné skills
   globálne (`~/.claude/skills/`), v projekte len skills s predponou projektu; zapísané v Samovom globálnom `CLAUDE.md`.
 
