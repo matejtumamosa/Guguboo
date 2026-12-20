@@ -299,8 +299,13 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   Bruško a Hlas sú už len v Našich momentoch; vety o Pitie/Na brušku bez noriem – overiť v teste s mamami.
 - Fáza 1 ďalej: časová os nárokov (náhľad) · rozmazanie na iPhone 16e (úloha #9) · kontrola na iPhone a Androide · test s mamami. Prototyp kvetu namiesto kruhu (`prototyp-kvet.html`) – rozpracovaný.
 - ~~Ako počítať týždeň a vek~~ (4.3.1: dovŕšené týždne, vek o polnoci). Na rozhodnutie: Menštruačný kalendár ešte sám hodnotí menštruáciu > 7 dní (audit #28).
-- Spustenie guguboo.com: **PR #30** (20. 12., rozpracovaný; vetva `spustenie-web`, worktree `Guguboo-web`) – nová úvodná stránka + Master 4.9.1.
-  Pred zlúčením: dátum v `sukromie.html` (deň zlúčenia), Netlify Form detection, premenné Brevo / kódov pre Production. PR #8 je zastaraný – zavrieť.
+- **guguboo.com spustený 20. 12. 2026** (PR #30 zlúčený; PR #8 zavretý): nová úvodná stránka (`index.html` = kópia `guguboo-master/web.html`
+  s cestami do `guguboo-master/`) + appka Master 4.9.1 na `/guguboo-master/app.html`; Ochrana súkromia účinná od 20. 12. 2026. Overené na guguboo.com
+  (375 px, ukážka, formulár, konzola bez chýb). `main` je teraz kópia – **nové verzie Master na guguboo.com len ďalším PR z `v2`**
+  (koreňový `index.html` treba pri zmene `web.html` obnoviť rovnako; odkazy „späť“ v súkromí/podmienkach/ďakujeme sú na `main` `/`).
+- Netlify (20. 12.): Form detection zapnuté, formuláre `testerky` a `guguboo-feedback` aktívne, upozornenie na prihlášku ide na tímovú adresu.
+  **Chýbajú premenné prostredia** (`GUGUBOO_KODY_TAJOMSTVO`, `BREVO_API_KEY`, `GUGUBOO_ODOSIELATEL`, `GUGUBOO_TIM_EMAIL`) – vloží Samo / Matej
+  (`testovanie-prihlasky.md`, časť 2), potom Trigger deploy. Dovtedy sa kódy posielajú ručne. `GUGUBOO_MASTER_URL` netreba (odvodí sa sám).
 - Web guguboo.com: zapnúť Netlify Form detection, doplniť dátum účinnosti a e-mail na pozvánky v `sukromie.html`,
   právnik pred spustením. Potom web + Master nahradia V1 na guguboo.com (cez PR do `main`).
 - Písmo appky: Montserrat sa načítava z Google Fonts – nahradiť vlastným hostovaním (čaká na súhlas Sama).
@@ -308,5 +313,5 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
 
 ## Pozor
 
-- Vetva `main` je stará (V7.6 z 25. 9. 2026). Pracuje sa vo `v2` – v GitHub Desktop musí byť *Current branch: v2*.
+- Vetva `main` = guguboo.com (od 20. 12. 2026 nový web + Master 4.9.1). Pracuje sa vo `v2` – v GitHub Desktop musí byť *Current branch: v2*.
 - Interné analýzy agentov (hodnotenie konkurencie, návrhy) sú len lokálne na Samovom PC – repo je verejné.

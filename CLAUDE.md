@@ -28,8 +28,8 @@ Náhľad (vetva `v2`, Netlify, za prihlásením):
 
 - Na začiatku prečítaj `znalosti/stav.md`, na konci práce ho aktualizuj.
 - Úrovne úloh (jednoduchá / stredná / komplexná), kedy zapojiť agentov a Definition of Done: `znalosti/tim.md`.
-- Pracuje sa vo vetve **`v2`**. Push do nej Netlify sám nasadí do minúty-dvoch. Vetva `main` je stará –
-  ak je priečinok na `main`, upozorni a nepokračuj.
+- Pracuje sa vo vetve **`v2`**. Push do nej Netlify sám nasadí do minúty-dvoch. Vetva `main` = guguboo.com (od 20. 12. 2026
+  nový web + Master 4.9.1) a mení sa len PR z `v2` so Samovým súhlasom – ak je priečinok na `main`, upozorni a nepokračuj.
 - Na appke robíme dvaja: **pred úpravou vždy stiahni najnovšiu `v2`** (`git pull --rebase`).
   Pri konflikte zachovaj obe zmeny; nikdy neprepíš cudziu prácu. Necommitnuté zmeny najprv ukáž.
 - Cudzí kód (od druhého človeka) radšej vypni a napíš prečo, než by si ho zmazal – dá sa vrátiť.
