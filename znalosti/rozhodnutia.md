@@ -3,6 +3,13 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-20 – Samo (spustenie úvodnej stránky na guguboo.com, PR #30)
+- Na guguboo.com ide nová úvodná stránka (`guguboo-master/web.html` ako koreňový `index.html`, bez `noindex`) **spolu s appkou Master 4.9.1**
+  v `guguboo-master/` – živá ukážka v telefóne potrebuje Master; appku chráni pozývací kód. Stará V1 v koreni ostáva bez zmeny.
+- Dátum účinnosti v `sukromie.html` = deň zlúčenia (doplní sa pri zlúčení; PR je dovtedy rozpracovaný).
+- **Zverejniť bez kontroly právnikom** (Samo, po upozornení na riziko GDPR pri zbere e-mailov testeriek); úloha #20 ostáva otvorená.
+- PR #30 nahrádza zastaraný PR #8 (Master 2.7). Pred zlúčením: Form detection a premenné Brevo / kódov pre Production na Netlify.
+
 ## 2026-12-05 – Matej (náhľad webu – opravy faktov, #16)
 - Issue #16 opisovalo nový web, ktorý Samo 3. 12. zamietol – sekcie beta pruh, Ako prebieha test, Časté otázky a `zacat.html` na náhľade nie sú.
 - V pôvodnom náhľade (`web.html`) opravené len nepravdivé fakty (dizajn bez zmeny): Súkromie – von ide aj „Daj nám vedieť“ a počty so súhlasom

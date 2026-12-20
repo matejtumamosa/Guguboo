@@ -299,7 +299,8 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   Bruško a Hlas sú už len v Našich momentoch; vety o Pitie/Na brušku bez noriem – overiť v teste s mamami.
 - Fáza 1 ďalej: časová os nárokov (náhľad) · rozmazanie na iPhone 16e (úloha #9) · kontrola na iPhone a Androide · test s mamami. Prototyp kvetu namiesto kruhu (`prototyp-kvet.html`) – rozpracovaný.
 - ~~Ako počítať týždeň a vek~~ (4.3.1: dovŕšené týždne, vek o polnoci). Na rozhodnutie: Menštruačný kalendár ešte sám hodnotí menštruáciu > 7 dní (audit #28).
-- Spustenie guguboo.com: PR #8 (čaká na Sama – keď sa začne testovanie).
+- Spustenie guguboo.com: **PR #30** (20. 12., rozpracovaný; vetva `spustenie-web`, worktree `Guguboo-web`) – nová úvodná stránka + Master 4.9.1.
+  Pred zlúčením: dátum v `sukromie.html` (deň zlúčenia), Netlify Form detection, premenné Brevo / kódov pre Production. PR #8 je zastaraný – zavrieť.
 - Web guguboo.com: zapnúť Netlify Form detection, doplniť dátum účinnosti a e-mail na pozvánky v `sukromie.html`,
   právnik pred spustením. Potom web + Master nahradia V1 na guguboo.com (cez PR do `main`).
 - Písmo appky: Montserrat sa načítava z Google Fonts – nahradiť vlastným hostovaním (čaká na súhlas Sama).
