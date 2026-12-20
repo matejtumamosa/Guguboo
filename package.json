@@ -1,0 +1,8 @@
+{
+  "name": "guguboo",
+  "private": true,
+  "description": "Statická appka bez buildu; balíček len pre Netlify Functions (schvaľovanie prihlášok na testovanie).",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
