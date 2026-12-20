@@ -45,27 +45,41 @@
     .skip:focus { left: 12px; z-index: 10; background: #fff; padding: 10px 16px; border-radius: 12px; }
     .ic { width: 24px; height: 24px; fill: currentColor; flex: none; display: block; }
 
-    /* ===== Úvod: pastelový prechod (A) + mäkké škvrny (C) – podľa prototyp-web-ac.html ===== */
-    .hero { position: relative; overflow: hidden; background: linear-gradient(170deg, #f4efff 0%, #fff4ee 62%, #fff 100%); padding-bottom: 44px; }
-    .blob { position: absolute; border-radius: 46% 54% 60% 40% / 50% 45% 55% 50%; opacity: .75; pointer-events: none; animation: sway 14s ease-in-out infinite alternate; }
-    .b1 { width: 260px; height: 230px; background: #e7defe; right: -90px; top: 60px; }
-    .b2 { width: 190px; height: 170px; background: #ffe1d3; left: -80px; top: 380px; animation-delay: -5s; }
-    .b3 { width: 150px; height: 140px; background: #dcf1e7; right: -40px; top: 520px; animation-delay: -9s; }
-    @keyframes sway { to { transform: translate(-14px, 12px) rotate(6deg); } }
-    .top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
-    .top img { height: 30px; width: auto; display: block; }
-    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--brand);
-            font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 6px 16px rgba(95, 79, 177, .15); }
-    .hero-in { position: relative; padding-top: 18px; max-width: 540px; }
-    .hero h1 { font-size: 36px; line-height: 1.1; margin-bottom: 14px; }
-    .hero h1 span { color: var(--pink); }
-    .lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
+    /* ===== 1. Úvod – variant D z prototyp-web-uvod.html (Samo 20. 12. 2026, skupina agentov 3 : 0): fialová značky #5f4fb1 → #6a58c6,
+       kruh vo farbách kruhu appky, prepínač Tehotenstvo / S bábätkom so skutočnými snímkami. Pravidlá „nie AI šablóna“ (dizajn.md):
+       nadpis jedným tónom, nad ním text s čiarou, bez rozmazanej žiary. ===== */
+    .hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #5f4fb1 0%, #6a58c6 100%); color: #fff; }
+    .hero .wrap { max-width: 1180px; }
+    .hero .arc { position: absolute; z-index: 1; left: -20%; right: -20%; bottom: -1px; height: 90px; background: var(--page); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+    .top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+    .top .logo { height: 44px; width: auto; display: block; background: #fff; border-radius: 16px; padding: 7px 12px; box-shadow: 0 6px 16px rgba(20, 10, 60, .2); }
+    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff;
+            font-weight: 800; font-size: 16px; text-decoration: none; border: 1.5px solid rgba(255, 255, 255, .55); }
+    .layout { position: relative; z-index: 2; display: grid; grid-template-areas: "txt" "stage"; padding-bottom: 56px; }
+    .layout > * { min-width: 0; }
+    .txt { grid-area: txt; padding-top: 4px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: #f1edff; margin: 0 0 10px; }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: currentColor; flex: none; }
+    .hero h1 { font-size: 36px; line-height: 1.08; margin-bottom: 12px; color: #fff; }
+    .lead { font-size: 18px; color: #fff; margin: 0 0 18px; }
+    .stage { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; height: 390px; margin-top: 14px; padding-top: 6px;
+             overflow: hidden; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+    .ring { position: absolute; left: 50%; top: 110px; width: 300px; aspect-ratio: 1; margin-left: -150px; border-radius: 50%;
+            background: conic-gradient(from 200deg, #9fb3f0, #c3b1f3, #f0a9c0, #f6b98a, #9fd9c1, #9fb3f0);
+            -webkit-mask: radial-gradient(circle, transparent 46%, #000 47%); mask: radial-gradient(circle, transparent 46%, #000 47%); }
+    .seg { position: relative; z-index: 1; display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 16px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(20, 10, 60, .14); }
+    .seg button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 700 16px/1 var(--font); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: #ebe3fc; color: #352270; }
+    .hero .phone { position: relative; margin: 0; width: 236px; rotate: 3deg; background: #211b36; box-shadow: 0 30px 70px rgba(20, 10, 60, .45); }
+    @keyframes float { 50% { transform: translateY(-10px); } }
     .btn { display: flex; justify-content: center; align-items: center; min-height: 56px; padding: 0 24px; border: 0; border-radius: 22px; background: var(--btn);
            color: #fff; font: 800 18px/1.2 var(--font); text-decoration: none; box-shadow: 0 5px 0 var(--btn-deep); cursor: pointer; width: 100%; }
     .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--btn-deep); }
     .fine { margin: 14px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
-    .who { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 22px 0 0; padding: 0; list-style: none; }
-    .who li { background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 600; box-shadow: 0 4px 12px rgba(72, 55, 100, .08); }
+    .hero .btn { background: #fff; color: #4c3d9f; box-shadow: 0 5px 0 #33287a; }
+    .hero .btn:active { box-shadow: 0 2px 0 #33287a; }
+    .hero .fine { margin-top: 8px; color: #f1edff; }
+    .hero .fine a { color: #fff; }
 
     /* ===== Sekcie ===== */
     .sec { padding: 56px 0; }
@@ -137,7 +151,12 @@
     .ticks li { display: flex; gap: 10px; align-items: flex-start; }
     .ticks .ic { width: 22px; height: 22px; color: var(--rod); margin-top: 2px; }
 
-    /* Ako sa zapojiť */
+    /* Ako sa zapojiť – jeden fialový pás nižšie, aby úvod nebol osamotený (skupina agentov 20. 12.); karty ostávajú biele */
+    .sec.band { background: linear-gradient(160deg, #5f4fb1 0%, #6a58c6 100%); color: #fff; }
+    .band h2 { color: #fff; }
+    .band .sub, .band .plan b + span { color: #fff; }
+    .band .num { background: #fff; color: var(--brand); }
+    .band .card { color: var(--ink); }
     .plan { display: grid; gap: 12px; margin: 0 0 22px; padding: 0; list-style: none; counter-reset: k; }
     .plan li { display: flex; gap: 14px; align-items: flex-start; }
     .plan .num { margin: 0; flex: none; }
@@ -195,14 +214,20 @@
       .hint { display: none; }
     }
     @media (min-width: 900px) {
-      .hero { padding-bottom: 72px; }
-      .hero h1 { font-size: 54px; }
-      .hero-in { padding-top: 56px; }
-      .who { justify-content: flex-start; }
+      .layout { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); grid-template-areas: "txt stage"; column-gap: 48px; align-items: center;
+                min-height: min(calc(100svh - 72px), 780px); padding: 24px 0 90px; }
+      .stage { height: auto; min-height: 680px; margin-top: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; justify-content: center; }
+      .ring { width: 560px; margin-left: -280px; top: 50%; margin-top: -250px; }
+      .hero h1 { font-size: 60px; margin-bottom: 16px; }
+      .lead { font-size: 20px; max-width: 470px; margin-bottom: 30px; }
+      .top .logo { height: 50px; padding: 8px 14px; }
+      .hero .phone { width: 300px; animation: float 7s ease-in-out infinite; }
+      .hero .arc { height: 120px; }
       .fine { text-align: left; }
       .btn { display: inline-flex; width: auto; padding: 0 34px; }
       form .btn { width: 100%; }
       .sec { padding: 80px 0; }
+      #pre-koho { padding-top: 16px; } /* biely oblúk úvodu už dáva odstup (kontrola značky 20. 12.) */
       .sec h2 { font-size: 38px; }
       .sub { font-size: 18px; }
       .grid { grid-template-columns: 1fr 340px; gap: 56px; }
@@ -216,7 +241,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .blob { animation: none; }
+      .hero .phone { animation: none; }
       .btn:active { transform: none; }
       .more summary::after, .os summary::after, .faq summary::after { transition: none; }
     }
@@ -239,20 +264,31 @@
   </svg>
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
 
-  <!-- ================= 1. ÚVOD (schválený prototyp) ================= -->
+  <!-- ================= 1. ÚVOD – variant D z prototyp-web-uvod.html (Samo 20. 12. 2026) ================= -->
   <header class="hero">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <span class="arc" aria-hidden="true"></span>
     <div class="wrap">
-      <div class="top"><img src="guguboo-master/web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Zapojiť sa</a></div>
-      <div class="hero-in">
-        <h1>Pokojne od bruška <span>po prvé narodeniny</span></h1>
-        <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
-        <!-- Master 4.6.5 (Matej 3. 12.): appku otvorí len ten, kto sa prihlási a dostane e-mailom pozývací kód – na webe nie je „Otvoriť appku“ -->
-        <a class="btn" href="#zapojit">Zapojiť sa do testovania</a>
-        <p class="fine">Počas testovania zadarmo · bez reklám</p>
-        <!-- Rozhodnutie 2. 12.: „Mám pozývací kód“ vedie na Ako začať, nie do appky (iPhone: appka na ploche má vlastné úložisko). -->
-        <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>
-        <ul class="who"><li>Pre budúce mamy</li><li>Pre mamy s bábätkom</li><li>Aj pre partnera</li></ul>
+      <div class="top"><img class="logo" src="guguboo-master/web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Zapojiť sa</a></div>
+      <div class="layout">
+        <div class="txt">
+          <p class="eyebrow">Pre budúce mamy a mamy s bábätkom</p>
+          <h1>Pokojne od bruška<br> po prvé narodeniny</h1>
+          <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
+          <!-- Master 4.6.5 (Matej 3. 12.): appku otvorí len ten, kto sa prihlási a dostane e-mailom pozývací kód – na webe nie je „Otvoriť appku“ -->
+          <a class="btn" href="#zapojit">Zapojiť sa do testovania</a>
+          <p class="fine">Počas testovania zadarmo · bez reklám</p>
+          <!-- Rozhodnutie 2. 12.: „Mám pozývací kód“ vedie na Ako začať, nie do appky (iPhone: appka na ploche má vlastné úložisko). -->
+          <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>
+        </div>
+        <div class="stage">
+          <span class="ring" aria-hidden="true"></span>
+          <div class="seg" role="group" aria-label="Ukážka appky">
+            <button type="button" aria-pressed="true" data-img="guguboo-master/web-ukazky/domov-pred.webp" data-alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov.">Tehotenstvo</button>
+            <button type="button" aria-pressed="false" data-img="guguboo-master/web-ukazky/domov-po.webp" data-alt="Domov appky po pôrode: Ema, 4. mesiac, kruh Kŕmenie, Spánok a Plienky.">S bábätkom</button>
+          </div>
+          <div class="phone"><div class="screen"><img src="guguboo-master/web-ukazky/domov-pred.webp" width="750" height="1560" fetchpriority="high"
+            alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov."></div></div>
+        </div>
       </div>
     </div>
   </header>
@@ -418,7 +454,7 @@
     </section>
 
     <!-- ================= 7. AKO SA ZAPOJIŤ ================= -->
-    <section class="sec tint" id="zapojit" aria-labelledby="h-zap">
+    <section class="sec band" id="zapojit" aria-labelledby="h-zap">
       <div class="wrap grid zapoj">
         <div>
           <h2 id="h-zap">Ako sa zapojiť</h2>
@@ -542,6 +578,17 @@
       const fit = () => { const k = scr.clientWidth / 375; app.style.transform = "scale(" + k + ")"; app.style.height = (scr.clientHeight / k) + "px"; };
       if ("ResizeObserver" in window) new ResizeObserver(fit).observe(scr); else addEventListener("resize", fit);
       fit();
+    })();
+
+    // Úvod: prepínač ukážky appky Tehotenstvo / S bábätkom (skutočné snímky z ukážkového režimu).
+    (function () {
+      const seg = document.querySelector(".hero .seg"), img = document.querySelector(".hero .screen img");
+      if (!seg || !img) return;
+      seg.addEventListener("click", event => {
+        const b = event.target.closest("button"); if (!b) return;
+        seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        img.src = b.dataset.img; img.alt = b.dataset.alt;
+      });
     })();
 
     // Zalomenie ako v appke (g2NbWrap): predložka a spojka sa prilepí k ďalšiemu slovu, číslo k jednotke. Text sa nemení.
