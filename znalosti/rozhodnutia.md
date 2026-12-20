@@ -3,6 +3,17 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-20 – Product Lead (stavba nového webu podľa `prototyp-web-ac.html`, čaká na Samovo schválenie)
+- **Písmo Nunito** stiahnuté z Google Fonts (v32, latin + latin-ext, 75 kB) so Samovým súhlasom – `fonts/nunito.css`, licencia `fonts/OFL-nunito.txt`.
+- **Ukážky appky = skutočné snímky** v ukážkovom režime (`web-ukazky/*.webp`, 375 px, 2×, denný čas 10:40) + jedna živá appka (Čo v appke nájdeš).
+  Kde by snímka v malom telefóne bola nečitateľná (Sprievodca, Súkromie), je čitateľný **výrez z appky** s popiskom „Výrez z appky: …“.
+- **Zdravotná ukážka na webe len s vetou doslovne zo zdroja:** Sprievodca ukazuje tému „Brucho a panvové dno“ (obe vety v NHS), nie Prsia – tam veta
+  o príznakoch v zdroji nie je (oprava v appke je samostatná úloha).
+- Texty podľa appky: okno zo stredu kruhu = **Dnes** (nie „Náš deň“); „Tvoje **zápisy** ostávajú u teba“ (nie „údaje“ – meno a e-mail z prihlášky
+  máme); zoznam „Z telefónu odchádza len toto“ má všetkých 5 položiek s názvami z appky; Poslať prehľad blízkym „po pôrode“; ťuk neukladá hneď
+  („priamo z domova“ namiesto „jedným ťuknutím“ v karte Kŕmenie a spánok); otázka o partnerovi z Otázok preč (2. 12. – testujú mamy).
+- „Už máš pozývací kód? Ako začať“ pod tlačidlom v úvode (pravidlo z 2. 12.) – vedie na postup pridania na plochu, nie do appky.
+
 ## 2026-12-20 – Samo (smer nového webu, návrh – ešte neschválený na nasadenie)
 - Web má byť prezentácia appky: pochopiteľná, hravá a upokojujúca, málo textu, informácie v sekciách. **Prvky webu identické s appkou** (ikony
   z `iconPaths`, karty, farby oblastí, názvy) – nekreslia sa nanovo; ukážky appky radšej živá appka v ukážke (`?ukazka=`) alebo skutočné snímky.

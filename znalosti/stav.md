@@ -317,10 +317,13 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   „Čo v appke nájdeš“: 5 kariet s ikonami z `iconPaths`, živá appka `app.html?ukazka=pred` v telefóne). Detaily vybral UI dizajnér (Samo ho nechal
   rozhodnúť): písmo Nunito (Fredoka nemá slovenské znaky), ružové slovo `#d4627d` (3,2 : 1 – len veľký text, Samo OK). **Samo 20. 12. schválil** úvod a štruktúru 8 sekcií
   (úvod · pre koho · čo nájdeš · deň s appkou · sprievodca, nie lekár · súkromie · ako sa zapojiť · otázky); karta „Kŕmenie a spánok“.
-  **Ďalší krok (nová relácia):** postaviť celý web podľa prototypu (každá sekcia: nadpis + veta + ukážka z appky, podrobnosti pod „Viac“), Nunito
-  z vlastného servera, tlačidlo → Ako začať, preniesť opravy textov z `web.html` → kontrola agentmi (UI, texty, obsah) → snímky 375 a 1280 →
-  Samovo schválenie → PR do `main`.
-  Worktree `../Guguboo-webv2`, vetva `web-vylepsenia`.
+  **20. 12. večer: celý web postavený** (`guguboo-master/web.html`, worktree `../Guguboo-webv2`, vetva `web-vylepsenia`, **necommitnuté**): 8 sekcií,
+  Nunito z vlastného servera (`fonts/nunito.css`, OFL), ikony z `iconPaths`, ukážky = živá appka + skutočné snímky appky v ukážke (`web-ukazky/*.webp`,
+  robí ich skript cez headless Edge, čas 10:40). Kontrola UI, textov a obsahu (37 opráv zapracovaných). Overené 375 / 320 / 1280, konzola bez chýb.
+  Snímky na schválenie: `guguboo-v2/docs/ux-master/web-ac/` (lokálne). **Čaká na Samovo schválenie** → commit → koreňový `index.html` (cesty do
+  `guguboo-master/`, bez `noindex`) → PR do `main`.
+  **Nájdené mimo webu (samostatné úlohy):** v appke téma Prsia (`content/mama-po-porode.js`, `askText`) – veta „bolí, je horúci alebo opuchnutý,
+  ozvi sa…“ nie je v uvedenom zdroji NHS; `sukromie.html` nesedí s appkou 4.9.1 (cesty cez Rodinu namiesto ☰, „Nič pritom neposiela“, verzia 4.6.5).
 - Web guguboo.com: zapnúť Netlify Form detection, doplniť dátum účinnosti a e-mail na pozvánky v `sukromie.html`,
   právnik pred spustením. Potom web + Master nahradia V1 na guguboo.com (cez PR do `main`).
 - Písmo appky: Montserrat sa načítava z Google Fonts – nahradiť vlastným hostovaním (čaká na súhlas Sama).
