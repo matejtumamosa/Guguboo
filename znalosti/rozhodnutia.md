@@ -3,6 +3,14 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-20 – Samo (smer nového webu, návrh – ešte neschválený na nasadenie)
+- Web má byť prezentácia appky: pochopiteľná, hravá a upokojujúca, málo textu, informácie v sekciách. **Prvky webu identické s appkou** (ikony
+  z `iconPaths`, karty, farby oblastí, názvy) – nekreslia sa nanovo; ukážky appky radšej živá appka v ukážke (`?ukazka=`) alebo skutočné snímky.
+- **Ovocie len kreslené (`baby-figure.js`) a len na karte týždňa** – nikdy fotka ani ovocie ako ikona či dekorácia („nie predajňa ovocia“).
+- Prototyp B s písmom appky zamietnutý; smer „medzi A a C“, detaily nechal Samo na UI dizajnérovi: písmo **Nunito** (Fredoka nemá
+  slovenské znaky, Montserrat pôsobí na webe chladnejšie). Na ostrom webe písmo z vlastného servera.
+- Kontakt webu a upozornení ostáva `feedback@tumamosa.com` (skupina; členovia founders@, samuel@, matej@), nie founders@.
+
 ## 2026-12-20 – Samo (spustenie úvodnej stránky na guguboo.com, PR #30)
 - Na guguboo.com ide nová úvodná stránka (`guguboo-master/web.html` ako koreňový `index.html`, bez `noindex`) **spolu s appkou Master 4.9.1**
   v `guguboo-master/` – živá ukážka v telefóne potrebuje Master; appku chráni pozývací kód. Stará V1 v koreni ostáva bez zmeny.

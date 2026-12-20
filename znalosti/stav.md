@@ -312,10 +312,13 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   bez „Poslať partnerovi“ (v appke vypnuté), texty Hľadanie/Všetko, „v Našich momentoch“, Počasie bez „rád“, Záloha nešifrovaná,
   cesta v Podmienkach cez ☰, dátum účinnosti v `sukromie.html`, menšie logo (`web-logo.png`), **kreslené kiwi z appky namiesto fotky ovocia**
   (Samo: appka má ovocie len kreslené; fotka `pregnancy-oval-fruits-v1.png` je stará, appka ju nepoužíva).
-- **Rozpracované: nový vzhľad webu** – Samo 20. 12.: „nepáči sa mi ten font, strašne veľa textu, nevyzerá hravo, pekne, upokojujúco“. Prototyp B
-  s písmom appky (`prototyp-web.html`) neschválený. Čaká na výber smeru v `prototyp-web-smer.html`: A mäkké (Nunito) · B pokojné (Fraunces) ·
-  C hravé (Fredoka) – odporúčanie A. Potom celý web v tom štýle (jedna veta + dlaždice, podrobnosti pod „Viac“) → snímka → schválenie → PR.
-  Worktree `../Guguboo-webv2`, vetva `web-vylepsenia`; písmo na ostrom webe z vlastného servera.
+- **Rozpracované: nový vzhľad webu** – Samo 20. 12.: web = prezentácia appky (ľudia majú pochopiť, čo to je), hravý a upokojujúci, málo textu,
+  ale informácie v zmysluplných sekciách; prvky identické s appkou; ovocie nie ako ikony. Smer „medzi A a C“ → **`prototyp-web-ac.html`** (úvod +
+  „Čo v appke nájdeš“: 5 kariet s ikonami z `iconPaths`, živá appka `app.html?ukazka=pred` v telefóne). Detaily vybral UI dizajnér (Samo ho nechal
+  rozhodnúť): písmo Nunito (Fredoka nemá slovenské znaky), ružové slovo `#d4627d` (3,2 : 1 – len veľký text). **Čaká na Samovo schválenie** úvodu
+  a navrhnutej štruktúry 8 sekcií (úvod · pre koho · čo nájdeš · deň s appkou · sprievodca, nie lekár · súkromie · ako sa zapojiť · otázky).
+  Otvorené: karta „Kruh na domove“ (v appke nie je funkcia s týmto názvom), Nunito z vlastného servera, odkaz tlačidla (→ Ako začať).
+  Worktree `../Guguboo-webv2`, vetva `web-vylepsenia`.
 - Web guguboo.com: zapnúť Netlify Form detection, doplniť dátum účinnosti a e-mail na pozvánky v `sukromie.html`,
   právnik pred spustením. Potom web + Master nahradia V1 na guguboo.com (cez PR do `main`).
 - Písmo appky: Montserrat sa načítava z Google Fonts – nahradiť vlastným hostovaním (čaká na súhlas Sama).
