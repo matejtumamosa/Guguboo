@@ -304,6 +304,13 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   (375 px, ukážka, formulár, konzola bez chýb). `main` je teraz kópia – **nové verzie Master na guguboo.com len ďalším PR z `v2`**
   (koreňový `index.html` treba pri zmene `web.html` obnoviť rovnako; odkazy „späť“ v súkromí/podmienkach/ďakujeme sú na `main` `/`).
 - Netlify (20. 12.): Form detection zapnuté, formuláre `testerky` a `guguboo-feedback` aktívne, upozornenie na prihlášku ide na tímovú adresu.
+- Kontakt webu (20. 12.): tímová adresa na webe = skupina Google (jediný člen = hlavná tímová schránka); doručenie overil Samo 20. 12.
+  PR #31 zlúčený – guguboo.com bez dvoch plávajúcich kartičiek v úvode (kartičky pri kruhu ostali).
+- **Rozpracované: vylepšenia webu** (kontrola 3 agentmi 20. 12.) – worktree `../Guguboo-webv2` (vetva `web-vylepsenia`). A: „Poslať partnerovi“
+  pri udalostiach (appka nemá), Hľadanie/Všetko, „v Našich momentoch“, „rady“ pri Počasí, Záloha „Súbor nie je zašifrovaný“, stará cesta v
+  `podmienky.html` (teraz ☰ Nastavenia a profil), zmenšiť logo (810 KB) a sprite ovocia (1,4 MB). B (cez prototyp na schválenie): písmo 400/600 +
+  `#3a3350` ako appka, menej veľkostí, prechod len v úvode, kratší úvod na mobile, „Čo appka vie“ skrátiť s „Viac“, bez Počasia a Hľadania,
+  „Pre koho“ vyššie a formulár skôr, bez duplicít a záverečnej výzvy, odkaz „Mám pozývací kód ›“, po formulári „pošleme e-mail s kódom, pozri aj spam“.
   **Chýbajú premenné prostredia** (`GUGUBOO_KODY_TAJOMSTVO`, `BREVO_API_KEY`, `GUGUBOO_ODOSIELATEL`, `GUGUBOO_TIM_EMAIL`) – vloží Samo / Matej
   (`testovanie-prihlasky.md`, časť 2), potom Trigger deploy. Dovtedy sa kódy posielajú ručne. `GUGUBOO_MASTER_URL` netreba (odvodí sa sám).
 - Web guguboo.com: zapnúť Netlify Form detection, doplniť dátum účinnosti a e-mail na pozvánky v `sukromie.html`,
