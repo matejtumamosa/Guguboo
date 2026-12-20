@@ -317,8 +317,10 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   „Čo v appke nájdeš“: 5 kariet s ikonami z `iconPaths`, živá appka `app.html?ukazka=pred` v telefóne). Detaily vybral UI dizajnér (Samo ho nechal
   rozhodnúť): písmo Nunito (Fredoka nemá slovenské znaky), ružové slovo `#d4627d` (3,2 : 1 – len veľký text, Samo OK). **Samo 20. 12. schválil** úvod a štruktúru 8 sekcií
   (úvod · pre koho · čo nájdeš · deň s appkou · sprievodca, nie lekár · súkromie · ako sa zapojiť · otázky); karta „Kŕmenie a spánok“.
-  **20. 12. večer: Samo schválil, commit `51d4eac` na `v2`; PR #32 do `main`** (vetva `web-novy-vzhlad` z `main`, worktree `../Guguboo-web-main`:
-  web + koreňový `index.html` + `podmienky.html` s „☰ na domove“) – **čaká na zlúčenie Samom**; po nasadení poslať skúšobnú prihlášku.
+  **20. 12. večer: Samo schválil, commit `51d4eac` na `v2`; PR #32 do `main` zlúčený – nový web je na guguboo.com** (vetva `web-novy-vzhlad`,
+  worktree `../Guguboo-web-main`). Neoverené: skúšobná prihláška cez Netlify Forms a skutočný telefón.
+  **Potom Samo: úvod „prázdny, nudný, červené písmo hrozné“** → prototyp `prototyp-web-uvod.html` (varianty A, B, C; snímky
+  `guguboo-v2/docs/ux-master/web-uvod/`, lokálne) – **čaká na Samov výber**, potom úprava `web.html` + koreňového `index.html` a nový PR do `main`.
   Pôvodne: celý web postavený (`guguboo-master/web.html`, worktree `../Guguboo-webv2`, vetva `web-vylepsenia`): 8 sekcií,
   Nunito z vlastného servera (`fonts/nunito.css`, OFL), ikony z `iconPaths`, ukážky = živá appka + skutočné snímky appky v ukážke (`web-ukazky/*.webp`,
   robí ich skript cez headless Edge, čas 10:40). Kontrola UI, textov a obsahu (37 opráv zapracovaných). Overené 375 / 320 / 1280, konzola bez chýb.

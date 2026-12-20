@@ -3,7 +3,14 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
-## 2026-12-20 – Product Lead (stavba nového webu podľa `prototyp-web-ac.html`, čaká na Samovo schválenie)
+## 2026-12-20 – Samo (úvod nasadeného webu: „prázdna prvá strana, nudná, červené písmo hrozné, chceme fakt super web“)
+- Nový web je od 20. 12. na guguboo.com (PR #32). Samo po nasadení zamietol vzhľad úvodu: **ružový druhý riadok nadpisu (`#d4627d`) už nie**
+  (predtým schválený), prázdna pravá polovica na počítači a na mobile bez appky na prvej obrazovke.
+- Prototyp `guguboo-master/prototyp-web-uvod.html` – 3 varianty, texty bez zmeny: **A** telefón s appkou (tehotenstvo) v kruhu vo farbách kruhu
+  appky, fialový riadok; **B** dva telefóny (tehotenstvo → bábätko), broskyňové zvýraznenie; **C** fialová plocha značky, biele písmo, broskyňový riadok,
+  biele tlačidlo, telefón s appkou (bábätko). Nezávislý UI kontrolór odporučil C. **Čaká na Samov výber**; potom sa zjednotí zvyšok webu.
+
+## 2026-12-20 – Product Lead (stavba nového webu podľa `prototyp-web-ac.html`, schválené a nasadené – PR #32)
 - **Písmo Nunito** stiahnuté z Google Fonts (v32, latin + latin-ext, 75 kB) so Samovým súhlasom – `fonts/nunito.css`, licencia `fonts/OFL-nunito.txt`.
 - **Ukážky appky = skutočné snímky** v ukážkovom režime (`web-ukazky/*.webp`, 375 px, 2×, denný čas 10:40) + jedna živá appka (Čo v appke nájdeš).
   Kde by snímka v malom telefóne bola nečitateľná (Sprievodca, Súkromie), je čitateľný **výrez z appky** s popiskom „Výrez z appky: …“.
