@@ -22,7 +22,8 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   žiarou – v rozpore s jeho pravidlom) a D (fialová s kruhom vo farbách kruhu appky, bez rozmazania). Druhé kolo tých istých troch agentov:
   **D 3 : 0** (C vypadol pre žiaru). Zapracované podmienky: prepínač Tehotenstvo / S bábätkom aj v D (predvolené tehotenstvo), presná farba
   značky `#5f4fb1` → `#6a58c6` (bez modrého nádychu), logo v bielej tabletke väčšie. Ďalej: biely oblúk = farba sekcie pod ním (`#fff`),
-  nižšie jeden fialový pás (prihláška), aby úvod nepôsobil ako iná stránka. **Čaká na Samovo schválenie D na web.**
+  nižšie jeden fialový pás (prihláška), aby úvod nepôsobil ako iná stránka. **Samo schválil D na web („Áno, daj D na web“).** Kontrola značky
+  pred PR: pás prihlášky – biely text, čísla krokov biele kolieska s fialovým číslom (pôvodné priehľadné ≈ 4 : 1); menšia medzera pod úvodom na počítači.
 - **Skills (Samo 20. 12., pravidlo pre všetky projekty):** skill pridaný do jedného projektu má Claude používať všade – všeobecné skills
   globálne (`~/.claude/skills/`), v projekte len skills s predponou projektu; zapísané v Samovom globálnom `CLAUDE.md`.
 

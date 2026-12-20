@@ -155,8 +155,8 @@
     /* Ako sa zapojiť – jeden fialový pás nižšie, aby úvod nebol osamotený (skupina agentov 20. 12.); karty ostávajú biele */
     .sec.band { background: linear-gradient(160deg, #5f4fb1 0%, #6a58c6 100%); color: #fff; }
     .band h2 { color: #fff; }
-    .band .sub, .band .plan span { color: #f1edff; }
-    .band .num { background: rgba(255, 255, 255, .18); color: #fff; }
+    .band .sub, .band .plan b + span { color: #fff; }
+    .band .num { background: #fff; color: var(--brand); }
     .band .card { color: var(--ink); }
     .plan { display: grid; gap: 12px; margin: 0 0 22px; padding: 0; list-style: none; counter-reset: k; }
     .plan li { display: flex; gap: 14px; align-items: flex-start; }
@@ -228,6 +228,7 @@
       .btn { display: inline-flex; width: auto; padding: 0 34px; }
       form .btn { width: 100%; }
       .sec { padding: 80px 0; }
+      #pre-koho { padding-top: 16px; } /* biely oblúk úvodu už dáva odstup (kontrola značky 20. 12.) */
       .sec h2 { font-size: 38px; }
       .sub { font-size: 18px; }
       .grid { grid-template-columns: 1fr 340px; gap: 56px; }
