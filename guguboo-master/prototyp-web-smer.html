@@ -73,12 +73,21 @@
   .c .f2 { right: 48px; top: 178px; width: 44px; height: 44px; transform: rotate(14deg); }
   .c .chip { background: #fff; border-radius: 22px; box-shadow: 0 4px 0 rgba(72,55,100,.08); font-family: Fredoka, sans-serif; font-weight: 500; font-size: 15px; }
   .c .chip:nth-child(1) { transform: rotate(-2deg); } .c .chip:nth-child(3) { transform: rotate(2deg); }
+
+  /* Prvky z appky: karta týždňa (recept 4.8, jedno ovocie) a ikona v štvorčeku vo farbe oblasti */
+  .wk { display: flex; align-items: center; gap: 14px; margin: 22px 0 0; padding: 14px 16px; border-radius: 22px; text-align: left; position: relative; z-index: 1;
+        background: linear-gradient(135deg, #f9f6ff, #fff6f2); border: 1px solid rgba(91,76,132,.10); box-shadow: 0 8px 22px rgba(72,55,100,.10); font-family: Montserrat, "Segoe UI", system-ui, sans-serif; }
+  .wk-f { width: 52px; height: 52px; flex: none; padding: 6px; border-radius: 50%; background: #fff; }
+  .wk b { display: block; font-weight: 600; font-size: 17px; line-height: 22px; color: #3a3350; }
+  .wk small { display: block; font-size: 14px; line-height: 20px; color: #5d5768; }
+  .sq { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; margin: 0 auto 8px; }
+  .chip .sq svg { width: 24px; height: 24px; margin: 0; fill: currentColor; }
 </style>
 </head>
 <body>
 <div class="row">
   <div>
-    <p class="lab">A · Mäkké a zaoblené<small>písmo Nunito, pastelové prechody, ovocie z appky</small></p>
+    <p class="lab">A · Mäkké a zaoblené<small>písmo Nunito, pastelové prechody, prvky z appky</small></p>
     <div class="ph a">
       <div class="top"><img src="web-logo.png" alt="Guguboo"><a class="pill" href="#">Zapojiť sa</a></div>
       <div class="hero">
@@ -86,12 +95,12 @@
         <p class="lead">Tvoj sprievodca tehotenstvom a prvým rokom bábätka.</p>
         <a class="btn" href="#">Zapojiť sa do testovania</a>
         <p class="fine">Počas testovania zadarmo · bez reklám</p>
-        <div class="fruits" data-fr="0,1,2,3,4,5"></div>
+        <div class="wk"><span class="wk-f fr" data-fr="2"></span><span><b>14. týždeň tehotenstva</b><small>Bábätko je veľké asi ako kiwi</small></span></div>
       </div>
       <div class="chips">
-        <div class="chip" data-ic="2">Týždeň po týždni</div>
-        <div class="chip" data-ic="0">Rýchle záznamy</div>
-        <div class="chip" data-ic="1">Spomienky</div>
+        <div class="chip" data-ico="baby">Tvoj týždeň</div>
+        <div class="chip" data-ico="memory">Naše momenty</div>
+        <div class="chip" data-ico="calendar">Kalendár</div>
       </div>
     </div>
   </div>
@@ -101,36 +110,36 @@
     <div class="ph b">
       <div class="top"><img src="web-logo.png" alt="Guguboo"><a class="pill" href="#">Zapojiť sa</a></div>
       <div class="hero">
-        <div class="big fr" data-fr="2"></div>
         <h1>Pokojne od bruška <span>po prvé narodeniny</span></h1>
         <p class="lead">Tvoj sprievodca tehotenstvom a prvým rokom bábätka.</p>
         <a class="btn" href="#">Zapojiť sa do testovania</a>
         <p class="fine">Počas testovania zadarmo · bez reklám</p>
+        <div class="wk"><span class="wk-f fr" data-fr="2"></span><span><b>14. týždeň tehotenstva</b><small>Bábätko je veľké asi ako kiwi</small></span></div>
       </div>
       <div class="chips">
-        <div class="chip" data-ic="2">Týždeň po týždni</div>
-        <div class="chip" data-ic="0">Rýchle záznamy</div>
-        <div class="chip" data-ic="1">Spomienky</div>
+        <div class="chip" data-ico="baby">Tvoj týždeň</div>
+        <div class="chip" data-ico="memory">Naše momenty</div>
+        <div class="chip" data-ico="calendar">Kalendár</div>
       </div>
     </div>
   </div>
 
   <div>
-    <p class="lab">C · Hravé<small>písmo Fredoka, farebné škvrny, ovocie „poletuje“</small></p>
+    <p class="lab">C · Hravé<small>písmo Fredoka, farebné škvrny</small></p>
     <div class="ph c">
       <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <span class="float f1 fr" data-fr="0"></span><span class="float f2 fr" data-fr="4"></span>
       <div class="top"><img src="web-logo.png" alt="Guguboo" style="position:relative;z-index:1"><a class="pill" href="#" style="position:relative;z-index:1">Zapojiť sa</a></div>
       <div class="hero">
         <h1>Pokojne od bruška <span>po prvé narodeniny</span></h1>
         <p class="lead">Tvoj sprievodca tehotenstvom a prvým rokom bábätka.</p>
         <a class="btn" href="#">Zapojiť sa do testovania</a>
         <p class="fine">Počas testovania zadarmo · bez reklám</p>
+        <div class="wk"><span class="wk-f fr" data-fr="2"></span><span><b>14. týždeň tehotenstva</b><small>Bábätko je veľké asi ako kiwi</small></span></div>
       </div>
       <div class="chips">
-        <div class="chip" data-ic="2">Týždeň po týždni</div>
-        <div class="chip" data-ic="0">Rýchle záznamy</div>
-        <div class="chip" data-ic="1">Spomienky</div>
+        <div class="chip" data-ico="baby">Tvoj týždeň</div>
+        <div class="chip" data-ico="memory">Naše momenty</div>
+        <div class="chip" data-ico="calendar">Kalendár</div>
       </div>
     </div>
   </div>
@@ -149,7 +158,16 @@
     const ids = el.dataset.fr.split(',').map(Number);
     el.innerHTML = ids.length > 1 ? ids.map(i => '<span class="fr">' + FR[i] + '</span>').join('') : FR[ids[0]];
   });
-  document.querySelectorAll('[data-ic]').forEach(el => el.insertAdjacentHTML('afterbegin', FR[+el.dataset.ic]));
+  // Ikony z appky (iconPaths vo v5-mobile.js): Tvoj týždeň = baby (Bábätko, modrá), Naše momenty = memory a Kalendár = calendar (Rodina, zelená)
+  const ICO = {
+    baby: ["#eaf4fb", "#2f6a8f", "<path d='M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.230a45,45,0,0,1-47.46,0,8,8,0,0,0-8.540,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.090-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z'/>"],
+    memory: ["#e5f3ee", "#24715f", "<path d='M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.060,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z'/>"],
+    calendar: ["#e5f3ee", "#24715f", "<path d='M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z'/>"]
+  };
+  document.querySelectorAll('[data-ico]').forEach(el => {
+    const [bg, ink, d] = ICO[el.dataset.ico];
+    el.insertAdjacentHTML('afterbegin', "<span class='sq' style='background:" + bg + ";color:" + ink + "'><svg viewBox='0 0 256 256' aria-hidden='true'>" + d + "</svg></span>");
+  });
 </script>
 </body>
 </html>

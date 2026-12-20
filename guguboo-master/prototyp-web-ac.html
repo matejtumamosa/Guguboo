@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototyp – web guguboo.com, smer A + C</title>
+<!-- PROTOTYP 20. 12. 2026 (Samo: „niečo medzi A a C“): úvod + sekcia Čo v appke nájdeš.
+     PÍSMO: Nunito (400 / 600 / 800), jedno pre nadpisy aj text. Dôvod: zaoblené a hravé, ale pokojné; má plnú latin-ext podporu slovenčiny
+     (č ň ľ ť ď ž š ä ô ŕ ĺ – overené v prehliadači, všetko tým istým písmom). Fredoka (pôvodný smer C) slovenské znaky nemá, preto je preč.
+     Montserrat z appky je geometrický, nie zaoblený – web by pôsobil chladnejšie ako appka; Quicksand je pri 400 príliš tenký na kontrast.
+     Nunito je tu z Google Fonts len na ukážku; na ostrom webe z vlastného servera (woff2 latin + latin-ext).
+     Prvky z appky nekreslíme: ikony sa načítajú z iconPaths vo v5-mobile.js, názvy sú presne z `features`, farby štvorčekov z oblastí (dizajn.md).
+     Telefón ukazuje živú appku v ukážke (app.html?ukazka=pred – nič neukladá). Ovocie sa na webe nepoužíva. Appka na tento súbor neodkazuje. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+  :root { --ink: #3a3350; --muted: #5d5768; --brand: #5f4fb1; --btn: #6a58c6; --pink: #d4627d; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 400 17px/1.55 Nunito, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: hidden; }
+  h1, h2, h3 { font-family: Nunito, "Segoe UI", system-ui, sans-serif; font-weight: 800; margin: 0; }
+  a { color: var(--brand); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* Úvod: pastelový prechod (A) + mäkké škvrny (C) */
+  .hero { position: relative; overflow: hidden; background: linear-gradient(170deg, #f4efff 0%, #fff4ee 62%, #fff 100%); padding-bottom: 40px; }
+  .blob { position: absolute; border-radius: 46% 54% 60% 40% / 50% 45% 55% 50%; opacity: .75; pointer-events: none; animation: sway 14s ease-in-out infinite alternate; }
+  .b1 { width: 260px; height: 230px; background: #e7defe; right: -90px; top: 60px; }
+  .b2 { width: 190px; height: 170px; background: #ffe1d3; left: -80px; top: 380px; animation-delay: -5s; }
+  .b3 { width: 150px; height: 140px; background: #dcf1e7; right: -40px; top: 520px; animation-delay: -9s; }
+  @keyframes sway { to { transform: translate(-14px, 12px) rotate(6deg); } }
+  .top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+  .top img { height: 30px; display: block; }
+  .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--brand); font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 6px 16px rgba(95,79,177,.15); }
+  .hero-in { position: relative; padding-top: 18px; max-width: 540px; }
+  .hero h1 { font-size: 36px; line-height: 1.1; margin-bottom: 14px; }
+  .hero h1 span { color: var(--pink); }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
+  .btn { display: flex; justify-content: center; align-items: center; min-height: 56px; border-radius: 22px; background: var(--btn); color: #fff;
+         font-weight: 800; font-size: 18px; text-decoration: none; box-shadow: 0 5px 0 #4a3d99; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4a3d99; }
+  a:focus-visible { outline: 3px solid #1c2a66; outline-offset: 3px; }
+  .fine { margin: 14px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
+  .who { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 22px 0 0; padding: 0; list-style: none; }
+  .who li { background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 600; box-shadow: 0 4px 12px rgba(72,55,100,.08); }
+
+  /* Čo v appke nájdeš */
+  .sec { padding: 56px 0; }
+  .sec h2 { font-size: 30px; line-height: 1.15; margin-bottom: 8px; }
+  .sec .sub { color: var(--muted); margin: 0 0 26px; }
+  .grid { display: grid; gap: 28px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .pillars { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .pillar { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: 22px; padding: 16px; border: 1px solid rgba(91,76,132,.10);
+            box-shadow: 0 8px 22px rgba(72,55,100,.08); }
+  .pillar > div { min-width: 0; }
+  .sq { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; }
+  .sq svg { width: 26px; height: 26px; fill: currentColor; }
+  .pillar h3 { font-size: 19px; line-height: 1.25; margin: 2px 0 2px; white-space: nowrap; }
+  .pillar p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+  .phone { margin: 0 auto; width: min(312px, 100%); aspect-ratio: 312 / 640; border-radius: 44px; padding: 10px; background: #2b2540; box-shadow: 0 24px 60px rgba(40,30,70,.25); }
+  .screen { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #f4eff4; position: relative; }
+  .screen iframe { border: 0; width: 375px; height: 745px; transform-origin: 0 0; display: block; }
+  .cap { text-align: center; font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+
+  @media (max-width: 340px) { .pillar { padding: 12px; gap: 10px; } .sq { width: 40px; height: 40px; } .pillar h3 { font-size: 18px; } }
+  @media (min-width: 900px) {
+    .hero { padding-bottom: 72px; }
+    .hero h1 { font-size: 54px; }
+    .hero-in { padding-top: 56px; }
+    .who { justify-content: flex-start; }
+    .fine { text-align: left; }
+    .btn { display: inline-flex; padding: 0 34px; }
+    .grid { grid-template-columns: 1fr 340px; gap: 56px; }
+    .sec h2 { font-size: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .blob { animation: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="wrap">
+    <div class="top"><img src="web-logo.png" alt="Guguboo"><a class="pill" href="#zapojit">Zapojiť sa</a></div>
+    <div class="hero-in">
+      <h1>Pokojne od bruška <span>po prvé narodeniny</span></h1>
+      <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
+      <a class="btn" id="zapojit" href="#">Zapojiť sa do testovania</a>
+      <p class="fine">Počas testovania zadarmo · bez reklám</p>
+      <ul class="who"><li>Pre budúce mamy</li><li>Pre mamy s bábätkom</li><li>Aj pre partnera</li></ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="co-najdes">
+    <div class="wrap grid">
+      <div>
+        <h2>Čo v appke nájdeš</h2>
+        <p class="sub">Všetko na jednom mieste – vždy to, čo je dôležité práve teraz.</p>
+        <ul class="pillars">
+          <li class="pillar"><span class="sq" data-ico="baby" data-area="baby"></span><div><h3>Tvoj týždeň</h3><p>Čo sa s bábätkom deje tento týždeň – podľa NHS, so zdrojom.</p></div></li>
+          <li class="pillar"><span class="sq" data-ico="feeding" data-area="baby"></span><div><h3>Kruh na domove</h3><p>Kŕmenie, Spánok, Plienky a ďalšie záznamy jedným ťuknutím. Bez noriem a hodnotenia.</p></div></li>
+          <li class="pillar"><span class="sq" data-ico="memory" data-area="rod"></span><div><h3>Naše momenty</h3><p>Prvé razy, fotky a časová os – spomienky pre celú rodinu.</p></div></li>
+          <li class="pillar"><span class="sq" data-ico="administration" data-area="rod"></span><div><h3>Úrady a doklady</h3><p>Dávky, doklady a termíny prehľadne na jednom mieste.</p></div></li>
+          <li class="pillar"><span class="sq" data-ico="chat" data-area="none"></span><div><h3>GuguChat</h3><p>Opýtaj sa vlastnými slovami – ukáže ti, kde to v appke nájdeš.</p></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="phone"><div class="screen" id="screen"><iframe id="app" src="app.html?ukazka=pred" title="Ukážka appky Guguboo" loading="lazy"></iframe></div></div>
+        <p class="cap">Skutočná appka v ukážke – vyskúšaj ťuknúť.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Ikony priamo z appky (iconPaths vo v5-mobile.js) – nič nekreslíme nanovo. Farby štvorčekov = farby oblastí z dizajn.md.
+  const AREA = { baby: ["#eaf4fb", "#2f6a8f"], rod: ["#e5f3ee", "#24715f"], none: ["rgba(123,97,200,.12)", "#6a4fc4"] };
+  fetch("v5-mobile.js").then(r => r.text()).then(src => {
+    document.querySelectorAll("[data-ico]").forEach(el => {
+      const m = src.match(new RegExp("^\\s*" + el.dataset.ico + ": \"(.*?)\",?\\s*$", "m"));
+      const [bg, ink] = AREA[el.dataset.area];
+      el.style.background = bg; el.style.color = ink;
+      if (m) el.innerHTML = "<svg viewBox='0 0 256 256' aria-hidden='true'>" + m[1] + "</svg>";
+    });
+  });
+  // Telefón sa prispôsobí šírke (320 px displej): iframe 375 px sa zmenší podľa šírky obrazovky telefónu.
+  const scr = document.getElementById("screen"), app = document.getElementById("app");
+  const fit = () => { const k = scr.clientWidth / 375; app.style.transform = "scale(" + k + ")"; app.style.height = (scr.clientHeight / k) + "px"; };
+  new ResizeObserver(fit).observe(scr); fit();
+</script>
+</body>
+</html>
