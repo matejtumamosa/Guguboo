@@ -450,7 +450,9 @@
   }
   // Master 4.2.10 (QA 4.2.8 S4): „čo mám (teraz) robiť / urobiť“ s ďalšou témou („…, keď bábätko nespí“) nie je otázka na Plán –
   // téma má prednosť; ak ju GuguChat nepozná, dá pokojnú odpoveď „Na toto zatiaľ nemám overenú odpoveď“, nie zoznam úloh.
-  const DO_WHAT = /co (mam|mame|treba|by som mal|by som mala|by sme mali)( teraz| dnes| dalej| potom)? (robit|urobit|spravit)|co robit/g;
+  const DO_WHAT = /co (mam|mame|treba|by som mal|by som mala|by sme mali)( teraz| dnes| dalej| potom)? (robit|urobit|spravit)|co robit|co dalej|ako dalej/g; // Master 4.9.2: aj „čo ďalej“
+  // Master 4.9.2 (Samo 21. 12.): „hotovo“, „mám to“, „kontakt mám uložený“ = hlásenie, že je niečo vybavené (nie téma).
+  const DONE_SAID = /(^| )(hotovo|hotove|vybavene|vybavila|vybavil|vybavili|ulozene|ulozeny|ulozena|ulozila|ulozil|ulozili|urobene|urobila|urobil|urobili|spravene|spravila|spravil|spravili|splnene|splnila|splnil|mam to|uz to mam)( |$)/;
   const DO_WHAT_FILL = /(^|[^a-z])(teraz|dnes|dalej|potom|este|prosim|tak|uz|vlastne|ja|my|a|aj|no|hm|hej|ahoj|pomoc|pomoz|pomozte|mi|nam|som|sme|ako)(?![a-z])/g;
   // Čas a obdobie („pred pôrodom“, „tento týždeň“) tému nemenia – „Čo mám robiť pred pôrodom?“ ostáva otázka na Plán.
   const DO_WHAT_WHEN = /co ma (teraz )?caka|co ma teraz|dalsi krok|co teraz|(pred|po) porod(om|e)?|(tento|tomto|buduci|dalsi) (tyzden|tyzdni|mesiac|mesiaci)|v tehotenstve|s babatkom|na zaciatok|najprv|v (prvom|druhom|tretom) trimestri/g;
@@ -852,6 +854,15 @@
     // 2. Plán a úlohy.
     // Master 4.2.10 (QA 4.2.8 S4): „čo mám robiť“ + iná téma → Plán nie (téma nižšie, inak pokojné „nemám overenú odpoveď“).
     // Master 4.2.11 (QA 4.2.10 S1): rola a čas nie sú iná téma (→ Plán); úrady a doklady → odpoveď Úrady nižšie (bez modulu Úradov Plán).
+    // Master 4.9.2 (Samo 21. 12.): samotné „Ďalej“, „ďalšia úloha“ → Plán; „hotovo“, „kontakt mám uložený, čo ďalej“ → ďalší krok
+    // v appke ešte nie je hotový – ponúkne Vybavené (predtým oboje „Na toto zatiaľ nemám overenú odpoveď“).
+    const bare = t.replace(/[^a-z0-9]+/g, " ").trim();
+    if (/^((a|tak|no|ok|dobre|super|hotovo) )?(dalej|dalsie|dalsia|dalsi|dalsi krok|dalsia uloha|dalsiu ulohu|pokracuj|pokracovat|co dalej|a co dalej)$/.test(bare)) return planAnswer(ctx, plan, "all");
+    if (DONE_SAID.test(bare) && bare.split(" ").length <= 8) {
+      const next = plan.next_best_action;
+      if (next && next.type === "task") return { text: "„" + next.title + "“ ešte v appke nie je hotové. Ak je vybavené, ťukni na Vybavené – ukážem ďalší krok.", item: next.id, actions: [{ label: "Vybavené", kind: "done", value: next.id }, { label: "Začať", kind: "open", value: next.id }] };
+      return planAnswer(ctx, plan, "all");
+    }
     const doWhat = t.replace(DO_WHAT, " ") !== t, doWhatOther = doWhat && doWhatTopic(t);
     const doWhatAdmin = doWhat && !doWhatOther && doWhatOffice(t) && Boolean(window.GugubooAdmin?.relevant);
     if (!doWhatOther && !doWhatAdmin && (doWhat || has(t, ["co ma caka", "co ma teraz", "co mam urobit", "co mam robit", "plan", "dalsi krok", "co teraz"]))) return planAnswer(ctx, plan, "all");

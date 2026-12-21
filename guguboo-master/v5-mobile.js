@@ -4747,8 +4747,8 @@
       const rows = (state.contacts || []).map((item, index) => ({ item, index })).reverse();
       content = (rows.length ? "<div class='v5-list'>" + rows.map(row =>
         "<div class='v5-row-card'><span class='v5-icon'>" + icon("contacts") + "</span><div><strong>" + escapeHtml(row.item.name || row.item.type || "Kontakt") + "</strong><span>" + escapeHtml([row.item.type, row.item.phone].filter(Boolean).join(" · ")) + "</span></div>" + utilityRemoveButton(section, row.index) + "</div>"
-      ).join("") + "</div>" : "<div class='v5-empty'>Pridaj pediatra, lekáreň či blízkych.</div>") +
-        "<div class='v5-form-card'><label>Meno alebo názov<input id='v5UtilityName' maxlength='80' placeholder='napr. MUDr. Nováková'></label><label>Typ<select id='v5UtilityType'><option>Pediater</option><option>Gynekológ</option><option>Pôrodnica</option><option>Pôrodná asistentka</option><option>Lekáreň</option><option>Pohotovosť</option><option>Rodina</option><option>Iné</option></select></label><label>Telefón<input id='v5UtilityPhone' type='tel' maxlength='30' placeholder='+421…'></label></div>" +
+      ).join("") + "</div>" : "<div class='v5-empty'>" + (state.profile.status === "expecting" ? "Pridaj gynekológa, pôrodnicu či blízkych." : "Pridaj pediatra, lekáreň či blízkych.") + "</div>") +
+        "<div class='v5-form-card'><label>Meno alebo názov<input id='v5UtilityName' maxlength='80' placeholder='napr. MUDr. Nováková'></label><label>Typ<select id='v5UtilityType'>" + (state.profile.status === "expecting" ? "<option>Gynekológ</option><option>Pediater</option>" : "<option>Pediater</option><option>Gynekológ</option>") /* Master 4.9.2 (Samo 21. 12.): pred pôrodom predvolený Gynekológ – úloha „Ulož kontakt na gynekológa“ sa s predvoleným Pediatrom nesplnila */ + "<option>Pôrodnica</option><option>Pôrodná asistentka</option><option>Lekáreň</option><option>Pohotovosť</option><option>Rodina</option><option>Iné</option></select></label><label>Telefón<input id='v5UtilityPhone' type='tel' maxlength='30' placeholder='+421…'></label></div>" +
         "<div class='v5-actions'><button class='v5-primary' type='button' data-v5-utility-add='contacts'>Uložiť kontakt</button></div>";
     } else if (section === "products") {
       const rows = (state.productFavorites || []).map((item, index) => ({ item, index })).reverse();
@@ -6595,7 +6595,7 @@
     const hello = hour >= 4 && hour < 10 ? "Dobré ráno" : hour >= 10 && hour < 18 ? "Dobrý deň" : hour >= 18 && hour < 22 ? "Dobrý večer" : "Ahoj";
     const name = parentDisplayName().split(/\s+/)[0] || "";
     // Master: bez otázok, ktoré vyzývajú k práci – pokojná veta podľa dennej doby.
-    let line = hour >= 22 || hour < 4 ? "Pokojnú noc." : hour < 10 ? "Pekne, že si tu." : hour < 18 ? "Dnes si to môžeš vziať pomaly." : "Deň sa pomaly končí.";
+    let line = hour >= 22 || hour < 4 ? "Pokojnú noc." : hour < 10 ? "Pekne, že si tu." : hour < 18 ? "Pokojný deň." /* Master 4.9.2 (Samo 21. 12.): predtým „Dnes si to môžeš vziať pomaly.“ – nejasné, čo */ : "Deň sa pomaly končí.";
     if (state.profile.status !== "expecting") {
       const age = babyAge(); // Master 4.0 (Audit F5): jeden výpočet veku
       const day = age ? age.days + 1 : 0;

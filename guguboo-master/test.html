@@ -2782,6 +2782,69 @@
       }
     },
     {
+      // Master 4.9.2 (Samo 21. 12., test na iPhone): úloha „Ulož kontakt na gynekológa“ sa s predvoleným typom Pediater nesplnila (ostala na domove);
+      // GuguChat na „Ďalej“ a „kontakt mám uložený, čo ďalej“ odpovedal „Na toto zatiaľ nemám overenú odpoveď“; pozdrav „Dnes si to môžeš vziať pomaly.“ bol nejasný.
+      name: "Kontrola 4.9.2",
+      tests: {
+        "R1 (4.9.2): GuguChat – „Ďalej“ / „čo ďalej“ = Plán, „hotovo“ / „kontakt mám uložený“ = ponuka Vybavené; kríza a úrady bez zmeny": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const W = app.win, out = [];
+            const ask = q => W.GugubooV2.answer(q, { dryRun: true });
+            ["Ďalej", "dalej", "Čo ďalej?", "a ďalej", "Ďalšia úloha", "pokračuj"].forEach(q => {
+              const a = ask(q);
+              if (a.level === "unknown" || !/^Teraz je dôležité:/.test(a.text)) out.push("„" + q + "“ → " + (a.level || "") + " " + a.text.slice(0, 60));
+            });
+            ["Kotantk mam ulozeny co dalej", "Kontakt mám uložený, čo ďalej?", "hotovo", "Mám to", "Už som to vybavila"].forEach(q => {
+              const a = ask(q);
+              if (!/ešte v appke nie je hotové/.test(a.text) || !(a.actions || []).some(x => x.kind === "done")) out.push("„" + q + "“ → " + (a.level || "") + " " + a.text.slice(0, 70));
+            });
+            const crisis = ask("nechcem ďalej žiť");
+            if (crisis.level === "unknown" || /Teraz je dôležité|ešte v appke/.test(crisis.text)) out.push("kríza „nechcem ďalej žiť“ → " + crisis.text.slice(0, 60));
+            if (W.GugubooAdmin?.relevant) { const adm = ask("čo ďalej s materskou?"); if (adm.level !== "admin") out.push("„čo ďalej s materskou?“ → " + (adm.level || "") + " " + adm.text.slice(0, 60)); }
+            eq(out, []);
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "R2 (4.9.2): 4. týždeň – Dnes stačí jedno „Ulož kontakt na gynekológa“ → Kontakty s predvoleným Gynekológom → po uložení je na domove ďalšia vec; po pôrode predvolený Pediater": async () => {
+          const early = seed("pred", { extra: { profile: { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(252)), birth: "" } } });
+          const app = await bootApp(early, { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            try { V5.windowCloseAll(); V5.openHome(); } catch (_) { /* nič */ } await sleep(400);
+            const row = await waitFor(() => doc.querySelector("#home.view.active .g2-today-main[data-v2-journey-open='preg.contacts']"));
+            assert(row, "na domove (4. t.) nie je „Ulož kontakt na gynekológa“");
+            row.click();
+            const type = await waitFor(() => { const s = doc.querySelector(".view.active #v5UtilityType"); return s && isVisible(s) ? s : null; });
+            assert(type, "Kontakty sa neotvorili");
+            eq(type.value, "Gynekológ", "predvolený typ pred pôrodom");
+            doc.querySelector(".view.active #v5UtilityName").value = "MUDr. Skúšková";
+            doc.querySelector(".view.active [data-v5-utility-add='contacts']").click();
+            await sleep(300);
+            try { V5.windowCloseAll(); V5.openHome(); } catch (_) { /* nič */ } await sleep(500);
+            const after = await waitFor(() => doc.querySelector("#home.view.active .g2-today-main"));
+            assert(after, "na domove chýba Dnes stačí jedno");
+            if (after.matches("[data-v2-journey-open='preg.contacts']")) throw new Error("po uložení kontaktu ostala úloha „Ulož kontakt na gynekológa“");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+          const born = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = born;
+            win.GugubooV5.openFeature("contacts");
+            const type = await waitFor(() => { const s = doc.querySelector(".view.active #v5UtilityType"); return s && isVisible(s) ? s : null; });
+            assert(type, "po pôrode: Kontakty sa neotvorili");
+            eq(type.value, "Pediater", "predvolený typ po pôrode");
+            eq(born.errors, [], "po pôrode: chyby v konzole");
+          } finally { born.remove(); }
+        },
+        "R3 (4.9.2): pozdrav cez deň „Pokojný deň.“ (nie „Dnes si to môžeš vziať pomaly.“)": async () => {
+          const src = await (await fetch("v5-mobile.js?v=" + Date.now())).text();
+          assert(!src.includes("\"Dnes si to môžeš vziať pomaly.\""), "v appke ostal starý pozdrav"); // v úvodzovkách – komentár pri oprave ho spomína
+          assert(src.includes("hour < 18 ? \"Pokojný deň.\""), "cez deň chýba „Pokojný deň.“");
+        }
+      }
+    },
+    {
       // Master 4.9 (Samo 4. 12., prototyp-vsetko.html – P1): záložky Bábätko / Mama / Rodina = „plocha“ (4–6 vecí na teraz + posledný riadok
       // „Všetko v … ›“), Všetko = všetky funkcie, vzhľad ako v 4.8.1 (Samo 4. 12. po ukážke mriežky; skupina z „Všetko v …“ navrchu). Čas pre teba v Mame = jeden
       // riadok s čipmi, kartička Kontrola po pôrode len v 5.–8. týždni. Nič sa nestratilo – každá funkcia je vo Všetko aj v hľadaní.
