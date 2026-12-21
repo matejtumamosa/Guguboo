@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guguboo – sprievodca tehotenstvom a prvým rokom bábätka</title>
-  <meta name="description" content="Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka. Tvoj týždeň, záznamy kŕmenia a spánku, spomienky aj úrady. Počas testovania zadarmo a bez reklám.">
+  <meta name="description" content="Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka. Tvoj týždeň, záznamy kŕmenia a spánku, spomienky aj úrady.">
   <!-- Ostrá úvodná stránka guguboo.com – kópia guguboo-master/web.html s cestami do guguboo-master/ (nový vzhľad A + C, Samo 20. 12. 2026). -->
   <link rel="icon" type="image/png" href="guguboo-master/icon-192.png">
   <link rel="apple-touch-icon" href="guguboo-master/icon-192.png">
-  <meta name="theme-color" content="#f4efff">
+  <meta name="theme-color" content="#2b2168">
   <!-- Písmo z vlastného servera (žiadne Google Fonts – súkromie) -->
   <link rel="preload" href="guguboo-master/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="guguboo-master/fonts/nunito.css">
+  <link rel="preload" href="guguboo-master/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="guguboo-master/fonts/montserrat.css">
   <!--
     GUGUBOO – úvodná stránka guguboo.com, nový vzhľad „A + C“ (20. 12. 2026). Samo schválil prototyp-web-ac.html: úvod, karta „Kŕmenie a spánok“
     a štruktúru 8 sekcií: úvod · pre koho · čo nájdeš · deň s appkou · sprievodca, nie lekár · súkromie · ako sa zapojiť · otázky.
@@ -19,7 +21,8 @@
     PRVKY Z APPKY SA NEKRESLIA NANOVO: ikony sú cesty z iconPaths vo v5-mobile.js (symboly nižšie, skopírované 20. 12. 2026), názvy z `features`,
     farby štvorčekov z oblastí (znalosti/dizajn.md). Ukážky = živá appka (app.html?ukazka=pred – nič neukladá) alebo skutočné snímky appky
     v ukážkovom režime (web-ukazky/*.webp, 375 px, čas 10:40). Ovocie sa na webe ako ikona ani dekorácia nepoužíva.
-    Písmo Nunito 400 / 600 / 800 (fonts/nunito.css, OFL). Ružová #d4627d len vo veľkom nadpise (3,2 : 1 – Samo OK 20. 12.).
+    Písmo: nadpisy Montserrat 600 (písmo appky, fonts/montserrat.css), text Nunito 400 / 600 / 800 (fonts/nunito.css), obe OFL. Nadpisy jedným tónom.
+    Web = homepage appky; testovanie len pre pozvané – nábor posiela tím sám (Samo 20. 12.), úvod neláka na test.
     Sľubujeme len to, čo appka Master naozaj vie: bez cien, Premium, AI, účtov a zdieľania s partnerom; „počas testovania zadarmo“.
     Formulár testeriek cez Netlify Forms (data-netlify) – štruktúra, názvy polí, text súhlasu a validácia sú zachované z predošlého webu.
   -->
@@ -31,11 +34,12 @@
       --none-bg: rgba(123, 97, 200, .12); --none: #6a4fc4;
       --card-sh: 0 8px 22px rgba(72, 55, 100, .08);
       --font: Nunito, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --mont: Montserrat, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 12px; }
     body { margin: 0; font: 400 17px/1.55 var(--font); color: var(--ink); background: var(--page); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-    h1, h2, h3 { font-family: var(--font); font-weight: 800; margin: 0; }
+    h1, h2, h3 { font-family: var(--mont); font-weight: 600; letter-spacing: -.02em; margin: 0; } /* nadpisy písmom appky (Samo 20. 12.: „pohrať sa s písmom“) */
     p { margin: 0; }
     a { color: var(--brand); font-weight: 600; }
     img { max-width: 100%; }
@@ -45,28 +49,26 @@
     .skip:focus { left: 12px; z-index: 10; background: #fff; padding: 10px 16px; border-radius: 12px; }
     .ic { width: 24px; height: 24px; fill: currentColor; flex: none; display: block; }
 
-    /* ===== 1. Úvod – variant D z prototyp-web-uvod.html (Samo 20. 12. 2026, skupina agentov 3 : 0): fialová značky #5f4fb1 → #6a58c6,
-       kruh vo farbách kruhu appky, prepínač Tehotenstvo / S bábätkom so skutočnými snímkami. Pravidlá „nie AI šablóna“ (dizajn.md):
-       nadpis jedným tónom, nad ním text s čiarou, bez rozmazanej žiary. ===== */
-    .hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #5f4fb1 0%, #6a58c6 100%); color: #fff; }
+    /* ===== 1. Úvod – smer A z prototyp-web-pismo.html (20. 12. 2026; UI dizajnér, hodnotitelia, rozhodol orchestrátor – Samo nechal výber na tíme).
+       Samo: biele logo na svetlofialovej = „reklama na Milku“, logo v tabletke „hrozné“, „skôr sa s písmom pohrať“. Preto: tmavá fialová #2b2168 → #5f4fb1,
+       farebný kruh appky, plnofarebné logo bez nálepky, nadpis Montserrat. Pravidlá „nie AI šablóna“ (dizajn.md): jeden tón, bez žiary. ===== */
+    .hero { position: relative; overflow: hidden; background: linear-gradient(165deg, #2b2168 0%, #3f3489 52%, #5f4fb1 100%); color: #fff; }
     .hero .wrap { max-width: 1180px; }
     .hero .arc { position: absolute; z-index: 1; left: -20%; right: -20%; bottom: -1px; height: 90px; background: var(--page); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
     .top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
-    .top .logo { height: 44px; width: auto; display: block; background: #fff; border-radius: 16px; padding: 7px 12px; box-shadow: 0 6px 16px rgba(20, 10, 60, .2); }
-    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff;
-            font-weight: 800; font-size: 16px; text-decoration: none; border: 1.5px solid rgba(255, 255, 255, .55); }
+    .top .logo { height: 46px; width: auto; display: block; } /* plnofarebné logo na tmavej fialovej – bez nálepky a bez bieleho filtra */
+    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff;
+            font-weight: 800; font-size: 16px; text-decoration: none; border: 1.5px solid rgba(255, 255, 255, .75); }
     .layout { position: relative; z-index: 2; display: grid; grid-template-areas: "txt" "stage"; padding-bottom: 56px; }
     .layout > * { min-width: 0; }
     .txt { grid-area: txt; padding-top: 4px; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: #f1edff; margin: 0 0 10px; }
-    .eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: currentColor; flex: none; }
-    .hero h1 { font-size: 36px; line-height: 1.08; margin-bottom: 12px; color: #fff; }
-    .lead { font-size: 18px; color: #fff; margin: 0 0 18px; }
+    .hero h1 { font-size: clamp(26px, 8vw, 32px); line-height: 1.1; letter-spacing: -.025em; margin-bottom: 14px; color: #fff; }
+    .lead { font-size: 18px; font-weight: 600; color: #fff; margin: 0 0 18px; }
     .stage { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; height: 390px; margin-top: 14px; padding-top: 6px;
              overflow: hidden; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
     .ring { position: absolute; left: 50%; top: 110px; width: 300px; aspect-ratio: 1; margin-left: -150px; border-radius: 50%;
-            background: conic-gradient(from 200deg, #9fb3f0, #c3b1f3, #f0a9c0, #f6b98a, #9fd9c1, #9fb3f0);
-            -webkit-mask: radial-gradient(circle, transparent 46%, #000 47%); mask: radial-gradient(circle, transparent 46%, #000 47%); }
+            background: conic-gradient(from 200deg, #a9bcf5, #cbbcf7, #f5b3c9, #f8c49a, #a8e0c8, #a9bcf5);
+            -webkit-mask: radial-gradient(circle, transparent 43%, #000 44%); mask: radial-gradient(circle, transparent 43%, #000 44%); }
     .seg { position: relative; z-index: 1; display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 16px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(20, 10, 60, .14); }
     .seg button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 700 16px/1 var(--font); cursor: pointer; }
     .seg button[aria-pressed="true"] { background: #ebe3fc; color: #352270; }
@@ -76,9 +78,10 @@
            color: #fff; font: 800 18px/1.2 var(--font); text-decoration: none; box-shadow: 0 5px 0 var(--btn-deep); cursor: pointer; width: 100%; }
     .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--btn-deep); }
     .fine { margin: 14px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
-    .hero .btn { background: #fff; color: #4c3d9f; box-shadow: 0 5px 0 #33287a; }
-    .hero .btn:active { box-shadow: 0 2px 0 #33287a; }
-    .hero .fine { margin-top: 8px; color: #f1edff; }
+    .hero .btn { background: #fff; color: #3a2e8a; box-shadow: 0 5px 0 #1b1450; }
+    .hero .btn:active { box-shadow: 0 2px 0 #1b1450; }
+    .cta { display: grid; gap: 4px; }
+    .hero .fine { margin-top: 8px; color: #fff; }
     .hero .fine a { color: #fff; }
 
     /* ===== Sekcie ===== */
@@ -152,7 +155,7 @@
     .ticks .ic { width: 22px; height: 22px; color: var(--rod); margin-top: 2px; }
 
     /* Ako sa zapojiť – jeden fialový pás nižšie, aby úvod nebol osamotený (skupina agentov 20. 12.); karty ostávajú biele */
-    .sec.band { background: linear-gradient(160deg, #5f4fb1 0%, #6a58c6 100%); color: #fff; }
+    .sec.band { background: linear-gradient(165deg, #2b2168 0%, #3f3489 52%, #5f4fb1 100%); color: #fff; }
     .band h2 { color: #fff; }
     .band .sub, .band .plan b + span { color: #fff; }
     .band .num { background: #fff; color: var(--brand); }
@@ -205,7 +208,7 @@
       .wrap { padding: 0 16px; }
       .steps { margin: 0 -16px; padding: 4px 16px 18px; }
       .row { padding: 12px; gap: 10px; } .sq { width: 40px; height: 40px; } .row h3 { font-size: 18px; }
-      .duo { gap: 10px; } .hero h1 { font-size: 32px; }
+      .duo { gap: 10px; }
     }
     @media (min-width: 640px) {
       .steps { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); grid-auto-columns: auto; overflow: visible; margin: 0; padding: 4px 0 0; }
@@ -217,10 +220,12 @@
       .layout { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); grid-template-areas: "txt stage"; column-gap: 48px; align-items: center;
                 min-height: min(calc(100svh - 72px), 780px); padding: 24px 0 90px; }
       .stage { height: auto; min-height: 680px; margin-top: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; justify-content: center; }
-      .ring { width: 560px; margin-left: -280px; top: 50%; margin-top: -250px; }
-      .hero h1 { font-size: 60px; margin-bottom: 16px; }
+      .ring { width: 620px; margin-left: -310px; top: 50%; margin-top: -280px; }
+      .hero h1 { font-size: 56px; margin-bottom: 18px; }
       .lead { font-size: 20px; max-width: 470px; margin-bottom: 30px; }
-      .top .logo { height: 50px; padding: 8px 14px; }
+      .cta { display: flex; align-items: center; gap: 28px; }
+      .cta + .fine { margin-top: 22px; }
+      .top .logo { height: 56px; }
       .hero .phone { width: 300px; animation: float 7s ease-in-out infinite; }
       .hero .arc { height: 120px; }
       .fine { text-align: left; }
@@ -264,19 +269,20 @@
   </svg>
   <a class="skip" href="#obsah">Preskočiť na obsah</a>
 
-  <!-- ================= 1. ÚVOD – variant D z prototyp-web-uvod.html (Samo 20. 12. 2026) ================= -->
+  <!-- ================= 1. ÚVOD – smer A z prototyp-web-pismo.html (20. 12. 2026) ================= -->
   <header class="hero">
     <span class="arc" aria-hidden="true"></span>
     <div class="wrap">
-      <div class="top"><img class="logo" src="guguboo-master/web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Zapojiť sa</a></div>
+      <div class="top"><img class="logo" src="guguboo-master/web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Mám pozvánku</a></div>
       <div class="layout">
         <div class="txt">
-          <p class="eyebrow">Pre budúce mamy a mamy s bábätkom</p>
           <h1>Pokojne od bruška<br> po prvé narodeniny</h1>
           <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
           <!-- Master 4.6.5 (Matej 3. 12.): appku otvorí len ten, kto sa prihlási a dostane e-mailom pozývací kód – na webe nie je „Otvoriť appku“ -->
-          <a class="btn" href="#zapojit">Zapojiť sa do testovania</a>
-          <p class="fine">Počas testovania zadarmo · bez reklám</p>
+          <!-- Samo 20. 12.: web = homepage appky; na test len pozvané (nábor posiela tím) – vstupy „Mám pozvánku“ v lište a „Ako začať“ nižšie -->
+          <div class="cta">
+            <a class="btn" href="#co-najdes">Pozri, čo appka vie</a>
+          </div>
           <!-- Rozhodnutie 2. 12.: „Mám pozývací kód“ vedie na Ako začať, nie do appky (iPhone: appka na ploche má vlastné úložisko). -->
           <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>
         </div>
@@ -453,12 +459,12 @@
       </div>
     </section>
 
-    <!-- ================= 7. AKO SA ZAPOJIŤ ================= -->
+    <!-- ================= 7. TESTOVANIE (len pre pozvané – Samo 20. 12.) ================= -->
     <section class="sec band" id="zapojit" aria-labelledby="h-zap">
       <div class="wrap grid zapoj">
         <div>
-          <h2 id="h-zap">Ako sa zapojiť</h2>
-          <p class="sub">Hľadáme budúce mamy a mamy s bábätkom, ktoré si appku vyskúšajú približne 14 dní a povedia nám, čo im pomáha a čo nie.</p>
+          <h2 id="h-zap">Testovanie Guguboo</h2>
+          <p class="sub">Appku teraz testujeme s mamami, ktoré sme pozvali. Ak máš pozvánku, prihlás sa a približne 14 dní nám budeš hovoriť, čo ti pomáha a čo nie. Počas testovania je appka zadarmo a bez reklám.</p>
           <ol class="plan">
             <li><span class="num" aria-hidden="true">1</span><div><b>Prihlás sa</b><span>Stačí meno a e-mail.</span></div></li>
             <li><span class="num" aria-hidden="true">2</span><div><b>Príde ti e-mail</b><span>Po schválení s pozývacím kódom a odkazom na appku.</span></div></li>
@@ -542,7 +548,7 @@
     <div class="wrap">
       <div>
         <strong>Guguboo – sprievodca tehotenstvom a prvým rokom bábätka</strong>
-        <nav aria-label="Pätička"><a href="#zapojit">Zapojiť sa do testovania</a><a href="guguboo-master/podmienky.html">Podmienky testovania</a><a href="guguboo-master/sukromie.html">Ochrana súkromia</a><a href="guguboo-master/sukromie.html#kontakt">Kontakt</a><a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a></nav>
+        <nav aria-label="Pätička"><a href="#zapojit">Testovanie (pre pozvané)</a><a href="guguboo-master/podmienky.html">Podmienky testovania</a><a href="guguboo-master/sukromie.html">Ochrana súkromia</a><a href="guguboo-master/sukromie.html#kontakt">Kontakt</a><a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a></nav>
         <p>© 2026 Guguboo</p>
       </div>
       <div>
