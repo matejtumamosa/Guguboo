@@ -10,6 +10,11 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   Pozvaná mama má odkaz v e-maile a postup v „Ako začať“. **Keď bude appka v obchodoch, pridáme oficiálne odznaky App Store / Google Play.**
 - **Náhľad odkazu** (značky `og:` a `twitter:card`, obrázok `guguboo-master/web-og.jpg` 1200 × 630 – logo, nadpis úvodu, dva telefóny s appkou
   v kruhu): pozvánky posiela tím osobne cez správy, bez náhľadu sa ukázal holý odkaz. Žiadny nový tok údajov.
+- **Ľahká kontrola namiesto plného auditu** (Samo: „áno, všetky tri“): QA tester + UX copywriter (~240 tis. tokenov). Opravené: veta „Appku môže
+  používať aj partner“ preč (podmienky: kód len pre teba; test len mamy), spätná väzba dobrovoľná („kedykoľvek nám môžeš napísať“), pri prihláške
+  „Pozývací kód už máš? Prihlášku netreba – pozri Ako začať“ (pozvánka ≠ kód), krok „Pošli prihlášku“ (nie „Prihlás sa“ – znie ako účet),
+  „zmažeme najneskôr do 12 mesiacov“ ako v súkromí; v podmienkach doplnený dátum účinnosti 20. 12. 2026 (deň zverejnenia na main) a veta pre núdzu
+  doslovne E0 z `g2-safety.js`. `sukromie.html` ide do samostatnej úlohy (zoznam v `stav.md`).
 
 ## 2026-12-21 – Samo („Mám pozvánku“ k hlavnému tlačidlu)
 - „Mám pozvánku“ už nie je v lište vpravo hore, ale ako druhé tlačidlo pri „Pozri, čo appka vie“ (sklo: priesvitné s bielym obrysom, bez 3D tieňa –

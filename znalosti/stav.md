@@ -336,6 +336,15 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   spolu s rozložením textov (bez osamoteného slova, 62ch, `&nbsp;` po predložkách) a Kontaktom v pätičke = e-mail (predtým to isté ako
   Ochrana súkromia): **PR #36 do `main` zlúčený 21. 12. – na guguboo.com** (vetva `web-pozvanka`; overené na živom webe, všetky cesty 200).
   Neoverené: skutočný iPhone (`text-wrap: pretty` až Safari 26), tablet, prihláška cez Netlify Forms.
+  **21. 12. kontrola webu (QA tester + UX copywriter) a náhľad odkazu:** opravené vo `web.html` (bez „aj partner“, spätná väzba dobrovoľná,
+  „Pozývací kód už máš? Prihlášku netreba“, „Pošli prihlášku“, 12 mesiacov ako v súkromí, chyby formulára miznú po oprave, „Ako začať“ 44 px,
+  og obrázok `web-og.jpg`) a v `podmienky.html` (na živom webe bol „[DOPLNIŤ DÁTUM ZVEREJNENIA]“ → 20. 12. 2026; núdza = E0 doslovne);
+  PR do `main` čaká na Samovo zlúčenie (vetva `web-kontrola`). Správa pre Mateja (overiť prihlášku až po e-mail s kódom, texty o súkromí) – poslal Samo.
+  **Otvorené – `sukromie.html` (úloha „súkromie podľa appky 4.9.1“):** cesty „Rodina → Záloha a appka → Vymazať…“ a „Daj nám vedieť (Rodina…)“
+  sú od 4.7 pod ☰; „v EÚ (Frankfurt)“ pri Umami – pravidlo žiada Samovo schválenie; ženský rod („si prijala“, „sama“…) aj v `podmienky.html:43, :88`;
+  výnimky bez časti 6 (mapy); „nezadávaš e-mail“ vs prihláška; „Verzia 2 (Master 4.6.5)“ zastarané; zoznam pri Daj nám vedieť bez „a odpovede“,
+  počty bez typu chyby (posúdi security-privacy); logo-odkaz na podstránkach 39 px. Na skutočnom telefóne over: živá ukážka (iframe) môže
+  zachytávať posúvanie stránky (QA S2, neoverené dotykom).
   Pôvodne: celý web postavený (`guguboo-master/web.html`, worktree `../Guguboo-webv2`, vetva `web-vylepsenia`): 8 sekcií,
   Nunito z vlastného servera (`fonts/nunito.css`, OFL), ikony z `iconPaths`, ukážky = živá appka + skutočné snímky appky v ukážke (`web-ukazky/*.webp`,
   robí ich skript cez headless Edge, čas 10:40). Kontrola UI, textov a obsahu (37 opráv zapracovaných). Overené 375 / 320 / 1280, konzola bez chýb.

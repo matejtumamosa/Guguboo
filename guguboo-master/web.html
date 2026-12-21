@@ -102,7 +102,7 @@
     .hero .btn.ghost { background: rgba(255, 255, 255, .10); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); } /* Samo 21. 12.: Mám pozvánku pri hlavnom tlačidle */
     .hero .btn.ghost:active { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); }
     .hero .fine { margin-top: 8px; color: #fff; }
-    .hero .fine a { color: #fff; }
+    .hero .fine a { color: #fff; display: inline-block; padding: 12px 2px; margin: -12px -2px; } /* QA 21. 12. (N1): plocha na ťuk 44 px, riadok sa nemení */
     .hero :focus-visible { outline-color: #fff; }
 
     /* ===== Sekcie ===== */
@@ -178,6 +178,7 @@
 
     /* Ako sa zapojiť – jeden fialový pás nižšie, aby úvod nebol osamotený (skupina agentov 20. 12.); karty ostávajú biele */
     .sec.band { background: linear-gradient(165deg, #2b2168 0%, #3f3489 52%, #5f4fb1 100%); color: #fff; }
+    .band .sub a { color: #fff; }
     .band h2 { color: #fff; }
     .band .sub, .band .plan b + span { color: #fff; }
     .band .num { background: #fff; color: var(--brand); }
@@ -335,8 +336,8 @@
           <details class="more">
             <summary>Viac</summary>
             <div class="in">
-              <p>Keď sa bábätko narodí, ťukneš na „Bábätko je na svete?“ a&nbsp;doplníš dátum narodenia&nbsp;– appka sa prepne na prvé dni s&nbsp;bábätkom a&nbsp;zápisy ostanú.</p>
-              <p>Appku môže používať aj partner. Po pôrode pošleš prehľad dňa blízkym cez Poslať prehľad blízkym v&nbsp;okne Dnes. Zdieľanie medzi telefónmi zatiaľ nie je.</p>
+              <p>Keď sa bábätko narodí, ťukneš na „Bábätko je na svete?“ a&nbsp;doplníš pár údajov o&nbsp;narodení&nbsp;– appka sa prepne na prvé dni s&nbsp;bábätkom a&nbsp;zápisy ostanú.</p>
+              <p>Po pôrode môžeš blízkym poslať prehľad dňa&nbsp;– v&nbsp;okne Dnes cez Poslať prehľad blízkym. Zdieľanie medzi telefónmi zatiaľ nie je.</p>
               <p>Guguboo je zatiaľ pre tehotenstvo a&nbsp;prvý rok bábätka.</p>
             </div>
           </details>
@@ -490,9 +491,10 @@
       <div class="wrap grid zapoj">
         <div>
           <h2 id="h-zap">Testovanie Guguboo</h2>
-          <p class="sub">Appku teraz testujeme s&nbsp;mamami, ktoré sme pozvali. Ak máš pozvánku, prihlás sa a&nbsp;približne 14&nbsp;dní nám budeš hovoriť, čo ti pomáha a&nbsp;čo nie. Počas testovania je appka zadarmo a&nbsp;bez reklám.</p>
+          <p class="sub">Appku teraz testujeme s&nbsp;mamami, ktoré sme pozvali. Ak máš pozvánku, pošli prihlášku. Testovanie trvá približne 14&nbsp;dní a&nbsp;kedykoľvek nám môžeš napísať, čo ti pomáha a&nbsp;čo nie. Počas testovania je appka zadarmo a&nbsp;bez reklám.</p>
+          <p class="sub">Pozývací kód už máš? Prihlášku netreba&nbsp;– pozri <a href="#ako-zacat">Ako začať</a>.</p>
           <ol class="plan">
-            <li><span class="num" aria-hidden="true">1</span><div><b>Prihlás sa</b><span>Stačí meno a&nbsp;e-mail.</span></div></li>
+            <li><span class="num" aria-hidden="true">1</span><div><b>Pošli prihlášku</b><span>Stačí meno a&nbsp;e-mail.</span></div></li>
             <li><span class="num" aria-hidden="true">2</span><div><b>Príde ti e-mail</b><span>Po schválení s&nbsp;pozývacím kódom a&nbsp;odkazom na appku.</span></div></li>
             <li><span class="num" aria-hidden="true">3</span><div><b>Pridaj si appku na plochu</b><span>Kód zadáš až v&nbsp;appke otvorenej z&nbsp;plochy.</span></div></li>
           </ol>
@@ -521,7 +523,7 @@
               <p class="err" id="e-consent"></p>
             </div>
             <button class="btn" type="submit">Zapojiť sa do testovania</button>
-            <p class="fine">Meno a&nbsp;e-mail použijeme len na to, aby sme ti poslali pozývací kód a&nbsp;písali počas testovania. Po skončení ich zmažeme a&nbsp;nikomu ich nepredávame. Viac v <a href="sukromie.html">Ochrane súkromia</a>.</p>
+            <p class="fine">Meno a&nbsp;e-mail použijeme len na to, aby sme ti poslali pozývací kód a&nbsp;písali počas testovania. Po skončení testovania ich zmažeme, najneskôr do 12&nbsp;mesiacov od prihlásenia, a&nbsp;nikomu ich nepredávame. Viac v <a href="sukromie.html">Ochrane súkromia</a>.</p>
             <p class="err" id="e-send" role="status"></p>
           </form>
 
@@ -559,12 +561,12 @@
     <section class="sec" id="otazky" aria-labelledby="h-ot">
       <div class="wrap faq">
         <h2 id="h-ot">Časté otázky</h2>
-        <p class="sub">Ak ti tu niečo chýba, napíš nám.</p>
+        <p class="sub">Ak ti tu niečo chýba, napíš nám na <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>.</p>
         <details><summary>Koľko appka stojí?</summary><p>Počas testovania je zadarmo a&nbsp;bez reklám.</p></details>
         <details><summary>Kde sú moje zápisy?</summary><p>Len v&nbsp;tvojom telefóne&nbsp;– nemáš účet a&nbsp;zápisy nikam neposielame. Zálohu si uložíš ako súbor: ☰ na domove → Záloha a&nbsp;appka → Uložiť zálohu. Meno a&nbsp;e-mail z&nbsp;prihlášky máme my&nbsp;– viac v <a href="sukromie.html">Ochrane súkromia</a>.</p></details>
         <details><summary>Prečo appka nie je v&nbsp;obchode s&nbsp;aplikáciami?</summary><p>Počas testovania je to webová appka. Pridáš si ju na plochu z&nbsp;prehliadača a&nbsp;otvára sa ako bežná aplikácia.</p></details>
         <details><summary>Funguje na iPhone aj na Androide?</summary><p>Áno&nbsp;– na iPhone cez Safari, na Androide cez Chrome. Appka je určená pre telefón.</p></details>
-        <details><summary>Ako dlho testovanie trvá?</summary><p>Približne 14&nbsp;dní. Z&nbsp;testovania môžeš kedykoľvek odísť.</p></details>
+        <details><summary>Ako dlho testovanie trvá?</summary><p>Približne 14&nbsp;dní. Z&nbsp;testovania môžeš kedykoľvek odísť, stačí nám napísať.</p></details>
         <details><summary>Ako vás kontaktujem?</summary><p>Napíš na <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>. V&nbsp;appke nám môžeš napísať aj cez Daj nám vedieť.</p></details>
       </div>
     </section>
@@ -602,6 +604,11 @@
         [["f-name", "e-name"], ["f-mail", "e-mail"], ["f-consent", "e-consent"]].forEach(([f, e]) => document.getElementById(f).setAttribute("aria-invalid", String(!!document.getElementById(e).textContent)));
         if (!ok) { event.preventDefault(); const bad = form.querySelector(".err:not(:empty)")?.closest(".field"); bad?.querySelector("input")?.focus(); bad?.scrollIntoView({ block: "center" }); }
       });
+      // QA 21. 12. (N2): chyba pri poli zmizne, keď ho človek opraví – nečaká sa na ďalšie odoslanie (kontrola znova pri odoslaní).
+      [["meno", "f-name", "e-name"], ["email", "f-mail", "e-mail"], ["podmienky", "f-consent", "e-consent"]].forEach(([n, f, e]) =>
+        form[n].addEventListener(n === "podmienky" ? "change" : "input", () => {
+          if (document.getElementById(e).textContent) { say(e, ""); document.getElementById(f).setAttribute("aria-invalid", "false"); }
+        }));
     })();
 
     // Živá ukážka: appka (375 px) sa zmenší podľa šírky obrazovky telefónu (aj na 320 px displeji) – z prototypu.
