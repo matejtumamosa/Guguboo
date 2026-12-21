@@ -328,6 +328,9 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   + nadpisy Montserrat; overené 375, 320, 1280 px, konzola čistá; **PR #34 do `main` zlúčený 21. 12. – homepage je na guguboo.com** (vetva `web-homepage`;
   overené: guguboo.com má „Pozri, čo appka vie“, Montserrat, `theme-color` `#2b2168`, bez `noindex`, všetkých 14 ciest vracia 200).
   Neoverené: skutočný telefón, tablet, prihláška cez Netlify Forms.
+  **21. 12.:** Samo (počítač aj iPhone) – prepínač blízko telefónu, priveľa miesta nad nadpisom, rozmazaný okraj kruhu, prázdno pod oblúkom na mobile
+  → opravy + prepínač „sklo“ (prototyp `prototyp-web-prepinac.html`, výber dizajnéra A); overené 1920, 1366, 1024, 375, 320 px, prepínač, konzola;
+  PR do `main` čaká na Samovo zlúčenie (vetva `web-uvod-opravy`).
   Pôvodne: celý web postavený (`guguboo-master/web.html`, worktree `../Guguboo-webv2`, vetva `web-vylepsenia`): 8 sekcií,
   Nunito z vlastného servera (`fonts/nunito.css`, OFL), ikony z `iconPaths`, ukážky = živá appka + skutočné snímky appky v ukážke (`web-ukazky/*.webp`,
   robí ich skript cez headless Edge, čas 10:40). Kontrola UI, textov a obsahu (37 opráv zapracovaných). Overené 375 / 320 / 1280, konzola bez chýb.

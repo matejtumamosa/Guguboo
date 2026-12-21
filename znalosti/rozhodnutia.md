@@ -3,6 +3,19 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-21 – Samo (úvod webu: medzery, text vyššie, okraj kruhu, prepínač)
+- Samo na živom webe (počítač aj iPhone): prepínač „trošku blízko“ telefónu (na počítači 3 px, kruh zasahoval pod prepínač), na počítači
+  „moc voľného miesta“ nad nadpisom (~200 px – text bol v strede vedľa vysokého telefónu, na každej šírke, nielen na väčšom monitore),
+  „raster mi vadí“ (rozmazaný vnútorný okraj kruhu, prechod masky ~4 px), „pohrať sa“ s prepínačom Tehotenstvo / S bábätkom, na mobile
+  veľa prázdna pod bielym oblúkom. Pri overení 20. 12. som medzery na počítači prehliadol – chyba orchestrátora.
+- Riešenie: na počítači text hore (`align-items: start`), prepínač a telefón od vrchu, odstup prepínača 30 px (mobil) / 40 px (počítač),
+  kruh s ostrým okrajom (±0,5 px), na 320 px užší kruh (inak orezaný), oblúk na mobile 56 px a sekcia pod ním bez horného odsadenia,
+  biely rámik fokusu na tmavej ploche.
+- Prepínač: prototyp `prototyp-web-prepinac.html` (A sklo · B biela s plnou fialovou · C záložky). **Dizajnér (nezávisle) vybral A** – priesvitný
+  pás s obrysom, vybraná voľba biela s tmavým textom, Montserrat 600: stav nesie výplň, nie len farba; B by na mobile dala druhú veľkú bielu
+  pilulku pod bielym tlačidlom („nálepka“), C vyzerá ako navigácia stránky. Ikony k voľbám nie – appka nemá ikonu „Tehotenstvo“ (brucho = Pohyby
+  a Kontrakcie, jedna vec = jedna ikona).
+
 ## 2026-12-20 večer – Samo (web = domovská stránka appky; testovanie len pre pozvané)
 - **Web guguboo.com je domovská stránka appky a zároveň miesto pre pozvané testerky.** Nábor posiela tím sám (osobné pozvánky); náhodní
   návštevníci sa na test nemajú hlásiť – úvod preto nevyzýva „Zapojiť sa do testovania“ ani „Chcem vyskúšať“, test je nenápadný vstup pre pozvané.

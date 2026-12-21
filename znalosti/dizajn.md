@@ -155,3 +155,5 @@ Celé pravidlá sú v Samovom globálnom skille `web-bez-ai-sablony` (len na jeh
 - bez animácií pri posúvaní a nadvihovania kariet; pohyb len `transform` a `prefers-reduced-motion`.
 Web: **nadpisy Montserrat 600 (písmo appky), text Nunito**; ikony, farby oblastí a snímky z appky (20. 12. večer). Úvod a pás Testovanie: tmavá fialová
 `#2b2168` → `#5f4fb1` s farebným kruhom appky; logo plnofarebné, **nikdy v bielej tabletke ani biele** (Samo: „nálepka“, „reklama na Milku“).
+Prepínač Tehotenstvo / S bábätkom (21. 12.): priesvitný pás s bielym obrysom, vybraná voľba biela s tmavofialovým textom, Montserrat 600 15 px;
+na počítači text úvodu zarovnaný hore (nie v strede vedľa telefónu); okraj kruhu ostrý (nie rozmazaná maska).
