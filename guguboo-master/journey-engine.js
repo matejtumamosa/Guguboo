@@ -221,7 +221,7 @@
       length = item.window.to - item.window.from + 1;
     }
     const endsInDays = length - position;
-    if (position >= 0 && endsInDays > 0) return { horizon: "now", startsInDays: 0, endsInDays };
+    if (position >= 0 && endsInDays > 0) return { horizon: "now", startsInDays: 0, endsInDays, sinceDays: position }; // sinceDays: Master 4.10.1
     if (position < 0 && -position <= lead) return { horizon: "soon", startsInDays: -position, endsInDays };
     if (position < 0) return { horizon: "later", startsInDays: -position, endsInDays };
     return null; // okno už skončilo
@@ -270,6 +270,7 @@
   // pri neskorom príchode (alebo prvom otvorení tejto verzie) s viacerými úlohami naraz najprv „Označ, čo už máš vybavené“.
   // Len pre riadok na domove (a neskôr pripomienky) – compute(), next_best_action, Plán ani GuguChat sa nemenia.
   const PER_DAY_MAX = 3;
+  const CATCHUP_SINCE = 14; // Master 4.10.1: „Označ…“ len pri úlohách, ktorých obdobie začalo aspoň 14 dní pred príchodom
   const localDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   // opts.ready === false: obsah (úlohy z Úradov) sa ešte načítava – „Označ, čo už máš vybavené“ sa ešte natrvalo nerozhoduje (QA 4.10 S1).
   function homeToday(s, now = new Date(), opts = {}) {
@@ -291,10 +292,13 @@
     const deadlines = pending.map(e => Math.max(1, Math.min(e.endsInDays, cap))).sort((a, b) => a - b);
     const pace = deadlines.reduce((max, d, i) => Math.max(max, (i + 1) / d), 0);
     const perDay = Math.min(PER_DAY_MAX, Math.max(1, Math.ceil(pace)));
+    // Master 4.10.1 (rozhodli agenti 21. 12., Samo to nechal na nich): „Označ, čo už máš vybavené“ len keď čakajú aspoň 2 úlohy, ktoré mohla
+    // už stihnúť (obdobie úlohy začalo aspoň 14 dní pred príchodom) – nie 13. t. ani prvé dni po pôrode, keď sa všetko práve otvorilo.
+    const stale = pending.filter(e => (e.sinceDays || 0) >= CATCHUP_SINCE);
     let catchup = j.catchup;
-    if (catchup === undefined) { catchup = pending.length >= 2 ? "open" : "no"; if (opts.ready !== false) { j.catchup = catchup; changed = true; } }
-    else if (catchup === "open" && pending.length < 2) { catchup = j.catchup = today; changed = true; } // označila inou cestou (Plán, GuguChat)
-    const base = { plan, changed, perDay, pending: pending.length };
+    if (catchup === undefined) { catchup = stale.length >= 2 ? "open" : "no"; if (opts.ready !== false) { j.catchup = catchup; changed = true; } }
+    else if (catchup === "open" && stale.length < 2) { catchup = j.catchup = today; changed = true; } // označila inou cestou (Plán, GuguChat)
+    const base = { plan, changed, perDay, pending: pending.length, stale: stale.length };
     if (catchup === "open") return { ...base, state: "catchup" };
     // Rátajú sa len úlohy tohto obdobia hotové dnes – nie nástroje, momenty ani úlohy z obdobia pred pôrodom (QA 4.10 V1).
     // V deň „Označ, čo už máš vybavené“ sa limit nepočíta (označené veci boli hotové skôr).

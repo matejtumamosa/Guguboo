@@ -2893,9 +2893,16 @@
             await sleep(300);
             try { V5.windowCloseAll(); V5.openHome(); } catch (_) { /* nič */ } await sleep(400);
             const r = win.GugubooJourney.homeToday(JSON.parse(app.storage.getItem(PREFIX + "state")));
+            // Master 4.10.1: „Označ…“ len pri aspoň 2 úlohách, ktorých obdobie začalo ≥ 14 dní pred príchodom
+            const J = win.GugubooJourney, out = [];
+            const fresh = (status, days) => ({ onboarded: true, profile: status === "born" ? { country: "SK", status, name: "T", due: iso(addDays(-days)), birth: iso(addDays(-days)) } : { country: "SK", status, name: "T", due: iso(addDays(days)), birth: "" }, user: { name: "T" }, v5: {}, contacts: [] });
+            [["expecting", 280 - 13 * 7 - 3, "task", "13. t."], ["expecting", 280 - 20 * 7 - 3, "catchup", "20. t."], ["expecting", 84, "catchup", "28. t."],
+             ["born", 1, "task", "1. deň"], ["born", 7, "task", "7. deň"], ["born", 14, "catchup", "14. deň"], ["born", 30, "catchup", "30. deň"], ["born", 180, "task", "180. deň"]]
+              .forEach(([status, days, want, label]) => { const x = J.homeToday(fresh(status, days)); if (x.state !== want) out.push(label + ": " + x.state + " (čaká " + x.pending + ", starších " + x.stale + ")"); });
+            eq(out, [], "prvé otvorenie podľa obdobia");
             const b = doc.querySelector("#home.view.active .g2-today-main");
             const hour = new Date().getHours(), night = hour >= 22 || hour < 6;
-            if (night) assert(!b, "v noci po pôrode je riadok úlohy");
+            if (night) { assert(!doc.querySelector("#home.view.active [data-v2-journey-open], #home.view.active [data-v2-journey-catchup]"), "v noci po pôrode je riadok úlohy"); eq(JSON.parse(app.storage.getItem(PREFIX + "state")).v2?.journey?.catchup, "open", "v noci sa rozhodnutie neuložilo (QA S2)"); }
             else eq(b ? b.querySelector("small").textContent.trim() + " · " + b.querySelector("strong").textContent.trim() : "", "Dnes stačí jedno · Označ, čo už máš vybavené", "30. deň (čaká " + r.pending + ")");
             eq(app.errors, [], "chyby v konzole");
           } finally { app.remove(); }

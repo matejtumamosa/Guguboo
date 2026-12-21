@@ -3,6 +3,14 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-21 – agenti (Samo to nechal na nich) – Master 4.10.1: kedy „Označ, čo už máš vybavené“
+- Prepočet príchodu v každom období (4.–40. t., bábätko 1.–360. deň) ukázal, že pravidlo 4.10 („aspoň 2 čakajúce úlohy“) dalo „Označ…“ aj v 13. t.
+  a 1.–7. deň po pôrode, keď sa úlohy práve otvorili a nič sa ešte nedalo stihnúť – a rozhoduje sa natrvalo.
+- Rozhodnutie (UX architekt, možnosť B): „Označ…“ len keď čakajú **aspoň 2 úlohy, ktorých obdobie začalo aspoň 14 dní pred príchodom** (`sinceDays`
+  z `placement`, `CATCHUP_SINCE = 14`). Výsledok: 4.–14. t. a 1.–13. deň po pôrode úloha; 16.–40. t. a od 14. dňa bábätka „Označ…“; 180. deň a ďalej úloha.
+- Protiargument: mama v prvých 13 dňoch po pôrode mohla niečo vybaviť vopred – appka sa pýta po jednej úlohe a „Označ…“ už nepríde; zmierňuje to
+  Vybavené pri úlohe a veci hotové z údajov (kontakt, zoznamy). Ak by to vadilo, najmenšia úprava je 7 dní. Test: D3 (4.10).
+
 ## 2026-12-21 – Samo (Master 4.10: „Dnes stačí jedno“ – jedna vec na deň, tempo podľa termínov, neskorý príchod)
 - Samo: „jedna vec na deň áno, ale aj podľa toho, v akej dobe sa prihlási“ – mesiac pred pôrodom treba viac za deň; po pôrode (napr. s mesačným
   bábätkom) môže mať veci hotové – nech si ich označí. Algoritmus (`GugubooJourney.homeToday`, journey-engine.js):
@@ -18,7 +26,9 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
     z Úradov (po pôrode sú to hlavne ony – napr. 30. deň).
   - Kedy je vec hotová: hotové z údajov (kontakt…) nemajú čas → zapíše sa deň, keď ich appka prvýkrát uvidí hotové (`journey.seen`); pri prvom
     spustení 4.10 sa len zapamätá, čo už hotové je. „Vrátiť ako nehotové“ ho zmaže. Plán, GuguChat (`next_best_action`) a „Neskôr“ (7 dní) bez zmeny.
-- Otvorené (Samo): doplnkové úlohy v prázdnych obdobiach (1.–17. t., 3.–12. mesiac) a pripomienky z tej istej logiky (návrh UX agenta 21. 12.).
+- **Samo 21. 12. večer: „nechcem pridávať žiadne nové funkcie, ale treba myslieť, že každý používateľ sa prihlási v inom období“.** Doplnkové
+  úlohy v prázdnych obdobiach a pripomienky (návrh UX agenta 21. 12.) sa teraz nerobia – v prázdnom období „Na dnes hotovo · Užívaj si deň“.
+  O tom, kedy ukázať „Označ, čo už máš vybavené“, rozhodnú agenti podľa prepočtu príchodu v každom období (Samo to nechal na nich).
   Nezávislá kontrola (code reviewer): V1 (zápisy v kruhu uzavreli deň), S1 (poradie načítania Úradov), S2 (noc), S3/N6 (texty), S4 (test
   mesačného bábätka), N1, N3 – opravené; N2 (prah 2 úloh pre „Označ…“ aj pri novej v 13. t.) a N4 (rozdeliť `homeToday` na zápis a výpočet
   pred pripomienkami) – ponechané, rozhodne Samo / pri pripomienkach. GuguChat po Vybavené ďalej ponúkne „Ďalší krok“ (kto sa pýta, chce viac).

@@ -37,8 +37,9 @@ zmení platné pravidlo, zapíš ho do `rozhodnutia.md` a uprav aj tento súbor.
 - Fokus po otvorení okna na nadpis (bez rámika); rámik len pri `:focus-visible`. Jeden nadpis v hlavičke okna na jednom riadku (8A).
 - **Domov bez posúvania** (od výšky 540 px), pevné poradie: pozdrav · hľadanie · karta týždňa / bábätka · 3 skratky podľa obdobia · kruh · jeden riadok
   „Dnes stačí jedno“ (v noci po pôrode žiadne úlohy). **Jedna vec na deň (Samo 21. 12., Master 4.10):** po nej „Na dnes hotovo · Ďalšie ti ukážem
-  zajtra“; viac (najviac 3) len keď je úloh viac ako dní do termínov (pred pôrodom do 37. t.); pri neskorom príchode s viacerými úlohami najprv
-  „Označ, čo už máš vybavené“ (Plán). Logika `GugubooJourney.homeToday` – spoločná aj pre budúce pripomienky. Čo je v kruhu, nie je skratkou (od 36. t. preto skratka Tvoje telo namiesto Otázok).
+  zajtra“; viac (najviac 3) len keď je úloh viac ako dní do termínov (pred pôrodom do 37. t.); pri neskorom príchode najprv „Označ, čo už máš
+  vybavené“ (Plán) – len keď čakajú aspoň 2 úlohy, ktorých obdobie začalo ≥ 14 dní pred príchodom (4.10.1). V prázdnom období „Užívaj si deň“
+  (doplnkové úlohy ani pripomienky nie – Samo: žiadne nové funkcie). Logika `GugubooJourney.homeToday` – spoločná aj pre budúce pripomienky. Čo je v kruhu, nie je skratkou (od 36. t. preto skratka Tvoje telo namiesto Otázok).
   Názov skratky vždy na jednom riadku (krátky tvar `short`, ≤ 61 px pri 14 px, rezerva na preklad).
 - **Kruh = rýchle záznamy**, 3–5 dielov: po pôrode Kŕmenie · Spánok · Plienky + voliteľne Odsávanie, Na brušku; pred pôrodom Pohyby (vždy), Pitný režim,
   Čo beriem, Otázky pre lekára – od 36. t. Kontrakcie namiesto Pitného režimu; od 1 roka Jedlo · Spánok · Aktivita. Každý diel je **funkčná miniaplikácia**
