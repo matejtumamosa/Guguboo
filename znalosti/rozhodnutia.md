@@ -3,6 +3,13 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-21 – Samo (web: výzva „Vyskúšaj si appku“ nad živou ukážkou)
+- Samo: upozorniť, že do telefónu v sekcii „Čo v appke nájdeš“ sa dá klikať a vyskúšať funkcie. Doterajší sivý popis pod telefónom nebolo vidieť
+  (na počítači pod okrajom obrazovky). **Schválené („áno, daj na web“):** nad telefónom ikona `hand-tap` (Phosphor, MIT – rovnaká sada ako appka),
+  „Vyskúšaj si appku“ (Montserrat 600 17 px) a „Ťukni na čokoľvek v telefóne. Ukážkové údaje, nič sa neuloží.“ (15 px sivá); popis pod telefónom preč.
+  Bez pilulky a blikajúcej bodky (web bez AI šablóny).
+- Výraznejšia možnosť ostáva v zálohe: karty vľavo by otvorili funkciu v telefóne – web by tým závisel od vnútorného kódu appky (`openFeature`).
+
 ## 2026-12-21 – Samo (AI v GuguChate až po teste, „AI vyberá, nepíše“)
 - Samo sa pýtal, či dať do GuguChatu AI a či sa dá nastaviť, aby neradila. **Rozhodnutie (Samo „áno, zapíš“): počas testu nie; po teste len ako
   navigátor.** Potvrdzuje pravidlo „AI verzia GuguChatu až po testoch, hlavne ako navigátor“.
