@@ -266,6 +266,46 @@
     };
   }
 
+  // ——— Master 4.10 (Samo 21. 12.): riadok „Dnes stačí jedno“ – jedna vec na deň; viac len keď sa blížia termíny (najviac 3);
+  // pri neskorom príchode (alebo prvom otvorení tejto verzie) s viacerými úlohami naraz najprv „Označ, čo už máš vybavené“.
+  // Len pre riadok na domove (a neskôr pripomienky) – compute(), next_best_action, Plán ani GuguChat sa nemenia.
+  const PER_DAY_MAX = 3;
+  const localDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  // opts.ready === false: obsah (úlohy z Úradov) sa ešte načítava – „Označ, čo už máš vybavené“ sa ešte natrvalo nerozhoduje (QA 4.10 S1).
+  function homeToday(s, now = new Date(), opts = {}) {
+    const plan = compute(s, now);
+    const ctx = plan.context;
+    const j = journeyState(s);
+    const today = localDay(now);
+    let changed = false;
+    // Kedy sa úloha stala hotovou: označená (Vybavené) má čas v journey.done; hotová z údajov (kontakt, zoznam…) čas nemá – zapíše sa
+    // deň, keď ju appka prvýkrát uvidí hotovú (journey.seen). Pri prvom spustení 4.10 sa len zapamätá, čo už hotové je (nie „dnes“).
+    const first = !j.seen;
+    if (first) { j.seen = {}; changed = true; }
+    plan.done.forEach(e => { if (!(e.id in j.seen)) { j.seen[e.id] = first ? "" : today; changed = true; } });
+    [...plan.what_is_relevant_now, ...plan.what_is_coming, ...plan.later].forEach(e => { if (!e.done && e.id in j.seen) { delete j.seen[e.id]; changed = true; } });
+    const doneDay = e => j.done[e.id] ? localDay(new Date(j.done[e.id])) : j.seen[e.id];
+    const pending = [...plan.what_is_relevant_now, ...plan.later.filter(e => e.overflow)].filter(e => e.type === "task" && !e.done);
+    // Tempo: k-ty najbližší termín potrebuje k vecí za toľko dní (pred pôrodom najneskôr do 37. týždňa) → koľko vecí za deň (1–3).
+    const cap = ctx.life_stage === "pregnancy" && ctx.due_days !== null ? Math.max(0, ctx.due_days - 21) : Infinity;
+    const deadlines = pending.map(e => Math.max(1, Math.min(e.endsInDays, cap))).sort((a, b) => a - b);
+    const pace = deadlines.reduce((max, d, i) => Math.max(max, (i + 1) / d), 0);
+    const perDay = Math.min(PER_DAY_MAX, Math.max(1, Math.ceil(pace)));
+    let catchup = j.catchup;
+    if (catchup === undefined) { catchup = pending.length >= 2 ? "open" : "no"; if (opts.ready !== false) { j.catchup = catchup; changed = true; } }
+    else if (catchup === "open" && pending.length < 2) { catchup = j.catchup = today; changed = true; } // označila inou cestou (Plán, GuguChat)
+    const base = { plan, changed, perDay, pending: pending.length };
+    if (catchup === "open") return { ...base, state: "catchup" };
+    // Rátajú sa len úlohy tohto obdobia hotové dnes – nie nástroje, momenty ani úlohy z obdobia pred pôrodom (QA 4.10 V1).
+    // V deň „Označ, čo už máš vybavené“ sa limit nepočíta (označené veci boli hotové skôr).
+    const doneCount = catchup === today ? 0 : plan.done.filter(e => e.type === "task" && doneDay(e) === today).length;
+    const open = plan.what_is_relevant_now.filter(e => !e.done && !/na svete/i.test(e.title || ""));
+    if (doneCount >= perDay) return { ...base, state: "doneToday", doneCount, more: open.length > 0 };
+    if (open.length) return { ...base, state: "task", doneCount, item: open[0] };
+    return { ...base, state: "nothing", doneCount };
+  }
+  function catchupDone(s, now = new Date()) { journeyState(s).catchup = localDay(now); }
+
   // Ďalšie moduly (napr. Life Admin z overenej znalostnej vrstvy) pridávajú položky ako dáta.
   function registerItems(items) {
     (items || []).forEach(entry => {
@@ -287,5 +327,5 @@
     return "Nastavme tvoju cestu";
   }
 
-  window.GugubooJourney = { items: JOURNEY_ITEMS, dueDays: calendarDueDays, pregnancyWeek: (value, now) => weekFromDueDays(calendarDueDays(value, now)), context, compute, markDone, undo, snooze, item, stageLabel, registerItems, LIMITS };
+  window.GugubooJourney = { items: JOURNEY_ITEMS, dueDays: calendarDueDays, pregnancyWeek: (value, now) => weekFromDueDays(calendarDueDays(value, now)), context, compute, homeToday, catchupDone, markDone, undo, snooze, item, stageLabel, registerItems, LIMITS };
 })();

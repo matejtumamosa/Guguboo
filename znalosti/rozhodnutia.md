@@ -3,6 +3,27 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-21 – Samo (Master 4.10: „Dnes stačí jedno“ – jedna vec na deň, tempo podľa termínov, neskorý príchod)
+- Samo: „jedna vec na deň áno, ale aj podľa toho, v akej dobe sa prihlási“ – mesiac pred pôrodom treba viac za deň; po pôrode (napr. s mesačným
+  bábätkom) môže mať veci hotové – nech si ich označí. Algoritmus (`GugubooJourney.homeToday`, journey-engine.js):
+  - **Jedna vec na deň.** Po splnení „Na dnes hotovo“ / „Ďalšie ti ukážem zajtra“ (ak niečo čaká) alebo „Ďalšie, keď príde čas“; ťuk = Plán.
+    Nový deň (polnoc, miestny čas) = ďalšia vec. Nič na teraz: „Na dnes hotovo“ / „Užívaj si deň“ (predtým „Hotovo · celý plán“; nie zápor „Nič
+    netreba“); od 37. t. namiesto toho „Bábätko je na svete?“.
+  - **Tempo:** úlohy podľa termínu (koniec obdobia úlohy, pred pôrodom najneskôr 37+0); k-tá najbližšia potrebuje k vecí za toľko dní →
+    za deň max(1, ⌈k / dni⌉), najviac 3. Pri tempe 1 štítok „Dnes stačí jedno“, pri vyššom „Na dnes“ (sľub „stačí jedno“ by neplatil);
+    druhá a tretia vec v ten deň „Ďalšia vec na dnes“. Počet za deň sa nikde neukazuje. Do limitu sa rátajú len úlohy tohto obdobia
+    (nie nástroje a momenty – napr. 3 zápisy v kruhu po pôrode); deň splnenia = čas Vybavené, pri hotovom z údajov deň, keď to appka uvidí.
+  - **Neskorý príchod:** keď pri prvom otvorení (nová používateľka aj prvé otvorenie 4.10) čakajú aspoň 2 úlohy, prvá vec je „Označ, čo už máš
+    vybavené“ → Plán (Vybavené pri každej úlohe). V ten deň sa limit nepočíta (označené boli hotové skôr). Rozhodne sa až po načítaní úloh
+    z Úradov (po pôrode sú to hlavne ony – napr. 30. deň).
+  - Kedy je vec hotová: hotové z údajov (kontakt…) nemajú čas → zapíše sa deň, keď ich appka prvýkrát uvidí hotové (`journey.seen`); pri prvom
+    spustení 4.10 sa len zapamätá, čo už hotové je. „Vrátiť ako nehotové“ ho zmaže. Plán, GuguChat (`next_best_action`) a „Neskôr“ (7 dní) bez zmeny.
+- Otvorené (Samo): doplnkové úlohy v prázdnych obdobiach (1.–17. t., 3.–12. mesiac) a pripomienky z tej istej logiky (návrh UX agenta 21. 12.).
+  Nezávislá kontrola (code reviewer): V1 (zápisy v kruhu uzavreli deň), S1 (poradie načítania Úradov), S2 (noc), S3/N6 (texty), S4 (test
+  mesačného bábätka), N1, N3 – opravené; N2 (prah 2 úloh pre „Označ…“ aj pri novej v 13. t.) a N4 (rozdeliť `homeToday` na zápis a výpočet
+  pred pripomienkami) – ponechané, rozhodne Samo / pri pripomienkach. GuguChat po Vybavené ďalej ponúkne „Ďalší krok“ (kto sa pýta, chce viac).
+  Testy: sada „Kontrola 4.10“ (D1–D3).
+
 ## 2026-12-21 – Samo, Claude (Master 4.9.2: úloha dňa sa splní, GuguChat „ďalej“ a „hotovo“, pozdrav)
 - Samov test na iPhone (4. t.): „Ulož kontakt na gynekológa“ ostala na domove aj po uložení kontaktu – formulár mal predvolený typ Pediater
   (úloha sa ráta len s typom Gynekológ / Pôrodnica, QA N2 4.2.5). **Pred pôrodom je predvolený Gynekológ, kým nie je uložený**, potom Pediater.

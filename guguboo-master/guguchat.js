@@ -78,6 +78,7 @@
     script.onerror = resolve; // chýbajúci modul appku nezastaví – GuguChat povie, že obsah pripravujeme
     document.head.appendChild(script);
   });
+  let contentReady = false; // Master 4.10 (QA S1): úlohy z Úradov sú zaregistrované v pláne
   function loadContent() {
     return Promise.all(CONTENT_FILES.map(loadScript))
       .then(() => loadScript("v2-admin.js"))
@@ -223,19 +224,24 @@
   // ——— Master (K-4): na domove len JEDNA vec („Dnes stačí jedno“), celý zoznam v okne Plán ———
   // Domov bez posúvania (Samo 13. 11.): „Dnes stačí jedno“ je jeden riadok – ťuk otvorí úlohu (tam je Pozrieť, Neskôr a celý plán).
   function homeTodayHtml() {
-    const plan = J.compute(state);
-    const ctx = plan.context;
+    const ctx = J.context(state);
     if (ctx.life_stage === "setup") return homeJourneyHtml();
+    // Master 4.10 (Samo 21. 12.): jedna vec na deň (viac len pri blízkych termínoch), po nej „Na dnes hotovo“; pri neskorom príchode
+    // najprv „Označ, čo už máš vybavené“ (otvorí Plán s Vybavené). Logika v J.homeToday (spoločná aj pre pripomienky).
+    // Počíta sa aj v noci, aby sa deň splnenia zapísal správne (QA 4.10 S2).
+    const today = J.homeToday(state, new Date(), { ready: contentReady });
+    if (today.changed) save();
     const hour = new Date().getHours();
     if ((hour >= 22 || hour < 6) && ctx.life_stage !== "pregnancy") return ""; // v noci po pôrode žiadne úlohy
     const row = (label, title, attrs, later) => "<section class='g2-today g2-today-row' aria-label='" + esc(label) + "'><button class='g2-today-main' type='button' " + attrs + "><small>" + esc(label) + "</small><strong>" + esc(title) + "</strong></button>" +
       (later ? "<button class='g2-today-later' type='button' data-v2-journey-snooze='" + esc(later) + "'>Neskôr</button>" : "<span class='g2-today-arrow' aria-hidden='true'>" + window.GugubooV5.glyph("chevronRight") + "</span>") + "</section>";
-    // Samo 13. 11.: v riadku „Dnes“ je vždy vec, ktorú treba vybaviť, kúpiť alebo pripraviť.
-    // „Bábätko je na svete?“ len keď na dnes nič netreba (inak je v Pláne).
-    const item = plan.what_is_relevant_now.find(entry => !/na svete/i.test(entry.title || ""));
-    if (item) return row("Dnes stačí jedno", item.title, "data-v2-journey-open='" + esc(item.id) + "'", item.type === "task" ? item.id : "");
-    if (plan.transition && (ctx.pregnancy_week || 0) >= 37) return row("Keď príde čas", "Bábätko je na svete?", "data-v2-birth-open", "");
-    return row("Dnes stačí jedno", "Hotovo · celý plán", "data-g2-plan", "");
+    // „Bábätko je na svete?“ (od 37. t.) keď na dnes nič ďalšie nečaká (inak je v Pláne) – QA 4.10 N3.
+    const birthRow = () => today.plan.transition && (ctx.pregnancy_week || 0) >= 37 ? row("Keď príde čas", "Bábätko je na svete?", "data-v2-birth-open", "") : "";
+    if (today.state === "catchup") return row("Dnes stačí jedno", "Označ, čo už máš vybavené", "data-g2-plan data-v2-journey-catchup", "");
+    if (today.state === "doneToday") return (!today.more && birthRow()) || row("Na dnes hotovo", today.more ? "Ďalšie ti ukážem zajtra" : "Ďalšie, keď príde čas", "data-g2-plan", "");
+    // Pri vyššom tempe (blízke termíny) nie „Dnes stačí jedno“, lebo môže prísť ďalšia vec (QA 4.10 S3).
+    if (today.state === "task") return row(today.doneCount ? "Ďalšia vec na dnes" : today.perDay > 1 ? "Na dnes" : "Dnes stačí jedno", today.item.title, "data-v2-journey-open='" + esc(today.item.id) + "'", today.item.type === "task" ? today.item.id : "");
+    return birthRow() || row("Na dnes hotovo", "Užívaj si deň", "data-g2-plan", ""); // QA 4.10 N6: nie zápor „Nič netreba“ (ako „Na dnes je hotovo. Užívaj si deň.“ v Pláne)
   }
   function planHtml() {
     const plan = J.compute(state);
@@ -1098,6 +1104,8 @@
       refreshHome();
       return V5.announce("Hotovo: " + item.title);
     }
+    // Master 4.10: „Označ, čo už máš vybavené“ – Plán otvorí v5-mobile (data-g2-plan); tu sa len zapamätá, že je to na dnes hotové.
+    if (event.target.closest("[data-v2-journey-catchup]")) { J.catchupDone(state); save(); return refreshHome(); }
     const snooze = event.target.closest("[data-v2-journey-snooze]");
     if (snooze) {
       const item = J.item(snooze.dataset.v2JourneySnooze);
@@ -1219,7 +1227,9 @@
   window.GugubooChat = { render, ask, answer, open: openChat, closeFeedback /* Master 4.0 (Audit F4): systém okien */ };
   window.GugubooV2 = { homeJourneyHtml, homeTodayHtml, planHtml, heroWeek, betaFooterHtml, openItem, track, pregnancyWeek, babySize, ask, openChat, answer, openFeedback /* Master 4.4: Záloha a appka */ };
   refreshHome();
-  loadContent().then(() => {
+  // Master 4.10 (QA S1): „Označ, čo už máš vybavené“ sa rozhodne až s úlohami z Úradov (alebo keď sa obsah nenačíta).
+  loadContent().catch(() => { contentReady = true; }).then(() => {
+    contentReady = true;
     refreshHome();
     if (byId("guguChat")?.classList.contains("active")) render();
   });
