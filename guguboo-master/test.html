@@ -2782,6 +2782,134 @@
       }
     },
     {
+      // Master 4.10 (Samo 21. 12.): „Dnes stačí jedno“ – jedna vec na deň, potom „Na dnes hotovo“; viac (najviac 3) len keď sa blížia termíny
+      // (pred pôrodom do 37. t.); pri neskorom príchode s viacerými úlohami najprv „Označ, čo už máš vybavené“ (Plán). compute / GuguChat bez zmeny.
+      name: "Kontrola 4.10",
+      tests: {
+        "D1 (4.10): algoritmus J.homeToday – jedna vec na deň, ďalší deň ďalšia, prvé spustenie nehlási „hotovo dnes“, neskorý príchod, tempo pri blízkom termíne": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const J = app.win.GugubooJourney, out = [];
+            const day = 86400000, now = new Date(), tomorrow = new Date(now.getTime() + day);
+            const st = (dueDays, extra = {}) => Object.assign({ onboarded: true, profile: { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(dueDays)), birth: "" }, user: { name: "T" }, v5: {}, contacts: [] }, extra);
+            // 4. týždeň: jedna úloha → po splnení „Na dnes hotovo“ (ďalšia nie je) → zajtra nič
+            const a = st(252);
+            let r = J.homeToday(a, now);
+            if (r.state !== "task" || r.item?.id !== "preg.contacts" || r.perDay !== 1) out.push("4. t.: " + r.state + " " + (r.item?.id || "") + " tempo " + r.perDay);
+            a.contacts.push({ name: "MUDr. T", type: "Gynekológ" });
+            r = J.homeToday(a, now);
+            if (r.state !== "doneToday" || r.more) out.push("4. t. po kontakte: " + r.state + " more=" + r.more);
+            r = J.homeToday(a, tomorrow);
+            if (r.state !== "nothing") out.push("4. t. zajtra: " + r.state);
+            // prvé spustenie s už hotovým kontaktom → nie „hotovo dnes“
+            const b = st(252, { contacts: [{ name: "MUDr. T", type: "Gynekológ" }] });
+            r = J.homeToday(b, now);
+            if (r.state !== "nothing") out.push("prvé spustenie s hotovým: " + r.state);
+            // 28. týždeň, nová (viac úloh) → najprv „Označ, čo už máš vybavené“; v ten deň sa limit nepočíta; ďalší deň jedna a hotovo
+            const c = st(84);
+            r = J.homeToday(c, now);
+            if (r.state !== "catchup" || r.pending < 2) out.push("28. t. nová: " + r.state + " (" + r.pending + ")");
+            J.catchupDone(c, now);
+            r = J.homeToday(c, now);
+            if (r.state !== "task") out.push("28. t. po označení: " + r.state);
+            J.markDone(c, r.item.id); r = J.homeToday(c, now);
+            if (r.state !== "task") out.push("28. t. v deň označenia sa limit nepočíta: " + r.state);
+            r = J.homeToday(c, tomorrow); c.v2.journey.done[r.item.id] = tomorrow.toISOString(); r = J.homeToday(c, tomorrow);
+            if (r.state !== "doneToday" || !r.more || r.perDay !== 1) out.push("28. t. zajtra po jednej: " + r.state + " more=" + r.more + " tempo " + r.perDay);
+            // 38. týždeň (termín o 14 dní), nič hotové → tempo 3 za deň: po prvej „ďalšia vec“, po tretej hotovo
+            const d = st(14, { v2: { journey: { done: {}, snoozed: {}, dismissed: {}, catchup: "no" } } });
+            r = J.homeToday(d, now);
+            if (r.state !== "task" || r.perDay !== 3) out.push("38. t.: " + r.state + " tempo " + r.perDay);
+            for (let i = 0; i < 3 && r.item; i++) { J.markDone(d, r.item.id); r = J.homeToday(d, now); if (i < 2 && (r.state !== "task" || r.doneCount !== i + 1)) out.push("38. t. po " + (i + 1) + ": " + r.state + " " + r.doneCount); }
+            if (r.state !== "doneToday") out.push("38. t. po 3: " + r.state);
+            // Vrátiť ako nehotové → už sa neráta
+            const last = Object.keys(d.v2.journey.done).pop(); J.undo(d, last); r = J.homeToday(d, now);
+            if (r.state !== "task" || r.doneCount !== 2) out.push("38. t. po vrátení: " + r.state + " " + r.doneCount);
+            // compute a next_best_action sa nemenia (GuguChat ďalej ponúka ďalší krok)
+            if (!J.compute(d, now).next_best_action) out.push("next_best_action chýba");
+            // druhé volanie bez zmeny nič neukladá
+            if (J.homeToday(d, now).changed) out.push("druhé volanie hlási zmenu");
+            // QA 4.10 V1: po pôrode 3 zápisy v kruhu (nástroj „Zapisuj kŕmenie a plienky“ hotový) neuzavrú deň – úloha ostáva
+            const e = { onboarded: true, profile: { country: "SK", status: "born", name: "T", due: iso(addDays(-4)), birth: iso(addDays(-3)) }, user: { name: "T" }, v5: {}, contacts: [], v2: { journey: { done: {}, snoozed: {}, dismissed: {}, catchup: "no" } } };
+            J.homeToday(e, now);
+            e.events = [1, 2, 3].map(i => ({ id: "t" + i, type: "feed", at: new Date(now.getTime() - i * 3600000).toISOString() }));
+            r = J.homeToday(e, now);
+            if (r.state !== "task") out.push("po pôrode po 3 zápisoch: " + r.state + " (" + r.doneCount + ")");
+            // „Neskôr“ sa neráta ako hotové
+            if (r.item) { J.snooze(e, r.item.id); r = J.homeToday(e, now); if (r.doneCount !== 0) out.push("Neskôr sa ráta: " + r.doneCount); }
+            // QA 4.10 S1: kým sa obsah načítava, „Označ…“ sa nerozhoduje natrvalo
+            const f = st(84);
+            r = J.homeToday(f, now, { ready: false });
+            if (r.state !== "catchup" || f.v2.journey.catchup !== undefined) out.push("ready:false: " + r.state + " " + f.v2.journey.catchup);
+            // úloha označená Vybavené včera sa dnes neráta (čas z journey.done)
+            const g = st(84, { v2: { journey: { done: {}, snoozed: {}, dismissed: {}, catchup: "no" } } });
+            r = J.homeToday(g, now); g.v2.journey.done[r.item.id] = new Date(now.getTime() - day).toISOString();
+            r = J.homeToday(g, now);
+            if (r.state !== "task" || r.doneCount !== 0) out.push("Vybavené včera: " + r.state + " " + r.doneCount);
+            eq(out, []);
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "D2 (4.10): domov – 4. t. po uložení kontaktu „Na dnes hotovo · Ďalšie, keď príde čas“ (ťuk = Plán); 28. t. nová „Označ, čo už máš vybavené“ → Plán → potom úloha": async () => {
+          const rowText = doc => { const b = doc.querySelector("#home.view.active .g2-today-main"); return b ? b.querySelector("small").textContent.trim() + " · " + b.querySelector("strong").textContent.trim() : ""; };
+          const early = seed("pred", { extra: { profile: { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(252)), birth: "" } } });
+          const app = await bootApp(early, { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            try { V5.windowCloseAll(); V5.openHome(); } catch (_) { /* nič */ } await sleep(400);
+            const row = await waitFor(() => doc.querySelector("#home.view.active .g2-today-main[data-v2-journey-open='preg.contacts']"));
+            assert(row, "4. t.: na domove nie je „Ulož kontakt na gynekológa“ (" + rowText(doc) + ")");
+            row.click();
+            const type = await waitFor(() => { const s = doc.querySelector(".view.active #v5UtilityType"); return s && isVisible(s) ? s : null; });
+            assert(type, "Kontakty sa neotvorili");
+            doc.querySelector(".view.active #v5UtilityName").value = "MUDr. Skúšková";
+            doc.querySelector(".view.active [data-v5-utility-add='contacts']").click();
+            await sleep(300);
+            try { V5.windowCloseAll(); V5.openHome(); } catch (_) { /* nič */ } await sleep(500);
+            eq(rowText(doc), "Na dnes hotovo · Ďalšie, keď príde čas", "4. t. po uložení");
+            doc.querySelector("#home.view.active .g2-today-main").click();
+            assert(await waitFor(() => doc.getElementById("g2PlanOverlay")?.getAttribute("aria-hidden") === "false"), "ťuk na „Na dnes hotovo“ neotvoril Plán");
+            eq(app.errors, [], "4. t.: chyby v konzole");
+          } finally { app.remove(); }
+          const late = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = late, V5 = win.GugubooV5;
+            try { V5.windowCloseAll(); V5.openHome(); } catch (_) { /* nič */ } await sleep(400);
+            eq(rowText(doc), "Dnes stačí jedno · Označ, čo už máš vybavené", "28. t. nová");
+            doc.querySelector("#home.view.active .g2-today-main").click();
+            assert(await waitFor(() => doc.getElementById("g2PlanOverlay")?.getAttribute("aria-hidden") === "false"), "„Označ, čo už máš vybavené“ neotvoril Plán");
+            assert(doc.querySelector("#g2PlanOverlay [data-v2-journey-done]"), "v Pláne chýba Vybavené");
+            try { V5.windowCloseAll(); V5.openHome(); } catch (_) { /* nič */ } await sleep(500);
+            assert(/^Dnes stačí jedno · /.test(rowText(doc)) && !/Označ/.test(rowText(doc)), "28. t. po Pláne: " + rowText(doc));
+            eq(late.errors, [], "28. t.: chyby v konzole");
+          } finally { late.remove(); }
+        },
+        "D3 (4.10): prvé prihlásenie s mesačným bábätkom (QA S4) – po načítaní Úradov „Označ, čo už máš vybavené“; nočný riadok po pôrode sa neukáže, ale deň sa počíta": async () => {
+          const st = { onboarded: true, profile: { country: "SK", status: "born", name: "Tamarka", due: iso(addDays(-28)), birth: iso(addDays(-30)) }, user: { name: "Testerka" }, v5: { tourDone: true } };
+          const app = await bootApp({ [PREFIX + "state"]: JSON.stringify(st) }, { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5;
+            assert(await waitFor(() => win.GugubooAdmin && win.GugubooJourney.items.some(i => /^admin./.test(i.id))), "úlohy z Úradov sa nenačítali");
+            await sleep(300);
+            try { V5.windowCloseAll(); V5.openHome(); } catch (_) { /* nič */ } await sleep(400);
+            const r = win.GugubooJourney.homeToday(JSON.parse(app.storage.getItem(PREFIX + "state")));
+            // Master 4.10.1: „Označ…“ len pri aspoň 2 úlohách, ktorých obdobie začalo ≥ 14 dní pred príchodom
+            const J = win.GugubooJourney, out = [];
+            const fresh = (status, days) => ({ onboarded: true, profile: status === "born" ? { country: "SK", status, name: "T", due: iso(addDays(-days)), birth: iso(addDays(-days)) } : { country: "SK", status, name: "T", due: iso(addDays(days)), birth: "" }, user: { name: "T" }, v5: {}, contacts: [] });
+            [["expecting", 280 - 13 * 7 - 3, "task", "13. t."], ["expecting", 280 - 20 * 7 - 3, "catchup", "20. t."], ["expecting", 84, "catchup", "28. t."],
+             ["born", 1, "task", "1. deň"], ["born", 7, "task", "7. deň"], ["born", 14, "catchup", "14. deň"], ["born", 30, "catchup", "30. deň"], ["born", 180, "task", "180. deň"]]
+              .forEach(([status, days, want, label]) => { const x = J.homeToday(fresh(status, days)); if (x.state !== want) out.push(label + ": " + x.state + " (čaká " + x.pending + ", starších " + x.stale + ")"); });
+            eq(out, [], "prvé otvorenie podľa obdobia");
+            const b = doc.querySelector("#home.view.active .g2-today-main");
+            const hour = new Date().getHours(), night = hour >= 22 || hour < 6;
+            if (night) { assert(!doc.querySelector("#home.view.active [data-v2-journey-open], #home.view.active [data-v2-journey-catchup]"), "v noci po pôrode je riadok úlohy"); eq(JSON.parse(app.storage.getItem(PREFIX + "state")).v2?.journey?.catchup, "open", "v noci sa rozhodnutie neuložilo (QA S2)"); }
+            else eq(b ? b.querySelector("small").textContent.trim() + " · " + b.querySelector("strong").textContent.trim() : "", "Dnes stačí jedno · Označ, čo už máš vybavené", "30. deň (čaká " + r.pending + ")");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        }
+      }
+    },
+    {
       // Master 4.9.2 (Samo 21. 12., test na iPhone): úloha „Ulož kontakt na gynekológa“ sa s predvoleným typom Pediater nesplnila (ostala na domove);
       // GuguChat na „Ďalej“ a „kontakt mám uložený, čo ďalej“ odpovedal „Na toto zatiaľ nemám overenú odpoveď“; pozdrav „Dnes si to môžeš vziať pomaly.“ bol nejasný.
       name: "Kontrola 4.9.2",
@@ -2828,7 +2956,7 @@
           });
           eq(out, []);
         },
-        "R2 (4.9.2): 4. týždeň – Dnes stačí jedno „Ulož kontakt na gynekológa“ → Kontakty s predvoleným Gynekológom → po uložení je na domove ďalšia vec; po pôrode predvolený Pediater": async () => {
+        "R2 (4.9.2): 4. týždeň – Dnes stačí jedno „Ulož kontakt na gynekológa“ → Kontakty s predvoleným Gynekológom → po uložení na domove už nie je kontakt; po pôrode predvolený Pediater": async () => {
           const early = seed("pred", { extra: { profile: { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(252)), birth: "" } } });
           const app = await bootApp(early, { width: 375, height: 667 });
           try {
@@ -4440,7 +4568,7 @@
         },
         "N1, N2 (QA 4.2.10): Moja pôrodnica – odkaz dole ako v Taške (ikona na strede textu ±1 px, 16 px, rovnaké odsadenie); z domova späť rovno na Domov (šípka, Esc aj „‹ Domov“)": async () => {
           const out = [];
-          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          const app = await bootApp(seed("pred", { extra: { v2: { journey: { done: {}, snoozed: {}, dismissed: {}, catchup: "no" } } } }) /* Master 4.10: bez „Označ, čo už máš vybavené“ – test potrebuje úlohu na domove */, { width: 375, height: 667 });
           try {
             const { doc, win } = app, V5 = win.GugubooV5;
             const measure = btn => {
