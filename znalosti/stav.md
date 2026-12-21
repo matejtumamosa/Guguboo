@@ -7,11 +7,12 @@ _Naposledy aktualizované: 21. 12. 2026 (Claude – Master 4.10.1)_
 ## Verzia
 
 - **Master 4.10.1 – kedy „Označ, čo už máš vybavené“** (rozhodli agenti, Samo to nechal na nich): len pri aspoň 2 úlohách, ktorých obdobie
-  začalo ≥ 14 dní pred príchodom (nie 13. t. ani 1.–13. deň po pôrode). `rozhodnutia.md` 21. 12.
+  začalo ≥ 14 dní pred príchodom (nie 13. t. ani 1.–13. deň po pôrode). `rozhodnutia.md` 21. 12. **guguboo.com má 4.10.1** (PR #41 zlúčený
+  21. 12. so Samovým súhlasom). Neoverené: ďalší deň na skutočnom telefóne (ráno má prísť nová úloha).
 
 - **Master 4.10 – „Dnes stačí jedno“: jedna vec na deň** (Samo 21. 12.): po splnení „Na dnes hotovo“; viac za deň len pri blízkych termínoch
   (najviac 3); pri neskorom príchode najprv „Označ, čo už máš vybavené“ (Plán). Podrobne `rozhodnutia.md` 21. 12. Doplnkové
-  úlohy a pripomienky Samo teraz nechce (žiadne nové funkcie). Web guguboo.com má 4.9.2 (PR #40).
+  úlohy a pripomienky Samo teraz nechce (žiadne nové funkcie).
 
 - **Master 4.9.2 – opravy zo Samovho testu na iPhone (21. 12.):** úloha „Ulož kontakt na gynekológa“ sa splní (pred pôrodom predvolený typ
   Gynekológ), GuguChat rozumie „Ďalej“ a krátkemu „hotovo / mám to“ (ponúkne Vybavené), pozdrav cez deň „Pekne, že si tu.“. Na náhľade `v2`;
