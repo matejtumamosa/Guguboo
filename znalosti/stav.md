@@ -339,7 +339,9 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   **21. 12. kontrola webu (QA tester + UX copywriter) a náhľad odkazu:** opravené vo `web.html` (bez „aj partner“, spätná väzba dobrovoľná,
   „Pozývací kód už máš? Prihlášku netreba“, „Pošli prihlášku“, 12 mesiacov ako v súkromí, chyby formulára miznú po oprave, „Ako začať“ 44 px,
   og obrázok `web-og.jpg`) a v `podmienky.html` (na živom webe bol „[DOPLNIŤ DÁTUM ZVEREJNENIA]“ → 20. 12. 2026; núdza = E0 doslovne);
-  PR do `main` čaká na Samovo zlúčenie (vetva `web-kontrola`). Správa pre Mateja (overiť prihlášku až po e-mail s kódom, texty o súkromí) – poslal Samo.
+  **PR #37 do `main` zlúčený 21. 12. – na guguboo.com** (vetva `web-kontrola`; overené na živom webe: og obrázok 200, podmienky „Účinné od:
+  20. 12. 2026“, bez „aj partner“, všetky cesty 200). Správa pre Mateja (overiť prihlášku až po e-mail s kódom, texty o súkromí) pripravená
+  pre Sama – či ju poslal, neviem.
   **Otvorené – `sukromie.html` (úloha „súkromie podľa appky 4.9.1“):** cesty „Rodina → Záloha a appka → Vymazať…“ a „Daj nám vedieť (Rodina…)“
   sú od 4.7 pod ☰; „v EÚ (Frankfurt)“ pri Umami – pravidlo žiada Samovo schválenie; ženský rod („si prijala“, „sama“…) aj v `podmienky.html:43, :88`;
   výnimky bez časti 6 (mapy); „nezadávaš e-mail“ vs prihláška; „Verzia 2 (Master 4.6.5)“ zastarané; zoznam pri Daj nám vedieť bez „a odpovede“,
