@@ -333,7 +333,9 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   **PR #35 do `main` zlúčený 21. 12. – opravy sú na guguboo.com** (vetva `web-uvod-opravy`; overené: živý web má nový prepínač, ostrý kruh
   a text hore, bez `noindex`, všetky cesty 200). Neoverené: skutočný telefón, tablet, prihláška cez Netlify Forms.
   Potom Samo: „Mám pozvánku“ z lišty k hlavnému tlačidlu (sklo, na počítači vedľa, na mobile pod ním); overené 1280, 375, 320 px, konzola;
-  PR do `main` spolu s úpravou rozloženia textov (vetva `web-pozvanka`).
+  spolu s rozložením textov (bez osamoteného slova, 62ch, `&nbsp;` po predložkách) a Kontaktom v pätičke = e-mail (predtým to isté ako
+  Ochrana súkromia): **PR #36 do `main` zlúčený 21. 12. – na guguboo.com** (vetva `web-pozvanka`; overené na živom webe, všetky cesty 200).
+  Neoverené: skutočný iPhone (`text-wrap: pretty` až Safari 26), tablet, prihláška cez Netlify Forms.
   Pôvodne: celý web postavený (`guguboo-master/web.html`, worktree `../Guguboo-webv2`, vetva `web-vylepsenia`): 8 sekcií,
   Nunito z vlastného servera (`fonts/nunito.css`, OFL), ikony z `iconPaths`, ukážky = živá appka + skutočné snímky appky v ukážke (`web-ukazky/*.webp`,
   robí ich skript cez headless Edge, čas 10:40). Kontrola UI, textov a obsahu (37 opráv zapracovaných). Overené 375 / 320 / 1280, konzola bez chýb.
