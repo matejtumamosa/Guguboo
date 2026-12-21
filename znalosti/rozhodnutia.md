@@ -8,6 +8,10 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   hlavné tlačidlo ostáva biele). Na počítači vedľa seba (pod sebou by dve tlačidlá rôznej šírky pôsobili nevyvážene), na mobile pod sebou.
   Dôvod: na web teraz chodia hlavne pozvané mamy (nábor posiela tím osobne), vstup pre ne má byť pri hlavnom kroku. Vstupy na test ostávajú dva:
   „Mám pozvánku“ (prihláška) a „Už máš pozývací kód? Ako začať“. Lišta má len logo.
+- **Rozloženie textov webu** (Samo: „aby to bolo graficky pekne“ – osamotené „zápisy.“ na riadku): odseky `text-wrap: pretty` (bez osamoteného
+  slova), nadpisy a „Viac“ `balance`, odsek v `main` najviac 62ch (~70 znakov); nezlomiteľná medzera po jednopísmenových predložkách a spojkách
+  (a, i, o, u, v, z, s, k), pred pomlčkou „–“ a medzi číslom a jednotkou – ako `g2NbWrap` v appke, na webe priamo v texte (`&nbsp;`).
+  Nový text na webe písať rovnako.
 
 ## 2026-12-21 – Samo (úvod webu: medzery, text vyššie, okraj kruhu, prepínač)
 - Samo na živom webe (počítač aj iPhone): prepínač „trošku blízko“ telefónu (na počítači 3 px, kruh zasahoval pod prepínač), na počítači

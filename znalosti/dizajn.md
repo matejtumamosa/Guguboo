@@ -157,3 +157,5 @@ Web: **nadpisy Montserrat 600 (písmo appky), text Nunito**; ikony, farby oblast
 `#2b2168` → `#5f4fb1` s farebným kruhom appky; logo plnofarebné, **nikdy v bielej tabletke ani biele** (Samo: „nálepka“, „reklama na Milku“).
 Prepínač Tehotenstvo / S bábätkom (21. 12.): priesvitný pás s bielym obrysom, vybraná voľba biela s tmavofialovým textom, Montserrat 600 15 px;
 na počítači text úvodu zarovnaný hore (nie v strede vedľa telefónu); okraj kruhu ostrý (nie rozmazaná maska).
+Texty webu (21. 12.): odseky bez osamoteného slova (`text-wrap: pretty`), riadok najviac ~70 znakov (62ch); `&nbsp;` po a, i, o, u, v, z, s, k,
+pred „–“ a medzi číslom a jednotkou. „Mám pozvánku“ = druhé tlačidlo (sklo) pri hlavnom, nie v lište.
