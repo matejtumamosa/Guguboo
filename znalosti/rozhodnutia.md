@@ -3,6 +3,20 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-21 – Samo (AI v GuguChate až po teste, „AI vyberá, nepíše“)
+- Samo sa pýtal, či dať do GuguChatu AI a či sa dá nastaviť, aby neradila. **Rozhodnutie (Samo „áno, zapíš“): počas testu nie; po teste len ako
+  navigátor.** Potvrdzuje pravidlo „AI verzia GuguChatu až po testoch, hlavne ako navigátor“.
+- Dôvody: otázky o tehotenstve a bábätku sú zdravotné údaje (GDPR, osobitná kategória) – AI by ich posielala poskytovateľovi = nový tok údajov
+  (súhlas, zmluva so spracovateľom, nové texty o súkromí; schvaľuje Matej); web aj appka testerkám sľubujú „GuguChat nie je lekár ani umelá
+  inteligencia“; kľúč nesmie byť v appke (Netlify Function, limit otázok, ochrana pred zneužitím).
+- Princíp **„AI vyberá, nepíše“**: kontrola núdze E0 a pravidlá bežia v telefóne pred akýmkoľvek odoslaním; AI len pochopí otázku (aj s preklepmi,
+  bez diakritiky) a vyberie z uzavretého zoznamu – funkcia appky, overený článok alebo „Na toto zatiaľ nemám overenú odpoveď.“; text, ktorý človek
+  vidí, je vždy z overeného obsahu so zdrojom a dátumom. Pokyny modelu samé nestačia (nikdy nie 100 %). Pred vydaním sada skúšobných otázok
+  (lieky, dávky, diagnózy, príznaky, núdza, pokusy obísť pravidlá).
+- Najsilnejší argument proti AI vôbec: dnešný GuguChat je bezpečný, zadarmo a nič neposiela. Počas testu sledovať (počty používania), na čo sa
+  mamy pýtajú a kde dostanú „nemám overenú odpoveď“ – podľa toho po teste rozhodnúť, či stačí rozšíriť pravidlá. Cena API = za otázku (malý model
+  stačí), presne sa spočíta z aktuálneho cenníka pri návrhu.
+
 ## 2026-12-21 – Samo (web bez „Stiahni aplikáciu“; náhľad odkazu)
 - **Na webe nie je tlačidlo „Stiahni aplikáciu“** (Samo sa pýtal, rozhodol „ok, zapíš“): appka nie je v App Store ani Google Play – nie je čo
   stiahnuť a web nesľubuje, čo appka nemá; bez pozývacieho kódu by bola slepá ulička (Matej 3. 12.: na webe ani „Otvoriť appku“); na iPhone

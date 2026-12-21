@@ -44,7 +44,9 @@ zmení platné pravidlo, zapíš ho do `rozhodnutia.md` a uprav aj tento súbor.
   Stred = „Dnes“ alebo bežiaci čas (ťuk otvorí okno merania, neukončí ho).
 - **GuguChat nemá vlastný zdravotný obsah:** čo nemá overenú odpoveď, dostane „Na toto zatiaľ nemám overenú odpoveď.“; núdza (E0) má prednosť pred
   každou témou, aj bez diakritiky; pri plači rozlišuje, kto plače (bábätko = pediater + E5, pýtajúci sa = odpoveď o nálade). „Daj nám vedieť“ nie je
-  v GuguChate ani v zásuvke hľadania. AI verzia GuguChatu až po testoch, hlavne ako navigátor.
+  v GuguChate ani v zásuvke hľadania. AI verzia GuguChatu až po testoch, len ako navigátor:
+  **AI vyberá, nepíše** – E0 a pravidlá bežia v telefóne pred odoslaním, AI len zaradí otázku do uzavretého zoznamu (funkcia, overený článok, „nemám
+  overenú odpoveď“), text odpovede je vždy z overeného obsahu (21. 12.). Pred AI: súhlas Mateja (GDPR), výslovný súhlas človeka, nové texty o súkromí.
 - **Lišta:** Domov · Bábätko · Mama · Rodina (záložky bez × a späť; druhé ťuknutie zavrie). Úchyt lišty otvorí Všetko. Hľadanie = GuguChat.
 - **Záložka = plocha, Všetko = knižnica (4.9, model iPhone):** záložka ukazuje 4–6 vecí dôležitých v tomto období (`g2HubIds`) + posledný riadok
   „Všetko v Bábätku / Mame / Rodine ›“ (skupina navrchu); Všetko má všetky funkcie – vzhľad ako v 4.8.1 (dlaždice v 2 stĺpcoch, bez poľa, návrhov
