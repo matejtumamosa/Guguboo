@@ -9,6 +9,8 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   „Vyskúšaj si appku“ (Montserrat 600 17 px) a „Ťukni na čokoľvek v telefóne. Ukážkové údaje, nič sa neuloží.“ (15 px sivá); popis pod telefónom preč.
   Bez pilulky a blikajúcej bodky (web bez AI šablóny).
 - Výraznejšia možnosť ostáva v zálohe: karty vľavo by otvorili funkciu v telefóne – web by tým závisel od vnútorného kódu appky (`openFeature`).
+- Sivý posuvník v ukážke na počítači (Samo: „ak nie je v appke, nemá to tu čo hľadať“): na telefóne ho appka nemá (len krátky systémový ukazovateľ
+  pri posúvaní). Ukážka na webe teraz otvára `app.html?ukazka=pred&frame=1` – rovnaký režim ako rámček telefónu (`html.v2-in-frame`, Samo 10. 11.).
 
 ## 2026-12-21 – Samo (AI v GuguChate až po teste, „AI vyberá, nepíše“)
 - Samo sa pýtal, či dať do GuguChatu AI a či sa dá nastaviť, aby neradila. **Rozhodnutie (Samo „áno, zapíš“): počas testu nie; po teste len ako
