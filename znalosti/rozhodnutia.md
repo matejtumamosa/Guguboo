@@ -3,6 +3,14 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-21 – Samo (web bez „Stiahni aplikáciu“; náhľad odkazu)
+- **Na webe nie je tlačidlo „Stiahni aplikáciu“** (Samo sa pýtal, rozhodol „ok, zapíš“): appka nie je v App Store ani Google Play – nie je čo
+  stiahnuť a web nesľubuje, čo appka nemá; bez pozývacieho kódu by bola slepá ulička (Matej 3. 12.: na webe ani „Otvoriť appku“); na iPhone
+  by kód zadaný v Safari pred pridaním na plochu v appke na ploche chýbal (rozhodnutie 2. 12. – „Mám pozývací kód“ vedie na Ako začať).
+  Pozvaná mama má odkaz v e-maile a postup v „Ako začať“. **Keď bude appka v obchodoch, pridáme oficiálne odznaky App Store / Google Play.**
+- **Náhľad odkazu** (značky `og:` a `twitter:card`, obrázok `guguboo-master/web-og.jpg` 1200 × 630 – logo, nadpis úvodu, dva telefóny s appkou
+  v kruhu): pozvánky posiela tím osobne cez správy, bez náhľadu sa ukázal holý odkaz. Žiadny nový tok údajov.
+
 ## 2026-12-21 – Samo („Mám pozvánku“ k hlavnému tlačidlu)
 - „Mám pozvánku“ už nie je v lište vpravo hore, ale ako druhé tlačidlo pri „Pozri, čo appka vie“ (sklo: priesvitné s bielym obrysom, bez 3D tieňa –
   hlavné tlačidlo ostáva biele). Na počítači vedľa seba (pod sebou by dve tlačidlá rôznej šírky pôsobili nevyvážene), na mobile pod sebou.
