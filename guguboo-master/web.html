@@ -42,6 +42,11 @@
     body { margin: 0; font: 400 17px/1.55 var(--font); color: var(--ink); background: var(--page); overflow-x: clip; -webkit-font-smoothing: antialiased; }
     h1, h2, h3 { font-family: var(--mont); font-weight: 600; letter-spacing: -.02em; margin: 0; } /* nadpisy písmom appky (Samo 20. 12.: „pohrať sa s písmom“) */
     p { margin: 0; }
+    /* Samo 21. 12. – rozloženie textov: bez osamoteného slova na konci odseku, vyvážené nadpisy, riadok najviac ~70 znakov
+       (text-wrap: Chrome, Edge, Safari 17.5+ / pretty Safari 26+; inde sa text zalomí ako doteraz) */
+    h1, h2, h3, summary { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    main p { max-width: 62ch; }
     a { color: var(--brand); font-weight: 600; }
     img { max-width: 100%; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
@@ -58,8 +63,6 @@
     .hero .arc { position: absolute; z-index: 1; left: -20%; right: -20%; bottom: -1px; height: 56px; background: var(--page); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
     .top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
     .top .logo { height: 46px; width: auto; display: block; } /* plnofarebné logo na tmavej fialovej – bez nálepky a bez bieleho filtra */
-    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff;
-            font-weight: 800; font-size: 16px; text-decoration: none; border: 1.5px solid rgba(255, 255, 255, .75); }
     .layout { position: relative; z-index: 2; display: grid; grid-template-areas: "txt" "stage"; padding-bottom: 56px; }
     .layout > * { min-width: 0; }
     .txt { grid-area: txt; padding-top: 4px; }
@@ -83,7 +86,9 @@
     .fine { margin: 14px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
     .hero .btn { background: #fff; color: #3a2e8a; box-shadow: 0 5px 0 #1b1450; }
     .hero .btn:active { box-shadow: 0 2px 0 #1b1450; }
-    .cta { display: grid; gap: 4px; }
+    .cta { display: grid; gap: 14px; }
+    .hero .btn.ghost { background: rgba(255, 255, 255, .10); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); } /* Samo 21. 12.: Mám pozvánku pri hlavnom tlačidle */
+    .hero .btn.ghost:active { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); }
     .hero .fine { margin-top: 8px; color: #fff; }
     .hero .fine a { color: #fff; }
     .hero :focus-visible { outline-color: #fff; }
@@ -231,7 +236,7 @@
       .seg { margin-bottom: 40px; }
       .hero h1 { font-size: 56px; margin-bottom: 18px; }
       .lead { font-size: 20px; max-width: 470px; margin-bottom: 30px; }
-      .cta { display: flex; align-items: center; gap: 28px; }
+      .cta { display: flex; align-items: center; gap: 16px; }
       .cta + .fine { margin-top: 22px; }
       .top .logo { height: 56px; }
       .hero .phone { width: 300px; animation: float 7s ease-in-out infinite; }
@@ -281,15 +286,16 @@
   <header class="hero">
     <span class="arc" aria-hidden="true"></span>
     <div class="wrap">
-      <div class="top"><img class="logo" src="web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Mám pozvánku</a></div>
+      <div class="top"><img class="logo" src="web-logo.png" alt="Guguboo" width="94" height="34"></div>
       <div class="layout">
         <div class="txt">
           <h1>Pokojne od bruška<br> po prvé narodeniny</h1>
-          <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
+          <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a&nbsp;prvým rokom bábätka.</p>
           <!-- Master 4.6.5 (Matej 3. 12.): appku otvorí len ten, kto sa prihlási a dostane e-mailom pozývací kód – na webe nie je „Otvoriť appku“ -->
-          <!-- Samo 20. 12.: web = homepage appky; na test len pozvané (nábor posiela tím) – vstupy „Mám pozvánku“ v lište a „Ako začať“ nižšie -->
+          <!-- Samo 20. 12.: web = homepage appky; na test len pozvané (nábor posiela tím) – vstupy „Mám pozvánku“ (21. 12. z lišty k hlavnému tlačidlu) a „Ako začať“ -->
           <div class="cta">
             <a class="btn" href="#co-najdes">Pozri, čo appka vie</a>
+            <a class="btn ghost" href="#zapojit">Mám pozvánku</a>
           </div>
           <!-- Rozhodnutie 2. 12.: „Mám pozývací kód“ vedie na Ako začať, nie do appky (iPhone: appka na ploche má vlastné úložisko). -->
           <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>
@@ -298,7 +304,7 @@
           <span class="ring" aria-hidden="true"></span>
           <div class="seg" role="group" aria-label="Ukážka appky">
             <button type="button" aria-pressed="true" data-img="web-ukazky/domov-pred.webp" data-alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov.">Tehotenstvo</button>
-            <button type="button" aria-pressed="false" data-img="web-ukazky/domov-po.webp" data-alt="Domov appky po pôrode: Ema, 4. mesiac, kruh Kŕmenie, Spánok a Plienky.">S bábätkom</button>
+            <button type="button" aria-pressed="false" data-img="web-ukazky/domov-po.webp" data-alt="Domov appky po pôrode: Ema, 4. mesiac, kruh Kŕmenie, Spánok a Plienky.">S&nbsp;bábätkom</button>
           </div>
           <div class="phone"><div class="screen"><img src="web-ukazky/domov-pred.webp" width="750" height="1560" fetchpriority="high"
             alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov."></div></div>
@@ -313,13 +319,13 @@
       <div class="wrap grid wide">
         <div>
           <h2 id="h-koho">Pre koho je Guguboo</h2>
-          <p class="sub">Pre budúce mamy aj mamy s bábätkom do jedného roka – appka sa mení s tebou.</p>
+          <p class="sub">Pre budúce mamy aj mamy s&nbsp;bábätkom do jedného roka&nbsp;– appka sa mení s&nbsp;tebou.</p>
           <details class="more">
             <summary>Viac</summary>
             <div class="in">
-              <p>Keď sa bábätko narodí, ťukneš na „Bábätko je na svete?“ a doplníš dátum narodenia – appka sa prepne na prvé dni s bábätkom a zápisy ostanú.</p>
-              <p>Appku môže používať aj partner. Po pôrode pošleš prehľad dňa blízkym cez Poslať prehľad blízkym v okne Dnes. Zdieľanie medzi telefónmi zatiaľ nie je.</p>
-              <p>Guguboo je zatiaľ pre tehotenstvo a prvý rok bábätka.</p>
+              <p>Keď sa bábätko narodí, ťukneš na „Bábätko je na svete?“ a&nbsp;doplníš dátum narodenia&nbsp;– appka sa prepne na prvé dni s&nbsp;bábätkom a&nbsp;zápisy ostanú.</p>
+              <p>Appku môže používať aj partner. Po pôrode pošleš prehľad dňa blízkym cez Poslať prehľad blízkym v&nbsp;okne Dnes. Zdieľanie medzi telefónmi zatiaľ nie je.</p>
+              <p>Guguboo je zatiaľ pre tehotenstvo a&nbsp;prvý rok bábätka.</p>
             </div>
           </details>
         </div>
@@ -328,13 +334,13 @@
             <div class="phone sm"><div class="screen"><img src="web-ukazky/domov-pred.webp" width="750" height="1560" loading="lazy"
               alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov."></div></div>
             <h3>Keď čakáš bábätko</h3>
-            <p>Tvoj týždeň a to, čo je práve dôležité.</p>
+            <p>Tvoj týždeň a&nbsp;to, čo je práve dôležité.</p>
           </li>
           <li>
             <div class="phone sm"><div class="screen"><img src="web-ukazky/domov-po.webp" width="750" height="1560" loading="lazy"
               alt="Domov appky po pôrode: Ema, 4. mesiac, kruh Kŕmenie, Spánok a Plienky."></div></div>
             <h3>Keď už máš bábätko</h3>
-            <p>Tvoj mesiac, kŕmenie, spánok a spomienky.</p>
+            <p>Tvoj mesiac, kŕmenie, spánok a&nbsp;spomienky.</p>
           </li>
         </ul>
       </div>
@@ -344,20 +350,20 @@
     <section class="sec tint" id="co-najdes" aria-labelledby="h-najdes">
       <div class="wrap grid">
         <div>
-          <h2 id="h-najdes">Čo v appke nájdeš</h2>
-          <p class="sub">Všetko na jednom mieste – vždy to, čo je dôležité práve teraz.</p>
+          <h2 id="h-najdes">Čo v&nbsp;appke nájdeš</h2>
+          <p class="sub">Všetko na jednom mieste&nbsp;– vždy to, čo je dôležité práve teraz.</p>
           <ul class="rows">
-            <li class="row card"><span class="sq a-baby"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span><div><h3>Tvoj týždeň</h3><p>Čo sa s bábätkom deje tento týždeň – podľa NHS, so zdrojom.</p></div></li>
+            <li class="row card"><span class="sq a-baby"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span><div><h3>Tvoj týždeň</h3><p>Čo sa s&nbsp;bábätkom deje tento týždeň&nbsp;– podľa NHS, so zdrojom.</p></div></li>
             <!-- 20. 12. (orchestrátor): „jedným ťuknutím“ → „priamo z domova“ – ťuk v appke nikdy hneď neuloží, najprv otvorí okno (pravidla.md, Kruh). -->
-            <li class="row card"><span class="sq a-baby"><svg class="ic" aria-hidden="true"><use href="#i-feeding"/></svg></span><div><h3>Kŕmenie a spánok</h3><p>Kŕmenie, Spánok, Plienky a ďalšie záznamy priamo z domova. Bez noriem a hodnotenia.</p></div></li>
-            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-memory"/></svg></span><div><h3>Naše momenty</h3><p>Prvé razy, fotky a časová os – spomienky pre celú rodinu.</p></div></li>
-            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-administration"/></svg></span><div><h3>Úrady a doklady</h3><p>Dávky, doklady a termíny prehľadne na jednom mieste.</p></div></li>
-            <li class="row card"><span class="sq a-none"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><h3>GuguChat</h3><p>Opýtaj sa vlastnými slovami – ukáže ti, kde to v appke nájdeš.</p></div></li>
+            <li class="row card"><span class="sq a-baby"><svg class="ic" aria-hidden="true"><use href="#i-feeding"/></svg></span><div><h3>Kŕmenie a&nbsp;spánok</h3><p>Kŕmenie, Spánok, Plienky a&nbsp;ďalšie záznamy priamo z&nbsp;domova. Bez noriem a&nbsp;hodnotenia.</p></div></li>
+            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-memory"/></svg></span><div><h3>Naše momenty</h3><p>Prvé razy, fotky a&nbsp;časová os&nbsp;– spomienky pre celú rodinu.</p></div></li>
+            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-administration"/></svg></span><div><h3>Úrady a&nbsp;doklady</h3><p>Dávky, doklady a&nbsp;termíny prehľadne na jednom mieste.</p></div></li>
+            <li class="row card"><span class="sq a-none"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><h3>GuguChat</h3><p>Opýtaj sa vlastnými slovami&nbsp;– ukáže ti, kde to v&nbsp;appke nájdeš.</p></div></li>
           </ul>
         </div>
         <div>
           <div class="phone live"><div class="screen" id="screen"><iframe id="app" src="app.html?ukazka=pred" title="Ukážka appky Guguboo" loading="lazy"></iframe></div></div>
-          <p class="cap">Skutočná appka v ukážke – vyskúšaj ťuknúť.</p>
+          <p class="cap">Skutočná appka v&nbsp;ukážke&nbsp;– vyskúšaj ťuknúť.</p>
         </div>
       </div>
     </section>
@@ -365,8 +371,8 @@
     <!-- ================= 4. DEŇ S APPKOU ================= -->
     <section class="sec" id="den" aria-labelledby="h-den">
       <div class="wrap">
-        <h2 id="h-den">Deň s appkou</h2>
-        <p class="sub">Zapíšeš pár ťuknutiami, pozrieš sa na dnešok a odložíš si pekný moment.</p>
+        <h2 id="h-den">Deň s&nbsp;appkou</h2>
+        <p class="sub">Zapíšeš pár ťuknutiami, pozrieš sa na dnešok a&nbsp;odložíš si pekný moment.</p>
         <p class="hint" aria-hidden="true">Posuň do strany ›</p>
         <ol class="steps" tabindex="0" aria-label="Deň s appkou v troch krokoch">
           <li>
@@ -374,29 +380,29 @@
               alt="Okno Kŕmenie s tlačidlami Ľavý, Pravý a Fľaša."></div></div>
             <span class="num" aria-hidden="true">1</span>
             <h3>Zapíš</h3>
-            <p>Ťukneš na diel kruhu, otvorí sa okno a uložíš.</p>
+            <p>Ťukneš na diel kruhu, otvorí sa okno a&nbsp;uložíš.</p>
           </li>
           <li>
             <div class="phone"><div class="screen"><img src="web-ukazky/dnes.webp" width="750" height="1560" loading="lazy"
               alt="Okno Dnes so zápismi z dneška."></div></div>
             <span class="num" aria-hidden="true">2</span>
             <h3>Pozri sa</h3>
-            <p>Ťukneš na Dnes v strede kruhu a vidíš celý dnešok.</p>
+            <p>Ťukneš na Dnes v&nbsp;strede kruhu a&nbsp;vidíš celý dnešok.</p>
           </li>
           <li>
             <div class="phone"><div class="screen"><img src="web-ukazky/momenty.webp" width="750" height="1560" loading="lazy"
               alt="Naše momenty: časová os, Prvé razy a Albumy."></div></div>
             <span class="num" aria-hidden="true">3</span>
             <h3>Uchovaj</h3>
-            <p>Fotky, prvé razy a albumy v Našich momentoch.</p>
+            <p>Fotky, prvé razy a&nbsp;albumy v&nbsp;Našich momentoch.</p>
           </li>
         </ol>
         <details class="more">
           <summary>Viac</summary>
           <div class="in">
-            <p>Nič sa neuloží omylom – ťuknutie najprv otvorí okno. Hneď po uložení zápis môžeš vrátiť, neskôr ho upravíš v okne Dnes.</p>
-            <p>Keď niečo beží, napríklad spánok, stred kruhu ukazuje čas. Bez cieľov a bez hodnotenia.</p>
-            <p>V tehotenstve sú v kruhu Pohyby a diely, ktoré si vyberieš, napríklad Pitný režim, Čo beriem alebo Otázky pre lekára. Od 36. týždňa pribudnú Kontrakcie.</p>
+            <p>Nič sa neuloží omylom&nbsp;– ťuknutie najprv otvorí okno. Hneď po uložení zápis môžeš vrátiť, neskôr ho upravíš v&nbsp;okne Dnes.</p>
+            <p>Keď niečo beží, napríklad spánok, stred kruhu ukazuje čas. Bez cieľov a&nbsp;bez hodnotenia.</p>
+            <p>V&nbsp;tehotenstve sú v&nbsp;kruhu Pohyby a&nbsp;diely, ktoré si vyberieš, napríklad Pitný režim, Čo beriem alebo Otázky pre lekára. Od 36. týždňa pribudnú Kontrakcie.</p>
           </div>
         </details>
       </div>
@@ -407,18 +413,18 @@
       <div class="wrap grid flip">
         <div>
           <h2 id="h-spr">Sprievodca, nie lekár</h2>
-          <p class="sub">Guguboo informuje, neradí – ukáže, čo je bežné, so zdrojom a dátumom overenia.</p>
+          <p class="sub">Guguboo informuje, neradí&nbsp;– ukáže, čo je bežné, so zdrojom a&nbsp;dátumom overenia.</p>
           <ul class="ticks">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Overené zdroje ako NHS, CDC a WHO, pri úradoch oficiálne stránky</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Overené zdroje ako NHS, CDC a&nbsp;WHO, pri úradoch oficiálne stránky</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Pokojná veta, kedy sa ozvať lekárovi alebo pôrodnej asistentke</span></li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Čo ťa napadne, zapíšeš si do Otázok pre lekára</span></li>
           </ul>
           <details class="more">
             <summary>Viac</summary>
             <div class="in">
-              <p>Guguboo nenahrádza lekára ani pôrodnú asistentku. Nediagnostikuje a nehodnotí tvoje zápisy.</p>
-              <p>GuguChat odpovedá podľa pevných pravidiel z overeného obsahu appky – nie je to lekár ani umelá inteligencia. Keď na niečo nemá overenú odpoveď, povie to.</p>
-              <p>Sumy a úradné údaje sú v appke s dátumom overenia. O nároku rozhoduje úrad a záväzné je znenie na oficiálnej stránke.</p>
+              <p>Guguboo nenahrádza lekára ani pôrodnú asistentku. Nediagnostikuje a&nbsp;nehodnotí tvoje zápisy.</p>
+              <p>GuguChat odpovedá podľa pevných pravidiel z&nbsp;overeného obsahu appky&nbsp;– nie je to lekár ani umelá inteligencia. Keď na niečo nemá overenú odpoveď, povie to.</p>
+              <p>Sumy a&nbsp;úradné údaje sú v&nbsp;appke s&nbsp;dátumom overenia. O&nbsp;nároku rozhoduje úrad a&nbsp;záväzné je znenie na oficiálnej stránke.</p>
             </div>
           </details>
         </div>
@@ -426,7 +432,7 @@
           <!-- Obsah 20. 12. (kontrola V1): téma, ktorej obe vety sú doslovne v uvedenom zdroji NHS (content/mama-po-porode.js, pelvic) – nie Prsia. -->
           <div class="shot"><img src="web-ukazky/telo-vyrez.webp" width="710" height="980" loading="lazy"
             alt="Výrez z appky, Telo po pôrode: čo je bežné, veta o lekárovi, Zapísať ako otázku pre lekára a zdroj NHS s dátumom overenia."></div>
-          <p class="cap">Výrez z appky: Telo po pôrode</p>
+          <p class="cap">Výrez z&nbsp;appky: Telo po pôrode</p>
         </div>
       </div>
     </section>
@@ -435,24 +441,24 @@
     <section class="sec" id="sukromie" aria-labelledby="h-sukr">
       <div class="wrap grid">
         <div>
-          <h2 id="h-sukr">Tvoje zápisy ostávajú u teba</h2>
-          <p class="sub">Zápisy sú len v tvojom telefóne – my ich nevidíme.</p>
+          <h2 id="h-sukr">Tvoje zápisy ostávajú u&nbsp;teba</h2>
+          <p class="sub">Zápisy sú len v&nbsp;tvojom telefóne&nbsp;– my ich nevidíme.</p>
           <ul class="rows">
-            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Len v telefóne</h3><p>Zápisy, fotky aj otázky ostávajú v tvojom telefóne. PIN appku zamyká.</p></div></li>
-            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><h3>Bez účtu</h3><p>Žiadne heslo – len pozývací kód z e-mailu a tvoj vlastný PIN.</p></div></li>
-            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><div><h3>Záloha do súboru</h3><p>Zálohu si uložíš ako súbor. Nie je zašifrovaná – ulož ju na bezpečné miesto.</p></div></li>
+            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Len v&nbsp;telefóne</h3><p>Zápisy, fotky aj otázky ostávajú v&nbsp;tvojom telefóne. PIN appku zamyká.</p></div></li>
+            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><h3>Bez účtu</h3><p>Žiadne heslo&nbsp;– len pozývací kód z&nbsp;e-mailu a&nbsp;tvoj vlastný PIN.</p></div></li>
+            <li class="row card"><span class="sq a-rod"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span><div><h3>Záloha do súboru</h3><p>Zálohu si uložíš ako súbor. Nie je zašifrovaná&nbsp;– ulož ju na bezpečné miesto.</p></div></li>
           </ul>
           <details class="more">
             <summary>Viac</summary>
             <div class="in">
-              <p>Z telefónu odchádza len toto:</p>
+              <p>Z&nbsp;telefónu odchádza len toto:</p>
               <ul>
                 <!-- Rovnaké položky a názvy ako okno Ochrana súkromia v appke (v5-mobile.js, „Z telefónu odchádza len toto“), skrátené. -->
-                <li><b>Daj nám vedieť</b> – keď správu odošleš: tvoja správa, verzia appky, typ telefónu, posledné obrazovky, posledná chyba a číslo pozývacieho kódu – podľa neho vieme, od koho správa je. Zápisy nie.</li>
-                <li><b>Počty používania</b> – len ak súhlasíš: ktoré časti appky sa otvárajú, druh zápisu a téma odpovede GuguChatu. Nikdy text, mená, dátumy ani hodnoty.</li>
-                <li><b>Počasie a oblečenie</b> – len keď zadáš mesto alebo povolíš polohu: službe Open-Meteo ide mesto alebo približná poloha.</li>
-                <li><b>Appka a nové verzie</b> – appka sa občas pozrie, či je novšia verzia. Server pritom vidí adresu IP a typ prehliadača, nie zápisy.</li>
-                <li><b>Odkazy a zdieľanie</b> – zdroje, mapy a zdieľanie cez telefón sa otvoria, len keď na ne ťukneš.</li>
+                <li><b>Daj nám vedieť</b> – keď správu odošleš: tvoja správa, verzia appky, typ telefónu, posledné obrazovky, posledná chyba a&nbsp;číslo pozývacieho kódu&nbsp;– podľa neho vieme, od koho správa je. Zápisy nie.</li>
+                <li><b>Počty používania</b> – len ak súhlasíš: ktoré časti appky sa otvárajú, druh zápisu a&nbsp;téma odpovede GuguChatu. Nikdy text, mená, dátumy ani hodnoty.</li>
+                <li><b>Počasie a&nbsp;oblečenie</b> – len keď zadáš mesto alebo povolíš polohu: službe Open-Meteo ide mesto alebo približná poloha.</li>
+                <li><b>Appka a&nbsp;nové verzie</b> – appka sa občas pozrie, či je novšia verzia. Server pritom vidí adresu IP a&nbsp;typ prehliadača, nie zápisy.</li>
+                <li><b>Odkazy a&nbsp;zdieľanie</b> – zdroje, mapy a&nbsp;zdieľanie cez telefón sa otvoria, len keď na ne ťukneš.</li>
               </ul>
               <p>Zápisy zatiaľ nie sú zašifrované. Na nový telefón ich prenesieš zo zálohy.</p>
               <p><a href="sukromie.html">Celé znenie Ochrany súkromia</a></p>
@@ -462,7 +468,7 @@
         <div>
           <div class="shot fade"><img src="web-ukazky/sukromie-vyrez.webp" width="710" height="660" loading="lazy"
             alt="Výrez z appky, Ochrana súkromia: Tvoje zápisy sú len v tomto telefóne – my ich nevidíme. Účet nepotrebuješ."></div>
-          <p class="cap">Výrez z appky: Ochrana súkromia</p>
+          <p class="cap">Výrez z&nbsp;appky: Ochrana súkromia</p>
         </div>
       </div>
     </section>
@@ -472,11 +478,11 @@
       <div class="wrap grid zapoj">
         <div>
           <h2 id="h-zap">Testovanie Guguboo</h2>
-          <p class="sub">Appku teraz testujeme s mamami, ktoré sme pozvali. Ak máš pozvánku, prihlás sa a približne 14 dní nám budeš hovoriť, čo ti pomáha a čo nie. Počas testovania je appka zadarmo a bez reklám.</p>
+          <p class="sub">Appku teraz testujeme s&nbsp;mamami, ktoré sme pozvali. Ak máš pozvánku, prihlás sa a&nbsp;približne 14&nbsp;dní nám budeš hovoriť, čo ti pomáha a&nbsp;čo nie. Počas testovania je appka zadarmo a&nbsp;bez reklám.</p>
           <ol class="plan">
-            <li><span class="num" aria-hidden="true">1</span><div><b>Prihlás sa</b><span>Stačí meno a e-mail.</span></div></li>
-            <li><span class="num" aria-hidden="true">2</span><div><b>Príde ti e-mail</b><span>Po schválení s pozývacím kódom a odkazom na appku.</span></div></li>
-            <li><span class="num" aria-hidden="true">3</span><div><b>Pridaj si appku na plochu</b><span>Kód zadáš až v appke otvorenej z plochy.</span></div></li>
+            <li><span class="num" aria-hidden="true">1</span><div><b>Prihlás sa</b><span>Stačí meno a&nbsp;e-mail.</span></div></li>
+            <li><span class="num" aria-hidden="true">2</span><div><b>Príde ti e-mail</b><span>Po schválení s&nbsp;pozývacím kódom a&nbsp;odkazom na appku.</span></div></li>
+            <li><span class="num" aria-hidden="true">3</span><div><b>Pridaj si appku na plochu</b><span>Kód zadáš až v&nbsp;appke otvorenej z&nbsp;plochy.</span></div></li>
           </ol>
         </div>
         <div>
@@ -486,52 +492,52 @@
             <div class="field">
               <label for="f-name">Meno alebo prezývka</label>
               <input id="f-name" name="meno" type="text" autocomplete="given-name" required maxlength="60" aria-describedby="h-name e-name">
-              <small id="h-name">Ako ťa máme v e-mailoch oslovovať.</small>
+              <small id="h-name">Ako ťa máme v&nbsp;e-mailoch oslovovať.</small>
               <p class="err" id="e-name"></p>
             </div>
             <div class="field">
               <label for="f-mail">Tvoj e-mail</label>
               <input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="h-mail e-mail">
-              <small id="h-mail">Použijeme ho len na kontakt k testovaniu.</small>
+              <small id="h-mail">Použijeme ho len na kontakt k&nbsp;testovaniu.</small>
               <p class="err" id="e-mail"></p>
             </div>
             <div class="field">
               <!-- Master 4.6.5 (3. 12., Matej a Samo): jedno políčko – podmienky testovania; hodnota = verzia podmienok (dôkaz, čo človek prijal).
                    Bez otázky na tehotenstvo (vyberie sa až v appke) – údaje sa spracúvajú na plnenie dohody o testovaní, nie na súhlas. -->
               <label class="consent"><input id="f-consent" name="podmienky" type="checkbox" value="podmienky-v1-2026-12" required aria-describedby="e-consent">
-                <span id="consent-text">Mám aspoň 16 rokov a súhlasím s <a href="podmienky.html" target="_blank" rel="noopener">Podmienkami testovania</a>.</span></label>
+                <span id="consent-text">Mám aspoň 16&nbsp;rokov a&nbsp;súhlasím s <a href="podmienky.html" target="_blank" rel="noopener">Podmienkami testovania</a>.</span></label>
               <p class="err" id="e-consent"></p>
             </div>
             <button class="btn" type="submit">Zapojiť sa do testovania</button>
-            <p class="fine">Meno a e-mail použijeme len na to, aby sme ti poslali pozývací kód a písali počas testovania. Po skončení ich zmažeme a nikomu ich nepredávame. Viac v <a href="sukromie.html">Ochrane súkromia</a>.</p>
+            <p class="fine">Meno a&nbsp;e-mail použijeme len na to, aby sme ti poslali pozývací kód a&nbsp;písali počas testovania. Po skončení ich zmažeme a&nbsp;nikomu ich nepredávame. Viac v <a href="sukromie.html">Ochrane súkromia</a>.</p>
             <p class="err" id="e-send" role="status"></p>
           </form>
 
           <!-- Ako začať: postup podľa appky (g2-backup.js „Pridať na plochu“, g2-pin.js – kód až v appke z plochy). -->
           <div class="start card" id="ako-zacat">
             <h3>Ako začať</h3>
-            <p>Už máš pozývací kód? Najprv si pridaj Guguboo na plochu, až potom zadaj kód – na iPhone je appka na ploche oddelená od Safari.</p>
+            <p>Už máš pozývací kód? Najprv si pridaj Guguboo na plochu, až potom zadaj kód&nbsp;– na iPhone je appka na ploche oddelená od Safari.</p>
             <div class="os">
               <details>
                 <summary>iPhone (Safari)</summary>
                 <ol>
-                  <li>Otvor odkaz z e-mailu v Safari.</li>
-                  <li>Ťukni na Zdieľať (štvorček so šípkou, v novšom Safari pod ⋯).</li>
-                  <li>Vyber Pridať na plochu a potvrď.</li>
-                  <li>Otvor Guguboo z plochy a zadaj pozývací kód.</li>
+                  <li>Otvor odkaz z&nbsp;e-mailu v&nbsp;Safari.</li>
+                  <li>Ťukni na Zdieľať (štvorček so šípkou, v&nbsp;novšom Safari pod ⋯).</li>
+                  <li>Vyber Pridať na plochu a&nbsp;potvrď.</li>
+                  <li>Otvor Guguboo z&nbsp;plochy a&nbsp;zadaj pozývací kód.</li>
                 </ol>
               </details>
               <details>
                 <summary>Android (Chrome)</summary>
                 <ol>
-                  <li>Otvor odkaz z e-mailu v Chrome.</li>
+                  <li>Otvor odkaz z&nbsp;e-mailu v&nbsp;Chrome.</li>
                   <li>Ťukni na ⋮ vpravo hore.</li>
                   <li>Vyber Inštalovať aplikáciu alebo Pridať na plochu.</li>
-                  <li>Otvor Guguboo z plochy a zadaj pozývací kód.</li>
+                  <li>Otvor Guguboo z&nbsp;plochy a&nbsp;zadaj pozývací kód.</li>
                 </ol>
               </details>
             </div>
-            <p class="fine" style="text-align:left">Niečo nejde? Odpíš na e-mail, z ktorého ti prišiel kód.</p>
+            <p class="fine" style="text-align:left">Niečo nejde? Odpíš na e-mail, z&nbsp;ktorého ti prišiel kód.</p>
           </div>
         </div>
       </div>
@@ -542,12 +548,12 @@
       <div class="wrap faq">
         <h2 id="h-ot">Časté otázky</h2>
         <p class="sub">Ak ti tu niečo chýba, napíš nám.</p>
-        <details><summary>Koľko appka stojí?</summary><p>Počas testovania je zadarmo a bez reklám.</p></details>
-        <details><summary>Kde sú moje zápisy?</summary><p>Len v tvojom telefóne – nemáš účet a zápisy nikam neposielame. Zálohu si uložíš ako súbor: ☰ na domove → Záloha a appka → Uložiť zálohu. Meno a e-mail z prihlášky máme my – viac v <a href="sukromie.html">Ochrane súkromia</a>.</p></details>
-        <details><summary>Prečo appka nie je v obchode s aplikáciami?</summary><p>Počas testovania je to webová appka. Pridáš si ju na plochu z prehliadača a otvára sa ako bežná aplikácia.</p></details>
-        <details><summary>Funguje na iPhone aj na Androide?</summary><p>Áno – na iPhone cez Safari, na Androide cez Chrome. Appka je určená pre telefón.</p></details>
-        <details><summary>Ako dlho testovanie trvá?</summary><p>Približne 14 dní. Z testovania môžeš kedykoľvek odísť.</p></details>
-        <details><summary>Ako vás kontaktujem?</summary><p>Napíš na <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>. V appke nám môžeš napísať aj cez Daj nám vedieť.</p></details>
+        <details><summary>Koľko appka stojí?</summary><p>Počas testovania je zadarmo a&nbsp;bez reklám.</p></details>
+        <details><summary>Kde sú moje zápisy?</summary><p>Len v&nbsp;tvojom telefóne&nbsp;– nemáš účet a&nbsp;zápisy nikam neposielame. Zálohu si uložíš ako súbor: ☰ na domove → Záloha a&nbsp;appka → Uložiť zálohu. Meno a&nbsp;e-mail z&nbsp;prihlášky máme my&nbsp;– viac v <a href="sukromie.html">Ochrane súkromia</a>.</p></details>
+        <details><summary>Prečo appka nie je v&nbsp;obchode s&nbsp;aplikáciami?</summary><p>Počas testovania je to webová appka. Pridáš si ju na plochu z&nbsp;prehliadača a&nbsp;otvára sa ako bežná aplikácia.</p></details>
+        <details><summary>Funguje na iPhone aj na Androide?</summary><p>Áno&nbsp;– na iPhone cez Safari, na Androide cez Chrome. Appka je určená pre telefón.</p></details>
+        <details><summary>Ako dlho testovanie trvá?</summary><p>Približne 14&nbsp;dní. Z&nbsp;testovania môžeš kedykoľvek odísť.</p></details>
+        <details><summary>Ako vás kontaktujem?</summary><p>Napíš na <a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a>. V&nbsp;appke nám môžeš napísať aj cez Daj nám vedieť.</p></details>
       </div>
     </section>
   </main>
@@ -555,13 +561,14 @@
   <footer>
     <div class="wrap">
       <div>
-        <strong>Guguboo – sprievodca tehotenstvom a prvým rokom bábätka</strong>
-        <nav aria-label="Pätička"><a href="#zapojit">Testovanie (pre pozvané)</a><a href="podmienky.html">Podmienky testovania</a><a href="sukromie.html">Ochrana súkromia</a><a href="sukromie.html#kontakt">Kontakt</a><a href="mailto:feedback@tumamosa.com">feedback@tumamosa.com</a></nav>
+        <strong>Guguboo&nbsp;– sprievodca tehotenstvom a&nbsp;prvým rokom bábätka</strong>
+        <!-- Samo 21. 12.: Kontakt otváral to isté ako Ochrana súkromia – teraz rovno e-mail (ten istý ako v sukromie.html, nič nové) -->
+        <nav aria-label="Pätička"><a href="#zapojit">Testovanie (pre pozvané)</a><a href="podmienky.html">Podmienky testovania</a><a href="sukromie.html">Ochrana súkromia</a><a href="mailto:feedback@tumamosa.com">Kontakt: feedback@tumamosa.com</a></nav>
         <p>© 2026 Guguboo</p>
       </div>
       <div>
-        <p>Guguboo je sprievodca, nie zdravotnícka aplikácia. Guguboo informuje, neradí – pri otázkach o zdraví ti najlepšie pomôže tvoj lekár.</p>
-        <p>Informácie o úradoch a dávkach uvádzame so zdrojom a dátumom overenia; záväzné je vždy znenie na oficiálnej stránke.</p>
+        <p>Guguboo je sprievodca, nie zdravotnícka aplikácia. Guguboo informuje, neradí&nbsp;– pri otázkach o&nbsp;zdraví ti najlepšie pomôže tvoj lekár.</p>
+        <p>Informácie o&nbsp;úradoch a&nbsp;dávkach uvádzame so zdrojom a&nbsp;dátumom overenia; záväzné je vždy znenie na oficiálnej stránke.</p>
       </div>
     </div>
   </footer>
