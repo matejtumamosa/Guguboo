@@ -325,7 +325,9 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   kontrast 6,5 a 5,5 : 1); koreňový `index.html` z neho (skript prepisuje aj `data-img` prepínača); **PR #33 do `main` zlúčený 20. 12. – úvod D je na guguboo.com**
   (vetva `web-uvod-d`, worktree `../Guguboo-web-main`; overené: guguboo.com má nový úvod, obrázky prepínača sa načítajú). Neoverené: skutočný telefón, tablet, prihláška cez Netlify Forms.
   **Potom (20. 12. večer):** Samo – Milka, nálepka, „web = homepage appky, test len pre pozvané“, „rieš to s agentmi“ → smer A z `prototyp-web-pismo.html`
-  + nadpisy Montserrat; overené 375, 320, 1280 px, konzola čistá; **PR do `main` čaká na Samovo zlúčenie** (vetva `web-homepage`).
+  + nadpisy Montserrat; overené 375, 320, 1280 px, konzola čistá; **PR #34 do `main` zlúčený 21. 12. – homepage je na guguboo.com** (vetva `web-homepage`;
+  overené: guguboo.com má „Pozri, čo appka vie“, Montserrat, `theme-color` `#2b2168`, bez `noindex`, všetkých 14 ciest vracia 200).
+  Neoverené: skutočný telefón, tablet, prihláška cez Netlify Forms.
   Pôvodne: celý web postavený (`guguboo-master/web.html`, worktree `../Guguboo-webv2`, vetva `web-vylepsenia`): 8 sekcií,
   Nunito z vlastného servera (`fonts/nunito.css`, OFL), ikony z `iconPaths`, ukážky = živá appka + skutočné snímky appky v ukážke (`web-ukazky/*.webp`,
   robí ich skript cez headless Edge, čas 10:40). Kontrola UI, textov a obsahu (37 opráv zapracovaných). Overené 375 / 320 / 1280, konzola bez chýb.
