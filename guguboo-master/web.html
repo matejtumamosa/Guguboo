@@ -142,6 +142,11 @@
     .shot.fade img { -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
     .phone.sm { width: min(250px, 100%); box-shadow: 0 16px 36px rgba(40, 30, 70, .18); }
     .cap { text-align: center; font-size: 15px; color: var(--muted); margin: 12px 0 0; }
+    /* Výzva nad živou ukážkou (Samo 21. 12.: popis pod telefónom nebolo vidieť – na počítači bol pod okrajom obrazovky) */
+    .try { display: flex; align-items: center; gap: 12px; width: min(312px, 100%); margin: 0 auto 16px; }
+    .try .ic { width: 34px; height: 34px; color: var(--brand); }
+    .try b { display: block; font: 600 17px/1.3 var(--mont); color: var(--ink); }
+    .try span { font-size: 15px; line-height: 1.4; color: var(--muted); }
 
     /* Pre koho: dva telefóny vedľa seba */
     .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
@@ -287,6 +292,7 @@
       <symbol id="i-memory" viewBox="0 0 256 256"><path d='M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z'/></symbol>
       <symbol id="i-administration" viewBox="0 0 256 256"><path d='M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z'/></symbol>
       <symbol id="i-chat" viewBox="0 0 256 256"><path d='M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z'/></symbol>
+      <symbol id="i-tap" viewBox="0 0 256 256"><path d="M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z"/></symbol>
       <symbol id="i-check" viewBox="0 0 256 256"><path d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/></symbol>
       <symbol id="i-lock" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><rect x='44' y='108' width='168' height='112' rx='16'/><path d='M92,108V76a36,36,0,0,1,72,0v32'/><path d='M128,150v28'/></g></symbol>
       <symbol id="i-user" viewBox="0 0 256 256"><path d='M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z'/></symbol>
@@ -375,8 +381,8 @@
           </ul>
         </div>
         <div>
+          <p class="try"><svg class="ic" aria-hidden="true"><use href="#i-tap"/></svg><span><b>Vyskúšaj si appku</b>Ťukni na čokoľvek v&nbsp;telefóne. Ukážkové údaje, nič sa neuloží.</span></p>
           <div class="phone live"><div class="screen" id="screen"><iframe id="app" src="app.html?ukazka=pred" title="Ukážka appky Guguboo" loading="lazy"></iframe></div></div>
-          <p class="cap">Skutočná appka v&nbsp;ukážke&nbsp;– vyskúšaj ťuknúť.</p>
         </div>
       </div>
     </section>
