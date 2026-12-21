@@ -58,8 +58,6 @@
     .hero .arc { position: absolute; z-index: 1; left: -20%; right: -20%; bottom: -1px; height: 56px; background: var(--page); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
     .top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
     .top .logo { height: 46px; width: auto; display: block; } /* plnofarebné logo na tmavej fialovej – bez nálepky a bez bieleho filtra */
-    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff;
-            font-weight: 800; font-size: 16px; text-decoration: none; border: 1.5px solid rgba(255, 255, 255, .75); }
     .layout { position: relative; z-index: 2; display: grid; grid-template-areas: "txt" "stage"; padding-bottom: 56px; }
     .layout > * { min-width: 0; }
     .txt { grid-area: txt; padding-top: 4px; }
@@ -83,7 +81,9 @@
     .fine { margin: 14px 0 0; font-size: 15px; color: var(--muted); text-align: center; }
     .hero .btn { background: #fff; color: #3a2e8a; box-shadow: 0 5px 0 #1b1450; }
     .hero .btn:active { box-shadow: 0 2px 0 #1b1450; }
-    .cta { display: grid; gap: 4px; }
+    .cta { display: grid; gap: 14px; }
+    .hero .btn.ghost { background: rgba(255, 255, 255, .10); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); } /* Samo 21. 12.: Mám pozvánku pri hlavnom tlačidle */
+    .hero .btn.ghost:active { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); }
     .hero .fine { margin-top: 8px; color: #fff; }
     .hero .fine a { color: #fff; }
     .hero :focus-visible { outline-color: #fff; }
@@ -231,7 +231,7 @@
       .seg { margin-bottom: 40px; }
       .hero h1 { font-size: 56px; margin-bottom: 18px; }
       .lead { font-size: 20px; max-width: 470px; margin-bottom: 30px; }
-      .cta { display: flex; align-items: center; gap: 28px; }
+      .cta { display: flex; align-items: center; gap: 16px; }
       .cta + .fine { margin-top: 22px; }
       .top .logo { height: 56px; }
       .hero .phone { width: 300px; animation: float 7s ease-in-out infinite; }
@@ -281,15 +281,16 @@
   <header class="hero">
     <span class="arc" aria-hidden="true"></span>
     <div class="wrap">
-      <div class="top"><img class="logo" src="web-logo.png" alt="Guguboo" width="94" height="34"><a class="pill" href="#zapojit">Mám pozvánku</a></div>
+      <div class="top"><img class="logo" src="web-logo.png" alt="Guguboo" width="94" height="34"></div>
       <div class="layout">
         <div class="txt">
           <h1>Pokojne od bruška<br> po prvé narodeniny</h1>
           <p class="lead">Slovenská appka, ktorá ťa sprevádza tehotenstvom a prvým rokom bábätka.</p>
           <!-- Master 4.6.5 (Matej 3. 12.): appku otvorí len ten, kto sa prihlási a dostane e-mailom pozývací kód – na webe nie je „Otvoriť appku“ -->
-          <!-- Samo 20. 12.: web = homepage appky; na test len pozvané (nábor posiela tím) – vstupy „Mám pozvánku“ v lište a „Ako začať“ nižšie -->
+          <!-- Samo 20. 12.: web = homepage appky; na test len pozvané (nábor posiela tím) – vstupy „Mám pozvánku“ (21. 12. z lišty k hlavnému tlačidlu) a „Ako začať“ -->
           <div class="cta">
             <a class="btn" href="#co-najdes">Pozri, čo appka vie</a>
+            <a class="btn ghost" href="#zapojit">Mám pozvánku</a>
           </div>
           <!-- Rozhodnutie 2. 12.: „Mám pozývací kód“ vedie na Ako začať, nie do appky (iPhone: appka na ploche má vlastné úložisko). -->
           <p class="fine">Už máš pozývací kód? <a href="#ako-zacat">Ako začať</a></p>

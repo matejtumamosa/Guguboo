@@ -3,6 +3,12 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-21 – Samo („Mám pozvánku“ k hlavnému tlačidlu)
+- „Mám pozvánku“ už nie je v lište vpravo hore, ale ako druhé tlačidlo pri „Pozri, čo appka vie“ (sklo: priesvitné s bielym obrysom, bez 3D tieňa –
+  hlavné tlačidlo ostáva biele). Na počítači vedľa seba (pod sebou by dve tlačidlá rôznej šírky pôsobili nevyvážene), na mobile pod sebou.
+  Dôvod: na web teraz chodia hlavne pozvané mamy (nábor posiela tím osobne), vstup pre ne má byť pri hlavnom kroku. Vstupy na test ostávajú dva:
+  „Mám pozvánku“ (prihláška) a „Už máš pozývací kód? Ako začať“. Lišta má len logo.
+
 ## 2026-12-21 – Samo (úvod webu: medzery, text vyššie, okraj kruhu, prepínač)
 - Samo na živom webe (počítač aj iPhone): prepínač „trošku blízko“ telefónu (na počítači 3 px, kruh zasahoval pod prepínač), na počítači
   „moc voľného miesta“ nad nadpisom (~200 px – text bol v strede vedľa vysokého telefónu, na každej šírke, nielen na väčšom monitore),
