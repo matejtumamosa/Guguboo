@@ -342,7 +342,7 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   **PR #37 do `main` zlúčený 21. 12. – na guguboo.com** (vetva `web-kontrola`; overené na živom webe: og obrázok 200, podmienky „Účinné od:
   20. 12. 2026“, bez „aj partner“, všetky cesty 200). Správa pre Mateja (overiť prihlášku až po e-mail s kódom, texty o súkromí) pripravená
   pre Sama – či ju poslal, neviem.
-  **21. 12. výzva „Vyskúšaj si appku“ nad živou ukážkou** (Samo „áno, daj na web“): PR do `main` čaká na Samovo zlúčenie (vetva `web-vyskusaj`).
+  **21. 12. výzva „Vyskúšaj si appku“ nad živou ukážkou** (Samo „áno, daj na web“): **PR #38 do `main` zlúčený 21. 12. – na guguboo.com** (vetva `web-vyskusaj`; overené na živom webe, všetky cesty 200).
   Neoverené: na skutočnom iPhone posúvanie prstom cez ukážku (QA S2) – výzva k ťukaniu ho robí dôležitejším.
   **Otvorené – `sukromie.html` (úloha „súkromie podľa appky 4.9.1“):** cesty „Rodina → Záloha a appka → Vymazať…“ a „Daj nám vedieť (Rodina…)“
   sú od 4.7 pod ☰; „v EÚ (Frankfurt)“ pri Umami – pravidlo žiada Samovo schválenie; ženský rod („si prijala“, „sama“…) aj v `podmienky.html:43, :88`;
