@@ -330,7 +330,8 @@ _Naposledy aktualizované: 3. 12. 2026 (Claude – Master 4.6.5, prihlásenie na
   Neoverené: skutočný telefón, tablet, prihláška cez Netlify Forms.
   **21. 12.:** Samo (počítač aj iPhone) – prepínač blízko telefónu, priveľa miesta nad nadpisom, rozmazaný okraj kruhu, prázdno pod oblúkom na mobile
   → opravy + prepínač „sklo“ (prototyp `prototyp-web-prepinac.html`, výber dizajnéra A); overené 1920, 1366, 1024, 375, 320 px, prepínač, konzola;
-  PR do `main` čaká na Samovo zlúčenie (vetva `web-uvod-opravy`).
+  **PR #35 do `main` zlúčený 21. 12. – opravy sú na guguboo.com** (vetva `web-uvod-opravy`; overené: živý web má nový prepínač, ostrý kruh
+  a text hore, bez `noindex`, všetky cesty 200). Neoverené: skutočný telefón, tablet, prihláška cez Netlify Forms.
   Pôvodne: celý web postavený (`guguboo-master/web.html`, worktree `../Guguboo-webv2`, vetva `web-vylepsenia`): 8 sekcií,
   Nunito z vlastného servera (`fonts/nunito.css`, OFL), ikony z `iconPaths`, ukážky = živá appka + skutočné snímky appky v ukážke (`web-ukazky/*.webp`,
   robí ich skript cez headless Edge, čas 10:40). Kontrola UI, textov a obsahu (37 opráv zapracovaných). Overené 375 / 320 / 1280, konzola bez chýb.
