@@ -450,9 +450,13 @@
   }
   // Master 4.2.10 (QA 4.2.8 S4): „čo mám (teraz) robiť / urobiť“ s ďalšou témou („…, keď bábätko nespí“) nie je otázka na Plán –
   // téma má prednosť; ak ju GuguChat nepozná, dá pokojnú odpoveď „Na toto zatiaľ nemám overenú odpoveď“, nie zoznam úloh.
-  const DO_WHAT = /co (mam|mame|treba|by som mal|by som mala|by sme mali)( teraz| dnes| dalej| potom)? (robit|urobit|spravit)|co robit|co dalej|ako dalej/g; // Master 4.9.2: aj „čo ďalej“
-  // Master 4.9.2 (Samo 21. 12.): „hotovo“, „mám to“, „kontakt mám uložený“ = hlásenie, že je niečo vybavené (nie téma).
-  const DONE_SAID = /(^| )(hotovo|hotove|vybavene|vybavila|vybavil|vybavili|ulozene|ulozeny|ulozena|ulozila|ulozil|ulozili|urobene|urobila|urobil|urobili|spravene|spravila|spravil|spravili|splnene|splnila|splnil|mam to|uz to mam)( |$)/;
+  const DO_WHAT = /co (mam|mame|treba|by som mal|by som mala|by sme mali)( teraz| dnes| dalej| potom)? (robit|urobit|spravit)|co robit|(^|[^a-z])(co|ako) dalej/g; // Master 4.9.2: aj „čo ďalej“ (QA N3: nie „niečo ďalej“)
+  // Master 4.9.2 (Samo 21. 12.): „hotovo“, „mám to“, „kontakt mám uložený“ = hlásenie, že je niečo vybavené (nie téma) – podmienky pri použití.
+  const DONE_WORDS = ["hotovo", "hotove", "vybavene", "vybavila", "vybavil", "vybavili", "ulozene", "ulozeny", "ulozena", "ulozila", "ulozil", "ulozili", "urobene", "urobila", "urobil", "urobili", "spravene", "spravila", "spravil", "spravili", "splnene", "splnila", "splnil"];
+  const DONE_WHOLE = /^(uz )?((mam|mame) to|to (mam|mame))( uz)?$/; // „Mám to“ len ako celá veta (nie „Mám to ťažké“)
+  const DONE_FILL = ["a", "aj", "ja", "my", "uz", "som", "sme", "to", "je", "su", "mam", "mame", "ok", "dobre", "super", "tak", "no", "hej", "prosim", "teraz", "dnes", "vsetko", "uplne"];
+  const DONE_BIRTH = ["narodil", "narodila", "porodila", "porodil", "je na svete", "uz je tu"];
+  const DONE_TOPIC = ["kontakt", "gynek", "task", "zbal", "porod", "pediatr", "lekar", "postiel", "hlas", "uspav", "kartick", "udaj", "zaloh", "fotk", "album", "urad", "pridav", "matersk"];
   const DO_WHAT_FILL = /(^|[^a-z])(teraz|dnes|dalej|potom|este|prosim|tak|uz|vlastne|ja|my|a|aj|no|hm|hej|ahoj|pomoc|pomoz|pomozte|mi|nam|som|sme|ako)(?![a-z])/g;
   // Čas a obdobie („pred pôrodom“, „tento týždeň“) tému nemenia – „Čo mám robiť pred pôrodom?“ ostáva otázka na Plán.
   const DO_WHAT_WHEN = /co ma (teraz )?caka|co ma teraz|dalsi krok|co teraz|(pred|po) porod(om|e)?|(tento|tomto|buduci|dalsi) (tyzden|tyzdni|mesiac|mesiaci)|v tehotenstve|s babatkom|na zaciatok|najprv|v (prvom|druhom|tretom) trimestri/g;
@@ -858,14 +862,24 @@
     // v appke ešte nie je hotový – ponúkne Vybavené (predtým oboje „Na toto zatiaľ nemám overenú odpoveď“).
     const bare = t.replace(/[^a-z0-9]+/g, " ").trim();
     if (/^((a|tak|no|ok|dobre|super|hotovo) )?(dalej|dalsie|dalsia|dalsi|dalsi krok|dalsia uloha|dalsiu ulohu|pokracuj|pokracovat|co dalej|a co dalej)$/.test(bare)) return planAnswer(ctx, plan, "all");
-    if (DONE_SAID.test(bare) && bare.split(" ").length <= 8) {
-      const next = plan.next_best_action;
-      if (next && next.type === "task") return { text: "„" + next.title + "“ ešte v appke nie je hotové. Ak je vybavené, ťukni na Vybavené – ukážem ďalší krok.", item: next.id, actions: [{ label: "Vybavené", kind: "done", value: next.id }, { label: "Začať", kind: "open", value: next.id }] };
-      return planAnswer(ctx, plan, "all");
-    }
     const doWhat = t.replace(DO_WHAT, " ") !== t, doWhatOther = doWhat && doWhatTopic(t);
     const doWhatAdmin = doWhat && !doWhatOther && doWhatOffice(t) && Boolean(window.GugubooAdmin?.relevant);
     if (!doWhatOther && !doWhatAdmin && (doWhat || has(t, ["co ma caka", "co ma teraz", "co mam urobit", "co mam robit", "plan", "dalsi krok", "co teraz"]))) return planAnswer(ctx, plan, "all");
+    // Master 4.9.2 (QA V1): hlásenie „hotovo“, „mám to“, „kontakt mám uložený“ len ako krátka veta bez inej témy a bez záporu – nie otázka
+    // (okrem „…, čo ďalej?“), nie narodenie ani úrady (majú vlastnú odpoveď nižšie). Vec, ktorá nie je ďalším krokom, rieši jej odpoveď nižšie.
+    const words = bare.split(" ").filter(Boolean);
+    const saysDone = DONE_WHOLE.test(bare) || words.some(w => DONE_WORDS.includes(w));
+    const asksNext = /(^| )(a |ako )?co dalej( |$)|(^| )a dalej( |$)/.test(bare);
+    if (saysDone && (!String(question).includes("?") || asksNext) && !words.some(w => w === "nie" || w.startsWith("ne")) && !has(t, DONE_BIRTH) && !doWhatOffice(t)) {
+      const nextTask = plan.next_best_action?.type === "task" ? plan.next_best_action : null;
+      const titleWords = nextTask ? norm(nextTask.title).replace(/[^a-z0-9]+/g, " ").trim().split(" ") : [];
+      const rest = bare.replace(/(^| )(a |ako )?co dalej( |$)|(^| )a dalej( |$)/g, " ").split(" ").filter(w => w && !DONE_WORDS.includes(w) && !DONE_FILL.includes(w) && !titleWords.includes(w));
+      if (rest.length <= 1 /* preklep („Kotantk“) */ && !rest.some(w => DONE_TOPIC.some(k => w.startsWith(k)))) {
+        if (!nextTask) return planAnswer(ctx, plan, "all");
+        const hint = J.item(nextTask.id)?.doneHint;
+        return { text: "„" + nextTask.title + "“ v appke ešte nie je označené ako hotové. Ak to máš vybavené, ťukni na Vybavené – ukážem ďalší krok." + (hint ? "\n\n" + hint : ""), item: nextTask.id, actions: [{ label: "Vybavené", kind: "done", value: nextTask.id }, { label: "Začať", kind: "open", value: nextTask.id }] };
+      }
+    }
     if (has(t, ["vybavit", "co musim", "co este", "uloh", "pripravit pred porodom"])) return planAnswer(ctx, plan, "tasks");
     if (has(t, ["task", "zbal"])) return itemAnswer("preg.bag", "Taška do pôrodnice je v Príprave na pôrod.");
     if (has(t, ["porodnic"])) return itemAnswer("preg.hospital", "Pôrodnicu si ulož v Príprave na pôrod.");

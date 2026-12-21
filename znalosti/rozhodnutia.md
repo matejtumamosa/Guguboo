@@ -3,6 +3,19 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-21 – Samo, Claude (Master 4.9.2: úloha dňa sa splní, GuguChat „ďalej“ a „hotovo“, pozdrav)
+- Samov test na iPhone (4. t.): „Ulož kontakt na gynekológa“ ostala na domove aj po uložení kontaktu – formulár mal predvolený typ Pediater
+  (úloha sa ráta len s typom Gynekológ / Pôrodnica, QA N2 4.2.5). **Pred pôrodom je predvolený Gynekológ, kým nie je uložený**, potom Pediater.
+  Už uložený kontakt s typom Pediater sa nezmení (zmazať a pridať znova, alebo Vybavené).
+- GuguChat: samotné „Ďalej“, „čo ďalej“, „ďalšia úloha“ → Plán (Teraz je dôležité). Krátke hlásenie „hotovo“, „mám to“, „kontakt mám uložený, čo ďalej“
+  → „„…“ v appke ešte nie je označené ako hotové. Ak to máš vybavené, ťukni na Vybavené – ukážem ďalší krok.“ + Vybavené. Nie pri otázke, zápore,
+  narodení, úradoch ani pri vete o inej veci (QA V1 – „Mám to ťažké“, „Mám to brať?“ ostávajú bez zmeny). Pri kontakte aj „Ráta sa kontakt s typom
+  Gynekológ alebo Pôrodnica.“ (`doneHint` v journey-engine).
+- Pozdrav cez deň (10–18 h): „Dnes si to môžeš vziať pomaly.“ → **„Pekne, že si tu.“** (ako ráno). Samo: nejasné, čo si vziať pomaly;
+  „Pokojný deň.“ zamietnuté kontrolou (dvakrát „deň“ pod „Dobrý deň“). Samo môže zvoliť iný text.
+- Otvorené (Samo): logika „Dnes stačí jedno“ po splnení (jedna vec denne, „Na dnes hotovo · Ďalšie ti ukážem zajtra“, doplnkové úlohy v prázdnych
+  obdobiach) a pripomienky z tej istej logiky – návrh UX agenta 21. 12., čaká na rozhodnutie. Testy: sada „Kontrola 4.9.2“.
+
 ## 2026-12-21 – Samo (web: výzva „Vyskúšaj si appku“ nad živou ukážkou)
 - Samo: upozorniť, že do telefónu v sekcii „Čo v appke nájdeš“ sa dá klikať a vyskúšať funkcie. Doterajší sivý popis pod telefónom nebolo vidieť
   (na počítači pod okrajom obrazovky). **Schválené („áno, daj na web“):** nad telefónom ikona `hand-tap` (Phosphor, MIT – rovnaká sada ako appka),

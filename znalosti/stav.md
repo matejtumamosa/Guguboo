@@ -2,9 +2,15 @@
 
 Krátky prehľad pre ďalší chat. **Na konci každej práce ho aktualizuj** (verzia, čo je hotové, čo ďalej).
 
-_Naposledy aktualizované: 5. 12. 2026 (Claude – Master 4.9.1)_
+_Naposledy aktualizované: 21. 12. 2026 (Claude – Master 4.9.2)_
 
 ## Verzia
+
+- **Master 4.9.2 – opravy zo Samovho testu na iPhone (21. 12.):** úloha „Ulož kontakt na gynekológa“ sa splní (pred pôrodom predvolený typ
+  Gynekológ), GuguChat rozumie „Ďalej“ a krátkemu „hotovo / mám to“ (ponúkne Vybavené), pozdrav cez deň „Pekne, že si tu.“. Na náhľade `v2`;
+  guguboo.com (živá ukážka na webe) má stále 4.9.1 – do `main` len PR so Samovým súhlasom. **Čaká na Sama:** logika „Dnes stačí jedno“
+  po splnení a pripomienky (návrh lokálne v `guguboo-v2/docs/ux-master/NAVRH_DNES_STACI_JEDNO_2026-12-21.md`); výsledok skúšky kalendára
+  na iPhone (`guguboo-master/prototyp-kalendar/`, spôsoby A–F) – bez neho nie je kalendár s pripomienkami (rozpracované vo worktree `Guguboo-int410`).
 
 - **Master 4.9.1 – ID webu Umami** (Matej 5. 12.): počty používania sa po súhlase posielajú do Umami Cloud (región EU – Frankfurt).
   Prepínač Počty používania sa v Nastaveniach ukáže. Netlify Forms zapnuté (upozornenia e-mailom). **Ostáva:** Samo – text súhlasu a zásad

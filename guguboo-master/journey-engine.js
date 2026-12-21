@@ -25,6 +25,7 @@
       window: { anchor: "week", from: 1, to: 42 },
       title: "Ulož kontakt na gynekológa",
       why: "Keď ho budeš potrebovať, nemusíš nič hľadať.", // Master 4.0 (Audit T89)
+      doneHint: "Ráta sa kontakt s typom Gynekológ alebo Pôrodnica.", // Master 4.9.2 (QA N2): GuguChat pri „kontakt mám uložený“
       // QA N2: splnené až kontaktom na gynekológa alebo pôrodnicu (nie hocijakým kontaktom)
       feature: "contacts", done: s => (s.contacts || []).some(contact => /gynek|pôrod|porod/i.test(String(contact.type || "") + " " + String(contact.name || "")))
     },

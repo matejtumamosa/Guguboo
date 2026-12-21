@@ -2786,25 +2786,47 @@
       // GuguChat na „Ďalej“ a „kontakt mám uložený, čo ďalej“ odpovedal „Na toto zatiaľ nemám overenú odpoveď“; pozdrav „Dnes si to môžeš vziať pomaly.“ bol nejasný.
       name: "Kontrola 4.9.2",
       tests: {
-        "R1 (4.9.2): GuguChat – „Ďalej“ / „čo ďalej“ = Plán, „hotovo“ / „kontakt mám uložený“ = ponuka Vybavené; kríza a úrady bez zmeny": async () => {
-          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
-          try {
-            const W = app.win, out = [];
-            const ask = q => W.GugubooV2.answer(q, { dryRun: true });
+        "R1 (4.9.2): GuguChat – „Ďalej“ / „čo ďalej“ = Plán, „hotovo“ / „kontakt mám uložený“ = ponuka Vybavené len pri krátkom hlásení; iné vety (otázky, nálada, narodenie, úrady, už hotové) bez zmeny": async () => {
+          const early = seed("pred", { extra: { profile: { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(252)), birth: "" } } });
+          const withGyn = seed("pred", { extra: { contacts: [{ name: "MUDr. Skúšková", type: "Gynekológ", phone: "", email: "", hours: "" }] } });
+          const DONE_RE = /označené ako hotové/;
+          const out = [];
+          const check = async (seedData, label, fn) => {
+            const app = await bootApp(seedData, { width: 375, height: 667 });
+            try { fn(q => app.win.GugubooV2.answer(q, { dryRun: true }), app.win); eq(app.errors, [], label + ": chyby v konzole"); } finally { app.remove(); }
+          };
+          // 4. týždeň (Samov prípad): ďalší krok = Ulož kontakt na gynekológa
+          await check(early, "4. t.", ask => {
             ["Ďalej", "dalej", "Čo ďalej?", "a ďalej", "Ďalšia úloha", "pokračuj"].forEach(q => {
               const a = ask(q);
-              if (a.level === "unknown" || !/^Teraz je dôležité:/.test(a.text)) out.push("„" + q + "“ → " + (a.level || "") + " " + a.text.slice(0, 60));
+              if (a.level === "unknown" || !/^Teraz je dôležité:/.test(a.text)) out.push("4. t. „" + q + "“ → " + (a.level || "") + " " + a.text.slice(0, 60));
             });
             ["Kotantk mam ulozeny co dalej", "Kontakt mám uložený, čo ďalej?", "hotovo", "Mám to", "Už som to vybavila"].forEach(q => {
               const a = ask(q);
-              if (!/ešte v appke nie je hotové/.test(a.text) || !(a.actions || []).some(x => x.kind === "done")) out.push("„" + q + "“ → " + (a.level || "") + " " + a.text.slice(0, 70));
+              if (!DONE_RE.test(a.text) || !/Gynekológ alebo Pôrodnica/.test(a.text) || !(a.actions || []).some(x => x.kind === "done" && x.value === "preg.contacts")) out.push("4. t. „" + q + "“ → " + (a.level || "") + " " + a.text.slice(0, 70));
             });
+          });
+          // 28. týždeň: vety, ktoré hlásenie „hotovo“ nesmie zachytiť (QA V1)
+          await check(seed("pred"), "28. t.", (ask, W) => {
+            ["Mám to ťažké", "Mám to brať?", "Mám to povedať lekárovi?", "Kde sú uložené moje údaje?", "Ešte som to nespravila", "Mám to nahlásiť poisťovni?"].forEach(q => {
+              const a = ask(q);
+              if (DONE_RE.test(a.text) || (a.actions || []).some(x => x.kind === "done")) out.push("28. t. „" + q + "“ zachytené ako hotovo → " + a.text.slice(0, 60));
+            });
+            ["Porodila som, mám to za sebou", "Už je tu, hotovo"].forEach(q => { const a = ask(q); if (!/Gratulujem/.test(a.text)) out.push("28. t. „" + q + "“ → " + a.text.slice(0, 60)); });
+            assert(W.GugubooAdmin?.relevant, "modul Úradov sa v teste nenačítal");
+            ["Prídavok som už spravila", "čo ďalej s materskou?"].forEach(q => { const a = ask(q); if (a.level !== "admin") out.push("28. t. „" + q + "“ → " + (a.level || "") + " " + a.text.slice(0, 60)); });
+            // vec, ktorá nie je ďalším krokom → jej vlastná odpoveď (Vybavené pri nej, nie pri inej úlohe)
+            const k = ask("Kontakt mám uložený, čo ďalej?");
+            if ((k.actions || []).some(x => x.kind === "done" && x.value !== "preg.contacts")) out.push("28. t. „Kontakt mám uložený, čo ďalej?“ → Vybavené pri inej úlohe: " + k.text.slice(0, 60));
             const crisis = ask("nechcem ďalej žiť");
-            if (crisis.level === "unknown" || /Teraz je dôležité|ešte v appke/.test(crisis.text)) out.push("kríza „nechcem ďalej žiť“ → " + crisis.text.slice(0, 60));
-            if (W.GugubooAdmin?.relevant) { const adm = ask("čo ďalej s materskou?"); if (adm.level !== "admin") out.push("„čo ďalej s materskou?“ → " + (adm.level || "") + " " + adm.text.slice(0, 60)); }
-            eq(out, []);
-            eq(app.errors, [], "chyby v konzole");
-          } finally { app.remove(); }
+            if (crisis.level === "unknown" || /Teraz je dôležité|označené ako hotové/.test(crisis.text)) out.push("kríza „nechcem ďalej žiť“ → " + crisis.text.slice(0, 60));
+          });
+          // kontakt na gynekológa už uložený → „už máš hotové“, nie Vybavené pri inej úlohe
+          await check(withGyn, "s gynekológom", ask => {
+            const a = ask("Kontakt na gynekológa mám uložený");
+            if (!/už máš hotové/.test(a.text)) out.push("s gynekológom: „Kontakt na gynekológa mám uložený“ → " + a.text.slice(0, 70));
+          });
+          eq(out, []);
         },
         "R2 (4.9.2): 4. týždeň – Dnes stačí jedno „Ulož kontakt na gynekológa“ → Kontakty s predvoleným Gynekológom → po uložení je na domove ďalšia vec; po pôrode predvolený Pediater": async () => {
           const early = seed("pred", { extra: { profile: { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(252)), birth: "" } } });
@@ -2837,10 +2859,10 @@
             eq(born.errors, [], "po pôrode: chyby v konzole");
           } finally { born.remove(); }
         },
-        "R3 (4.9.2): pozdrav cez deň „Pokojný deň.“ (nie „Dnes si to môžeš vziať pomaly.“)": async () => {
+        "R3 (4.9.2): pozdrav cez deň „Pekne, že si tu.“ (nie „Dnes si to môžeš vziať pomaly.“)": async () => {
           const src = await (await fetch("v5-mobile.js?v=" + Date.now())).text();
           assert(!src.includes("\"Dnes si to môžeš vziať pomaly.\""), "v appke ostal starý pozdrav"); // v úvodzovkách – komentár pri oprave ho spomína
-          assert(src.includes("hour < 18 ? \"Pokojný deň.\""), "cez deň chýba „Pokojný deň.“");
+          assert(src.includes("hour < 18 ? \"Pekne, že si tu.\""), "cez deň chýba „Pekne, že si tu.“");
         }
       }
     },
