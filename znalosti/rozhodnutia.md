@@ -14,7 +14,10 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   umelá inteligencia.“ (3 riadky na mobile ako ostatné karty).
 - Snímka domova v tehotenstve prefotená z aktuálnej appky (Samo: „rozhodni“ – Product Lead: áno, starý pozdrav bol v prvej obrazovke webu;
   skript ako 20. 12.: ukážka, 375 px, 2×, 10:40). Ostatné snímky bez zmeny.
-- Ostáva (nerozhodnuté): technická časť „Viac“ pri súkromí.
+- Súkromie pod „Viac“ jednoduchšie (Samo: „áno, nahraj a zlúč“, PR #44): „Tvoje zápisy z telefónu neodchádzajú. Von ide len toto:“; Daj nám vedieť
+  = správa + pár technických údajov + číslo kódu; Počty používania vrátane témy odpovede v GuguChate (Product Lead nechal kvôli presnosti);
+  „službe počasia“; nové verzie „ako každá webová stránka“. Open-Meteo, IP adresa a ~10 km ostávajú v celom znení sukromie.html.
+  Okno Ochrana súkromia v appke ostáva podrobnejšie (názvy rovnaké). Matej (GDPR) to ešte nevidel.
 
 ## 2026-12-23 – Matej, Samo (Web guguboo.com – texty pre návštevníka, ktorý appku nepozná)
 - Matej (WhatsApp): web vidia klienti prvýkrát bez úvodu – „nastavuje sa na najmenej chápajúceho klienta“; živá ukážka je „mega pecka“, ale treba
