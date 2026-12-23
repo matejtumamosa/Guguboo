@@ -3,7 +3,17 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
-## 2026-12-23 – Samo (Web guguboo.com – kontrola očami nováčika, PR #43)
+## 2026-12-23 – Samo (Web guguboo.com – druhá kontrola očami nováčika, PR #45)
+- Nezávislý UX agent znova prešiel web, aj s ťukaním v živej ukážke. Samo: „urob všetky tri a zlúč“:
+  1. Ochrana súkromia: miesta v appke podľa Master 4.7 – „☰ na domove → Vymazať všetky údaje“ a „(☰ na domove → Daj nám vedieť)“ (predtým Rodina).
+  2. Pokyn nad ukážkou: „…ťukni na čokoľvek alebo sa opýtaj v hľadaní, napr. „Čo ma teraz čaká?““ – na termín kontroly GuguChat správne povie
+     „nemám overenú odpoveď“ a nováčik si myslel, že nefunguje.
+  3. Prepínač Tehotenstvo / S bábätkom prepne aj živú ukážku (?ukazka=pred|po).
+- Nemenené: prihláška pre každého („Chcem sa zapojiť“) – odporuje rozhodnutiu „len pozvané“ (PR #43); „Pokojnú noc“ v ukážke (agent bol na webe po 22:00).
+  Nepotvrdené: oznam „Uložené · Vrátiť“ nad hlavičkou GuguChatu (pri skúške sa skryl po otvorení okna).
+- Otvorené (nízke, Samo): v prihláške spomenúť zákaz zverejňovať snímky a „zmažeme po skončení testovania“; ľudia za Guguboo na webe; právnické
+  slová v Ochrane súkromia („odtlačok PIN-u“).
+
 - Matej chcel, aby Claude prešiel web ako niekto, kto Guguboo vidí prvýkrát. UX agent (375 px): jasné, čo to je a pre koho; nejasné, ako appku
   získať (pozvánka / prihláška / kód), a kto za tým stojí.
 - Samo: **testujú len pozvané (ako doteraz)** – web to povie hneď hore („Appku zatiaľ testujeme s mamami, ktoré sme pozvali.“); Testovanie
