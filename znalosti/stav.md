@@ -9,7 +9,7 @@ _Naposledy aktualizované: 23. 12. 2026 (Claude – web guguboo.com, PR #42 a #4
 - **Web guguboo.com – texty podľa Mateja a kontroly očami nováčika** (23. 12., PR #42 a #43 zlúčené so Samovým súhlasom, overené naživo):
   pokyn „Telefón nižšie je naozajstná appka – ťukni na čokoľvek“, karta Kŕmenie a spánok, „Appku zatiaľ testujeme s mamami, ktoré sme pozvali“,
   prihláška → kód e-mailom, GuguChat = „Hľadanie v appke… Nie je to umelá inteligencia.“, pätka TUMAMOSA s. r. o., nová snímka domova.
-  Súkromie pod „Viac“ jednoduchšie (PR #44, naživo 23. 12.) – Matej (GDPR) ešte nevidel. `rozhodnutia.md` 23. 12.
+  Súkromie pod „Viac“ jednoduchšie (PR #44, naživo 23. 12.). `rozhodnutia.md` 23. 12.
 
 - **Master 4.10.1 – kedy „Označ, čo už máš vybavené“** (rozhodli agenti, Samo to nechal na nich): len pri aspoň 2 úlohách, ktorých obdobie
   začalo ≥ 14 dní pred príchodom (nie 13. t. ani 1.–13. deň po pôrode). `rozhodnutia.md` 21. 12. **guguboo.com má 4.10.1** (PR #41 zlúčený

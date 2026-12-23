@@ -17,7 +17,7 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
 - Súkromie pod „Viac“ jednoduchšie (Samo: „áno, nahraj a zlúč“, PR #44): „Tvoje zápisy z telefónu neodchádzajú. Von ide len toto:“; Daj nám vedieť
   = správa + pár technických údajov + číslo kódu; Počty používania vrátane témy odpovede v GuguChate (Product Lead nechal kvôli presnosti);
   „službe počasia“; nové verzie „ako každá webová stránka“. Open-Meteo, IP adresa a ~10 km ostávajú v celom znení sukromie.html.
-  Okno Ochrana súkromia v appke ostáva podrobnejšie (názvy rovnaké). Matej (GDPR) to ešte nevidel.
+  Okno Ochrana súkromia v appke ostáva podrobnejšie (názvy rovnaké). Samo: Matejovi to netreba posielať na kontrolu.
 
 ## 2026-12-23 – Matej, Samo (Web guguboo.com – texty pre návštevníka, ktorý appku nepozná)
 - Matej (WhatsApp): web vidia klienti prvýkrát bez úvodu – „nastavuje sa na najmenej chápajúceho klienta“; živá ukážka je „mega pecka“, ale treba
