@@ -322,8 +322,8 @@
         <div class="stage">
           <span class="ring" aria-hidden="true"></span>
           <div class="seg" role="group" aria-label="Ukážka appky">
-            <button type="button" aria-pressed="true" data-img="guguboo-master/web-ukazky/domov-pred.webp" data-alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov.">Tehotenstvo</button>
-            <button type="button" aria-pressed="false" data-img="guguboo-master/web-ukazky/domov-po.webp" data-alt="Domov appky po pôrode: Ema, 4. mesiac, kruh Kŕmenie, Spánok a Plienky.">S&nbsp;bábätkom</button>
+            <button type="button" aria-pressed="true" data-ukazka="pred" data-img="guguboo-master/web-ukazky/domov-pred.webp" data-alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov.">Tehotenstvo</button>
+            <button type="button" aria-pressed="false" data-ukazka="po" data-img="guguboo-master/web-ukazky/domov-po.webp" data-alt="Domov appky po pôrode: Ema, 4. mesiac, kruh Kŕmenie, Spánok a Plienky.">S&nbsp;bábätkom</button>
           </div>
           <div class="phone"><div class="screen"><img src="guguboo-master/web-ukazky/domov-pred.webp" width="750" height="1560" fetchpriority="high"
             alt="Domov appky v tehotenstve: 14. týždeň a kruh rýchlych záznamov."></div></div>
@@ -383,7 +383,7 @@
           </ul>
         </div>
         <div>
-          <p class="try"><svg class="ic" aria-hidden="true"><use href="#i-tap"/></svg><span><b>Vyskúšaj si appku</b>Telefón nižšie je naozajstná appka&nbsp;– ťukni na čokoľvek. Ukážkové údaje, nič sa neuloží.</span></p>
+          <p class="try"><svg class="ic" aria-hidden="true"><use href="#i-tap"/></svg><span><b>Vyskúšaj si appku</b>Telefón nižšie je naozajstná appka&nbsp;– ťukni na čokoľvek alebo sa opýtaj v&nbsp;hľadaní, napr. „Čo ma teraz čaká?“ Ukážkové údaje, nič sa neuloží.</span></p>
           <!-- 23. 12. (Matej, Samo): povedať, kam ťuknúť – pokyn je na mobile aj na počítači priamo nad telefónom, „nižšie“ platí všade. -->
           <!-- 21. 12. (Samo): &frame=1 = bez sivého posuvníka na počítači, ako v rámčeku telefónu (v2.css, html.v2-in-frame; Samo 10. 11.) -->
           <div class="phone live"><div class="screen" id="screen"><iframe id="app" src="guguboo-master/app.html?ukazka=pred&amp;frame=1" title="Ukážka appky Guguboo" loading="lazy"></iframe></div></div>
@@ -641,6 +641,9 @@
         const b = event.target.closest("button"); if (!b) return;
         seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
         img.src = b.dataset.img; img.alt = b.dataset.alt;
+        // 23. 12. (Samo, kontrola očami nováčika): prepne aj živú ukážku nižšie (?ukazka=pred|po – nič neukladá).
+        const app = document.getElementById("app"), src = app && app.getAttribute("src");
+        if (src && b.dataset.ukazka && !src.includes("ukazka=" + b.dataset.ukazka + "&")) app.setAttribute("src", src.replace(/ukazka=(pred|po)/, "ukazka=" + b.dataset.ukazka));
       });
     })();
 
