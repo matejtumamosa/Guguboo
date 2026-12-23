@@ -12,8 +12,9 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   (dôvod pod iPhone), pätka „© 2026 TUMAMOSA s. r. o., Bratislava“ (údaje z Ochrany súkromia).
 - GuguChat (Samo: „vysvetli ho niekde“): karta Čo v appke nájdeš – „Hľadanie v appke: opýtaj sa vlastnými slovami, ukáže ti, kde čo nájdeš. Nie je to
   umelá inteligencia.“ (3 riadky na mobile ako ostatné karty).
-- Ostáva (nerozhodnuté): technická časť „Viac“ pri súkromí, snímka appky hore na webe ešte
-  so starým pozdravom „Dnes si to môžeš vziať pomaly.“ (statický obrázok).
+- Snímka domova v tehotenstve prefotená z aktuálnej appky (Samo: „rozhodni“ – Product Lead: áno, starý pozdrav bol v prvej obrazovke webu;
+  skript ako 20. 12.: ukážka, 375 px, 2×, 10:40). Ostatné snímky bez zmeny.
+- Ostáva (nerozhodnuté): technická časť „Viac“ pri súkromí.
 
 ## 2026-12-23 – Matej, Samo (Web guguboo.com – texty pre návštevníka, ktorý appku nepozná)
 - Matej (WhatsApp): web vidia klienti prvýkrát bez úvodu – „nastavuje sa na najmenej chápajúceho klienta“; živá ukážka je „mega pecka“, ale treba
