@@ -11,8 +11,13 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   3. Prepínač Tehotenstvo / S bábätkom prepne aj živú ukážku (?ukazka=pred|po).
 - Nemenené: prihláška pre každého („Chcem sa zapojiť“) – odporuje rozhodnutiu „len pozvané“ (PR #43); „Pokojnú noc“ v ukážke (agent bol na webe po 22:00).
   Nepotvrdené: oznam „Uložené · Vrátiť“ nad hlavičkou GuguChatu (pri skúške sa skryl po otvorení okna).
-- Otvorené (nízke, Samo): v prihláške spomenúť zákaz zverejňovať snímky a „zmažeme po skončení testovania“; ľudia za Guguboo na webe; právnické
-  slová v Ochrane súkromia („odtlačok PIN-u“).
+- Nízke body (Samo: „rozhodni ty“ – Product Lead): **web sa nemení.**
+  - „Zmažeme po skončení testovania, najneskôr do 12 mesiacov“ už pri prihláške je (agent to prehliadol).
+  - Prosba nezverejňovať snímky ostáva len v Podmienkach (človek ich pri prihláške potvrdí); pri tlačidle by pôsobila ako zákaz a odrádzala.
+    Ak ju chceme pripomenúť, patrí do e-mailu s kódom (netlify/functions/schvalit.mjs) – len po dohode, mení živý tok e-mailov.
+  - Ľudia za Guguboo: na webe ostáva firma s adresou a IČO; mená a príbeh len ak ich Samo a Matej sami chcú zverejniť (nič nevymýšľať).
+  - Právnické slová v Ochrane súkromia ostávajú: právny základ (čl. 6 GDPR) tam byť musí, „odtlačok“ je hneď vysvetlený („nie v čitateľnej
+    podobe“); jednoduché zhrnutie je na webe pod „Viac“.
 
 - Matej chcel, aby Claude prešiel web ako niekto, kto Guguboo vidí prvýkrát. UX agent (375 px): jasné, čo to je a pre koho; nejasné, ako appku
   získať (pozvánka / prihláška / kód), a kto za tým stojí.
