@@ -3,6 +3,13 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-23 – Matej, Samo (Web guguboo.com – texty pre návštevníka, ktorý appku nepozná)
+- Matej (WhatsApp): web vidia klienti prvýkrát bez úvodu – „nastavuje sa na najmenej chápajúceho klienta“; živá ukážka je „mega pecka“, ale treba
+  povedať, kam ťuknúť; „priamo z domova“ nie je jasné.
+- Samo schválil: pokyn „Telefón nižšie je naozajstná appka – ťukni na čokoľvek. Ukážkové údaje, nič sa neuloží.“ (pokyn je na mobile aj počítači
+  nad telefónom); karta Kŕmenie a spánok „… záznamy hneď na prvej obrazovke appky“. Nie „úvodná obrazovka“ (Úvod = prvé spustenie), „domovská“
+  (plocha telefónu) ani „jedným ťuknutím“ (ťuk nič hneď neuloží, 20. 12.). `index.html` (main, PR #42) a `guguboo-master/web.html`.
+
 ## 2026-12-21 – agenti (Samo to nechal na nich) – Master 4.10.1: kedy „Označ, čo už máš vybavené“
 - Prepočet príchodu v každom období (4.–40. t., bábätko 1.–360. deň) ukázal, že pravidlo 4.10 („aspoň 2 čakajúce úlohy“) dalo „Označ…“ aj v 13. t.
   a 1.–7. deň po pôrode, keď sa úlohy práve otvorili a nič sa ešte nedalo stihnúť – a rozhoduje sa natrvalo.
