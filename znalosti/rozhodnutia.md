@@ -10,7 +10,9 @@ v `guguboo-v2/docs/00-audit-a-plan.md`.
   „Máš od nás pozvánku? Pošli prihlášku – keď ju schválime, pozývací kód ti príde e-mailom.“ Otvorené prihlášky pre všetkých nie (zmena rozhodnutia + GDPR).
 - Ďalej schválené: „Ťukneš na farebný diel kruhu (napr. Kŕmenie)…“, Ako začať „Najprv pridaj Guguboo na plochu, potom ho otvor odtiaľ a zadaj kód.“
   (dôvod pod iPhone), pätka „© 2026 TUMAMOSA s. r. o., Bratislava“ (údaje z Ochrany súkromia).
-- Ostáva (nerozhodnuté): GuguChat bez vysvetlenia (návštevník môže čakať AI), technická časť „Viac“ pri súkromí, snímka appky hore na webe ešte
+- GuguChat (Samo: „vysvetli ho niekde“): karta Čo v appke nájdeš – „Hľadanie v appke: opýtaj sa vlastnými slovami, ukáže ti, kde čo nájdeš. Nie je to
+  umelá inteligencia.“ (3 riadky na mobile ako ostatné karty).
+- Ostáva (nerozhodnuté): technická časť „Viac“ pri súkromí, snímka appky hore na webe ešte
   so starým pozdravom „Dnes si to môžeš vziať pomaly.“ (statický obrázok).
 
 ## 2026-12-23 – Matej, Samo (Web guguboo.com – texty pre návštevníka, ktorý appku nepozná)
