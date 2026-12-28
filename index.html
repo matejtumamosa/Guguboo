@@ -63,7 +63,7 @@
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
     a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid #1c2a66; outline-offset: 3px; }
     .skip { position: absolute; left: -9999px; top: 8px; }
-    .skip:focus { left: 12px; z-index: 10; background: #fff; padding: 10px 16px; border-radius: 12px; }
+    .skip:focus { left: 12px; z-index: 10; background: #fff; padding: 10px 16px; border-radius: 12px; min-height: 44px; display: inline-flex; align-items: center; } /* kontrola webu 28. 12.: plocha 44 px */
     .ic { width: 24px; height: 24px; fill: currentColor; flex: none; display: block; }
 
     /* ===== 1. Úvod – smer A z prototyp-web-pismo.html (20. 12. 2026; UI dizajnér, hodnotitelia, rozhodol orchestrátor – Samo nechal výber na tíme).
@@ -102,6 +102,7 @@
     .hero .btn.ghost:active { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .75); }
     .hero .fine { margin-top: 8px; color: #fff; }
     .hero .fine a { color: #fff; display: inline-block; padding: 12px 2px; margin: -12px -2px; } /* QA 21. 12. (N1): plocha na ťuk 44 px, riadok sa nemení */
+    .sub a { display: inline-block; padding: 12px 2px; margin: -12px -2px; } /* kontrola webu 28. 12.: aj „Ako začať“ v páse Testovanie 44 px */
     .hero :focus-visible { outline-color: #fff; }
 
     /* ===== Sekcie ===== */
@@ -286,6 +287,7 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <!-- Ikony skopírované z iconPaths vo v5-mobile.js (Phosphor Regular, MIT; vlastné v rovnakom štýle) – 20. 12. 2026 -->
+      <!-- Phosphor Icons – https://github.com/phosphor-icons/core – Copyright (c) 2023 Phosphor Icons – licencia MIT: https://github.com/phosphor-icons/core/blob/main/LICENSE -->
       <symbol id="i-baby" viewBox="0 0 256 256"><path d='M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.46,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z'/></symbol>
       <symbol id="i-feeding" viewBox="0 0 256 256"><path d='M104,64V48a24,24,0,0,1,48,0V64H136V48a8,8,0,0,0-16,0V64Z'/><path d='M80,64h96a8,8,0,0,1,8,8V92H72V72A8,8,0,0,1,80,64Z'/><path fill-rule='evenodd' d='M72,92H184V200a32,32,0,0,1-32,32H104a32,32,0,0,1-32-32ZM88,92V200a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V92Z'/><path d='M80,128h36a8,8,0,0,1,0,16H80ZM80,164h36a8,8,0,0,1,0,16H80Z'/></symbol>
       <symbol id="i-memory" viewBox="0 0 256 256"><path d='M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z'/></symbol>
@@ -518,20 +520,20 @@
               <label for="f-name">Meno alebo prezývka</label>
               <input id="f-name" name="meno" type="text" autocomplete="given-name" required maxlength="60" aria-describedby="h-name e-name">
               <small id="h-name">Ako ťa máme v&nbsp;e-mailoch oslovovať.</small>
-              <p class="err" id="e-name"></p>
+              <p class="err" id="e-name" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="f-mail">Tvoj e-mail</label>
               <input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="h-mail e-mail">
               <small id="h-mail">Použijeme ho len na kontakt k&nbsp;testovaniu.</small>
-              <p class="err" id="e-mail"></p>
+              <p class="err" id="e-mail" aria-live="polite"></p>
             </div>
             <div class="field">
               <!-- Master 4.6.5 (3. 12., Matej a Samo): jedno políčko – podmienky testovania; hodnota = verzia podmienok (dôkaz, čo človek prijal).
                    Bez otázky na tehotenstvo (vyberie sa až v appke) – údaje sa spracúvajú na plnenie dohody o testovaní, nie na súhlas. -->
               <label class="consent"><input id="f-consent" name="podmienky" type="checkbox" value="podmienky-v1-2026-12" required aria-describedby="e-consent">
                 <span id="consent-text">Mám aspoň 16&nbsp;rokov a&nbsp;súhlasím s <a href="guguboo-master/podmienky.html" target="_blank" rel="noopener">Podmienkami testovania</a>.</span></label>
-              <p class="err" id="e-consent"></p>
+              <p class="err" id="e-consent" aria-live="polite"></p>
             </div>
             <button class="btn" type="submit">Zapojiť sa do testovania</button>
             <p class="fine">Meno a&nbsp;e-mail použijeme len na to, aby sme ti poslali pozývací kód a&nbsp;písali počas testovania. Po skončení testovania ich zmažeme, najneskôr do 12&nbsp;mesiacov od prihlásenia, a&nbsp;nikomu ich nepredávame. Viac v <a href="guguboo-master/sukromie.html">Ochrane súkromia</a>.</p>
@@ -591,7 +593,8 @@
         <!-- Samo 21. 12.: Kontakt otváral to isté ako Ochrana súkromia – teraz rovno e-mail (ten istý ako v sukromie.html, nič nové) -->
         <nav aria-label="Pätička"><a href="#zapojit">Testovanie (pre pozvané)</a><a href="guguboo-master/podmienky.html">Podmienky testovania</a><a href="guguboo-master/sukromie.html">Ochrana súkromia</a><a href="mailto:feedback@tumamosa.com">Kontakt: feedback@tumamosa.com</a></nav>
         <!-- 23. 12. (Matej, Samo – kontrola webu očami nováčika): kto za Guguboo stojí (údaje ako v sukromie.html). -->
-        <p>© 2026 TUMAMOSA s.&nbsp;r.&nbsp;o., Bratislava</p>
+        <!-- 28. 12. (kontrola webu podľa 18 bodov): povinné údaje o prevádzkovateľovi (§ 4 ods. 1 zákona č. 22/2004 Z. z.) sú v Ochrane súkromia → Kto sme. -->
+        <p>© 2026 TUMAMOSA s.&nbsp;r.&nbsp;o., Bratislava · <a href="guguboo-master/sukromie.html#kontakt">Údaje o&nbsp;prevádzkovateľovi</a></p>
       </div>
       <div>
         <p>Guguboo je sprievodca, nie zdravotnícka aplikácia. Guguboo informuje, neradí&nbsp;– pri otázkach o&nbsp;zdraví ti najlepšie pomôže tvoj lekár.</p>
