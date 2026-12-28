@@ -3,6 +3,32 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-28 – Samo (Prvé dni doma pred pôrodom – prototyp, variant A)
+- Samo: „prvé dni doma by mali byť v predpôrodnej časti, aby prišli domov pripravení… možno delegovanie úloh na partnera… ukázať sa načas“.
+  Prototyp `guguboo-master/prototyp-prve-dni.html` (varianty A a B, nezávislá UX kontrola zo snímky).
+- **Samo: „odškrtnutie bez mien“ = variant A.** Príprava na pôrod → Doma: navrchu karta „Prvé dni doma“ (prvá veta, pod „Čo sa zmení“ 3 overené
+  vety – NHS kŕmenie a spánok, slovensko.sk pediater), pod ňou „Kto s čím pomôže“ – 5 riadkov na odškrtnutie (Cesta z pôrodnice · Nákup · Varenie ·
+  Domácnosť a pranie · Návštevy), potom výbava ako doteraz. Nahradí „Dohodnúť pomoc po návrate domov“ v Dokladoch. Úloha na domove
+  „Priprav sa na prvé dni doma“ od 32. týždňa (predtým „Dohodni s blízkymi prvé dni doma“ od 35.), s prednosťou pred „Priprav prvé zásoby“.
+- Nezvolené: variant B (meno ku každému riadku) – bez zdieľania s partnerom by mená boli len poznámka v jednom telefóne a išlo by o novú funkciu
+  (Samo 21. 12.: „žiadne nové funkcie“). Mená sa vrátia so zdieľaním s partnerom. Čo treba mať = existujúca výbava, nič nové.
+- Zapracovanie: Master 4.11 (texty karty pred zapracovaním skontroluje kontrolór obsahu; testy aj pre neskorý príchod a pôrod pred 37. t.).
+
+## 2026-12-28 – Samo (Kontrola webu guguboo.com podľa 18 bodov; skill kontrola-webu)
+- Samo poslal zoznam 18 bodov, čo má web spĺňať (čitateľnosť, popisky obrázkov, prístupnosť, tlačidlá, klávesnica, zásady ochrany údajov,
+  cookies, analytika, služby tretích strán, súhlasy, len nevyhnutné údaje, povinné údaje o podnikaní, podmienky, vrátenie peňazí, miestne zákony,
+  recenzie, licencie). Samo: „sprav globálny skill“ a „daj aj na VizitWeb“ – skill `kontrola-webu` je u Sama v `~/.claude/skills/` (všetky
+  projekty). Podstata pre toho, kto ho nemá: tabuľka 18 bodov OK / chýba / netýka sa s dôkazom, nálezy V / S / N, tvrdenie o zákone len
+  s oficiálnym zdrojom a dátumom overenia; prístupnosť (WCAG 2.2 AA, klávesnica) v prehliadači na 375 a 1280 px.
+- Výsledok guguboo.com (2 agenti, overené orchestrátorom): prístupnosť a čitateľnosť OK; žiadna analytika ani cookies na webe (lišta netreba);
+  vrátenie peňazí netýka sa. Nálezy: S1 ukážka zapisovala súkromný denník do telefónu (web sľubuje „nič sa neuloží“) – **Samo: „oprav ukážku
+  webu“ → Master 4.10.2**; S2 chýbajú povinné údaje podľa § 4 ods. 1 zákona č. 22/2004 Z. z. (znenie od 28. 6. 2025, overené na slov-lex.sk
+  28. 12.: obchodné meno a sídlo, DIČ pri platiteľovi DPH, e-mail a telefón, register a číslo zápisu, orgán dozoru) – čaká na údaje od Sama;
+  S3 veta o Brevo „bez sledovania otvorení a kliknutí“ neoverená (overiť v zdrojovom kóde prijatého e-mailu s kódom); S4 medzery v Ochrane
+  súkromia podľa čl. 13 GDPR (právny základ pri počasí a záznamoch servera, e-mailová korešpondencia, automatizované rozhodovanie); drobnosti
+  (licencia ikon Phosphor na webe, živé chybové hlásenia formulára, odkaz „Ako začať“ 23 px). Prístupnosť podľa zákona č. 351/2022 Z. z.
+  sa nevzťahuje na služby mikropodniku (§ 2 ods. 3, overené 28. 12.) – či je TUMAMOSA mikropodnik, neoverené. Zásady ešte nevidel právnik.
+
 ## 2026-12-23 – Samo (Web guguboo.com – druhá kontrola očami nováčika, PR #45)
 - Nezávislý UX agent znova prešiel web, aj s ťukaním v živej ukážke. Samo: „urob všetky tri a zlúč“:
   1. Ochrana súkromia: miesta v appke podľa Master 4.7 – „☰ na domove → Vymazať všetky údaje“ a „(☰ na domove → Daj nám vedieť)“ (predtým Rodina).
