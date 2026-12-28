@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prvé dni doma – prototyp</title>
+<link rel="stylesheet" href="fonts/montserrat.css">
+<style>
+  /* Prototyp (Product Lead, 28. 12. 2026) – „Prvé dni doma“ pred pôrodom (Samo 28. 12.: „aby prišli domov pripravení, možno delegovanie úloh
+     na partnera, ukázať sa načas“). Appka na tento súbor neodkazuje. Vzhľad podľa znalosti/dizajn.md: 3 úrovne textu (Hlavné 600 18/24,
+     Bežné 400 15/22, Drobné 400 14/20), stránka #f4eff4 a biele karty (4.8), Príprava na pôrod = farba Mamy #fdecf1 / #a24766.
+     Ikony z iconPaths (v5-mobile.js). Variant A = len zlúčenie existujúceho, variant B = navyše „Kto s čím pomôže“ (nová funkcia). */
+  :root {
+    --ink: #3a3350; --muted: #5d5768; --brand: #5f4fb1; --line: rgba(91, 76, 132, .10);
+    --page: #f4eff4; --card: #fff; --soft: #f6f0ff; --mama-bg: #fdecf1; --mama: #a24766; --check: #c9bff0; --track: #efe9f6;
+    --sh: 0 1px 2px rgba(58, 51, 80, .05), 0 6px 18px rgba(58, 51, 80, .06);
+    --font: Montserrat, "Segoe UI", system-ui, sans-serif;
+  }
+  .night {
+    --ink: #ebe6f5; --muted: #bfb9cf; --brand: #c6bcff; --line: rgba(224, 216, 255, .10);
+    --page: #0b0e18; --card: #20263a; --soft: #2a3049; --mama-bg: #3a2a3a; --mama: #ffc4d6; --check: #6b5ca6; --track: #262d3f;
+    --sh: 0 1px 2px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f2fb; color: #3a3350; font: 400 15px/22px var(--font); }
+  svg.ph { width: 22px; height: 22px; fill: currentColor; flex: none; display: block; overflow: visible; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font: 600 24px/30px var(--font); margin: 0 0 6px; }
+  h2.board { font: 600 18px/24px var(--font); margin: 32px 0 12px; }
+  .note { color: #5d5768; font-size: 14px; line-height: 20px; max-width: 920px; margin: 6px 0; }
+  .boardcard { background: #fff; border-radius: 22px; box-shadow: inset 0 0 0 1px rgba(117, 96, 181, .14); padding: 16px 20px; margin-top: 14px; max-width: 920px; }
+  .boardcard ul { margin: 6px 0 0; padding-left: 20px; } .boardcard li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+  td, th { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(117, 96, 181, .14); vertical-align: top; }
+  th { font-weight: 600; } tr.new td { background: #fdecf1; }
+  .toolbar { display: flex; gap: 10px; margin: 18px 0 0; }
+  .toolbar button { font: 600 15px/20px var(--font); color: #5f4fb1; background: #fff; border: 0; border-radius: 999px; padding: 12px 18px;
+    box-shadow: inset 0 0 0 1px rgba(117, 96, 181, .2); cursor: pointer; min-height: 44px; }
+  .toolbar button[aria-pressed="true"] { background: #5f4fb1; color: #fff; }
+  .phones { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 18px; }
+  .phone-wrap { width: 375px; }
+  .phone-wrap > b { display: block; margin: 0 4px 8px; font-weight: 600; }
+  .phone-wrap > p { margin: 10px 4px 0; color: #5d5768; font-size: 14px; line-height: 20px; }
+
+  /* ——— telefón 375 px ——— */
+  .scr { position: relative; width: 375px; height: 667px; background: var(--page); color: var(--ink); border-radius: 34px;
+    box-shadow: 0 18px 44px rgba(72, 55, 120, .14), inset 0 0 0 1px rgba(117, 96, 181, .14); overflow: hidden; display: flex; flex-direction: column; }
+  .scroll { flex: 1; overflow-y: auto; }
+  .whead { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; height: 68px; padding: 0 14px; background: var(--page); }
+  .whead h3 { flex: 1; margin: 0; font: 600 18px/24px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ibtn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--card); color: var(--brand);
+    box-shadow: var(--sh); border: 0; flex: none; }
+  .ibtn svg.ph { width: 20px; height: 20px; }
+  .body { padding: 4px 16px 20px; }
+  .label { display: flex; justify-content: space-between; margin: 18px 4px 8px; color: var(--muted); font: 400 14px/20px var(--font); }
+  .card { background: var(--card); border-radius: 22px; box-shadow: var(--sh), inset 0 0 0 1px var(--line); }
+  .sq { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--mama-bg); color: var(--mama); flex: none; }
+  .sq svg.ph { width: 22px; height: 22px; }
+  .muted { color: var(--muted); font: 400 14px/20px var(--font); }
+  .link { color: var(--brand); font: 600 15px/20px var(--font); }
+
+  /* hlavička oblasti (ako dnes) */
+  .areahead { display: flex; align-items: center; gap: 14px; padding: 16px; }
+  .areahead .sq { width: 52px; height: 52px; border-radius: 15px; }
+  .areahead .t { flex: 1; font: 600 18px/24px var(--font); }
+  .bar { height: 6px; border-radius: 6px; background: var(--track); margin: 0 16px 16px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--mama); border-radius: 6px; }
+
+  /* karta Prvé dni doma */
+  .first { padding: 16px; margin-top: 12px; }
+  .first h4 { margin: 0 0 4px; font: 600 18px/24px var(--font); }
+  .first p { margin: 0; }
+  .first details { margin-top: 10px; }
+  .first summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+  .first summary::-webkit-details-marker { display: none; }
+  .first summary svg.ph { width: 16px; height: 16px; transition: transform .15s; }
+  .first details[open] summary svg.ph { transform: rotate(90deg); }
+  .first ul { margin: 2px 0 8px; padding-left: 20px; } .first li { margin: 6px 0; }
+  .src { color: var(--muted); font: 400 14px/20px var(--font); }
+
+  /* riadky so zaškrtnutím (ako dnes) */
+  .crow { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 14px; margin-top: 8px; }
+  .box { width: 30px; height: 30px; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--check); background: var(--soft); flex: none; }
+  .crow .tx { flex: 1; } .crow small { display: block; color: var(--muted); font: 400 14px/20px var(--font); }
+
+  /* B: kto s čím pomôže */
+  .hrow { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; width: 100%; border: 0; background: transparent;
+    color: inherit; font: 400 15px/22px var(--font); text-align: left; cursor: pointer; }
+  .hrow + .hrow { border-top: 1px solid var(--line); }
+  .hrow .tx { flex: 1; min-width: 0; }
+  .who { font: 400 14px/20px var(--font); padding: 5px 12px; border-radius: 999px; background: var(--soft); color: var(--ink); white-space: nowrap; }
+  .night .who { background: #353c58; }
+  .who.empty { background: transparent; color: var(--brand); font: 600 15px/20px var(--font); padding: 5px 0; }
+  .fine { margin: 10px 4px 0; }
+
+  /* lišta (len naznačená) */
+  .tabbar { height: 74px; background: var(--card); border-radius: 26px 26px 0 0; box-shadow: 0 -4px 18px rgba(58, 51, 80, .06); display: grid;
+    grid-template-columns: repeat(4, 1fr); align-items: center; text-align: center; font: 400 14px/16px var(--font); color: var(--muted); flex: none; }
+  .tabbar span.on { color: var(--brand); }
+  .tabbar svg.ph { margin: 0 auto 4px; width: 24px; height: 24px; }
+
+  /* Príprava – dlaždice (ako dnes) */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { padding: 16px; min-height: 150px; } .tile .sq { margin-bottom: 14px; }
+  .tile b { display: block; font-weight: 400; } .tile.wide { grid-column: span 2; min-height: 0; }
+  .tile.hl { box-shadow: var(--sh), inset 0 0 0 2px var(--mama); }
+
+  /* domov – riadok Dnes stačí jedno */
+  .today { display: flex; align-items: center; gap: 10px; padding: 14px 16px; margin: 12px 0 0; }
+  .today .tx { flex: 1; } .today strong { display: block; font: 600 18px/24px var(--font); }
+
+  /* okno výberu (B) */
+  .sheet-bg { position: absolute; inset: 0; background: rgba(20, 16, 32, .35); display: none; align-items: flex-end; z-index: 5; }
+  .sheet-bg.on { display: flex; }
+  .sheet { width: 100%; background: var(--page); border-radius: 25px 25px 0 0; padding: 8px 16px 22px; }
+  .sheet .whead { padding: 0; background: transparent; position: static; }
+  .opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 14px; border: 0; background: transparent;
+    color: inherit; font: 400 15px/22px var(--font); text-align: left; cursor: pointer; }
+  .opt + .opt { border-top: 1px solid var(--line); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-chevronRight" viewBox="0 0 256 256"><path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' d='M96,48L176,128L96,208'/></symbol>
+<symbol id="i-chevronLeft" viewBox="0 0 256 256"><path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' d='M160,48L80,128L160,208'/></symbol>
+<symbol id="i-search" viewBox="0 0 256 256"><path d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/></symbol>
+<symbol id="i-close" viewBox="0 0 256 256"><path fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' d='M60,60L196,196M196,60L60,196'/></symbol>
+<symbol id="i-hospital" viewBox="0 0 256 256"><path d='M248,208h-8V128a16,16,0,0,0-16-16H168V48a16,16,0,0,0-16-16H56A16,16,0,0,0,40,48V208H32a8,8,0,0,0,0,16H248a8,8,0,0,0,0-16Zm-24-80v80H168V128ZM56,48h96V208H136V160a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48H56Zm64,160H88V168h32ZM72,96a8,8,0,0,1,8-8H96V72a8,8,0,0,1,16,0V88h16a8,8,0,0,1,0,16H112v16a8,8,0,0,1-16,0V104H80A8,8,0,0,1,72,96Z'/></symbol>
+<symbol id="i-bag" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M56,96H200L222,200A18,18,0,0,1,204,222H52A18,18,0,0,1,34,200Z'/><path d='M80,96V84a48,48,0,0,1,96,0V96'/></g><path d='M128,190c-5,0-36-19-36-40a18,18,0,0,1,36-7a18,18,0,0,1,36,7c0,21-31,40-36,40Z'/></symbol>
+<symbol id="i-home" viewBox="0 0 256 256"><path d='M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H48V120l80-80,80,80Z'/></symbol>
+<symbol id="i-document" viewBox="0 0 256 256"><g fill='none' stroke='currentColor' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'><path d='M150,28H66A10,10,0,0,0,56,38V218a10,10,0,0,0,10,10H190a10,10,0,0,0,10-10V78Z'/><path d='M150,28V78h50'/><path d='M92,130h72M92,170h72'/></g></symbol>
+<symbol id="i-family" viewBox="0 0 256 256"><path d='M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z'/></symbol>
+<symbol id="i-baby" viewBox="0 0 256 256"><path d='M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.46,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z'/></symbol>
+<symbol id="i-mama" viewBox="0 0 256 256"><path d='M245.83,121.63a15.53,15.53,0,0,0-9.52-7.33,73.51,73.51,0,0,0-22.17-2.22c4-19.85,1-35.55-2.06-44.86a16.15,16.15,0,0,0-18.79-10.88,85.53,85.53,0,0,0-28.55,12.12,94.58,94.58,0,0,0-27.11-33.25,16.05,16.05,0,0,0-19.26,0A94.48,94.48,0,0,0,91.26,68.46,85.53,85.53,0,0,0,62.71,56.34,16.15,16.15,0,0,0,43.92,67.22c-3,9.31-6,25-2.06,44.86a73.51,73.51,0,0,0-22.17,2.22,15.53,15.53,0,0,0-9.52,7.33,16,16,0,0,0-1.6,12.27c3.39,12.57,13.8,36.48,45.33,55.32S113.13,208,128.05,208s42.67,0,74-18.78c31.53-18.84,41.94-42.75,45.33-55.32A16,16,0,0,0,245.83,121.63ZM59.14,72.14a.2.2,0,0,1,.23-.15A70.43,70.43,0,0,1,85.18,83.66,118.65,118.65,0,0,0,80,119.17c0,18.74,3.77,34,9.11,46.28A123.59,123.59,0,0,1,69.57,140C51.55,108.62,55.3,84,59.14,72.14Zm3,103.35C35.47,159.57,26.82,140.05,24,129.7a59.82,59.82,0,0,1,22.5-1.17,129.08,129.08,0,0,0,9.15,19.41,142.28,142.28,0,0,0,34,39.56A114.92,114.92,0,0,1,62.1,175.49ZM128,190.4c-9.33-6.94-32-28.23-32-71.23C96,76.7,118.38,55.24,128,48c9.62,7.26,32,28.72,32,71.19C160,162.17,137.33,183.46,128,190.4ZM170.82,83.66A70.43,70.43,0,0,1,196.63,72a.2.2,0,0,1,.23.15C200.7,84,204.45,108.62,186.43,140a123.32,123.32,0,0,1-19.54,25.48c5.34-12.26,9.11-27.54,9.11-46.28A118.65,118.65,0,0,0,170.82,83.66ZM232,129.72c-2.77,10.25-11.4,29.81-38.09,45.77a114.92,114.92,0,0,1-27.55,12,142.28,142.28,0,0,0,34-39.56,129.08,129.08,0,0,0,9.15-19.41A59.69,59.69,0,0,1,232,129.71Z'/></symbol>
+<symbol id="i-travel" viewBox="0 0 256 256"><path d='M104,88v96a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Zm24-8a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V88A8,8,0,0,0,128,80Zm32,0a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V88A8,8,0,0,0,160,80Zm48-16V208a16,16,0,0,1-16,16H176v16a8,8,0,0,1-16,0V224H96v16a8,8,0,0,1-16,0V224H64a16,16,0,0,1-16-16V64A16,16,0,0,1,64,48H88V24A24,24,0,0,1,112,0h32a24,24,0,0,1,24,24V48h24A16,16,0,0,1,208,64ZM104,48h48V24a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8Zm88,160V64H64V208H192Z'/></symbol>
+<symbol id="i-shopping" viewBox="0 0 256 256"><path d='M230.14,58.87A8,8,0,0,0,224,56H62.68L56.6,22.57A8,8,0,0,0,48.73,16H24a8,8,0,0,0,0,16h18L67.56,172.29a24,24,0,0,0,5.33,11.27,28,28,0,1,0,44.4,8.44h45.42A27.75,27.75,0,0,0,160,204a28,28,0,1,0,28-28H91.17a8,8,0,0,1-7.87-6.57L80.13,152h116a24,24,0,0,0,23.61-19.71l12.16-66.86A8,8,0,0,0,230.14,58.87ZM104,204a12,12,0,1,1-12-12A12,12,0,0,1,104,204Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,200,204Zm4-74.57A8,8,0,0,1,196.1,136H77.22L65.59,72H214.41Z'/></symbol>
+<symbol id="i-meal" viewBox="0 0 256 256"><path d='M88,48V16a8,8,0,0,1,16,0V48a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,128,56Zm32,0a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,160,56Zm92.8,46.4L224,124v60a32,32,0,0,1-32,32H64a32,32,0,0,1-32-32V124L3.2,102.4a8,8,0,0,1,9.6-12.8L32,104V80a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8v24l19.2-14.4a8,8,0,0,1,9.6,12.8ZM208,88H48v96a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16Z'/></symbol>
+<symbol id="i-couch" viewBox="0 0 256 256"><path d='M240,106.17V72a16,16,0,0,0-16-16H32A16,16,0,0,0,16,72v34.17A16,16,0,0,0,8,120v48a16,16,0,0,0,16,16h8v16a8,8,0,0,0,16,0V184H208v16a8,8,0,0,0,16,0V184h8a16,16,0,0,0,16-16V120A16,16,0,0,0,240,106.17ZM224,104h-8a16,16,0,0,0-16,16v16H136V72h88ZM120,72v64H56V120a16,16,0,0,0-16-16H32V72Zm112,96H24V120H40v24a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V120h16Z'/></symbol>
+<symbol id="i-handshake" viewBox="0 0 256 256"><path d='M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z'/></symbol>
+<symbol id="i-user" viewBox="0 0 256 256"><path d='M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z'/></symbol>
+<symbol id="i-minus" viewBox="0 0 256 256"><path d='M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z'/></symbol>
+</svg>
+<div class="wrap">
+  <h1>Prvé dni doma – prototyp na schválenie</h1>
+  <p class="note">Samo 28. 12.: prvé dni doma patria pred pôrod, aby ste prišli z pôrodnice domov pripravení – načas, aj s rozdelením úloh.
+    Appka to dnes má rozhádzané (Príprava → Doma = výbava, Doklady → „Dohodnúť pomoc po návrate domov“, úloha „Dohodni s blízkymi prvé dni doma“
+    až od 35. týždňa). Návrh to dá na <b>jedno miesto: Príprava na pôrod → Doma</b>, navrchu karta „Prvé dni doma“.</p>
+
+  <div class="boardcard">
+    <b>Kedy sa to ukáže na domove</b> (jedna vec na deň – logika „Dnes stačí jedno“ sa nemení)
+    <table>
+      <tr><th>Týždeň</th><th>Úloha na domove</th><th>Zmena</th></tr>
+      <tr><td>20.–36.</td><td>Vyber si pôrodnicu</td><td>bez zmeny</td></tr>
+      <tr><td>od 28.</td><td>Vyber pediatra ešte pred pôrodom · Priprav miesto na spanie bábätka</td><td>bez zmeny</td></tr>
+      <tr class="new"><td>od 32.</td><td><b>Priprav sa na prvé dni doma</b> → otvorí Príprava → Doma</td><td>nová podoba úlohy „Dohodni s blízkymi prvé dni doma“ (bola od 35.); prednosť pred zásobami – pomoc treba dohodnúť s ľuďmi skôr</td></tr>
+      <tr><td>od 32.</td><td>Priprav prvé zásoby</td><td>bez zmeny</td></tr>
+      <tr><td>od 34.</td><td>Zbaľ tašku do pôrodnice</td><td>bez zmeny</td></tr>
+      <tr><td>od 37.</td><td>Bábätko je na svete?</td><td>bez zmeny</td></tr>
+      <tr><td>po pôrode</td><td>Ozvi sa pediatrovi po návrate domov · Zapisuj kŕmenie a plienky</td><td>bez zmeny</td></tr>
+    </table>
+    <p class="note">32. týždeň = pred taškou (34.), aby sa veci rozložili a ostal čas dohodnúť pomoc. Je to načasovanie appky, nie zdravotné tvrdenie.
+      Pri zapracovaní testy: neskorý príchod do appky (4.10.1) a pôrod pred 37. týždňom – úloha nesmie zmiznúť bez šance si ju vziať.</p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="Režim">
+    <button type="button" id="day" aria-pressed="true">Deň</button>
+    <button type="button" id="night" aria-pressed="false">Noc</button>
+  </div>
+
+  <h2 class="board">1 · Domov a Príprava na pôrod</h2>
+  <div class="phones">
+    <div class="phone-wrap">
+      <b>Domov od 32. týždňa (spodok obrazovky)</b>
+      <div class="scr" style="height:auto">
+        <div class="body" style="padding:16px">
+          <div class="card today"><div class="tx"><span class="muted">Dnes stačí jedno</span><strong>Priprav sa na prvé dni doma</strong></div>
+            <span class="chev"><svg class="ph"><use href="#i-chevronRight"/></svg></span></div>
+        </div>
+      </div>
+      <p>Ťuk otvorí Príprava na pôrod → Doma. Úloha sa odfajkne, keď je hotová pomoc (A: zaškrtnutá, B: aspoň jedna vec s menom).</p>
+    </div>
+
+    <div class="phone-wrap">
+      <b>Príprava na pôrod</b>
+      <div class="scr">
+        <div class="scroll">
+          <div class="whead"><button class="ibtn" aria-label="Späť"><svg class="ph"><use href="#i-chevronLeft"/></svg></button><h3>Príprava na pôrod</h3>
+            <button class="ibtn" aria-label="Hľadať"><svg class="ph"><use href="#i-search"/></svg></button><button class="ibtn" aria-label="Zavrieť"><svg class="ph"><use href="#i-close"/></svg></button></div>
+          <div class="body">
+            <p class="muted" style="margin:8px 4px 12px">Čo chceš pripraviť?</p>
+            <div class="tiles">
+              <div class="card tile"><span class="sq"><svg class="ph"><use href="#i-hospital"/></svg></span><b>Pôrodnica</b><span class="muted">Kontakt a vlastné pokyny.</span></div>
+              <div class="card tile"><span class="sq"><svg class="ph"><use href="#i-bag"/></svg></span><b>Taška</b><span class="muted">Mama · bábätko · odchod.</span></div>
+              <div class="card tile hl"><span class="sq"><svg class="ph"><use href="#i-home"/></svg></span><b>Doma</b><span class="muted">Prvé dni · pomoc · výbava.</span></div>
+              <div class="card tile"><span class="sq"><svg class="ph"><use href="#i-document"/></svg></span><b>Doklady</b><span class="muted">Pediater · poisťovňa.</span></div>
+              <div class="card tile wide"><span class="sq"><svg class="ph"><use href="#i-family"/></svg></span><b>Podpora pre mamu</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar"><span><svg class="ph"><use href="#i-home"/></svg>Domov</span><span><svg class="ph"><use href="#i-baby"/></svg>Bábätko</span><span class="on"><svg class="ph"><use href="#i-mama"/></svg>Mama</span><span><svg class="ph"><use href="#i-family"/></svg>Rodina</span></div>
+      </div>
+      <p>Mení sa len popis dlaždíc: Doma „Prvé dni · pomoc · výbava.“ (dnes „Spánok · prebaľovanie · cesta.“), Doklady bez „pomoc“ – pomoc sa presunie do Doma.</p>
+    </div>
+  </div>
+
+  <h2 class="board">2 · Príprava → Doma: dva varianty</h2>
+  <div class="phones">
+    <div class="phone-wrap">
+      <b>Variant A – len odškrtnúť (bez novej funkcie)</b>
+      <div class="scr">
+        <div class="scroll">
+          <div class="whead"><button class="ibtn" aria-label="Späť"><svg class="ph"><use href="#i-chevronLeft"/></svg></button><h3>Príprava na pôrod</h3>
+            <button class="ibtn" aria-label="Hľadať"><svg class="ph"><use href="#i-search"/></svg></button><button class="ibtn" aria-label="Zavrieť"><svg class="ph"><use href="#i-close"/></svg></button></div>
+          <div class="body">
+            <div class="card"><div class="areahead"><span class="sq"><svg class="ph"><use href="#i-home"/></svg></span><span class="t">Doma</span><span class="muted">0 z 34</span></div><div class="bar"><i></i></div></div>
+            <div class="card first"><h4>Prvé dni doma</h4><p>Doma bude veľa nového. Čo zvykne prísť a&nbsp;čo sa dá pripraviť ešte pred pôrodom.</p>
+<details><summary class="link">Čo sa zmení <svg class="ph"><use href="#i-chevronRight"/></svg></summary>
+<ul><li>NHS uvádza, že dojčené bábätko môže v&nbsp;prvých dňoch chcieť piť veľmi často – aj každú 1 až 3&nbsp;hodiny. Každé bábätko je iné.</li>
+<li>Každé bábätko má vlastný rytmus spánku a&nbsp;bdenia (NHS).</li>
+<li>Prihlásenie dieťaťa k&nbsp;pediatrovi – ideálne do troch dní od prepustenia z&nbsp;pôrodnice.</li></ul>
+<span class="src">Zdroj: NHS, slovensko.sk · overené 28. 12. 2026 ↗</span></details></div>
+            <div class="label"><span>Kto s čím pomôže</span><span>0 z 5</span></div>
+            <div class="card"><div class="hrow"><span class="box"></span><span class="tx">Cesta z pôrodnice</span></div><div class="hrow"><span class="box"></span><span class="tx">Nákup</span></div><div class="hrow"><span class="box"></span><span class="tx">Varenie</span></div><div class="hrow"><span class="box"></span><span class="tx">Domácnosť a pranie</span></div><div class="hrow"><span class="box"></span><span class="tx">Návštevy</span></div></div>
+            <p class="muted fine">Odškrtni, keď je dohodnuté.</p>
+            <div class="label"><span>Spánok</span><span>0 z 5</span></div>
+<div class="card crow"><span class="box"></span><span class="tx">Postieľka alebo prenosná postieľka</span></div>
+<div class="card crow"><span class="box"></span><span class="tx">Nepremokavý chránič matraca</span></div>
+<p class="muted fine">… ďalej výbava ako dnes (Prebaľovanie, Oblečenie, Von a&nbsp;na cesty) – to je odpoveď na „čo treba mať“, nič nové.</p>
+<p class="muted fine">Guguboo informuje, neradí – pri otázkach o&nbsp;zdraví ti najlepšie pomôže tvoj lekár.</p>
+          </div>
+        </div>
+        <div class="tabbar"><span><svg class="ph"><use href="#i-home"/></svg>Domov</span><span><svg class="ph"><use href="#i-baby"/></svg>Bábätko</span><span class="on"><svg class="ph"><use href="#i-mama"/></svg>Mama</span><span><svg class="ph"><use href="#i-family"/></svg>Rodina</span></div>
+      </div>
+      <p>Rovnaké riadky ako B, len sa odškrtnú ako ostatné veci v Príprave (žiadne okno ani mená). Riadok „Dohodnúť pomoc po návrate domov“
+        z Dokladov sa nahradí týmito piatimi. Cena: malá (text so zdrojmi, 5 položiek zoznamu, nová podoba úlohy, testy).</p>
+    </div>
+
+    <div class="phone-wrap">
+      <b>Variant B – navyše „Kto s čím pomôže“</b>
+      <div class="scr" id="phoneB">
+        <div class="scroll">
+          <div class="whead"><button class="ibtn" aria-label="Späť"><svg class="ph"><use href="#i-chevronLeft"/></svg></button><h3>Príprava na pôrod</h3>
+            <button class="ibtn" aria-label="Hľadať"><svg class="ph"><use href="#i-search"/></svg></button><button class="ibtn" aria-label="Zavrieť"><svg class="ph"><use href="#i-close"/></svg></button></div>
+          <div class="body">
+            <div class="card"><div class="areahead"><span class="sq"><svg class="ph"><use href="#i-home"/></svg></span><span class="t">Doma</span><span class="muted">2 z 34</span></div><div class="bar"><i style="width:6%"></i></div></div>
+            <div class="card first"><h4>Prvé dni doma</h4><p>Doma bude veľa nového. Čo zvykne prísť a&nbsp;čo sa dá pripraviť ešte pred pôrodom.</p>
+<details><summary class="link">Čo sa zmení <svg class="ph"><use href="#i-chevronRight"/></svg></summary>
+<ul><li>NHS uvádza, že dojčené bábätko môže v&nbsp;prvých dňoch chcieť piť veľmi často – aj každú 1 až 3&nbsp;hodiny. Každé bábätko je iné.</li>
+<li>Každé bábätko má vlastný rytmus spánku a&nbsp;bdenia (NHS).</li>
+<li>Prihlásenie dieťaťa k&nbsp;pediatrovi – ideálne do troch dní od prepustenia z&nbsp;pôrodnice.</li></ul>
+<span class="src">Zdroj: NHS, slovensko.sk · overené 28. 12. 2026 ↗</span></details></div>
+            <div class="label"><span>Kto s čím pomôže</span><span id="cnt">2 z 5</span></div>
+            <div class="card" id="helpers">
+              <button class="hrow" type="button" data-what="s cestou z pôrodnice"><span class="sq"><svg class="ph"><use href="#i-travel"/></svg></span><span class="tx">Cesta z pôrodnice</span><span class="who">Tomáš</span></button>
+              <button class="hrow" type="button" data-what="s nákupom"><span class="sq"><svg class="ph"><use href="#i-shopping"/></svg></span><span class="tx">Nákup</span><span class="who">Tomáš</span></button>
+              <button class="hrow" type="button" data-what="s varením"><span class="sq"><svg class="ph"><use href="#i-meal"/></svg></span><span class="tx">Varenie</span><span class="who empty">Kto?</span></button>
+              <button class="hrow" type="button" data-what="s domácnosťou a praním"><span class="sq"><svg class="ph"><use href="#i-couch"/></svg></span><span class="tx">Domácnosť a pranie</span><span class="who empty">Kto?</span></button>
+              <button class="hrow" type="button" data-what="s návštevami"><span class="sq"><svg class="ph"><use href="#i-handshake"/></svg></span><span class="tx">Návštevy</span><span class="who empty">Kto?</span></button>
+            </div>
+            <p class="muted fine">Mená sú len v tomto telefóne. Ťukni na riadok a vyber, kto pomôže.</p>
+            <div class="label"><span>Spánok</span><span>0 z 5</span></div>
+<div class="card crow"><span class="box"></span><span class="tx">Postieľka alebo prenosná postieľka</span></div>
+<div class="card crow"><span class="box"></span><span class="tx">Nepremokavý chránič matraca</span></div>
+<p class="muted fine">… ďalej výbava ako dnes (Prebaľovanie, Oblečenie, Von a&nbsp;na cesty) – to je odpoveď na „čo treba mať“, nič nové.</p>
+<p class="muted fine">Guguboo informuje, neradí – pri otázkach o&nbsp;zdraví ti najlepšie pomôže tvoj lekár.</p>
+          </div>
+        </div>
+        <div class="tabbar"><span><svg class="ph"><use href="#i-home"/></svg>Domov</span><span><svg class="ph"><use href="#i-baby"/></svg>Bábätko</span><span class="on"><svg class="ph"><use href="#i-mama"/></svg>Mama</span><span><svg class="ph"><use href="#i-family"/></svg>Rodina</span></div>
+        <div class="sheet-bg" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+          <div class="sheet">
+            <div class="whead"><h3 id="sheetT" tabindex="-1">Kto pomôže s nákupom?</h3><button class="ibtn" type="button" id="sheetX" aria-label="Zavrieť"><svg class="ph"><use href="#i-close"/></svg></button></div>
+            <div class="card">
+              <button class="opt" type="button" data-who="Ja"><span class="sq"><svg class="ph"><use href="#i-user"/></svg></span>Ja</button>
+              <button class="opt" type="button" data-who="Tomáš"><span class="sq"><svg class="ph"><use href="#i-family"/></svg></span>Tomáš</button>
+              <button class="opt" type="button" data-who="Babka"><span class="sq"><svg class="ph"><use href="#i-family"/></svg></span>Babka</button>
+              <button class="opt" type="button" data-who=""><span class="sq"><svg class="ph"><use href="#i-minus"/></svg></span>Zatiaľ nikto</button>
+            </div>
+            <p class="muted fine">Mená z Profilov rodiny. Iné meno pridáš v Profiloch rodiny.</p>
+          </div>
+        </div>
+      </div>
+      <p>Skúšateľné: ťukni na riadok. Riziká: je to nová funkcia (Samo 21. 12.: „žiadne nové funkcie“); bez zdieľania s partnerom
+        sú mená len poznámka v jednom telefóne – skutočné delegovanie príde až so zdieľaním. Cena: väčšia (okno výberu, uloženie, záloha, testy).</p>
+    </div>
+  </div>
+
+  <h2 class="board">Zdroje viet v karte „Prvé dni doma“ (pozreté 28. 12. 2026)</h2>
+  <div class="boardcard">
+    <ul>
+      <li>NHS – Breastfeeding: the first few days (page last reviewed 14 September 2026): „In the first week, your baby may want to feed very often. It could be every 1 to 3 hours in the first few days.“</li>
+      <li>NHS – Helping your baby to sleep (page last reviewed 28 January 2025): „Your baby will have their own pattern of waking and sleeping… It's also unlikely to fit in with your need for sleep.“</li>
+      <li>slovensko.sk – sprievodca narodením (už v appke, content/evidence/sk/sk-narodenie-sprievodca.txt): prihlásenie k pediatrovi do troch dní od prepustenia z pôrodnice.</li>
+    </ul>
+    <p class="note">Pred zapracovaním skontroluje znenie kontrolór obsahu (pravidlo „informujeme, neradíme“). Do appky by išli 3 vety – nie rady o pupku, kúpaní či plači. Veta o pediatrovi je rovnaká ako v Pláne (life-admin-sk.js).</p>
+  </div>
+</div>
+<script>
+  const setMode = night => { document.querySelectorAll(".scr").forEach(s => s.classList.toggle("night", night));
+    document.getElementById("day").setAttribute("aria-pressed", String(!night)); document.getElementById("night").setAttribute("aria-pressed", String(night)); };
+  document.getElementById("day").onclick = () => setMode(false);
+  document.getElementById("night").onclick = () => setMode(true);
+  let current = null;
+  const sheet = document.getElementById("sheet");
+  const close = () => { sheet.classList.remove("on"); current?.focus(); };
+  document.querySelectorAll("#helpers .hrow").forEach(b => b.onclick = () => {
+    current = b; document.getElementById("sheetT").textContent = "Kto pomôže " + b.dataset.what + "?";
+    sheet.classList.add("on"); document.getElementById("sheetT").focus();
+  });
+  document.querySelectorAll(".opt").forEach(o => o.onclick = () => {
+    const w = current.querySelector(".who"); w.textContent = o.dataset.who || "Kto?"; w.classList.toggle("empty", !o.dataset.who);
+    document.getElementById("cnt").textContent = document.querySelectorAll("#helpers .who:not(.empty)").length + " z 5"; close();
+  });
+  document.getElementById("sheetX").onclick = close;
+  sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("on")) close(); });
+</script>
+</body>
+</html>
