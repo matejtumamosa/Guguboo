@@ -21,7 +21,13 @@
 
   // Beta V2: rovnako ako hlavný stav len na čas otvorenej karty (sessionStorage).
   // Master 2.6: zašifrovaný denník sa ukladá natrvalo v telefóne ako hlavný stav (odomknutie ostáva len na čas karty).
-  const betaStorage = window.localStorage;
+  // Master 4.10.2 (kontrola webu 28. 12., S1): v ukážke (?ukazka=) denník len v pamäti – web sľubuje „nič sa neuloží“ a ukážka
+  // na guguboo.com zdieľa úložisko s appkou na ploche (Android, počítač), nesmie vidieť ani prepísať skutočný denník.
+  const isDemo = Boolean(window.__g2Demo) || /[?&]ukazka=/.test(location.search);
+  const demoMem = new Map();
+  const betaStorage = isDemo
+    ? { getItem: k => (demoMem.has(k) ? demoMem.get(k) : null), setItem: (k, v) => { demoMem.set(k, String(v)); }, removeItem: k => { demoMem.delete(k); } }
+    : window.localStorage;
   // Master 4.1 (Samo): potvrdenie cez vlastné okno Guguboo (G2Confirm v g2-windows.js); bez okna sa nič nevymaže.
   const askConfirm = opts => (window.G2Confirm ? window.G2Confirm.ask(opts) : Promise.resolve(false));
   const privateStore = {
