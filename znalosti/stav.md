@@ -12,8 +12,10 @@ _Naposledy aktualizované: 28. 12. 2026 (Claude – kontrola webu podľa 18 bodo
   - dočasne dať číslo jedného zo zakladateľov;
   - zriadiť lacnú SIM alebo VoIP číslo, rádovo pár eur mesačne (cena neoverená).
   Potom doplniť do `guguboo-master/sukromie.html` → Kto sme (na `v2` aj cez PR do `main`).
-- **Brevo:** zapnúť v účte anonymizáciu sledovania (Settings → Automations → Transactional emails → Tracking) – Samo alebo Matej; potom upraviť vetu
-  o Brevo v `sukromie.html` (časť 1).
+- **Brevo:** v účte zapnúť súhlas so sledovaním po kontaktoch – Settings → Contacts → Per-contact pixel tracking consent → **Yes**,
+  „Track contacts whose consent is unknown“ → **No** (návod Brevo, overené 28. 12.; platí aj pre transakčné e-maily cez API). Samo alebo Matej;
+  potom upraviť vetu o Brevo v `sukromie.html` (časť 1). Hlavička `X-Mailin-Track: 0` v `netlify/functions/_lib/spolocne.mjs` sa v dokumentácii
+  Brevo nenachádza – komentár pri nej je zavádzajúci.
 - **Google Workspace (Matej):** overiť v Admin konzole prijaté podmienky spracúvania údajov (Cloud Data Processing Addendum).
 - **Ochrana súkromia v3** – návrh, pred širším spustením ju pozrie právnik.
 - **Na Samov súhlas čakajú PR do `main`:** #46 (Master 4.10.2 – ukážka na webe nič neukladá ani neodosiela), #47 (údaje o prevádzkovateľovi,
