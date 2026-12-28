@@ -42,6 +42,8 @@
   const isInline = value => typeof value === "string" && value.length > 64 && MEDIA_RE.test(value.slice(0, 120));
   const newId = () => "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   const appState = () => (typeof state !== "undefined" && state && typeof state === "object" ? state : null);
+  // Master 4.10.2 (kontrola webu 28. 12., N2): ukážka (?ukazka=) databázu fotiek neotvára ani nemaže – fotky ostanú v pamäti.
+  const isDemo = () => Boolean(window.__g2Demo) || /[?&]ukazka=/.test(location.search);
 
   // ——— Databáza ———
   function open() {
@@ -50,7 +52,7 @@
       let done = false;
       const finish = db => { if (done) return; done = true; enabled = !!db; resolve(db); };
       try {
-        if (!window.indexedDB) return finish(null);
+        if (!window.indexedDB || isDemo()) return finish(null);
         const request = window.indexedDB.open(DB_NAME, 1);
         request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains(STORE)) request.result.createObjectStore(STORE, { keyPath: "id" }); };
         request.onsuccess = () => {
@@ -290,7 +292,7 @@
     const db = await (dbPromise || Promise.resolve(null));
     try { db?.close(); } catch (_) { /* nič */ }
     dbPromise = null;
-    if (!window.indexedDB) return true;
+    if (!window.indexedDB || isDemo()) return true;
     return new Promise(resolve => {
       try {
         const request = window.indexedDB.deleteDatabase(DB_NAME);

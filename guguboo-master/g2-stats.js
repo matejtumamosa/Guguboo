@@ -17,9 +17,11 @@
   const site = () => String(cfg().umami || "").trim();
   const host = () => String(cfg().host || "https://gateway.umami.is").replace(/\/+$/, "");
   const testing = () => window.__g2StatsTest === true;
+  // Master 4.10.2 (kontrola webu 28. 12.): v ukážke voľba len v pamäti, do telefónu sa nič nezapíše.
+  let demoValue = null;
   const store = {
-    get() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (_) { return null; } },
-    set(value) { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (_) { /* nič */ } }
+    get() { if (demo) return demoValue; try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (_) { return null; } },
+    set(value) { if (demo) { demoValue = value; return; } try { localStorage.setItem(KEY, JSON.stringify(value)); } catch (_) { /* nič */ } }
   };
   // Zapnuté = je ID webu a nie je to ukážka, test ani počítač vývojára.
   const configured = () => Boolean(site()) && (testing() || (!demo && !local && !window.__g2NoGate));

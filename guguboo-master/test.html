@@ -2782,6 +2782,42 @@
       }
     },
     {
+      // Master 4.10.2 (kontrola webu 28. 12., S1, N2, N3): ukážka na guguboo.com (app.html?ukazka=) nič nezapíše do telefónu – súkromný denník
+      // a voľba počtov len v pamäti, databáza fotiek sa neotvorí ani nezmaže, o trvalé úložisko nežiada; „Daj nám vedieť“ v ukážke nič neodošle.
+      name: "Kontrola 4.10.2",
+      tests: {
+        "U1 (4.10.2): ukážka – denník, fotky, počty a trvalé úložisko nepracujú s úložiskom telefónu (kontrola kódu)": async () => {
+          const get = async name => (await fetch(name + "?t=" + Date.now(), { cache: "no-store" })).text();
+          const [ps, media, stats, html] = await Promise.all(["private-space.js", "g2-media.js", "g2-stats.js", "app.html"].map(get));
+          const out = [];
+          if (!/const isDemo = Boolean\(window\.__g2Demo\) \|\| \/\[\?&\]ukazka=\/\.test\(location\.search\);/.test(ps)) out.push("denník: chýba rozpoznanie ukážky");
+          if (!/const betaStorage = isDemo\s*\?/.test(ps)) out.push("denník: v ukážke nie je úložisko v pamäti");
+          if ((media.match(/if \(!window\.indexedDB \|\| isDemo\(\)\)/g) || []).length !== 2) out.push("fotky: poistka pri otvorení a mazaní databázy");
+          if (!/if \(demo\) \{ demoValue = value; return; \}/.test(stats)) out.push("počty: voľba v ukážke sa zapíše do telefónu");
+          if (!/if \(!g2Demo\) try \{ navigator\.storage\?\.persist\?\.\(\); \}/.test(html)) out.push("app.html: ukážka žiada trvalé úložisko");
+          eq(out, []);
+        },
+        "U2 (4.10.2): ukážka – „Daj nám vedieť“ nič neodošle a povie „Toto je ukážka – správa sa neodošle.“": async () => {
+          const app = await bootApp(seed("po"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, calls = [], real = win.fetch.bind(win);
+            win.fetch = async (url, opts = {}) => { if (opts.method !== "POST") return real(url, opts); calls.push(String(url)); return { ok: true, status: 200, text: async () => "" }; };
+            win.__g2Demo = "po"; // v testovacom rámci sa ?ukazka= neprenesie – ukážku zapne príznak z app.html
+            win.GugubooV2.openFeedback(); await sleep(400);
+            const form = doc.getElementById("v2FeedbackForm");
+            assert(form, "okno Daj nám vedieť sa neotvorilo");
+            doc.getElementById("v2FeedbackText").value = "Skúška z ukážky";
+            form.querySelector("[data-v2-feedback-send]").click(); await sleep(300);
+            eq(calls.length, 0, "ukážka odoslala správu");
+            const err = doc.getElementById("v2FeedbackError");
+            assert(isVisible(err) && err.textContent === "Toto je ukážka – správa sa neodošle.", "chýba veta o ukážke");
+            eq(doc.getElementById("v2FeedbackText").value, "Skúška z ukážky", "napísaná správa sa stratila");
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        }
+      }
+    },
+    {
       // Master 4.10 (Samo 21. 12.): „Dnes stačí jedno“ – jedna vec na deň, potom „Na dnes hotovo“; viac (najviac 3) len keď sa blížia termíny
       // (pred pôrodom do 37. t.); pri neskorom príchode s viacerými úlohami najprv „Označ, čo už máš vybavené“ (Plán). compute / GuguChat bez zmeny.
       name: "Kontrola 4.10",
