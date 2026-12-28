@@ -6,21 +6,21 @@ _Naposledy aktualizované: 28. 12. 2026 (Claude – kontrola webu podľa 18 bodo
 
 ## Otvorené úlohy
 
-- **Telefón na webe (Samo 28. 12.):** zákon č. 22/2004 Z. z. (§ 4 ods. 1 písm. c) chce e-mail aj telefón prevádzkovateľa; firma telefón zatiaľ nemá.
-  Vymyslené číslo nie (nepravdivý povinný údaj, môže patriť cudziemu človeku). Samo vyberie jednu možnosť:
-  - nechať telefón zatiaľ prázdny; riziko je malé, kým testujú len pozvané mamy;
-  - dočasne dať číslo jedného zo zakladateľov;
-  - zriadiť lacnú SIM alebo VoIP číslo, rádovo pár eur mesačne (cena neoverená).
-  Potom doplniť do `guguboo-master/sukromie.html` → Kto sme (na `v2` aj cez PR do `main`).
-- **Brevo:** v účte zapnúť súhlas so sledovaním po kontaktoch – Settings → Contacts → Per-contact pixel tracking consent → **Yes**,
-  „Track contacts whose consent is unknown“ → **No** (návod Brevo, overené 28. 12.; platí aj pre transakčné e-maily cez API). Samo alebo Matej;
-  potom upraviť vetu o Brevo v `sukromie.html` (časť 1). Hlavička `X-Mailin-Track: 0` v `netlify/functions/_lib/spolocne.mjs` sa v dokumentácii
-  Brevo nenachádza – komentár pri nej je zavádzajúci.
-- **Google Workspace (Matej):** overiť v Admin konzole prijaté podmienky spracúvania údajov (Cloud Data Processing Addendum).
-- **Ochrana súkromia v3** – návrh, pred širším spustením ju pozrie právnik.
+### Teraz
 - **Na Samov súhlas čakajú PR do `main`:** #46 (Master 4.10.2 – ukážka na webe nič neukladá ani neodosiela), #47 (údaje o prevádzkovateľovi,
   Ochrana súkromia v3, drobnosti z kontroly webu).
 - **Master 4.11 – Prvé dni doma** (variant A schválený 28. 12., `guguboo-master/prototyp-prve-dni.html`; podrobnosti v `rozhodnutia.md`).
+
+### Pred spustením testovania (nie teraz – Samo 28. 12.: nepreskakovať etapy)
+- **Pozývacie kódy bez Brevo** (Samo 28. 12.: „na naše testovanie Brevo určite netreba“): kódy pošleme ručne. Pred spustením upraviť
+  Ochranu súkromia (časť 1 opisuje automatický e-mail cez Brevo) a rozhodnúť, čo s funkciami v `netlify/functions/` (bez nastavení Brevo
+  e-maily neodošlú). Formulár „Zapojiť sa do testovania“ je na guguboo.com už viditeľný – prihláška sa uloží v Netlify Forms.
+- **Telefón na webe:** zákon č. 22/2004 Z. z. (§ 4 ods. 1 písm. c) chce e-mail aj telefón prevádzkovateľa; firma telefón zatiaľ nemá.
+  Vymyslené číslo nie (nepravdivý povinný údaj, môže patriť cudziemu človeku). Samo vyberie: nechať zatiaľ prázdny (riziko malé, kým testujú
+  len pozvané mamy) · dočasne číslo jedného zo zakladateľov · lacná SIM alebo VoIP číslo, rádovo pár eur mesačne (cena neoverená).
+  Potom doplniť do `guguboo-master/sukromie.html` → Kto sme.
+- **Google Workspace (Matej):** overiť v Admin konzole prijaté podmienky spracúvania údajov (Cloud Data Processing Addendum).
+- **Ochrana súkromia v3** – návrh, pred spustením ju pozrie právnik.
 
 ## Verzia
 

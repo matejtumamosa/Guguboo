@@ -3,6 +3,13 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-28 – Samo (Brevo na testovanie netreba; nepreskakovať etapy)
+- Samo: „na naše testovanie Brevo určite netreba“ – pozývacie kódy pošleme ručne. Brevo vzniklo v kóde 3. 12. (Master 4.6.5) a bolo zapísané
+  ako rozhodnutie Mateja a Sama; Samo o ňom nevedel. Účet Brevo podľa Mateja (5. 12.) nebol založený.
+- Samo: web na testovanie ešte nespúšťame a odosielanie nie je spracované – Claude nemá preskakovať etapy. Úlohy na spustenie testovania
+  (telefón, Brevo, Ochrana súkromia, právnik) sú v `stav.md` oddelene, teraz sa nerobia.
+- Kód v `netlify/functions/` ostáva bez zmeny (bez nastavení Brevo nič neodošle); čo s ním, sa rozhodne pred spustením testovania.
+
 ## 2026-12-28 – Samo (Web: údaje o prevádzkovateľovi, Ochrana súkromia v3 – návrh pre právnika)
 - Samo k nálezom kontroly webu: údaje o firme z FinStatu, Brevo pozrieť, súkromie navrhnúť (pozrie právnik), drobnosti urobiť.
 - **Ochrana súkromia → Kto sme** (§ 4 ods. 1 zákona č. 22/2004 Z. z., overené na slov-lex 28. 12.): doplnený zápis v Obchodnom registri
