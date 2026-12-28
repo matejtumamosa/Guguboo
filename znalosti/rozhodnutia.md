@@ -3,6 +3,20 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-28 – Samo (Web: údaje o prevádzkovateľovi, Ochrana súkromia v3 – návrh pre právnika)
+- Samo k nálezom kontroly webu: údaje o firme z FinStatu, Brevo pozrieť, súkromie navrhnúť (pozrie právnik), drobnosti urobiť.
+- **Ochrana súkromia → Kto sme** (§ 4 ods. 1 zákona č. 22/2004 Z. z., overené na slov-lex 28. 12.): doplnený zápis v Obchodnom registri
+  (FinStat 28. 12.) a orgán dozoru SOI (§ 7 zákona; adresa zo soi.sk 28. 12.). Pätička webu: odkaz „Údaje o prevádzkovateľovi“.
+- **Telefón zatiaľ nie.** Samo navrhol dočasne vymyslené číslo – Product Lead nesúhlasí: nepravdivý povinný údaj, číslo môže patriť cudziemu
+  človeku. Kým firma nemá číslo, chýba (riziko: § 4 ods. 1 písm. c). Rozhodne Samo.
+- **Brevo:** hlavička `X-Mailin-Track: 0` (`netlify/functions/_lib/spolocne.mjs`) nie je v dokumentácii Brevo; podľa Brevo sa sledovanie
+  pri transakčnom e-maile nedá vypnúť pri jednotlivej správe, len anonymizovať v nastaveniach účtu. Veta „Bez sledovania otvorení a kliknutí“
+  nahradená pravdivou. Neoverené: skutočné nastavenie účtu Brevo (pozrie Matej / Samo).
+- **Súkromie v3 (návrh, pred širším spustením právnik):** e-mailová korešpondencia (účel, základ, 12 mesiacov), základ pri počasí a záznamoch
+  servera Netlify, veta o automatizovanom rozhodovaní (čl. 22 GDPR). Drobnosti: licencia ikon Phosphor v kóde, `aria-live` pri chybách
+  formulára, plocha 44 px pre „Preskočiť na obsah“ a „Ako začať“.
+- Na `v2` (web.html, sukromie.html) a v PR do `main` (#47, čaká na Samov súhlas).
+
 ## 2026-12-28 – Samo (Prvé dni doma pred pôrodom – prototyp, variant A)
 - Samo: „prvé dni doma by mali byť v predpôrodnej časti, aby prišli domov pripravení… možno delegovanie úloh na partnera… ukázať sa načas“.
   Prototyp `guguboo-master/prototyp-prve-dni.html` (varianty A a B, nezávislá UX kontrola zo snímky).
