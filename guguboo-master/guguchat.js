@@ -386,7 +386,7 @@
     }
     // Master 4.10.2 (kontrola webu 28. 12., N3): ukážka na verejnom webe nič neodosiela (správu by mohol poslať ktokoľvek).
     if (window.__g2Demo || /[?&]ukazka=/.test(location.search)) { error.textContent = "Toto je ukážka – správa sa neodošle."; error.hidden = false; return; }
-    error.hidden = true;
+    error.hidden = true;
     feedbackBusy = true;
     button.disabled = true;
     button.textContent = "Odosielam…";
