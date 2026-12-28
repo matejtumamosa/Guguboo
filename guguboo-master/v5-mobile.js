@@ -536,6 +536,9 @@
   // Pri úlohách s overenou položkou sa „prečo“ berie z nej (zdroj úradu), nič sa nevymýšľa (#16).
   const prenatalOrganizationSections = [
     { id: "home", label: "Doma", shortLabel: "Doma" /* Master 4.2.4 (QA N7): jeden názov oblasti pred aj po pôrode (a nie ako Domov na lište) */, description: "Len to podstatné.", icon: "home", start: -90, tasks: [
+      // Master 4.11 (Samo 28. 12., variant A): pomoc na prvé dni doma patrí do Doma (predtým „Dohodnúť pomoc po návrate domov“ v Dokladoch) –
+      // ten istý kľúč, aby ostalo odfajknuté; odfajkne sa sám, keď je v Príprave → Doma dohodnutých všetkých 5 vecí.
+      ["v5-prenatal-help", "Kto s čím pomôže", "family", "Cesta z pôrodnice, nákup, varenie, domácnosť a návštevy."],
       ["v5-home-sleep", "Bezpečné miesto na spánok", "baby", "Jedno pripravené miesto, kde bude bábätko spávať prvé týždne."],
       ["v5-home-changing", "Miesto na prebaľovanie", "diaper", "Plienky, obrúsky a čisté oblečenie na jednom mieste po ruke."],
       ["v5-home-clothes", "Základné oblečenie", "products", "Pár kúskov na prvé dni."],
@@ -551,8 +554,8 @@
     { id: "admin", label: "Doklady", shortLabel: "Doklady", description: "Kontakty a doklady po ruke.", icon: "document" /* Master 4.2.7: ikona Dokladov */, start: 150, tasks: [
       ["v5-health-pediatrician", "Vybrať pediatra", "health", "", null, ["sk.process.vyber_pediatra"]],
       ["v5-doc-id", "Skontrolovať doklady rodiča", "document" /* Master 4.2.7 */, "Platné doklady do pôrodnice a na úrady."],
-      ["v5-prenatal-insurance", "Overiť zdravotnú poisťovňu", "contacts", "", null, ["sk.process.zdravotne_poistenie_novorodenca"]],
-      ["v5-prenatal-help", "Dohodnúť pomoc po návrate domov", "family", "Kto pomôže s nákupom, varením a domácnosťou."]
+      ["v5-prenatal-insurance", "Overiť zdravotnú poisťovňu", "contacts", "", null, ["sk.process.zdravotne_poistenie_novorodenca"]]
+      // Master 4.11: „Dohodnúť pomoc po návrate domov“ presunuté do Doma ako „Kto s čím pomôže“.
     ] },
     // Master 4.3.3 (Samo 30. 11.): oznámenie tehotenstva nie je doklad – oblasť Rodina ako po pôrode (tam je Oznámiť narodenie – kartička).
     // Obe oznámenia sú tak na rovnakom mieste. Doklady majú opäť presne tie isté úlohy ako zoznam Doklady v Príprave na pôrod.
@@ -4703,13 +4706,19 @@
 
   // Master 4.2.7 (Samo 29. 11.): fromLink = zoznam otvorený z Plánu (oblasť alebo úloha) – späť vráti do Plánu, nie na dlaždice Prípravy.
   // Master 4.2.10 (QA 4.2.8 S3): fromHospital = Taška otvorená z Mojej pôrodnice (späť vráti Moju pôrodnicu, odkaz dole „‹ Moja pôrodnica“).
-  function openChecklistCategory(category, fromLink, fromHospital) {
+  function openChecklistCategory(category, fromLink, fromHospital, group) {
     state.v5.checklistCategory = category;
     checklistFromLink = fromLink ? (typeof fromLink === "string" ? fromLink : "Plán") : false; // text odkazu dole
     checklistFromHospital = Boolean(fromHospital);
+    g2FirstDaysOpen = false; // Master 4.11: „Čo sa zmení“ pri novom otvorení zatvorené
     persist();
     routeTo("v5Checklists");
     renderChecklists();
+    // Master 4.11 (kontrola S1): úloha alebo GuguChat otvorí zoznam rovno pri svojej skupine (napr. Spánok), nie navrchu pri Prvých dňoch doma.
+    if (group) requestAnimationFrame(() => {
+      const view = byId("v5Checklists"), head = view?.querySelector("h3.v2-check-group[data-group='" + group + "']");
+      if (view && head) view.scrollTop += head.getBoundingClientRect().top - view.getBoundingClientRect().top - 84;
+    });
   }
   // Master 4.2.7: podrobný zoznam oblasti Plánu = zoznam v Príprave na pôrod (rovnaké názvy oblastí, žiadny druhý zoznam).
   const PLAN_AREA_CHECKLIST = { home: "home", hospital: "hospital", admin: "documents" };
@@ -5602,8 +5611,8 @@
     ["documents", "Doklady", "Oficiálne veci a potvrdenia", [
       ["v5-health-pediatrician", "Vybrať pediatra"],
       ["v5-doc-id", "Skontrolovať doklady rodiča"],
-      ["v5-prenatal-insurance", "Overiť zdravotnú poisťovňu"],
-      ["v5-prenatal-help", "Dohodnúť pomoc po návrate domov"]
+      ["v5-prenatal-insurance", "Overiť zdravotnú poisťovňu"]
+      // Master 4.11: pomoc po návrate domov je v Doma („Kto s čím pomôže“).
     ]],
     // Konkrétne zoznamy podľa NHS (Pack your bag for labour, What to buy for your newborn baby), doklady podľa
     // slovensko.sk (dohoda o mene dieťaťa). Riadok „#id“ = nadpis skupiny; ak id patrí úlohe v kruhu Príprava,
@@ -5653,6 +5662,14 @@
       ["bag-partner-coins", "Drobné na parkovanie a automat"]
     ], [["NHS – Pack your bag for labour", "https://www.nhs.uk/pregnancy/labour-and-birth/preparing-for-the-birth/pack-your-bag-for-labour/"], ["slovensko.sk – doklady k dohode o mene", "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_narodenie-sprievodca/"]]],
     ["home", "Doma" /* Master 4.2.6 (Samo 29. 11.): jeden názov oblasti (predtým „Domov pre bábätko“) – ako v Pláne a Príprave */, "Netreba všetko nové – nový má byť matrac a autosedačka.", [
+      // Master 4.11 (Samo 28. 12., variant A „odškrtnutie bez mien“): pomoc na prvé dni doma. Skupina = úloha Plánu v5-prenatal-help
+      // (odfajkne sa, keď je dohodnuté všetkých 5). Mená ku každej veci až so zdieľaním s partnerom (bez neho len poznámka v jednom telefóne).
+      ["#v5-prenatal-help", "Kto s čím pomôže"],
+      ["home-help-ride", "Cesta z pôrodnice"],
+      ["home-help-shopping", "Nákup"],
+      ["home-help-cooking", "Varenie"],
+      ["home-help-household", "Domácnosť a pranie"],
+      ["home-help-visits", "Návštevy"],
       ["#v5-home-sleep", "Spánok"],
       ["home-crib", "Postieľka alebo prenosná postieľka"] /* Master 4.3.5 (Samo 30. 11.): bez „košíka“ (NHS „Moses basket“ – u nás nezvyčajný) */,
       ["home-mattress", "Pevný rovný matrac, ktorý presne sedí – bez medzier (nový)"],
@@ -5799,16 +5816,23 @@
     const done = items.filter(item => state.checks[item[0]]).length;
     const percentage = items.length ? Math.round(done / items.length * 100) : 0;
     const visual = checklistVisuals[selected[0]] || ["checklist", "Zoznam"];
+    // Master 4.11 (Samo 28. 12., variant A): Doma (len pred pôrodom) začína kartou Prvé dni doma a skupinou „Kto s čím pomôže“;
+    // úvodná veta výbavy („Netreba všetko nové…“) je až nad výbavou (Spánok).
+    const firstDays = selected[0] === "home" && expecting;
     target.innerHTML = [
       "<section class='v5-checklist-shell v5-checklist-detail'>",
       "<header class='v5-checklist-detail-head is-", selected[0], "'><span class='v5-icon'>", icon(visual[0]), "</span><div><h1>", escapeHtml(selected[1]), "</h1></div><strong>", done, " z ", items.length, "</strong>" /* Master 4.0.1 (Kontrola N12): bez štítku, ktorý opakoval oblasť; „0 z 4“ ako v zozname */, "<span class='v5-check-progress'><i style='--progress:", percentage, "%'></i></span></header>",
-      selected[2] ? "<p class='v2-check-lead'>" + escapeHtml(selected[2]) + "</p>" : "",
+      selected[2] && !firstDays ? "<p class='v2-check-lead'>" + escapeHtml(selected[2]) + "</p>" : "",
+      firstDays ? g2FirstDaysCard() : "",
       "<div class='v5-check-items'>",
       rows.map(item => {
         if (item[0].startsWith("#")) {
           const group = checklistGroupItems(rows, item[0]);
           const groupDone = group.filter(entry => state.checks[entry[0]]).length;
-          return "<h3 class='v2-check-group'>" + escapeHtml(item[1]) + "<small>" + groupDone + " z " + group.length + "</small></h3>"; // Master 4.2.6 (QA): „0 z 13“ ako hlavička zoznamu (nie „0/13“)
+          const head = "<h3 class='v2-check-group' data-group='" + escapeHtml(item[0]) + "'>" + escapeHtml(item[1]) + "<small>" + groupDone + " z " + group.length + "</small></h3>"; // Master 4.2.6 (QA): „0 z 13“ ako hlavička zoznamu (nie „0/13“)
+          if (firstDays && item[0] === "#v5-prenatal-help") return head + "<p class='v2-check-lead g2-firstdays-hint'>Odškrtni, keď je dohodnuté.</p>";
+          if (firstDays && item[0] === "#v5-home-sleep" && selected[2]) return "<p class='v2-check-lead g2-firstdays-lead'>" + escapeHtml(selected[2]) + "</p>" + head;
+          return head;
         }
         const checked = Boolean(state.checks[item[0]]);
         return "<label class='v5-check-item-card" + (checked ? " is-done" : "") + "'><input type='checkbox' data-v5-check-item='" + item[0] + "'" + (checked ? " checked" : "") + "><span class='v5-check-toggle' aria-hidden='true'>" + (checked ? icon("check") : "") + "</span><strong>" + escapeHtml(item[1]) + "</strong></label>";
@@ -5822,6 +5846,39 @@
         : "<button class='v5-check-categories-button' type='button' data-v5-check-home>" + icon("back") + (expecting ? " Príprava na pôrod" : " Všetky zoznamy") + "</button>",
       "</section>"
     ].join("");
+  }
+
+  // Master 4.11 (Samo 28. 12., variant A, prototyp-prve-dni.html): čo sa doma zmení – len overené vety zo zdroja (mäkká forma, bez rád),
+  // pod „Čo sa zmení“. Zdroje overené 28. 12. 2026: NHS The first few days (last reviewed 14 September 2026) – „It could be every 1 to 3 hours
+  // in the first few days.“; NHS Helping your baby to sleep (last reviewed 28 January 2025) – „Your baby will have their own pattern of waking
+  // and sleeping…“; pediater = slovensko.sk (citát v content/evidence/sk/sk-narodenie-sprievodca.txt). Texty NHS v content/evidence/nhs/.
+  // Kontrola obsahu 28. 12.: bez noriem z tých istých stránok (napr. „8 to 12 times“); „Guguboo informuje, neradí“ pod obsahom (G2Safety.note).
+  const G2_FIRST_DAYS = {
+    title: "Prvé dni doma",
+    lead: "Doma bude veľa nového. Čo zvykne prísť a čo sa dá pripraviť ešte pred pôrodom.",
+    items: [
+      "NHS uvádza, že dojčené bábätko môže v prvých dňoch chcieť piť veľmi často – môže to byť každú 1 až 3 hodiny. Každé bábätko je iné.",
+      "NHS uvádza, že každé bábätko má vlastný rytmus spánku a bdenia.",
+      "Prihlásenie bábätka k pediatrovi – slovensko.sk uvádza lehotu do troch dní od prepustenia z pôrodnice." // kontrola obsahu 28. 12. (S1): zdroj „by sa malo“, nie „ideálne“
+    ],
+    checked: "Overené 28. 12. 2026",
+    sources: [
+      ["NHS – Breastfeeding: the first few days", "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/the-first-few-days/"],
+      ["NHS – Helping your baby to sleep", "https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/"],
+      ["slovensko.sk – Narodenie dieťaťa", "https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_narodenie-sprievodca/"]
+    ]
+  };
+  // Kontrola 4.11 S2: zoznam sa po odškrtnutí vykreslí znova – rozbalené „Čo sa zmení“ ostane rozbalené (riadky pod prstom neposkočia).
+  // N4: nadpis karty je h3 ako skupiny zoznamu (výbava nepatrí pod „Prvé dni doma“).
+  let g2FirstDaysOpen = false;
+  document.addEventListener("toggle", event => { if (event.target.matches?.(".g2-firstdays details")) g2FirstDaysOpen = event.target.open; }, true);
+  function g2FirstDaysCard() {
+    const d = G2_FIRST_DAYS;
+    return "<section class='g2-firstdays' aria-labelledby='g2FirstDaysTitle'><h3 class='g2-firstdays-title' id='g2FirstDaysTitle'>" + escapeHtml(d.title) + "</h3>" +
+      "<p>" + escapeHtml(d.lead) + "</p><details class='g2-more'" + (g2FirstDaysOpen ? " open" : "") + "><summary>Čo sa zmení</summary><ul>" +
+      d.items.map(text => "<li>" + escapeHtml(text) + "</li>").join("") + "</ul>" +
+      d.sources.map(source => "<a class='v2-source' href='" + escapeHtml(source[1]) + "' target='_blank' rel='noopener noreferrer'>Zdroj: " + escapeHtml(source[0]) + " ↗</a>").join("") +
+      "<p class='g2-firstdays-src'>" + escapeHtml(d.checked) + "</p><p class='g2-firstdays-src'>" + escapeHtml(window.G2Safety?.note || "") + "</p></details></section>";
   }
 
   function renderPrenatal() {
@@ -5847,8 +5904,8 @@
       content = "<div class='v5-choice-grid'>" +
         choice("prenatal-hospital", "Pôrodnica", "Kontakt a vlastné pokyny.", "hospital" /* Master 4.2.5 (QA N4): jedna ikona pre Pôrodnicu */) +
         choice("prenatal-bag", "Taška", "Mama · bábätko · odchod.", "bag" /* Master 4.2.6 (Samo 29. 11.) */) +
-        choice("prenatal-home", "Doma" /* Master 4.2.4 (QA N7) */, "Spánok · prebaľovanie · cesta.", "home") +
-        choice("prenatal-documents", "Doklady" /* Master 4.2.6 (Samo 29. 11.): jeden názov oblasti (predtým „Doklady a vybavovanie“) */, "Pediater · poisťovňa · pomoc.", "document" /* Master 4.2.7 */) +
+        choice("prenatal-home", "Doma" /* Master 4.2.4 (QA N7) */, "Prvé dni · pomoc · výbava." /* Master 4.11 (predtým „Spánok · prebaľovanie · cesta.“) */, "home") +
+        choice("prenatal-documents", "Doklady" /* Master 4.2.6 (Samo 29. 11.): jeden názov oblasti (predtým „Doklady a vybavovanie“) */, "Pediater · poisťovňa." /* Master 4.11: pomoc je v Doma */, "document" /* Master 4.2.7 */) +
         choice("prenatal-mother", "Podpora pre mamu", "Pomoc po návrate domov.", "family") +
         "</div>";
     } else if (section === "hospital") {
@@ -8179,7 +8236,9 @@
       // vráti rovno Domov, nie dlaždice Prípravy na pôrod, ktoré nebolo vidno. Rovnako zoznam (Taška, Doma) otvorený z domova.
       const from = fromPlan ? "Plán" : currentView() === "home" ? "Domov" : false;
       const checklist = { bag: "hospital", home: "home", equipment: "home", supplies: "home", doctor: "health" }[prep];
-      if (checklist) return openChecklistCategory(checklist, from);
+      // Master 4.11 (kontrola S1): miesto na spanie → skupina Spánok, zásoby → Prebaľovanie a kúpanie (nad nimi sú Prvé dni doma)
+      const group = { equipment: "#v5-home-sleep", supplies: "#v5-home-changing" }[prep];
+      if (checklist) return openChecklistCategory(checklist, from, false, group);
       openFeature("beforeBirth");
       if (prep === "hospital") { state.v5.prenatalSection = "hospital"; prenatalFromLink = from; lastPrenatalShown = ""; /* Master 4.2.11: navrchu */ persist(); renderPrenatal(); }
     },

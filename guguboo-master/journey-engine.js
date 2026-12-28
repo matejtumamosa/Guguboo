@@ -75,10 +75,14 @@
     },
     {
       id: "preg.home-plan", stage: "pregnancy", type: "task", priority: 60,
-      window: { anchor: "week", from: 35, to: 42 }, soonLeadDays: 10,
-      title: "Dohodni s blízkymi prvé dni doma",
+      // Master 4.11 (Samo 28. 12., variant A): od 32. týždňa (predtým od 35.) – pomoc treba dohodnúť s ľuďmi skôr; priorita 60 > zásoby 55.
+      // Otvorí Príprava na pôrod → Doma (karta Prvé dni doma + „Kto s čím pomôže“). Splnené už prvou dohodnutou vecou (kontrola 4.11 S3,
+      // rozhodol Product Lead): kto nepotrebuje všetkých 5, nemá mať úlohu na domove každý deň; zoznam ostáva v Príprave a úloha Plánu
+      // v5-prenatal-help sa odfajkne až celou skupinou.
+      window: { anchor: "week", from: 32, to: 42 }, soonLeadDays: 10,
+      title: "Priprav sa na prvé dni doma",
       why: "Kto pomôže s domácnosťou, nákupom a návštevami.",
-      feature: "beforeBirth", prep: "home", checkAny: ["prep-home-family", "v5-prenatal-help"]
+      feature: "beforeBirth", prep: "home", checkAny: ["prep-home-family", "v5-prenatal-help", "home-help-ride", "home-help-shopping", "home-help-cooking", "home-help-household", "home-help-visits"]
     },
     {
       id: "preg.birth-ready", stage: "pregnancy", type: "transition", priority: 50,

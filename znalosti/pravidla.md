@@ -59,6 +59,9 @@ zmení platné pravidlo, zapíš ho do `rozhodnutia.md` a uprav aj tento súbor.
 - **Jedna vec = jeden názov a jedna ikona** všade (domov, lišta, Všetko, hľadanie, sprievodca, GuguChat). V názvoch a ikonách nekomunikujeme negatíva.
 - Plán (Rodina) má hlavné úlohy; pred pôrodom je podrobný zoznam jeden – v Príprave na pôrod (Mama). Oblasti: „Doma“, „Doklady“, „Pôrodnica“.
   Oznámiť tehotenstvo (pred pôrodom) a Kartička narodenia (po pôrode) sú v Pláne → Rodina; v hľadaní otvoria rovno kartičku.
+- **Prvé dni doma (4.11):** Príprava → Doma začína kartou „Prvé dni doma“ (len overené vety pod „Čo sa zmení“) a skupinou „Kto s čím pomôže“
+  (5 vecí na odškrtnutie, **bez mien** – mená až so zdieľaním s partnerom). Úloha „Priprav sa na prvé dni doma“ od 32. t., splnená prvou
+  dohodnutou vecou; úloha Plánu „Kto s čím pomôže“ (Doma) až celou skupinou. Úloha alebo GuguChat otvorí zoznam Doma pri svojej skupine.
 - ☰ na domove = Nastavenia a profil (4.7): Profil · Nastavenia · Informácie, Zamknúť appku, Vymazať všetky údaje, pätka s verziou.
 - Úvod: 3 otázky (obdobie → termín alebo narodenie → oslovenie), mená povinné; pozývací kód pri prvom spustení; povinný PIN (4 číslice).
 - **Pohlavie bábätka (4.8.1):** pred pôrodom nepovinné („Zatiaľ nevieme“); po pôrode povinné (Dievčatko / Chlapček) v úvode, v okne

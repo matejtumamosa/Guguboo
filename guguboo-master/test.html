@@ -2782,6 +2782,193 @@
       }
     },
     {
+      // Master 4.11 (Samo 28. 12., variant A „odškrtnutie bez mien“, prototyp-prve-dni.html): Prvé dni doma pred pôrodom – úloha od 32. týždňa,
+      // Príprava → Doma začína kartou s overenými vetami a skupinou „Kto s čím pomôže“ (5 vecí na odškrtnutie); pomoc už nie je v Dokladoch.
+      name: "Kontrola 4.11",
+      tests: {
+        "P1 (4.11): úloha „Priprav sa na prvé dni doma“ – od 32. t., pred zásobami, splnená skupinou aj starým kľúčom, neskorý príchod, pôrod pred 37. t.": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const J = app.win.GugubooJourney, out = [], now = new Date();
+            const st = (dueDays, extra = {}) => Object.assign({ onboarded: true, profile: { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(dueDays)), birth: "" }, user: { name: "T" }, v5: {}, contacts: [], checks: {} }, extra);
+            const nowIds = s => { const r = J.compute(s, now); return r.what_is_relevant_now.concat(r.later.filter(e => e.overflow)).map(e => e.id); };
+            const doneIds = s => J.compute(s, now).done.map(e => e.id);
+            const item = J.compute(st(55), now).what_is_relevant_now.concat(J.compute(st(55), now).later).find(e => e.id === "preg.home-plan");
+            if (!item || item.title !== "Priprav sa na prvé dni doma") out.push("názov: " + (item && item.title));
+            // okno „from: 32“ = od 217. dňa tehotenstva (rovnako ako ostatné úlohy, (from − 1) × 7): o deň skôr ešte nie – a pred „Priprav prvé zásoby“
+            if (nowIds(st(64)).includes("preg.home-plan")) out.push("deň 216: úloha už je medzi TERAZ");
+            if (!nowIds(st(63)).includes("preg.home-plan")) out.push("deň 217: úloha ešte nie je medzi TERAZ");
+            const at32 = nowIds(st(55));
+            if (!at32.includes("preg.home-plan")) out.push("32. t.: úloha chýba (" + at32.join(", ") + ")");
+            if (at32.indexOf("preg.home-plan") > at32.indexOf("preg.supplies")) out.push("32. t.: zásoby sú pred prvými dňami doma (" + at32.join(", ") + ")");
+            // splnená: celá skupina (v5-prenatal-help) alebo starý kľúč prep-home-family
+            if (!doneIds(st(55, { checks: { "v5-prenatal-help": true } })).includes("preg.home-plan")) out.push("v5-prenatal-help nesplní úlohu");
+            if (!doneIds(st(55, { checks: { "prep-home-family": true } })).includes("preg.home-plan")) out.push("prep-home-family nesplní úlohu");
+            // kontrola 4.11 S3: úlohu splní už prvá dohodnutá vec (zoznam ostáva v Príprave)
+            for (const key of ["home-help-ride", "home-help-visits"]) if (!doneIds(st(55, { checks: { [key]: true } })).includes("preg.home-plan")) out.push(key + " nesplní úlohu");
+            if (doneIds(st(55, { checks: { "home-ride": true } })).includes("preg.home-plan")) out.push("cudzí kľúč splní úlohu");
+            // kontrola 4.11 S4c: od 217. dňa po dňoch s jednou vecou denne (nič vopred vybavené) – prvé dni doma príde na rad pred 34+0
+            const sim = st(63, { v2: { journey: { done: {}, snoozed: {}, dismissed: {}, catchup: "no" } } }), offered = [];
+            for (let dayN = 0; dayN < 14 && !offered.includes("preg.home-plan"); dayN++) {
+              const day = new Date(now.getTime() + dayN * 86400000);
+              for (let k = 0; k < 3; k++) { const t = J.homeToday(sim, day); if (t.state !== "task" || !t.item) break; offered.push(t.item.id); sim.v2.journey.done[t.item.id] = day.toISOString(); }
+            }
+            if (!offered.includes("preg.home-plan")) out.push("za 14 dní od 32. t. sa úloha neukázala: " + offered.join(", "));
+            // neskorý príchod v 35. t.: najprv „Označ, čo už máš vybavené“, potom úlohy vrátane prvých dní doma
+            const late = st(35);
+            let r = J.homeToday(late, now);
+            if (r.state !== "catchup") out.push("35. t. nová: " + r.state);
+            J.catchupDone(late, now); r = J.homeToday(late, now);
+            if (r.state !== "task" || !nowIds(late).includes("preg.home-plan")) out.push("35. t. po označení: " + r.state + " / " + nowIds(late).join(", "));
+            // 38. t. (termín o 14 dní): tempo 3 za deň, úloha je medzi nimi
+            const t38 = st(14, { v2: { journey: { done: {}, snoozed: {}, dismissed: {}, catchup: "no" } } });
+            r = J.homeToday(t38, now);
+            if (r.perDay !== 3 || !nowIds(t38).includes("preg.home-plan")) out.push("38. t.: tempo " + r.perDay + " / " + nowIds(t38).join(", "));
+            // pôrod v 34. t. (termín o 42 dní): úloha pred pôrodom zmizne, domov ponúkne vec po pôrode
+            const early = st(42, { profile: { country: "SK", status: "born", name: "T", due: iso(addDays(42)), birth: iso(addDays(-1)) }, v2: { journey: { done: {}, snoozed: {}, dismissed: {}, catchup: "no" } } });
+            const all = J.compute(early, now);
+            const ids = all.what_is_relevant_now.concat(all.what_is_coming, all.later).map(e => e.id);
+            if (ids.includes("preg.home-plan")) out.push("po pôrode v 34. t. je úloha prvých dní doma stále v zozname");
+            r = J.homeToday(early, now);
+            if (r.state !== "task" || !/^baby\./.test(r.item?.id || "")) out.push("po pôrode v 34. t.: " + r.state + " " + (r.item?.id || ""));
+            eq(out, []);
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "P2 (4.11): domov v 32. t. → Príprava → Doma: karta Prvé dni doma, „Kto s čím pomôže“ 0 z 5, po 5 odškrtnutiach splnené (375 × 667)": async () => {
+          // všetko ostatné, čo je v 32. t. TERAZ (aj úlohy úradov), je vybavené pred 3 dňami → na domove je úloha prvých dní doma
+          const ago = new Date(Date.now() - 3 * 86400000).toISOString();
+          const profile = { country: "SK", status: "expecting", name: "Bábätko", due: iso(addDays(55)), birth: "" };
+          const probe = await bootApp(seed("pred", { extra: { profile } }), { width: 375, height: 667 });
+          let done = {};
+          try {
+            const r = probe.win.GugubooJourney.compute(JSON.parse(probe.storage.getItem("guguboo-m-state")), new Date());
+            r.what_is_relevant_now.concat(r.later.filter(e => e.overflow)).forEach(e => { if (e.id !== "preg.home-plan") done[e.id] = ago; });
+          } finally { probe.remove(); }
+          const s = seed("pred", { extra: { profile, v2: { journey: { done, snoozed: {}, dismissed: {}, catchup: "no" } } } });
+          const app = await bootApp(s, { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, out = [];
+            try { win.GugubooV5.windowCloseAll(); win.GugubooV5.openHome(); } catch (_) { /* nič */ } await sleep(400);
+            const row = await waitFor(() => doc.querySelector("#home.view.active .g2-today-main[data-v2-journey-open='preg.home-plan']"));
+            assert(row, "na domove nie je úloha prvých dní doma");
+            eq(row.querySelector("strong").textContent.trim(), "Priprav sa na prvé dni doma");
+            row.click();
+            const card = await waitFor(() => { const c = doc.querySelector("#v5Checklists.view.active .g2-firstdays"); return c && isVisible(c) ? c : null; });
+            assert(card, "karta Prvé dni doma sa neukázala");
+            const section = card.closest(".v5-checklist-detail");
+            if (card.previousElementSibling?.tagName !== "HEADER") out.push("karta nie je hneď pod hlavičkou Doma");
+            if (card.querySelector("h3.g2-firstdays-title")?.textContent.trim() !== "Prvé dni doma") out.push("nadpis karty");
+            if (card.querySelector(":scope > p")?.textContent.trim() !== "Doma bude veľa nového. Čo zvykne prísť a čo sa dá pripraviť ešte pred pôrodom.") out.push("prvá veta");
+            const det = card.querySelector("details.g2-more");
+            if (!det || det.open || det.querySelector("summary").textContent.trim() !== "Čo sa zmení") out.push("„Čo sa zmení“ má byť zatvorené");
+            if (card.querySelectorAll("li").length !== 3) out.push("bodov: " + card.querySelectorAll("li").length);
+            const links = [...card.querySelectorAll("a.v2-source")];
+            if (links.length !== 3 || links.some(a => !/^https:\/\/www\.(nhs\.uk|slovensko\.sk)\//.test(a.href) || a.target !== "_blank")) out.push("zdroje: " + links.map(a => a.href).join(" "));
+            if (!/Overené 28\. 12\. 2026/.test(card.textContent)) out.push("dátum overenia");
+            const cardNow = doc.querySelector("#v5Checklists.view.active .g2-firstdays");
+            cardNow.querySelector("details").open = true; await sleep(100);
+            const h2 = win.getComputedStyle(cardNow.querySelector(".g2-firstdays-title")), li = win.getComputedStyle(cardNow.querySelector("li"));
+            if (h2.fontSize !== "18px" || h2.fontWeight !== "600") out.push("nadpis karty " + h2.fontSize + " " + h2.fontWeight);
+            if (li.fontSize !== "15px" || li.fontWeight !== "400") out.push("bod " + li.fontSize + " " + li.fontWeight);
+            const help = [...section.querySelectorAll("h3.v2-check-group")].find(h => /^Kto s čím pomôže/.test(h.textContent));
+            if (!help || help.querySelector("small").textContent.trim() !== "0 z 5") out.push("skupina „Kto s čím pomôže“: " + (help && help.textContent));
+            if (help?.nextElementSibling?.textContent.trim() !== "Odškrtni, keď je dohodnuté.") out.push("pomôcka pod skupinou");
+            const inputs = [...section.querySelectorAll("input[data-v5-check-item^='home-help-']")];
+            const names = inputs.map(i => i.closest("label").textContent.trim());
+            eq(names, ["Cesta z pôrodnice", "Nákup", "Varenie", "Domácnosť a pranie", "Návštevy"], "riadky pomoci");
+            const sleepHead = [...section.querySelectorAll("h3.v2-check-group")].find(h => /^Spánok/.test(h.textContent));
+            if (!/^Netreba všetko nové/.test(sleepHead?.previousElementSibling?.textContent || "")) out.push("úvodná veta výbavy nie je nad Spánkom");
+            const total = section.querySelectorAll("input[data-v5-check-item]").length;
+            if (section.querySelector(".v5-checklist-detail-head > strong").textContent.trim() !== "0 z " + total) out.push("hlavička: " + section.querySelector(".v5-checklist-detail-head > strong").textContent);
+            if (doc.querySelector("#v5Checklists").scrollWidth > doc.querySelector("#v5Checklists").clientWidth + 1) out.push("vodorovné posúvanie");
+            const keys = ["home-help-ride", "home-help-shopping", "home-help-cooking", "home-help-household", "home-help-visits"];
+            const stateNow = () => JSON.parse(app.storage.getItem("guguboo-m-state"));
+            for (const [index, key] of keys.entries()) {
+              const input = await waitFor(() => doc.querySelector("#v5Checklists.view.active input[data-v5-check-item='" + key + "']"));
+              const before = input.getBoundingClientRect().top;
+              input.click(); await sleep(150);
+              const after = doc.querySelector("#v5Checklists.view.active input[data-v5-check-item='" + key + "']");
+              if (Math.abs(after.getBoundingClientRect().top - before) > 2) out.push("po ťuku na " + key + " riadok poskočil o " + Math.round(after.getBoundingClientRect().top - before) + " px");
+              if (!doc.querySelector("#v5Checklists.view.active .g2-firstdays details")?.open) out.push("po ťuku na " + key + " sa „Čo sa zmení“ zavrelo");
+              const st1 = stateNow();
+              if (index === 0 && !win.GugubooJourney.compute(st1, new Date()).done.some(e => e.id === "preg.home-plan")) out.push("po prvej veci úloha nie je splnená");
+              if (index < 4 && st1.checks?.["v5-prenatal-help"]) out.push("úloha Plánu odfajknutá už po " + (index + 1) + " veciach");
+            }
+            const saved = JSON.parse(app.storage.getItem("guguboo-m-state"));
+            if (!saved.checks?.["v5-prenatal-help"]) out.push("po 5 odškrtnutiach nie je odfajknutá úloha Plánu (v5-prenatal-help)");
+            if (!win.GugubooJourney.compute(saved, new Date()).done.some(e => e.id === "preg.home-plan")) out.push("úloha prvých dní doma nie je splnená");
+            const help2 = [...doc.querySelectorAll("#v5Checklists.view.active h3.v2-check-group")].find(h => /^Kto s čím pomôže/.test(h.textContent));
+            if (help2?.querySelector("small").textContent.trim() !== "5 z 5") out.push("po odškrtnutí: " + (help2 && help2.textContent));
+            eq(out, []);
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+        },
+        "P3 (4.11): dlaždice Prípravy, Doklady a Plán bez „Dohodnúť pomoc“, Plán → Doma s „Kto s čím pomôže“; noc a 320 × 568": async () => {
+          const app = await bootApp(seed("pred"), { width: 375, height: 667 });
+          try {
+            const { doc, win } = app, V5 = win.GugubooV5, out = [];
+            V5.openFeature("beforeBirth");
+            const homeTile = await waitFor(() => doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-home'] small"));
+            if (homeTile?.textContent.trim() !== "Prvé dni · pomoc · výbava.") out.push("Doma: " + (homeTile && homeTile.textContent));
+            const docTile = doc.querySelector("#v5Prenatal.view.active [data-v5-flow-choice='prenatal-documents'] small");
+            if (docTile?.textContent.trim() !== "Pediater · poisťovňa.") out.push("Doklady: " + (docTile && docTile.textContent));
+            V5.openChecklistCategory("documents"); await sleep(300);
+            await waitFor(() => doc.querySelector("#v5Checklists.view.active .v5-checklist-detail"));
+            if (visibleMatches(doc, /Dohodnúť pomoc|Kto s čím pomôže/).length) out.push("Doklady ešte majú pomoc: " + visibleMatches(doc, /Dohodnúť pomoc|Kto s čím pomôže/).join(" | "));
+            if (doc.querySelector("#v5Checklists.view.active .g2-firstdays")) out.push("karta Prvé dni doma je aj v Dokladoch");
+            try { V5.windowCloseAll(); } catch (_) { /* nič */ } await sleep(300);
+            V5.openPlan();
+            (await waitFor(() => doc.querySelector("#g2PlanOverlay.open [data-g2-org='home']")))?.click();
+            const homeArea = await waitFor(() => doc.querySelector("#v5OOverlay.open")); await sleep(300);
+            if (!/Kto s čím pomôže/.test((homeArea?.textContent || "").replace(/\s+/g, " "))) out.push("Plán → Doma nemá „Kto s čím pomôže“: " + (homeArea ? homeArea.id + " " + homeArea.textContent.replace(/\s+/g, " ").slice(0, 120) : "bez okna"));
+            try { V5.windowCloseAll(); } catch (_) { /* nič */ } await sleep(300);
+            V5.openPlan();
+            (await waitFor(() => doc.querySelector("#g2PlanOverlay.open [data-g2-org='admin']")))?.click();
+            const adminArea = await waitFor(() => doc.querySelector("#v5OOverlay.open")); await sleep(300);
+            if (!/Doklady/.test(adminArea?.textContent || "") || /Dohodnúť pomoc|Kto s čím pomôže/.test(adminArea.textContent.replace(/\s+/g, " "))) out.push("Plán → Doklady: " + (adminArea?.textContent || "").slice(0, 80));
+            eq(out, []);
+            eq(app.errors, [], "chyby v konzole");
+          } finally { app.remove(); }
+          // kontrola 4.11 S1: úloha miesta na spanie / zásob otvorí Doma pri Spánku / Prebaľovaní (nie navrchu pri Prvých dňoch doma)
+          for (const [prep, group] of [["equipment", "#v5-home-sleep"], ["supplies", "#v5-home-changing"]]) {
+            const app3 = await bootApp(seed("pred"), { width: 375, height: 667 });
+            try {
+              const { doc, win } = app3;
+              win.GugubooV5.openPrep(prep); await sleep(500);
+              const view = await waitFor(() => doc.querySelector("#v5Checklists.view.active"));
+              const head = view && view.querySelector("h3.v2-check-group[data-group='" + group + "']");
+              assert(head, prep + ": nadpis skupiny " + group + " chýba");
+              const vr = view.getBoundingClientRect(), hr = head.getBoundingClientRect();
+              assert(hr.top >= vr.top + 40 && hr.bottom <= vr.bottom - 80, prep + ": skupina nie je na obrazovke (" + Math.round(hr.top - vr.top) + " px od vrchu okna, výška " + Math.round(vr.height) + ")");
+              eq(app3.errors, [], "chyby v konzole " + prep);
+            } finally { app3.remove(); }
+          }
+          // noc: tmavá karta so svetlým textom; 320 × 568 bez vodorovného posúvania
+          for (const [w, h, night] of [[375, 667, true], [320, 568, false]]) {
+            const app2 = await bootApp(seed("pred", { night }), { width: w, height: h });
+            try {
+              const { doc, win } = app2;
+              win.GugubooV5.openChecklistCategory("home");
+              const first = await waitFor(() => { const c = doc.querySelector("#v5Checklists.view.active .g2-firstdays"); return c && isVisible(c) ? c : null; });
+              assert(first, w + " × " + h + ": karta sa neukázala");
+              await sleep(400); // zoznam sa po otvorení ešte raz vykreslí
+              const card = doc.querySelector("#v5Checklists.view.active .g2-firstdays");
+              card.querySelector("details").open = true; await sleep(100);
+              if (night) {
+                const cs = win.getComputedStyle(card);
+                assert(/37, 42, 61/.test(cs.backgroundImage), "noc: pozadie karty " + cs.backgroundImage);
+                eq(win.getComputedStyle(card.querySelector(".g2-firstdays-title")).color, "rgb(235, 230, 245)", "noc: farba nadpisu");
+              }
+              const list = doc.querySelector("#v5Checklists");
+              assert(list.scrollWidth <= list.clientWidth + 1 && card.scrollWidth <= card.clientWidth + 1, w + " × " + h + ": vodorovné posúvanie");
+              eq(app2.errors, [], "chyby v konzole " + w + " × " + h);
+            } finally { app2.remove(); }
+          }
+        }
+      }
+    },
+    {
       // Master 4.10.2 (kontrola webu 28. 12., S1, N2, N3): ukážka na guguboo.com (app.html?ukazka=) nič nezapíše do telefónu – súkromný denník
       // a voľba počtov len v pamäti, databáza fotiek sa neotvorí ani nezmaže, o trvalé úložisko nežiada; „Daj nám vedieť“ v ukážke nič neodošle.
       name: "Kontrola 4.10.2",
@@ -4327,7 +4514,8 @@
             // Počet úloh v riadku oblasti („0 z 1“): Rodina = len oznámenie, Doklady = 4 úlohy ako zoznam Doklady (bez oznámenia).
             // Obsah okna Rodina: úloha je otvorená (názov v karte) alebo hotová (Hotové · 1 / „Táto časť je hotová“) – podľa testovacích údajov.
             const total = id => (doc.querySelector("#g2PlanOverlay.open .g2-plan-areas-list [data-g2-org='" + id + "']")?.textContent.match(/z (\d+)/) || [])[1];
-            eq([total("family"), total("admin")], ["1", "4"], "počet úloh v oblastiach Rodina a Doklady");
+            // Master 4.11 (Samo 28. 12., variant A): „Dohodnúť pomoc po návrate domov“ sa presunulo z Dokladov do Doma („Kto s čím pomôže“) – Doklady 3 úlohy
+            eq([total("family"), total("admin")], ["1", "3"], "počet úloh v oblastiach Rodina a Doklady");
             doc.querySelector("#g2PlanOverlay.open .g2-plan-areas-list [data-g2-org='family']")?.click();
             const body = await waitFor(() => { const b = doc.querySelector("#v5OOverlay.open #v5OMenuBody"); return b && /\S/.test(b.textContent) ? b : null; });
             if (!/Oznámiť\s+tehotenstvo\s+blízkym|Táto\s+časť\s+je\s+hotová/.test(body?.textContent || "")) /* \s – noOrphan dáva pevnú medzeru */ out.push("Rodina: okno bez oznámenia tehotenstva – " + (body?.textContent || "").slice(0, 80));

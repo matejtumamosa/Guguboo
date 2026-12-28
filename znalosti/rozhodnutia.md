@@ -3,6 +3,24 @@
 Najnovšie hore. Formát: dátum – kto – čo a prečo. Staršie rozhodnutia Samuela (28. 9. 2026) sú
 v `guguboo-v2/docs/00-audit-a-plan.md`.
 
+## 2026-12-28 – Product Lead (Master 4.11 – Prvé dni doma, variant A zapracovaný)
+- Príprava → Doma: karta „Prvé dni doma“ (prvá veta; pod „Čo sa zmení“ 3 vety – NHS kŕmenie a spánok, slovensko.sk pediater; zdroje, „Overené
+  28. 12. 2026“, „Guguboo informuje, neradí…“), potom „Kto s čím pomôže“ (Cesta z pôrodnice · Nákup · Varenie · Domácnosť a pranie · Návštevy,
+  „Odškrtni, keď je dohodnuté.“), potom úvodná veta výbavy a výbava bez zmeny. „Dohodnúť pomoc po návrate domov“ odstránené z Dokladov
+  (zoznam aj Plán); v Pláne → Doma je „Kto s čím pomôže“ (ten istý kľúč `v5-prenatal-help`, staré odfajknutie ostáva – v Príprave vtedy
+  „0 z 5“, v Pláne ✓). Dlaždice: Doma „Prvé dni · pomoc · výbava.“, Doklady „Pediater · poisťovňa.“.
+- Úloha „Priprav sa na prvé dni doma“ od 32. t. (okno `from: 32` = od 217. dňa ako ostatné úlohy), priorita 60 > zásoby 55.
+- Kontrola obsahu (28. 12.): bez „ideálne“ (zdroj „by sa malo“) → „slovensko.sk uvádza lehotu do troch dní…“; „môže to byť každú 1 až 3 hodiny“;
+  „NHS uvádza, že každé bábätko má vlastný rytmus…“; texty NHS uložené v `content/evidence/nhs/`. Nezaradené: veta o kŕmení z fľaše (NHS),
+  Samo chce menej textu.
+- Nezávislá kontrola kódu – opravené: úloha miesta na spanie / zásob a GuguChat otvoria Doma pri svojej skupine (Spánok, Prebaľovanie…),
+  nie navrchu; rozbalené „Čo sa zmení“ ostane po odškrtnutí (riadky neposkočia); nadpis karty h3. **Rozhodol Product Lead (S3):** úlohu
+  na domove splní už prvá dohodnutá vec – kto nepotrebuje všetkých 5 (napr. návštevy), nemá ju mať na domove každý deň; úloha Plánu sa
+  odfajkne až celou skupinou. Otvorené pre Sama: dlaždica „Podpora pre mamu“ („Pomoc po návrate domov.“, pole „Kto mi môže pomôcť“) sa
+  s „Kto s čím pomôže“ čiastočne prekrýva; Úrady majú pri pediatrovi ešte „Ideálne / Odporúčané do troch dní“ (`content/life-admin-sk.js`).
+- Testy: sada „Kontrola 4.11“ (P1–P3: okno a poradie úlohy, splnenie, neskorý príchod v 35. a 38. t., 14 dní od 32. t. po jednej veci denne,
+  pôrod v 34. t.; karta, skupina, 1 / 4 / 5 odškrtnutí, Doklady a Plán, zoznam pri skupine, noc, 320 × 568).
+
 ## 2026-12-28 – Samo (Brevo na testovanie netreba; nepreskakovať etapy)
 - Samo: „na naše testovanie Brevo určite netreba“ – pozývacie kódy pošleme ručne. Brevo vzniklo v kóde 3. 12. (Master 4.6.5) a bolo zapísané
   ako rozhodnutie Mateja a Sama; Samo o ňom nevedel. Účet Brevo podľa Mateja (5. 12.) nebol založený.

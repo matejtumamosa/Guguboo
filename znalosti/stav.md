@@ -9,7 +9,8 @@ _Naposledy aktualizované: 28. 12. 2026 (Claude – kontrola webu podľa 18 bodo
 ### Teraz
 - **Na Samov súhlas čakajú PR do `main`:** #46 (Master 4.10.2 – ukážka na webe nič neukladá ani neodosiela), #47 (údaje o prevádzkovateľovi,
   Ochrana súkromia v3, drobnosti z kontroly webu).
-- **Master 4.11 – Prvé dni doma** (variant A schválený 28. 12., `guguboo-master/prototyp-prve-dni.html`; podrobnosti v `rozhodnutia.md`).
+- **Samo rozhodne (Master 4.11):** dlaždica „Podpora pre mamu“ v Príprave sa s „Kto s čím pomôže“ čiastočne prekrýva (nechať / zlúčiť);
+  pri pediatrovi v Úradoch „Ideálne / Odporúčané do troch dní“ vs. zdroj „by sa malo“ (`content/life-admin-sk.js`).
 
 ### Pred spustením testovania (nie teraz – Samo 28. 12.: nepreskakovať etapy)
 - **Pozývacie kódy bez Brevo** (Samo 28. 12.: „na naše testovanie Brevo určite netreba“): kódy pošleme ručne. Pred spustením upraviť
@@ -23,6 +24,9 @@ _Naposledy aktualizované: 28. 12. 2026 (Claude – kontrola webu podľa 18 bodo
 - **Ochrana súkromia v3** – návrh, pred spustením ju pozrie právnik.
 
 ## Verzia
+
+- **Master 4.11 – Prvé dni doma** (28. 12., variant A): Príprava → Doma s kartou Prvé dni doma a „Kto s čím pomôže“ (5 vecí bez mien),
+  úloha od 32. t., pomoc už nie je v Dokladoch. Kto mal odfajknuté „Dohodnúť pomoc“, má v Pláne ✓ a v Príprave „0 z 5“. Podrobnosti v `rozhodnutia.md`.
 
 - **Web guguboo.com – texty podľa Mateja a kontroly očami nováčika** (23. 12., PR #42 a #43 zlúčené so Samovým súhlasom, overené naživo):
   pokyn „Telefón nižšie je naozajstná appka – ťukni na čokoľvek“, karta Kŕmenie a spánok, „Appku zatiaľ testujeme s mamami, ktoré sme pozvali“,

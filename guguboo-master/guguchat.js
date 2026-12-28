@@ -633,7 +633,7 @@
     return {
       level: "content",
       text: "Bezpečný spánok\n\n" + (sleep.text || "") + " Viac uvádza stránka NHS (odkaz nižšie). Zoznam vecí na spánok nájdeš v zozname Doma (Spánok).\n\n" + SAFE().line.ped + "\n\n(Zdroj: NHS · overené " + sleep.checked + ".)",
-      actions: [{ label: "Doma" /* Master 4.2.6: jeden názov oblasti */, kind: "checklist", value: "home" }, askAction("baby", "Mám otázku k bezpečnému spánku."), ...sourceAction(sleep.url)]
+      actions: [{ label: "Doma" /* Master 4.2.6: jeden názov oblasti */, kind: "checklist", value: "home#v5-home-sleep" /* Master 4.11 */ }, askAction("baby", "Mám otázku k bezpečnému spánku."), ...sourceAction(sleep.url)]
     };
   }
   function contentAnswer(t, ctx, pregnant, withBaby) {
@@ -649,7 +649,7 @@
         return {
           level: "content",
           text: topic.title + "\n\nČo stačí:\n" + topic.items.map(x => "• " + x).join("\n") + "\n\nKedy: " + topic.when + "\n\n" + vyb.general + "\n\n(Zdroj: NHS · overené " + vyb.checked + ")",
-          actions: [{ label: "Pridať do Nákupu", kind: "shop", value: topic.id }, { label: "Doma" /* Master 4.2.6: jeden názov oblasti */, kind: "checklist", value: topic.checklist }, ...sourceAction(vyb.buySource)]
+          actions: [{ label: "Pridať do Nákupu", kind: "shop", value: topic.id }, { label: "Doma" /* Master 4.2.6: jeden názov oblasti */, kind: "checklist", value: topic.checklist + ({ sleep: "#v5-home-sleep", clothes: "#v5-home-clothes", carseat: "#v5-prenatal-car-seat", pram: "#v5-prenatal-car-seat", nappies: "#v5-home-changing", bath: "#v5-home-changing" }[topic.id] || "") /* Master 4.11: rovno pri skupine */ }, ...sourceAction(vyb.buySource)]
         };
       }
       if (has(t, ["vybava", "vybavu", "vybavy", "vybavick", "co kupit", "co mam kupit", "co treba kupit", "co potrebujem pre babatko", "co vsetko kupit", "nakupit pre babatko", "kedy kupit", "kedy mam kupit", "kedy nakupit"])) {
@@ -1128,7 +1128,8 @@
       if (kind === "open") return openItem(item);
       if (kind === "feature") return V5.openFeature(value);
       if (kind === "urgentinfo") return V5.openUrgentModal?.(value); // Master 4.0.1 (Kontrola N5): "mama" = okno o mame
-      if (kind === "checklist") return V5.openChecklistCategory?.(value || "home");
+      // Master 4.11 (kontrola S1): „home#skupina“ otvorí zoznam Doma rovno pri skupine (nad výbavou sú Prvé dni doma)
+      if (kind === "checklist") { const [cat, group] = String(value || "home").split("#"); return V5.openChecklistCategory?.(cat, false, false, group ? "#" + group : ""); }
       if (kind === "shop") {
         // Pridá položky témy výbavy do spoločného Nákupu (bez duplicít).
         const topic = window.GugubooContent?.vybava?.topics.find(item => item.id === value);
